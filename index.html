@@ -994,7 +994,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.61';
+const APP_VER = '10.63';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -2089,6 +2089,7 @@ function pythFit(v, w, h, r, sh){   // 상자(±w, ±h)에 맞게: 수학 좌표
   const k = Math.min(2*w*0.94 / (x1 - x0), 2*h*0.94 / (y1 - y0)), cx = (x0 + x1)/2, cy = (y0 + y1)/2;
   return {G, k, M: ([x, y]) => [(x - cx)*k, -(y - cy)*k]};
 }
+function wbgBox(ctx, w, h){ ctx.save(); ctx.setLineDash([]); ctx.fillStyle = '#ffffff'; ctx.beginPath(); const e = 6; if(ctx.roundRect) ctx.roundRect(-w - e, -h - e, 2*(w + e), 2*(h + e), 10); else ctx.rect(-w - e, -h - e, 2*(w + e), 2*(h + e)); ctx.fill(); ctx.restore(); }   /* 10.62: 집합·대응도·피타고라스도 흰 바탕 */
 function drawPyth(ctx, s, w, h){
   const {G, k, M} = pythFit((s.v||0) % VARIANTS.pyth.length, w, h, s.pr, s);
   ctx.save(); ctx.setLineDash([]);
@@ -2938,10 +2939,16 @@ function strokeAsy(ctx, s, segs){   // 점근선: 선마다 따로 칠한 색(ac
   segs.forEach((l, i) => { ctx.strokeStyle = s.acs[i] || s.ac || s.c; strokeSegs(ctx, [l]); });
 }
 let figTopPass = false;
+let WBG_SET = null;
+function wbgShape(s){ if(s.t === 'circle') return s.wb === 1 && s.v !== 1; if(!WBG_SET){ try{ WBG_SET = new Set([...GROUPS.polygon.items, ...GROUPS.solid.items].map(i => i[0]).concat(['tetra'])); }catch(e){ return false; } } return WBG_SET.has(s.t) && !FIG[s.t]; }
+function wbgShapeBox(ctx, s, w, h){ let x0 = -w, x1 = w, y0 = -h, y1 = h; const S = s.t !== 'circle' && solidOf(s);
+  if(S){ const V = s.pts || S.v; if(V && V.length){ x0 = x1 = V[0][0]*w; y0 = y1 = V[0][1]*h; V.forEach(q => { x0 = Math.min(x0, q[0]*w); x1 = Math.max(x1, q[0]*w); y0 = Math.min(y0, q[1]*h); y1 = Math.max(y1, q[1]*h); }); } }
+  const e = 8; ctx.save(); ctx.setLineDash([]); ctx.fillStyle = '#ffffff'; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x0 - e, y0 - e, x1 - x0 + 2*e, y1 - y0 + 2*e, 10); else ctx.rect(x0 - e, y0 - e, x1 - x0 + 2*e, y1 - y0 + 2*e); ctx.fill(); ctx.restore(); }
 function drawShape0(ctx, s, showSel){
   ctx.save(); ctx.translate(s.x, s.y); if(s.r) ctx.rotate(s.r); if(s.fx || s.fy) ctx.scale(s.fx?-1:1, s.fy?-1:1);
   ctx.strokeStyle = s.c; ctx.fillStyle = s.c; { const L0 = s.lw || 2.5; ctx.lineWidth = (CURVE_AX[s.t] || ASYM[s.t]) && L0 > 2.5 ? 2.5 + (L0 - 2.5)*1.5 : L0; } ctx.lineCap='round'; ctx.lineJoin='round';   /* 10.51: 곡선은 굵기를 더 크게 */
   const w = s.w, h = s.h;
+  if(wbgShape(s)) wbgShapeBox(ctx, s, w, h);   /* 10.63: 평면도형·입체도형도 흰 바탕 */
   ctx.beginPath();
   if(s.t === 'axes'){
     const A = axesVar(s), X0 = A.ox*w, Y0 = A.oy*h;
@@ -2960,9 +2967,9 @@ function drawShape0(ctx, s, showSel){
   else if(s.t === 'fx'){ drawFx(ctx, s, w, h); }
   else if(FIG[s.t]){ if(!FIG[s.t].top || figTopPass) drawFig(ctx, s); }
   else if(s.t === 'table'){ drawTable(ctx, s, w, h); }
-  else if(s.t === 'mapping'){ drawMapping(ctx, s, w, h); }
-  else if(s.t === 'venn'){ drawVenn(ctx, s, w, h); }
-  else if(s.t === 'pyth'){ drawPyth(ctx, s, w, h); }
+  else if(s.t === 'mapping'){ wbgBox(ctx, w, h); drawMapping(ctx, s, w, h); }
+  else if(s.t === 'venn'){ wbgBox(ctx, w, h); drawVenn(ctx, s, w, h); }
+  else if(s.t === 'pyth'){ wbgBox(ctx, w, h); drawPyth(ctx, s, w, h); }
   else if(s.t === 'axes3'){ drawAxes3(ctx, s, w, h); }
   else if(s.t === 'vector'){
     const L = Math.max(10, w), head = Math.min(18, L*0.6);
@@ -6209,7 +6216,7 @@ function startShape(t, b){
   if(typeof gView !== 'undefined' && gView === 'real' && FX_PRESET[t] && b && b.closest && b.closest('#flyShapes')){ $('fxIn').value = FX_PRESET[t]; fxInsert(FX_PRESET[t]); return; }   // 실제 비율: 식으로
   if(t === 'qrpair'){ insertShape('irrational', 0); const s = P().shapes[P().shapes.length-1]; s.pair = true; s.yx = true; s.ap = [0, 0]; selBox(); renderBg(); renderInk(); touch(); return; }   // y = √x 와 y = x² (x ≥ 0)
   if(t === 'explog'){ insertShape('exp', 0); const s = P().shapes[P().shapes.length-1]; s.pair = true; s.nasy = true; s.yx = true; s.ap = [0, 0]; selBox(); renderBg(); renderInk(); touch(); return; }   // 지수·로그 역함수 짝 (점근선 없이)
-  if(t === 'circle'){ insertShape('circle', 0); return; }
+  if(t === 'circle'){ insertShape('circle', 0); const s = P().shapes[P().shapes.length-1]; if(s && s.t === 'circle') s.wb = 1; renderBg(); renderInk(); return; }   // 10.63: 평면도형 원은 흰 바탕
   if(t === 'circleax'){ insertShape('circle', 1); return; }   // 그래프 메뉴의 원: 좌표축과 함께
   if(t === 'axes' || t === 'axesyx'){ insertShape('axes', 0); if(t === 'axesyx'){ const s = P().shapes[P().shapes.length-1]; s.yx = true; selBox(); renderBg(); renderInk(); } return; }   // 원점 위치는 넣은 뒤 축을 끌어서
   if(t === 'sector'){ insertShape('sector', {deg: 90}); toast(T('주황 점을 끌면 중심각이 바뀌어요'), 2200); return; }   // 10.19: 각도 목록 대신 손잡이로
@@ -6647,7 +6654,7 @@ function figU(ctx, s){
 }
 function rotOn(F, s){ FROT = F && F.rot && F.rc !== false && s && s.p && (s.p.yaw || s.p.pit) ? {yaw: s.p.yaw || 0, pit: s.p.pit || 0, c: F.rc || [0, 0, 0]} : null; }
 function drawFig(ctx, s){ const F = FIG[s.t]; if(!F) return; if(!s.p) s.p = F.init(); const U = figU(ctx, s); rotOn(F, s);
-  if(F.wbg){ const k = s.w, A = figA(s); ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(-k, -k*A, 2*k, 2*k*A, 10); else ctx.rect(-k, -k*A, 2*k, 2*k*A); ctx.fill(); ctx.restore(); }   /* 10.51: 흰 바탕 */ try{ F.draw(U, s, s.p); }catch(e){ U.text('?', 0, 0); } FROT = null; }
+  if(F.wbg !== 0){ const k = s.w, A = figA(s);   /* 10.62: 수업 도구 그림은 모두 흰 바탕 */ ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(-k, -k*A, 2*k, 2*k*A, 10); else ctx.rect(-k, -k*A, 2*k, 2*k*A); ctx.fill(); ctx.restore(); }   /* 10.51: 흰 바탕 */ try{ F.draw(U, s, s.p); }catch(e){ U.text('?', 0, 0); } FROT = null; }
 // 10.48: 보라 손잡이 — 아래: 좌우로 돌리기, 오른쪽: 앞뒤로 기울이기
 function rotHd(sh){ const F = FIG[sh.t], p = sh.p, A = figA(sh), R = F.pitR || [-1.2, 1.2], out = [{id: '_yaw', x: clamp((p.yaw || 0)/Math.PI, -1, 1)*0.85, y: A - 0.035, c: '#8b5cf6'}];
   if(F.rot === 2){ const t = ((p.pit || 0) - R[0])/(R[1] - R[0]); out.push({id: '_pit', x: 0.965, y: (A - 0.14) - t*(2*A - 0.28), c: '#8b5cf6'}); } return out; }
