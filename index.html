@@ -813,7 +813,9 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <div id="lsMH">
   <h5>도형</h5><button data-grp="polygon">평면도형</button><button data-grp="solid">입체도형</button>
   <button data-ch="tric">삼각형의 오심</button><button data-grp="sim">닮음 도형</button>
-  <button data-s="pyth">피타고라스</button><button data-ch="circ">원의 성질</button>
+  <button data-ch="pythP">피타고라스</button><button data-ch="circ">원의 성질</button>
+  <button data-ch="quad">사각형의 성질</button><button data-ch="rotB">회전체</button>
+  <button data-ch="trigv">삼각비</button>
   <h5>집합·대응</h5><button data-s="venn">집합</button><button data-s="mapping">대응도</button>
   <h5>확률과 통계</h5><button data-ch="normal">정규분포</button><button data-ch="prob">확률</button>
   <h5>미적분</h5><button data-ch="oddEven">기함수·우함수 정적분</button><button data-ch="cubR">삼차함수 비율</button>
@@ -940,6 +942,10 @@ if(I18N_ALL.en) Object.assign(I18N_ALL.en.lit, {   // 10.47: 아이패드 백업
 if(I18N_ALL.en) Object.assign(I18N_ALL.en.tpl, {'{} {} 정답지를 넣었어요 (답 {}개) · 노트에서 \'정답\'을 누르면 파란색으로 보여요':"Added the answer key for {} {} ({} answers) · tap 'Answers' in a note to show them in blue"});
 if(I18N_ALL.en && I18N_ALL.en.html) ['모아 보기', '페이지 추가', '정답', '해설', '쌓기나무', '입체', '그래프만 추가'].forEach(k => { if(I18N_ALL.en.html[k] == null) I18N_ALL.en.html[k] = I18N_ALL.en.lit[k]; });
 if(I18N_ALL.en) Object.assign(I18N_ALL.en.tpl, {'마지막 백업: {}일 전':'Last backup: {} days ago'});
+if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {"(a, b: 두 대각선의 길이)": "(a, b: lengths of the two diagonals)", "(△ABC의 둘레의 길이) = a + b + c = 2(x + y + z)": "(perimeter of △ABC) = a + b + c = 2(x + y + z)", "(부채꼴의 호의 길이) = (밑면의 둘레) = 2πr": "(arc length of sector) = (base circumference) = 2πr", "(뿔의 겉넓이) = (밑넓이) + (옆넓이)": "(surface area) = (base area) + (lateral area)", "(뿔의 부피) = ⅓ × (밑넓이) × (높이)": "(volume) = ⅓ × (base area) × (height)", "(색칠한 부분의 넓이) = △ABC": "(shaded area) = △ABC", "(원뿔의 겉넓이) = πr² + πrl": "(cone surface area) = πr² + πrl", "(원뿔의 부피) = ⅓πr²h": "(cone volume) = ⅓πr²h", "(작은 부채꼴의 호의 길이) = (작은 원의 둘레)": "(small arc length) = (small circle circumference)", "(큰 부채꼴의 호의 길이) = (큰 원의 둘레)": "(large arc length) = (large circle circumference)", "AB = AC이면 외각의 이등분선은 BC와 평행해요": "If AB = AC, the exterior bisector is parallel to BC", "cos x의 값": "Value of cos x", "sin x의 값": "Value of sin x", "tan x의 값": "Value of tan x", "l ∥ m 이면  △ABC = △DBC = ½ah": "If l ∥ m,  △ABC = △DBC = ½ah", "tan0° = 0, tan90°는 정할 수 없다": "tan0° = 0, tan90° is undefined", "|AC| ∥ |DE| 이면": "If |AC| ∥ |DE|", "∠A = ∠BTQ = ∠CDT (접선과 현), 동위각의 크기가 같으므로": "∠A = ∠BTQ = ∠CDT (tangent–chord), corresponding angles are equal", "∠A = ∠BTQ, ∠C = ∠PTD (접선과 현), ∠BTQ = ∠PTD (맞꼭지각)": "∠A = ∠BTQ, ∠C = ∠PTD (tangent–chord), ∠BTQ = ∠PTD (vertical angles)", "① ② 접선의 길이·둘레": "① ② Tangent lengths · perimeter", "② 히포크라테스의 초승달": "② Lunes of Hippocrates", "③ 넓이 = ½r(a+b+c)": "③ Area = ½r(a+b+c)", "④ 대각선이 수직인 사각형": "④ Quadrilateral with perpendicular diagonals", "① 대각의 합": "① Sum of opposite angles", "② 외각과 내대각": "② Exterior angle and opposite interior angle", "한 쌍의 대각의 크기의 합은 180°이다.": "Each pair of opposite angles adds up to 180°.", "외각의 크기는 그 각에 이웃한 내각의 대각의 크기와 같다.": "An exterior angle equals the interior angle opposite its adjacent angle.", "각뿔": "Pyramid", "각의 이등분선": "Angle bisector", "각의 이등분선 고르기": "Choose an angle bisector", "꼭짓점(주황)을 끌어 모양 바꾸기 · 대각선에 평행한 선으로 평행사변형 EFGH": "Drag vertices (orange) · lines parallel to the diagonals make parallelogram EFGH", "꼭짓점(주황)을 끌어 모양 바꾸기 · 설정 ▾에서 길이·넓이": "Drag vertices (orange) · Settings ▾ for lengths · area", "꼭짓점(주황)을 끌어 보기 · 비율이 그대로 유지돼요": "Drag vertices (orange) · the ratio always holds", "꼭짓점(주황)을 원 위에서 움직여 보기 · 설정 ▾에서 ①②": "Move vertices (orange) along the circle · Settings ▾ for ①②", "내각의 이등분선": "Interior angle bisector", "외각의 이등분선": "Exterior angle bisector", "넓이가 같은 도형 찾기": "Finding figures with equal area", "단면 (수직) · 구": "Cross section (perpendicular) · Sphere", "단면 (수직) · 원기둥": "Cross section (perpendicular) · Cylinder", "단면 (수직) · 원뿔": "Cross section (perpendicular) · Cone", "단면 (수직) · 원뿔대": "Cross section (perpendicular) · Frustum", "단면 (축 포함) · 구": "Cross section (through axis) · Sphere", "단면 (축 포함) · 원기둥": "Cross section (through axis) · Cylinder", "단면 (축 포함) · 원뿔": "Cross section (through axis) · Cone", "단면 (축 포함) · 원뿔대": "Cross section (through axis) · Frustum", "대각선 · 등변사다리꼴": "Diagonals · Isosceles trapezoid", "대각선 · 마름모": "Diagonals · Rhombus", "대각선 · 정사각형": "Diagonals · Square", "대각선 · 직사각형": "Diagonals · Rectangle", "대각선 · 평행사변형": "Diagonals · Parallelogram", "두 대각선은 길이가 같고, 서로 다른 것을 수직이등분한다.": "The diagonals are equal and are perpendicular bisectors of each other.", "두 대각선은 길이가 같고, 서로 다른 것을 이등분한다.": "The diagonals are equal and bisect each other.", "두 대각선은 서로 다른 것을 수직이등분한다.": "The diagonals are perpendicular bisectors of each other.", "두 대각선은 서로 다른 것을 이등분한다.": "The diagonals bisect each other.", "두 대각선의 길이가 같다.": "The diagonals are equal in length.", "두 대각선이 서로 다른 것을 이등분한다": "The diagonals bisect each other", "두 삼각형의 밑변의 길이와 높이가 같으면 넓이도 같다": "Same base and same height means same area", "두 쌍의 대각의 크기가 각각 같다": "Both pairs of opposite angles are equal", "두 쌍의 대변의 길이가 각각 같다": "Both pairs of opposite sides are equal", "두 쌍의 대변이 각각 평행하다": "Both pairs of opposite sides are parallel", "한 쌍의 대변이 평행하고 그 길이가 같다": "One pair of opposite sides is parallel and equal", "두 원의 공통인 접선과 평행선": "Common tangent of two circles and parallel lines", "두 원의 접선과 평행선 (내접)": "Two circles: tangent and parallels (internal)", "두 원의 접선과 평행선 (외접)": "Two circles: tangent and parallels (external)", "두 원이 내접할 때": "When the circles touch internally", "두 원이 외접할 때": "When the circles touch externally", "둔각이 주어진 경우": "When an obtuse angle is given", "예각이 주어진 경우": "When an acute angle is given", "등변사다리꼴": "Isosceles trapezoid", "정사각형": "Square", "모선": "Generatrix", "밑면": "Base", "옆면": "Lateral face", "반 바퀴만": "Half turn", "반원": "Semicircle", "한 바퀴": "Full turn", "한 바퀴 다 돌리기": "Full turn", "뿔의 겉넓이·부피 · 각뿔": "Surface area·volume · Pyramid", "뿔의 겉넓이·부피 · 원뿔": "Surface area·volume · Cone", "뿔의 겉넓이와 부피": "Surface area and volume of pyramids and cones", "사각형 ABCD": "Quadrilateral ABCD", "삼각형 ABE로 바꿈": "Changed to triangle ABE", "사각형의 넓이 (대각선)": "Area of a quadrilateral (diagonals)", "사각형의 넓이 (둔각)": "Area of a quadrilateral (obtuse)", "사각형의 넓이 (예각)": "Area of a quadrilateral (acute)", "사각형의 대각선의 성질": "Diagonals of quadrilaterals", "사각형의 성질": "Quadrilaterals", "사각형의 성질 고르기": "Choose a quadrilateral property", "삼각비": "Trig ratios", "삼각비의 값의 대소 고르기": "Choose a trig ratio", "삼각비의 값의 대소 관계": "Comparing trig ratio values", "삼각형과 내접원": "Triangle and incircle", "삼각형과 내접원 (길이)": "Triangle and incircle (lengths)", "삼각형과 내접원 (넓이)": "Triangle and incircle (area)", "삼각형의 각의 이등분선": "Angle bisectors of a triangle", "삼각형의 내각의 이등분선": "Interior angle bisector of a triangle", "삼각형의 외각의 이등분선": "Exterior angle bisector of a triangle", "수직으로 자를 때: 주황 점으로 평면을 위아래로 · 포함할 때: 주황 점으로 평면을 돌려 보기": "Perpendicular cut: move the plane up/down with the orange point · Through the axis: rotate the plane with the orange point", "원에 내접하는 사각형": "Cyclic quadrilateral", "원에 내접하는 사각형 ①": "Cyclic quadrilateral ①", "원에 내접하는 사각형 ②": "Cyclic quadrilateral ②", "원에 외접하는 사각형": "Tangential quadrilateral", "원의 접선의 성질": "Properties of tangents", "원의 접점에서 접선과 반지름은 수직으로 만나!": "At the point of tangency, the tangent and radius are perpendicular!", "전개도 · 원기둥": "Net · Cylinder", "전개도 · 원뿔": "Net · Cone", "전개도 · 원뿔대": "Net · Frustum", "점 A, B(주황)를 원 위에서 움직여 보기 · 설정 ▾에서 외접·내접": "Move A, B (orange) along the circle · Settings ▾ for external·internal", "점 A, D(주황)를 직선 l 위에서 움직여도 넓이는 같아요": "Moving A, D (orange) along line l keeps the areas equal", "접선": "Tangent", "접선의 성질 ① 수직": "Tangent ① perpendicular", "접선의 성질 ② ∠PAO": "Tangent ② ∠PAO", "접선의 성질 ③ 접선의 길이": "Tangent ③ tangent lengths", "접선의 성질 ④ 각의 합": "Tangent ④ angle sum", "접선의 성질 ⑤ 둘레": "Tangent ⑤ perimeter", "접점(주황)을 원 위에서 움직여 보기": "Move the points of tangency (orange) along the circle", "주황 점 A를 끌어 모양 바꾸기 · 설정 ▾에서 조건 1~5": "Drag orange point A · Settings ▾ for conditions 1–5", "주황 점 D를 끌어 보기 · 설정 ▾에서 사각형 ↔ 삼각형": "Drag orange point D · Settings ▾ for quadrilateral ↔ triangle", "주황 점(꼭짓점)을 끌어 높이를 바꾸면 전개도도 같이 바뀌어요": "Drag the apex (orange) to change the height; the net changes too", "주황 점을 끌어 ∠x를 0°에서 90°로 바꿔 보기": "Drag the orange point to change ∠x from 0° to 90°", "주황 점을 끌어 모양 바꾸기 · 설정 ▾에서 ①~④": "Drag orange points · Settings ▾ for ①–④", "주황 점을 끌어 모양 바꾸기 · 설정 ▾에서 사각형 종류": "Drag orange points · Settings ▾ for the type", "주황 점을 끌어 밑면의 반지름을 바꾸면 전개도도 같이 바뀌어요": "Drag the orange point to change the base radius; the net changes too", "주황 점을 끌어 보기 · 설정 ▾에서 ①~⑤": "Drag the orange point · Settings ▾ for ①–⑤", "주황 점을 끌어 평면도형을 축 둘레로 돌려 보기 (한 바퀴 = 회전체)": "Drag the orange point to rotate the shape around the axis (a full turn makes the solid)", "평행사변형이 되는 조건": "Conditions for a parallelogram", "평행선과 삼각형의 넓이": "Parallel lines and triangle area", "피타고라스 정리 활용 고르기": "Choose a Pythagorean property", "피타고라스 정리를 이용한 성질": "Properties using the Pythagorean theorem", "피타고라스 활용": "Pythagorean properties", "회전체": "Solids of revolution", "회전체 고르기": "Choose a solid of revolution", "회전체의 단면": "Cross sections of solids of revolution", "회전체의 전개도": "Nets of solids of revolution", "회전축": "Axis", "회전축에 수직인 평면": "Plane perpendicular to the axis", "회전축을 포함하는 평면": "Plane containing the axis", "평행사변형이 되는 조건 1": "Condition for a parallelogram 1", "평행사변형이 되는 조건 2": "Condition for a parallelogram 2", "평행사변형이 되는 조건 3": "Condition for a parallelogram 3", "평행사변형이 되는 조건 4": "Condition for a parallelogram 4", "평행사변형이 되는 조건 5": "Condition for a parallelogram 5"}); Object.assign(I18N_ALL.en.tpl, {"조건 {}": "Condition {}"}); }   /* 10.59 */
+if(I18N_ALL.en) Object.assign(I18N_ALL.en.lit, {"점 D가 그림 밖에 있어요 (AB와 AC의 길이가 비슷할수록 멀어져요)": "Point D is outside the figure (it moves farther as AB and AC get closer in length)", "∠A = ∠BTQ, ∠C = ∠PTD (접선과 현)": "∠A = ∠BTQ, ∠C = ∠PTD (tangent–chord)", "∠BTQ = ∠PTD (맞꼭지각)": "∠BTQ = ∠PTD (vertical angles)", "∠A = ∠BTQ = ∠CDT (접선과 현)": "∠A = ∠BTQ = ∠CDT (tangent–chord)", "동위각의 크기가 같으므로": "since corresponding angles are equal", "sin·cos·tan 한 번에": "sin·cos·tan together", "tan x ≥ 0 (tan90°는 정할 수 없다)": "tan x ≥ 0 (tan90° is undefined)", "피타고라스 고르기": "Choose a Pythagorean figure", "피타고라스 정리": "Pythagorean theorem"});   /* 10.60 */
+if(I18N_ALL.en && I18N_ALL.en.html) Object.assign(I18N_ALL.en.html, {'사각형의 성질':'Quadrilaterals', '회전체':'Solids of revolution', '삼각비':'Trig ratios'});   /* 10.61: 메뉴 버튼 글자 */
+if(I18N_ALL.en && !I18N_ALL.en.lit['설정']) I18N_ALL.en.lit['설정'] = 'Settings';
 if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'정답지 확인·고치기':'Check · edit answer key', '정답지 지우기':'Delete answer key', '저장':'Save', 'PDF를 여는 중…':'Opening the PDF…', '스캔된 PDF예요':'This is a scanned PDF', '글자 인식 시작':'Start text recognition',
     '틀린 답만 고친 뒤 저장해 주세요 (한 줄에 \'18: ③\'처럼, 비어 있는 번호는 채워 넣어요)':"Fix any wrong answers, then save (one per line like '18: ③'; fill in blank numbers)",
     '글자 인식 준비 중… (처음엔 1~2분 걸려요)':'Preparing text recognition… (1–2 minutes the first time)', '글자 인식을 불러오지 못했어요 (인터넷 연결을 확인해 주세요)':'Could not load text recognition (check your internet connection)',
@@ -988,7 +994,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.58';
+const APP_VER = '10.61';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -4803,7 +4809,19 @@ function renderFavs(){
 const AX3_SVG = '<svg viewBox="0 0 120 62" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M58 40V6 M58 40H108 M58 40L28 58"/><path d="M58 6l-4 7M58 6l4 7 M108 40l-7-4M108 40l-7 4 M28 58l8-1M28 58l3-7"/></g><g font-size="11" font-style="italic" fill="currentColor" font-family="serif"><text x="63" y="12">z</text><text x="104" y="54">y</text><text x="18" y="56">x</text></g></svg>';
 const FP = {
   tric: {title: '삼각형의 오심 고르기', items: [['내심 (내접원)', 'triC', {mode: 'I'}], ['외심 (외접원)', 'triC', {mode: 'O'}], ['무게중심 (중선)', 'triC', {mode: 'G'}], ['수심 (수선)', 'triC', {mode: 'H'}], ['방심 (방접원)', 'triC', {mode: 'E'}]]},
-  circ: {title: '원의 성질 고르기', items: [['원주각', 'circP', {kind: 'ins'}], ['원과 현 (두 현)', 'circP', {kind: 'chord'}], ['원과 접선', 'circP', {kind: 'tan'}]]},
+  circ: {title: '원의 성질 고르기', items: [['원주각', 'circP', {kind: 'ins'}], ['원과 현 (두 현)', 'circP', {kind: 'chord'}], ['원과 접선', 'circP', {kind: 'tan'}],
+    ['접선의 성질 ① 수직', 'tanProp', {k: 1}], ['접선의 성질 ② ∠PAO', 'tanProp', {k: 2}], ['접선의 성질 ③ 접선의 길이', 'tanProp', {k: 3}], ['접선의 성질 ④ 각의 합', 'tanProp', {k: 4}], ['접선의 성질 ⑤ 둘레', 'tanProp', {k: 5}],
+    ['원에 외접하는 사각형', 'circumQuad'], ['원에 내접하는 사각형 ①', 'cyclicQ', {k: 1}], ['원에 내접하는 사각형 ②', 'cyclicQ', {k: 2}],
+    ['두 원의 접선과 평행선 (외접)', 'twoCirc', {m: 'ext'}], ['두 원의 접선과 평행선 (내접)', 'twoCirc', {m: 'int'}], ['삼각형과 내접원 (길이)', 'incTri', {k: 'len'}], ['삼각형과 내접원 (넓이)', 'incTri', {k: 'area'}]]},
+  quad: {title: '사각형의 성질 고르기', items: [1, 2, 3, 4, 5].map(c => ['평행사변형이 되는 조건 ' + c, 'paraCond', {c}]).concat([['대각선 · 평행사변형', 'quadDiag', {k: 'para'}], ['대각선 · 직사각형', 'quadDiag', {k: 'rect'}], ['대각선 · 마름모', 'quadDiag', {k: 'rhom'}], ['대각선 · 정사각형', 'quadDiag', {k: 'sq'}], ['대각선 · 등변사다리꼴', 'quadDiag', {k: 'trap'}],
+    ['사각형의 넓이 (예각)', 'quadArea', {m: 'acute'}], ['사각형의 넓이 (둔각)', 'quadArea', {m: 'obtuse'}], ['평행선과 삼각형의 넓이', 'parArea'], ['넓이가 같은 도형 찾기', 'eqArea']])},
+  rotB: {title: '회전체 고르기', items: [['원기둥', 'rotDef', {k: 'cyl'}], ['원뿔', 'rotDef', {k: 'cone'}], ['원뿔대', 'rotDef', {k: 'frus'}], ['구', 'rotDef', {k: 'sph'}],
+    ['단면 (수직) · 원기둥', 'rotSec', {k: 'cyl', m: 'perp'}], ['단면 (수직) · 원뿔', 'rotSec', {k: 'cone', m: 'perp'}], ['단면 (수직) · 원뿔대', 'rotSec', {k: 'frus', m: 'perp'}], ['단면 (수직) · 구', 'rotSec', {k: 'sph', m: 'perp'}],
+    ['단면 (축 포함) · 원기둥', 'rotSec', {k: 'cyl', m: 'axis'}], ['단면 (축 포함) · 원뿔', 'rotSec', {k: 'cone', m: 'axis'}], ['단면 (축 포함) · 원뿔대', 'rotSec', {k: 'frus', m: 'axis'}], ['단면 (축 포함) · 구', 'rotSec', {k: 'sph', m: 'axis'}],
+    ['전개도 · 원기둥', 'rotNet', {k: 'cyl'}], ['전개도 · 원뿔', 'rotNet', {k: 'cone'}], ['전개도 · 원뿔대', 'rotNet', {k: 'frus'}], ['뿔의 겉넓이·부피 · 각뿔', 'coneSV', {k: 'pyr'}], ['뿔의 겉넓이·부피 · 원뿔', 'coneSV', {k: 'cone'}]]},
+  triP: {title: '각의 이등분선 고르기', items: [['내각의 이등분선', 'angBis', {m: 'in'}], ['외각의 이등분선', 'angBis', {m: 'ex'}]]},
+  trigv: {title: '삼각비의 값의 대소 고르기', items: [['sin x의 값', 'trigCmp', {k: 'sin'}], ['cos x의 값', 'trigCmp', {k: 'cos'}], ['tan x의 값', 'trigCmp', {k: 'tan'}], ['sin·cos·tan 한 번에', 'trigCmp', {k: 'all'}]]},
+  pythP: {title: '피타고라스 고르기', items: () => (VARIANTS.pyth.order || VARIANTS.pyth.map((_, k) => k)).map(k => [VARIANTS.pyth[k].n, null, null, null, variantSvg('pyth', k), () => { closeFlys(); insertShape('pyth', k); }]).concat([   /* 10.61: 원래 피타고라스 그림도 한눈에 */ ['① S₁ + S₂ = S₃', 'pythProp', {k: 1}], ['② 히포크라테스의 초승달', 'pythProp', {k: 2}], ['③ DE² + BC² = BE² + CD²', 'pythProp', {k: 3}], ['④ 대각선이 수직인 사각형', 'pythProp', {k: 4}]])},
   normal: {title: '정규분포 고르기', items: [['정규분포 (X축)', 'norm', {ax: 'X'}], ['정규분포 (Z축)', 'norm', {ax: 'Z'}], ['추정 95%', 'norm', {est: 95}], ['추정 99%', 'norm', {est: 99}], ['확률밀도함수', 'pdfp']]},
   prob: {title: '확률 고르기', items: [['확률 벤다이어그램', 'pvenn'], ['최단경로 (평면)', 'grid2'], ['최단경로 (입체)', 'grid3'], ['파스칼의 삼각형', 'pascal']]},
   oddEven: {title: '기함수·우함수 정적분 고르기', items: [['기함수 정적분', 'oddEven'], ['우함수 정적분', 'oddEven', {even: 1}]]},
@@ -6128,7 +6146,7 @@ const GROUPS = {
   trig:   {title:T('삼각함수 고르기'), items:[['sin','y = sin x'], ['cos','y = cos x'], ['tan','y = tan x']]},
   conic:  {title:T('이차곡선 고르기'), items:[['parab',T('포물선')], ['ellipse',T('타원')], ['hyper',T('쌍곡선')], ['circleax',T('원')]]},
   vec:    {title:T('벡터 고르기'), items:[['vcub',T('직육면체와 벡터')], ['vtet',T('사면체와 벡터')]]},
-  sim:    {title:T('닮음 도형 고르기'), items:[['sim1',T('닮은 두 삼각형')], ['sim2',T('평행선과 닮음')], ['sim3',T('엇갈린 닮음 (모래시계)')], ['sim4',T('직각삼각형의 닮음')], ['sim5',T('닮은 두 사각형')], ['simP',T('평행선과 길이의 비')], ['simTrap',T('사다리꼴의 대각선과 닮음')], ['simBox',T('닮은 두 직육면체')], ['simSph',T('닮은 두 구')], ['simCyl',T('닮은 두 원기둥')], ['cutSq2',T('사각뿔을 두 조각으로')], ['cutSq3',T('사각뿔을 세 조각으로')], ['cutCo2',T('원뿔을 두 조각으로')], ['cutCo3',T('원뿔을 세 조각으로')]]},
+  sim:    {title:T('닮음 도형 고르기'), items:[['sim1',T('닮은 두 삼각형')], ['sim2',T('평행선과 닮음')], ['sim3',T('엇갈린 닮음 (모래시계)')], ['sim4',T('직각삼각형의 닮음')], ['sim5',T('닮은 두 사각형')], ['simP',T('평행선과 길이의 비')], ['simTrap',T('사다리꼴의 대각선과 닮음')], ['simBox',T('닮은 두 직육면체')], ['simSph',T('닮은 두 구')], ['simCyl',T('닮은 두 원기둥')], ['cutSq2',T('사각뿔을 두 조각으로')], ['cutSq3',T('사각뿔을 세 조각으로')], ['cutCo2',T('원뿔을 두 조각으로')], ['cutCo3',T('원뿔을 세 조각으로')], ['angIn',T('내각의 이등분선')], ['angEx',T('외각의 이등분선')]]},
   polygon:{title:T('평면도형 고르기'), items:[['circle',T('원')], ['sector',T('부채꼴')], ['rect',T('직사각형')], ['para',T('평행사변형')], ['rhombus',T('마름모')], ['triC',T('삼각형')], ['isoT',T('이등변삼각형')], ['eqT',T('정삼각형')], ['paraM',T('평행사변형 중선')], ['quadR',T('여러 가지 사각형의 관계')]]},
   solid:  {title:T('입체도형 고르기'), items:[['cuboid',T('직육면체')], ['cylinder',T('원기둥')], ['frustum',T('원뿔대')], ['sphere',T('구')], ['hemi',T('반구')], ['sph4',T('구를 잘라낸 모양')], ['sph8',T('구의 위쪽을 잘라낸 모양')], ['cyl4',T('원기둥을 잘라낸 모양')], ['ph4',T('정사면체')], ['ph6',T('정육면체')], ['ph8',T('정팔면체')], ['ph12',T('정십이면체')], ['ph20',T('정이십면체')], ['vcub',T('직육면체와 벡터')], ['vtet',T('사면체와 벡터')]]}
 };
@@ -6163,7 +6181,7 @@ function groupIcon(t){
 }
 const GFIG = {stack: ['stack'], triC: ['triC'], paraM: ['paraM'], quadR: ['quadR'], simP: ['simP'], sim5: ['simQ'], isoT: ['isoT', {kind: 'iso'}], eqT: ['isoT', {kind: 'eq'}], simTrap: ['simTrap'],
   simBox: ['simSolid', {kind: 'box'}], simSph: ['simSolid', {kind: 'sph'}], simCyl: ['simSolid', {kind: 'cyl'}], cutSq2: ['simCut', {kind: 'sq', n: 2}], cutSq3: ['simCut', {kind: 'sq', n: 3}], cutCo2: ['simCut', {kind: 'cone', n: 2}], cutCo3: ['simCut', {kind: 'cone', n: 3}],
-  ph4: ['polyh', {n: 4}], ph6: ['polyh', {n: 6}], ph8: ['polyh', {n: 8}], ph12: ['polyh', {n: 12}], ph20: ['polyh', {n: 20}]};   // 10.41
+  angIn: ['angBis', {m: 'in'}], angEx: ['angBis', {m: 'ex'}], ph4: ['polyh', {n: 4}], ph6: ['polyh', {n: 6}], ph8: ['polyh', {n: 8}], ph12: ['polyh', {n: 12}], ph20: ['polyh', {n: 20}]};   // 10.41
 function openGroupPick(g, anchor){
   const G = GROUPS[g]; $('vpTitle').textContent = G.title;
   $('vpGrid').classList.toggle('many', G.items.length > 6);
@@ -7025,6 +7043,437 @@ FIG.cubeCoord = {n:'좌표 공간의 직육면체', wbg: 1, lws: 1, big: 1.3, w:
     p.oy = r(clamp(oy + (x - m[0])/o.sc, -0.8, 1.2)); p.oz = r(clamp(oz + (m[1] - y)/o.sc, -1, 1)); if(!L && Math.abs(p.oy) < 0.06) p.oy = 0; if(!L && Math.abs(p.oz) < 0.06) p.oz = 0; },
   opt(s, p){ return [{t: p.lab ? T('꼭짓점 좌표 숨기기') : T('꼭짓점 좌표 보이기'), f: () => { p.lab = p.lab ? 0 : 1; if(p.lab) Object.assign(p, {X: 1, Y: 1, Z: 1, oy: 0, oz: 0}); }}, {t: p.tet ? T('정사면체 빼기') : T('정사면체 넣기'), f: () => { p.tet = p.tet ? 0 : 1; }}, {t: T('정육면체로 (원점에)'), f: () => { Object.assign(p, {X: 1, Y: 1, Z: 1, oy: 0, oz: 0}); }}]; }
 };
+/* 10.59: 교재 개념 그림 — 회전체·사각형·원·삼각형·삼각비·피타고라스 */
+const GC = {pink:'#d6336c', blue:'#1c7ed6', green:'#2f9e44', red:'#c92a2a', orange:'#e8590c', purple:'#7048e8', yellow:'#f2e24a', teal:'#1098ad', navy:'#283593'};
+const gChw = ch => /[가-힣]/.test(ch) ? 0.95 : /[A-Z]/.test(ch) ? 0.66 : /[a-z]/.test(ch) ? 0.48 : /[0-9]/.test(ch) ? 0.5 : ch === ' ' ? 0.3 : /[²³₁₂₃]/.test(ch) ? 0.36 : /[∠△□⅓]/.test(ch) ? 0.8 : 0.58;
+// 수식 한 줄: |AB| 처럼 세로줄로 감싼 부분은 윗줄(선분)
+function gF(U, str, x, y, o){ o = o || {}; const s = o.s || 15, z = s*U.fs/U.k, parts = String(str).split('|');
+  const wd = t => [...t].reduce((a, ch) => a + gChw(ch), 0)*z, W = parts.reduce((a, t) => a + wd(t), 0);
+  let cx = o.al === 'left' ? x : o.al === 'right' ? x - W : x - W/2;
+  parts.forEach((t, i) => { if(!t) return; const w = wd(t), ko = /[가-힣]/.test(t);
+    U.text(t, cx, y, {m: ko ? 0 : 1, s, c: o.c, al: 'left', b: o.b});
+    if(i % 2) U.line(cx + 0.06*z, y - 0.66*z, cx + w - 0.04*z, y - 0.66*z, {c: o.c || U.base, w: 1.1, rm: 1});
+    cx += w; }); }
+const gUn = d => { const L = Math.hypot(d[0], d[1]) || 1; return [d[0]/L, d[1]/L]; };
+const gMid = (P, Q) => [(P[0] + Q[0])/2, (P[1] + Q[1])/2];
+const gAdd = (P, d, k) => [P[0] + d[0]*(k == null ? 1 : k), P[1] + d[1]*(k == null ? 1 : k)];
+function gX(P, u, Q, v){ const cr = u[0]*v[1] - u[1]*v[0]; if(Math.abs(cr) < 1e-9) return null; const t = ((Q[0]-P[0])*v[1] - (Q[1]-P[1])*v[0])/cr; return [P[0] + u[0]*t, P[1] + u[1]*t]; }
+function gTick(U, P, Q, n, c){ const M = gMid(P, Q), u = gUn(vsub(Q, P)), nn = [-u[1], u[0]], h = 0.032, g = 0.017;
+  for(let i = 0; i < n; i++){ const o = (i - (n - 1)/2)*g, X = gAdd(M, u, o); U.line(X[0] - nn[0]*h, X[1] - nn[1]*h, X[0] + nn[0]*h, X[1] + nn[1]*h, {c: c || '#111111', w: 1.3, rm: 1}); } }
+function gArr(U, P, Q, n, c){ const M = gMid(P, Q), u = gUn(vsub(Q, P)), nn = [-u[1], u[0]];
+  for(let i = 0; i < n; i++){ const T = gAdd(M, u, 0.02 + (i - (n - 1)/2)*0.03), B = gAdd(T, u, -0.035); U.path([gAdd(B, nn, 0.022), T, gAdd(B, nn, -0.022)], {c: c || '#111111', w: 1.6, rm: 1}); } }
+function gSec(U, C, P1, P2, r, col, fa){ const a1 = Math.atan2(P1[1] - C[1], P1[0] - C[0]); let d = Math.atan2(P2[1] - C[1], P2[0] - C[0]) - a1; while(d > Math.PI) d -= 2*Math.PI; while(d < -Math.PI) d += 2*Math.PI;
+  const arc = []; for(let i = 0; i <= 18; i++){ const t = a1 + d*i/18; arc.push([C[0] + r*Math.cos(t), C[1] + r*Math.sin(t)]); }
+  U.fill([C].concat(arc), col, fa == null ? 0.8 : fa); U.path(arc, {c: col, w: 1, rm: 1}); }
+function gLab(U, t, P, ref, d, o){ const u = gUn(vsub(P, ref)); U.text(t, P[0] + u[0]*(d || 0.075), P[1] + u[1]*(d || 0.075), Object.assign({m: 1, s: 17}, o || {})); }
+const gAngDeg = (P, Q, R) => { const a = vsub(Q, P), b = vsub(R, P); return Math.acos(clamp((a[0]*b[0] + a[1]*b[1])/((vlen(a) || 1)*(vlen(b) || 1)), -1, 1))/D2R; };
+const gOnC = (O, r, a) => [O[0] + r*Math.cos(a), O[1] + r*Math.sin(a)];
+const gAngOf = (O, P) => Math.atan2(P[1] - O[1], P[0] - O[0]);
+// 원 위의 반원(바깥쪽으로): P→Q 지름, R 반대쪽
+function gSemi(P, Q, R){ const M = gMid(P, Q), r = vlen(vsub(Q, P))/2, a0 = gAngOf(M, P), nn = gUn([-(Q[1]-P[1]), Q[0]-P[0]]), s = ((R[0]-M[0])*nn[0] + (R[1]-M[1])*nn[1]) > 0 ? 1 : -1;
+  const pts = []; for(let i = 0; i <= 30; i++){ const t = a0 + s*Math.PI*i/30; pts.push(gOnC(M, r, t)); }
+  const mid = gOnC(M, r, a0 + s*Math.PI/2); return {pts, mid, M, r}; }
+// 원 밖의 점 P에서 그은 두 접점
+function gTanPts(O, r, P){ const d = vlen(vsub(P, O)); if(d <= r*1.001) return null; const b = gAngOf(O, P), al = Math.acos(r/d); return [gOnC(O, r, b - al), gOnC(O, r, b + al)]; }
+// 원 위 점 T에서의 접선 방향
+const gTanDir = (O, T) => { const u = gUn(vsub(T, O)); return [-u[1], u[0]]; };
+// 점 T를 지나는 직선이 원(Q, r)과 다시 만나는 점 (T가 원 위)
+const gSecond = (Q, T, u) => { const s = -2*((T[0]-Q[0])*u[0] + (T[1]-Q[1])*u[1]); return [T[0] + u[0]*s, T[1] + u[1]*s]; };
+
+/* ── 회전체 ── */
+const GE = 0.3, RVC = {cyl: '#e8789a', cone: '#5aa9e6', frus: '#9b7fd4', sph: '#e0b83a'}, RVS = {cyl: '#d9534f', cone: '#4dabf7', frus: '#7c5fc4', sph: '#e07a3a'};
+const RVN = {cyl: '원기둥', cone: '원뿔', frus: '원뿔대', sph: '구'}, RVF = {cyl: '직사각형', cone: '직각삼각형', frus: '사다리꼴', sph: '반원'}, RVA = {cyl: '직사각형', cone: '이등변삼각형', frus: '사다리꼴', sph: '원'};
+function rvSide(k, R, H){ return k === 'cyl' ? {side: [[R, 0], [R, H]], top: R} : k === 'cone' ? {side: [[R, 0], [0, H]], top: 0} : k === 'frus' ? {side: [[R, 0], [R*0.5, H]], top: R*0.5} : null; }
+const rvP = (o, r, z, ph) => [o.cx + r*Math.cos(ph), o.y0 - z + r*Math.sin(ph)*GE];
+function rvRim(U, o, r, z, a0, a1, opt){ const pts = []; for(let i = 0; i <= 28; i++) pts.push(rvP(o, r, z, a0 + (a1 - a0)*i/28)); U.path(pts, opt); }
+function rvSolid(U, k, o){   // o: cx, y0(밑면 높이), R, H, col, fa, la(선 투명도), t(돌린 각, 도)
+  const col = o.col || RVC[k], la = o.la == null ? 1 : o.la, T = (o.t == null ? 360 : o.t)*D2R, full = (o.t == null || o.t >= 360), lw = o.lw || 1.8;
+  if(k === 'sph'){ const R = o.R, C = [o.cx, o.y0 - R], out = []; for(let i = 0; i <= 48; i++) out.push(gOnC(C, R, 2*Math.PI*i/48));
+    U.path(out, {z: 1, f: col, fa: o.fa == null ? 0.3 : o.fa, nos: 1}); U.path(out, {z: 1, w: lw, a: la});
+    rvRim(U, o, R, R, 0, Math.PI, {w: 1.2, a: la}); rvRim(U, o, R, R, Math.PI, 2*Math.PI, {w: 1, d: 1, a: la*0.8});
+    if(!full) rvRim(U, o, R, R, 0, T, {w: 2.6, c: col});
+    if(o.face !== false){ const fp = []; for(let i = 0; i <= 24; i++){ const a = -Math.PI/2 + Math.PI*i/24; fp.push(rvP(o, R*Math.cos(a), R + R*Math.sin(a), T)); } U.path(fp, {z: 1, f: RVS.sph, fa: full ? 0.75 : 0.9, w: 1.6, c: '#5c3d00'}); }
+    return {rimZ: R}; }
+  const S = rvSide(k, o.R, o.H), side = S.side, bot = side[0][0], ztop = side[side.length - 1][1], out = [];
+  side.forEach(q => out.push(rvP(o, q[0], q[1], 0)));
+  if(S.top > 1e-6) for(let j = 0; j <= 20; j++) out.push(rvP(o, S.top, ztop, -Math.PI*j/20));
+  for(let i = side.length - 1; i >= 0; i--) out.push(rvP(o, side[i][0], side[i][1], Math.PI));
+  for(let j = 0; j <= 20; j++) out.push(rvP(o, bot, 0, Math.PI - Math.PI*j/20));
+  U.path(out, {z: 1, f: col, fa: o.fa == null ? 0.3 : o.fa, nos: 1});
+  if(o.face !== false){ const fp = [rvP(o, 0, 0, T)].concat(side.map(q => rvP(o, q[0], q[1], T)), [rvP(o, 0, ztop, T)]); U.path(fp, {z: 1, f: col, fa: full ? 0.55 : 0.85, w: 1.4, c: '#333333'}); }
+  [0, Math.PI].forEach((ph, j) => U.path(side.map(q => rvP(o, q[0], q[1], ph)), {w: lw, a: la, c: (o.gen && j === 0) ? GC.red : undefined}));
+  rvRim(U, o, bot, 0, 0, Math.PI, {w: 1.4, a: la}); rvRim(U, o, bot, 0, Math.PI, 2*Math.PI, {w: 1, d: 1, a: la*0.8});
+  if(S.top > 1e-6) rvRim(U, o, S.top, ztop, 0, 2*Math.PI, {w: 1.4, a: la});
+  if(!full){ rvRim(U, o, bot, 0, 0, T, {w: 2.6, c: col}); if(S.top > 1e-6) rvRim(U, o, S.top, ztop, 0, T, {w: 2.6, c: col}); }
+  return {rimZ: 0, ztop}; }
+function rvAxis(U, cx, yb, yt){ U.line(cx, yb, cx, yt, {w: 1.8}); U.text('l', cx + 0.05, yt + 0.02, {m: 1, s: 17});
+  U.ell(cx, yt + 0.09, 0.07, 0.024, 0.5, 2*Math.PI - 0.2, {w: 1.3, rm: 1}); const a = 2*Math.PI - 0.2, P = [cx + 0.07*Math.cos(a), yt + 0.09 + 0.024*Math.sin(a)]; U.path([[P[0] - 0.025, P[1] - 0.018], P, [P[0] - 0.028, P[1] + 0.014]], {w: 1.3, rm: 1}); }
+const rvDims = k => k === 'sph' ? {R: 0.36, H: 0.72} : {R: 0.34, H: 0.72};
+FIG.rotDef = {n:'회전체', w: 160, a: 0.82, wbg: 1, lws: 1, big: 1.35, tip: '주황 점을 끌어 평면도형을 축 둘레로 돌려 보기 (한 바퀴 = 회전체)',
+  init: o => ({k: (o && o.k) || 'cyl', t: 360}),
+  geo(s){ const A = figA(s), d = rvDims(this.k || 'cyl'); return {cx: -0.05, y0: A - 0.28, R: d.R, H: d.H}; },
+  draw(U, s, p){ const A = figA(s), d = rvDims(p.k), o = {cx: -0.05, y0: A - 0.28, R: d.R, H: d.H, t: p.t, fa: p.t >= 360 ? 0.3 : 0.08, la: p.t >= 360 ? 1 : 0.35, gen: p.k !== 'sph'};
+    rvSolid(U, p.k, o); rvAxis(U, o.cx, o.y0 + 0.16, o.y0 - d.H - 0.22);
+    const fc = rvP(o, d.R*0.5, d.H*0.45, (p.t >= 360 ? 0 : p.t)*D2R); U.text(T(RVF[p.k]), 0.62, fc[1] - 0.18, {s: 14, c: RVS[p.k], b: 1}); U.line(0.5, fc[1] - 0.13, fc[0] + 0.03, fc[1], {c: RVS[p.k], w: 1.1, rm: 1});
+    if(p.k !== 'sph'){ const g = rvP(o, d.R, d.H*0.5, 0); U.text(T('모선'), g[0] + 0.2, g[1] + 0.12, {s: 13, c: GC.red, b: 1}); }
+    U.text(T('회전축'), o.cx - 0.3, o.y0 - d.H - 0.1, {s: 12, c: '#6b6b00', b: 1});
+    U.text(T(RVN[p.k]), -0.75, A - 0.12, {s: 15, b: 1}); if(p.t < 360) U.text(Math.round(p.t) + '°', -0.75, A - 0.24, {m: 1, s: 14, c: RVS[p.k]}); },
+  hd(s, p){ const A = figA(s), d = rvDims(p.k), o = {cx: -0.05, y0: A - 0.28}, z = p.k === 'sph' ? d.R : 0, q = rvP(o, d.R, z, p.t*D2R); return [{id: 't', x: q[0], y: q[1], c: '#f97316'}]; },
+  drag(s, id, x, y, p){ const A = figA(s), d = rvDims(p.k), z = p.k === 'sph' ? d.R : 0, yc = A - 0.28 - z; let a = Math.atan2((y - yc)/GE, x + 0.05)/D2R; a = (a + 360) % 360; if(a < 6) a = (p.t > 180) ? 360 : 6; p.t = a > 352 ? 360 : Math.round(a); figLbl = p.t >= 360 ? T('한 바퀴') : p.t + '°'; },
+  opt(s, p){ return [['cyl', '원기둥'], ['cone', '원뿔'], ['frus', '원뿔대'], ['sph', '구']].map(([k, n]) => ({t: (p.k === k ? '✓ ' : '') + T(n), f: () => { p.k = k; }})).concat([{t: T('한 바퀴 다 돌리기'), f: () => { p.t = 360; }}, {t: T('반 바퀴만'), f: () => { p.t = 180; }}]); }
+};
+function rvR(k, R, H, z){ if(k === 'sph'){ const q = z - R; return Math.sqrt(Math.max(0, R*R - q*q)); } if(k === 'cyl') return R; if(k === 'cone') return R*(1 - z/H); return R + (R*0.5 - R)*z/H; }
+FIG.rotSec = {n:'회전체의 단면', w: 160, a: 0.82, wbg: 1, lws: 1, big: 1.35, tip: '수직으로 자를 때: 주황 점으로 평면을 위아래로 · 포함할 때: 주황 점으로 평면을 돌려 보기',
+  init: o => ({k: (o && o.k) || 'cyl', m: (o && o.m) || 'perp', h: 0.4, ph: (o && o.k) === 'sph' ? 6 : 28}),
+  draw(U, s, p){ const A = figA(s), d = rvDims(p.k), o = {cx: 0, y0: A - 0.26, R: d.R, H: d.H, fa: 0.22, la: 0.55, face: false, col: RVS[p.k]}, col = RVS[p.k];
+    const ztop = d.H; rvSolid(U, p.k, o); rvAxis(U, o.cx, o.y0 + 0.16, o.y0 - ztop - 0.2);
+    if(p.m === 'perp'){ const h = clamp(p.h, 0.06, ztop - 0.06), Y = o.y0 - h, r = rvR(p.k, d.R, d.H, h), sk = 0.13, w = 0.72, dh = 0.15;
+      U.path([[-w + sk, Y - dh], [w + sk, Y - dh], [w - sk, Y + dh], [-w - sk, Y + dh]], {z: 1, f: GC.yellow, fa: 0.8, w: 1.2});
+      const el = []; for(let i = 0; i <= 40; i++) el.push(rvP(o, r, h, 2*Math.PI*i/40)); U.path(el, {z: 1, f: col, fa: 0.9, w: 1.4, c: '#333333'});
+      if(p.k === 'sph'){ const C = [o.cx, o.y0 - d.R], up = []; for(let i = 0; i <= 40; i++){ const a = Math.PI + Math.PI*i/40, q = gOnC(C, d.R, a); if(q[1] <= Y + 0.001) up.push(q); } if(up.length > 1) U.path(up, {w: 1.8}); }
+      else { const S = rvSide(p.k, d.R, d.H); [0, Math.PI].forEach(ph => U.path([rvP(o, r, h, ph), rvP(o, S.side[1][0], S.side[1][1], ph)], {w: 1.8})); if(S.top > 1e-6) rvRim(U, o, S.top, ztop, 0, 2*Math.PI, {w: 1.6}); }
+      U.text(T('원'), 0.6, A - 0.12, {s: 15, b: 1, c: '#111111'}); U.line(0.56, A - 0.16, o.cx + r*0.4, Y + 0.02, {w: 1.1, rm: 1});
+      U.text(T('회전축에 수직인 평면'), -0.95, -A + 0.1, {s: 12, al: 'left', c: '#555555'}); }
+    else { const ph = p.ph*D2R, pw = 0.68, zb = -0.1, zt = ztop + 0.12;
+      U.path([rvP(o, -pw, zb, ph), rvP(o, pw, zb, ph), rvP(o, pw, zt, ph), rvP(o, -pw, zt, ph)], {z: 1, f: GC.yellow, fa: 0.8, w: 1.2});
+      let sec = []; if(p.k === 'sph'){ for(let i = 0; i <= 48; i++){ const a = 2*Math.PI*i/48; sec.push(rvP(o, d.R*Math.cos(a), d.R + d.R*Math.sin(a), ph)); } }
+      else { const S = rvSide(p.k, d.R, d.H); sec = S.side.map(q => rvP(o, q[0], q[1], ph)).concat(S.side.slice().reverse().map(q => rvP(o, -q[0], q[1], ph))); }
+      U.path(sec, {z: 1, f: col, fa: 0.9, w: 1.5, c: '#333333'}); U.line(o.cx, o.y0 + 0.14, o.cx, o.y0 - ztop - 0.18, {w: 1.6});
+      U.text(T(RVA[p.k]), 0.62, A - 0.12, {s: 15, b: 1}); const c = rvP(o, d.R*0.35, ztop*0.35, ph); U.line(0.5, A - 0.16, c[0], c[1], {w: 1.1, rm: 1});
+      U.text(T('회전축을 포함하는 평면'), -0.95, -A + 0.1, {s: 12, al: 'left', c: '#555555'}); } },
+  hd(s, p){ const A = figA(s), d = rvDims(p.k), o = {cx: 0, y0: A - 0.26};
+    if(p.m === 'perp'){ const Y = o.y0 - clamp(p.h, 0.06, d.H - 0.06); return [{id: 'h', x: 0.72 + 0.13 - 0.02, y: Y - 0.1, c: '#f97316'}]; }
+    const q = rvP(o, 0.68, d.H + 0.12, p.ph*D2R); return [{id: 'ph', x: q[0], y: q[1], c: '#f97316'}]; },
+  drag(s, id, x, y, p){ const A = figA(s), d = rvDims(p.k), y0 = A - 0.26;
+    if(id === 'h'){ p.h = clamp(y0 - (y + 0.1), 0.06, d.H - 0.06); return; }
+    p.ph = clamp(Math.acos(clamp(x/0.68, -1, 1))/D2R, p.k === 'sph' ? 0 : 8, 82); },
+  opt(s, p){ return [['cyl', '원기둥'], ['cone', '원뿔'], ['frus', '원뿔대'], ['sph', '구']].map(([k, n]) => ({t: (p.k === k ? '✓ ' : '') + T(n), f: () => { p.k = k; }}))
+    .concat([{t: (p.m === 'perp' ? '✓ ' : '') + T('회전축에 수직인 평면'), f: () => { p.m = 'perp'; }}, {t: (p.m === 'axis' ? '✓ ' : '') + T('회전축을 포함하는 평면'), f: () => { p.m = 'axis'; }}]); }
+};
+FIG.rotNet = {n:'회전체의 전개도', w: 160, a: 1.15, wbg: 1, lws: 1, big: 1.35, tip: '주황 점을 끌어 밑면의 반지름을 바꾸면 전개도도 같이 바뀌어요',
+  init: o => ({k: (o && o.k) || 'cyl', r: 0.15}),
+  draw(U, s, p){ const A = figA(s), r = clamp(p.r, 0.1, 0.2), side = '#a5d8f3', base = '#d9774b', top2 = '#dede6a', o = {cx: 0, y0: -A + 0.72, R: r*1.25, H: 0.42, fa: 0.6, face: false, col: side};
+    rvSolid(U, p.k, o);
+    if(p.k !== 'cone'){ const S = rvSide(p.k, o.R, o.H), el = []; for(let i = 0; i <= 30; i++) el.push(rvP(o, S.top, o.H, 2*Math.PI*i/30)); U.path(el, {z: 1, f: p.k === 'frus' ? top2 : base, fa: 0.9, w: 1.3}); }
+    { const el = []; for(let i = 0; i <= 30; i++) el.push(rvP(o, o.R, 0, Math.PI*i/30)); U.path([rvP(o, o.R, 0, 0)].concat(el), {f: base, fa: 0.85, nos: 1}); }
+    U.path([[0, -A + 0.84], [0, -A + 0.96]], {w: 3, c: '#666666', rm: 1}); U.path([[-0.04, -A + 0.92], [0, -A + 0.98], [0.04, -A + 0.92]], {w: 3, c: '#666666', rm: 1});
+    const Y0 = -A + 1.08;
+    if(p.k === 'cyl'){ const W = 2*Math.PI*r, H = 0.4, x0 = -W/2, y1 = Y0 + 2*r;
+      U.path([[x0, y1], [x0 + W, y1], [x0 + W, y1 + H], [x0, y1 + H]], {z: 1, f: side, fa: 0.9, w: 1.6});
+      U.line(x0, y1, x0, y1 + H, {w: 2.2, c: GC.red}); U.line(x0 + W, y1, x0 + W, y1 + H, {w: 2.2, c: GC.red});
+      U.circ(x0 + r, y1 - r, r, {f: base, fa: 0.9, w: 1.6}); U.circ(x0 + W - r, y1 + H + r, r, {f: base, fa: 0.9, w: 1.6});
+      U.text(T('옆면'), 0, y1 + H/2, {s: 14, b: 1}); U.text(T('밑면'), x0 + 2*r + 0.12, y1 - r, {s: 13, b: 1}); U.text(T('모선'), x0 + W + 0.12, y1 + H/2, {s: 13, b: 1, c: GC.red}); }
+    else { const R1 = r, L = 0.62, th = 2*Math.PI*R1/L, Ap = [0, Y0 - 0.04], a0 = Math.PI/2 - th/2, a1 = Math.PI/2 + th/2, arc = L2 => { const q = []; for(let i = 0; i <= 30; i++) q.push(gOnC(Ap, L2, a0 + (a1 - a0)*i/30)); return q; };
+      if(p.k === 'cone'){ U.path([Ap].concat(arc(L)), {z: 1, f: side, fa: 0.9, w: 1.6}); U.line(Ap[0], Ap[1], ...gOnC(Ap, L, a0), {w: 2.2, c: GC.red}); U.line(Ap[0], Ap[1], ...gOnC(Ap, L, a1), {w: 2.2, c: GC.red});
+        U.circ(0, Ap[1] + L + R1, R1, {f: base, fa: 0.9, w: 1.6}); U.text(T('옆면'), 0, Ap[1] + L*0.6, {s: 14, b: 1}); U.text(T('밑면'), R1 + 0.15, Ap[1] + L + R1, {s: 13, b: 1}); U.text(T('모선'), gOnC(Ap, L*0.55, a0)[0] + 0.12, gOnC(Ap, L*0.55, a0)[1] - 0.04, {s: 13, b: 1, c: GC.red}); }
+      else { const l2 = L*0.5, R2 = R1*0.5, inn = arc(l2).reverse(); U.path(arc(L).concat(inn), {z: 1, f: side, fa: 0.9, w: 1.6});
+        [a0, a1].forEach(a => { U.line(...gOnC(Ap, l2, a), ...gOnC(Ap, L, a), {w: 2.2, c: GC.red}); U.line(Ap[0], Ap[1], ...gOnC(Ap, l2, a), {w: 1.1, d: 1}); });
+        U.circ(0, Ap[1] + l2 - R2, R2, {f: top2, fa: 0.95, w: 1.4}); U.circ(0, Ap[1] + L + R1, R1, {f: base, fa: 0.9, w: 1.6}); U.text(T('옆면'), 0, Ap[1] + (L + l2)/2 + 0.02, {s: 14, b: 1});
+        gF(U, T('(작은 부채꼴의 호의 길이) = (작은 원의 둘레)'), 0, A - 0.16, {s: 11}); gF(U, T('(큰 부채꼴의 호의 길이) = (큰 원의 둘레)'), 0, A - 0.06, {s: 11}); }
+      if(p.k === 'cone') gF(U, T('(부채꼴의 호의 길이) = (밑면의 둘레) = 2πr'), 0, A - 0.08, {s: 12}); }
+    U.text(T(RVN[p.k]), -0.8, -A + 0.1, {s: 15, b: 1}); },
+  hd(s, p){ const A = figA(s), o = {cx: 0, y0: -A + 0.72}, q = rvP(o, clamp(p.r, 0.1, 0.2)*1.25, 0, 0); return [{id: 'r', x: q[0], y: q[1], c: '#f97316'}]; },
+  drag(s, id, x, y, p){ p.r = clamp(x/1.25, 0.1, 0.2); },
+  opt(s, p){ return [['cyl', '원기둥'], ['cone', '원뿔'], ['frus', '원뿔대']].map(([k, n]) => ({t: (p.k === k ? '✓ ' : '') + T(n), f: () => { p.k = k; }})); }
+};
+FIG.coneSV = {n:'뿔의 겉넓이와 부피', w: 175, a: 0.82, wbg: 1, lws: 1, big: 1.35, tip: '주황 점(꼭짓점)을 끌어 높이를 바꾸면 전개도도 같이 바뀌어요',
+  init: o => ({k: (o && o.k) || 'pyr', h: 0.5}),
+  draw(U, s, p){ const A = figA(s), h = clamp(p.h, 0.25, 0.7), pur = '#a495d8', red = '#e8a0aa';
+    if(p.k === 'pyr'){ const C = [-0.52, -0.12], sl0 = Math.hypot(h, 0.15), ks = Math.min(1, 0.4/(0.15 + sl0)), sh = 0.15*ks, sl = sl0*ks, sq = [[C[0] - sh, C[1] - sh], [C[0] + sh, C[1] - sh], [C[0] + sh, C[1] + sh], [C[0] - sh, C[1] + sh]];
+      for(let i = 0; i < 4; i++){ const P = sq[i], Q = sq[(i + 1)%4], M = gMid(P, Q), u = gUn(vsub(M, C)); U.path([P, Q, gAdd(M, u, sl)], {z: 1, f: pur, fa: 0.85, w: 1.6}); }
+      U.path(sq, {z: 1, f: red, fa: 0.7, w: 1.3, d: 1, c: GC.red}); U.text(T('옆면'), C[0] + 0.2, C[1] - sh - sl*0.55, {s: 12, b: 1}); U.text(T('밑면'), C[0], C[1] + 0.02, {s: 12, b: 1});
+      const cx = 0.48, yb = 0.12, s2 = 0.2, dx = 0.15, dy = 0.11, FL = [cx - s2, yb], FR = [cx + s2, yb], BR = [cx + s2 + dx, yb - dy], BL = [cx - s2 + dx, yb - dy], Cb = [cx + dx/2, yb - dy/2], Ap = [Cb[0], Cb[1] - h*0.75];
+      U.path([Ap, FL, FR], {z: 1, f: pur, fa: 0.7, nos: 1}); U.path([Ap, FR, BR], {z: 1, f: pur, fa: 0.45, nos: 1});
+      [[Ap, FL], [Ap, FR], [Ap, BR]].forEach(([P, Q]) => U.line(P[0], P[1], Q[0], Q[1], {w: 1.8})); U.line(Ap[0], Ap[1], BL[0], BL[1], {w: 1.1, d: 1});
+      U.line(FL[0], FL[1], FR[0], FR[1], {w: 1.8, c: GC.red}); U.line(FR[0], FR[1], BR[0], BR[1], {w: 1.8, c: GC.red}); U.line(BR[0], BR[1], BL[0], BL[1], {w: 1.1, d: 1, c: GC.red}); U.line(BL[0], BL[1], FL[0], FL[1], {w: 1.1, d: 1, c: GC.red});
+      U.line(Ap[0], Ap[1], Cb[0], Cb[1], {w: 1.3, d: 1}); U.right(Cb[0], Cb[1], 1, 0, 0, -1, 0.035, {w: 1}); U.text('h', Cb[0] + 0.05, (Ap[1] + Cb[1])/2, {m: 1, s: 16});
+      gF(U, T('(뿔의 겉넓이) = (밑넓이) + (옆넓이)'), 0, A - 0.2, {s: 13, b: 1}); gF(U, T('(뿔의 부피) = ⅓ × (밑넓이) × (높이)'), 0, A - 0.07, {s: 13, b: 1}); }
+    else { const r = 0.15, l = Math.hypot(h*0.75, r), Ap = [-0.5, -A + 0.12], th = Math.min(2*Math.PI*r/l, 5.8), a0 = Math.PI/2 - th/2, a1 = Math.PI/2 + th/2, arc = []; for(let i = 0; i <= 30; i++) arc.push(gOnC(Ap, l, a0 + (a1 - a0)*i/30));
+      U.path([Ap].concat(arc), {z: 1, f: '#e7a5b0', fa: 0.85, w: 1.6}); U.circ(-0.5, Ap[1] + l + r, r, {f: '#e7a5b0', fa: 0.85, w: 1.6});
+      U.text('l', gOnC(Ap, l*0.5, a0)[0] + 0.05, gOnC(Ap, l*0.5, a0)[1] - 0.02, {m: 1, s: 16}); { const q = gOnC(Ap, l + 0.08, a1 - 0.12); U.text('2πr', q[0], q[1], {m: 1, s: 14}); } U.text(T('옆면'), -0.5, Ap[1] + l*0.55, {s: 12, b: 1});
+      const o = {cx: 0.45, y0: 0.16, R: 0.22, H: h*0.75, fa: 0.35, face: false, col: '#e8789a'}; rvSolid(U, 'cone', o);
+      const B = [o.cx, o.y0], T2 = [o.cx, o.y0 - o.H], Rr = [o.cx + o.R, o.y0]; U.line(T2[0], T2[1], B[0], B[1], {w: 1.3}); U.line(B[0], B[1], Rr[0], Rr[1], {w: 1.3}); U.right(B[0], B[1], 1, 0, 0, -1, 0.035, {w: 1});
+      U.text('h', o.cx - 0.05, o.y0 - o.H/2, {m: 1, s: 16}); U.text('r', o.cx + o.R/2, o.y0 + 0.05, {m: 1, s: 15}); U.text('l', o.cx + o.R*0.65, o.y0 - o.H*0.55, {m: 1, s: 16});
+      gF(U, T('(원뿔의 겉넓이) = πr² + πrl'), 0, A - 0.2, {s: 13, b: 1}); gF(U, T('(원뿔의 부피) = ⅓πr²h'), 0, A - 0.07, {s: 13, b: 1}); } },
+  hd(s, p){ const h = clamp(p.h, 0.25, 0.7); if(p.k === 'pyr') return [{id: 'h', x: 0.48 + 0.075, y: 0.12 - 0.055 - h*0.75, c: '#f97316'}]; return [{id: 'h', x: 0.45, y: 0.16 - h*0.75, c: '#f97316'}]; },
+  drag(s, id, x, y, p){ const yb = p.k === 'pyr' ? 0.12 - 0.055 : 0.16; p.h = clamp((yb - y)/0.75, 0.25, 0.7); },
+  opt(s, p){ return [['pyr', '각뿔'], ['cone', '원뿔']].map(([k, n]) => ({t: (p.k === k ? '✓ ' : '') + T(n), f: () => { p.k = k; }})); }
+};
+
+/* ── 사각형 ── */
+function gQuadLab(U, pts, names){ const C = [pts.reduce((a, q) => a + q[0], 0)/pts.length, pts.reduce((a, q) => a + q[1], 0)/pts.length]; pts.forEach((P, i) => gLab(U, names[i], P, C, 0.07, {s: 17})); }
+const PCF = {1: '|AB| ∥ |DC|,  |AD| ∥ |BC|', 2: '|AB| = |CD|,  |AD| = |BC|', 3: '∠A = ∠C,  ∠B = ∠D', 4: '|OA| = |OC|,  |OB| = |OD|', 5: '|AD| ∥ |BC|,  |AD| = |BC|'};
+const PCT = {1: '두 쌍의 대변이 각각 평행하다', 2: '두 쌍의 대변의 길이가 각각 같다', 3: '두 쌍의 대각의 크기가 각각 같다', 4: '두 대각선이 서로 다른 것을 이등분한다', 5: '한 쌍의 대변이 평행하고 그 길이가 같다'};
+FIG.paraCond = {n:'평행사변형이 되는 조건', w: 165, a: 0.72, wbg: 1, lws: 1, big: 1.35, tip: '주황 점 A를 끌어 모양 바꾸기 · 설정 ▾에서 조건 1~5',
+  init: o => ({c: (o && o.c) || 1, a: [-0.35, -0.36]}),
+  pts(p){ const A = p.a, B = [-0.62, 0.3], C = [0.45, 0.3]; return [A, B, C, [A[0] + C[0] - B[0], A[1] + C[1] - B[1]]]; },
+  draw(U, s, p){ const A0 = figA(s), [A, B, C, D] = this.pts(p), c = p.c;
+    U.text(TT`조건 ${c}`, -0.95, -A0 + 0.08, {s: 12, al: 'left', b: 1, c: '#ffffff', bg: GC.orange}); U.text(T(PCT[c]), -0.95, -A0 + 0.2, {s: 12, al: 'left', b: 1});
+    if(c === 3){ gSec(U, A, B, D, 0.09, '#5c940d'); gSec(U, C, B, D, 0.09, '#5c940d'); gSec(U, B, A, C, 0.09, '#c0c043'); gSec(U, D, A, C, 0.09, '#c0c043'); }
+    const col = (P, Q) => (c === 2 || c === 5) ? ((P === A && Q === D) || (P === B && Q === C) ? GC.pink : c === 2 ? GC.blue : undefined) : undefined;
+    [[A, D], [B, C], [A, B], [D, C]].forEach(([P, Q]) => U.line(P[0], P[1], Q[0], Q[1], {w: 2, c: col(P, Q)}));
+    if(c === 1){ gArr(U, A, D, 1, GC.pink); gArr(U, B, C, 1, GC.pink); gArr(U, A, B, 2, GC.blue); gArr(U, D, C, 2, GC.blue); }
+    if(c === 2){ gTick(U, A, D, 1, GC.pink); gTick(U, B, C, 1, GC.pink); gTick(U, A, B, 2, GC.blue); gTick(U, D, C, 2, GC.blue); }
+    if(c === 5){ gArr(U, A, D, 1, GC.pink); gArr(U, B, C, 1, GC.pink); gTick(U, gMid(A, D), D, 1, GC.pink); gTick(U, gMid(B, C), C, 1, GC.pink); }
+    if(c === 4){ const O = gMid(A, C); U.line(A[0], A[1], C[0], C[1], {w: 1.6, c: GC.green}); U.line(B[0], B[1], D[0], D[1], {w: 1.6, c: GC.purple}); gTick(U, A, O, 1, GC.green); gTick(U, O, C, 1, GC.green); gTick(U, B, O, 2, GC.purple); gTick(U, O, D, 2, GC.purple); U.text('O', O[0], O[1] + 0.07, {m: 1, s: 15}); }
+    gQuadLab(U, [A, B, C, D], ['A', 'B', 'C', 'D']); gF(U, PCF[c], 0, A0 - 0.08, {s: 16}); },
+  hd(s, p){ return [{id: 'a', x: p.a[0], y: p.a[1], c: '#f97316'}]; },
+  drag(s, id, x, y, p){ p.a = [clamp(x, -0.8, 0.1), clamp(y, -0.5, 0.05)]; },
+  opt(s, p){ return [1, 2, 3, 4, 5].map(k => ({t: (p.c === k ? '✓ ' : '') + TT`조건 ${k}` + ' · ' + T(PCT[k]), f: () => { p.c = k; }})); }
+};
+const QDN = {para: '평행사변형', rect: '직사각형', rhom: '마름모', sq: '정사각형', trap: '등변사다리꼴'};
+const QDT = {para: ['두 대각선은 서로 다른 것을 이등분한다.', '|OA| = |OC|,  |OB| = |OD|'], rect: ['두 대각선은 길이가 같고, 서로 다른 것을 이등분한다.', '|AC| = |BD|,  |OA| = |OB| = |OC| = |OD|'],
+  rhom: ['두 대각선은 서로 다른 것을 수직이등분한다.', '|AC| ⊥ |BD|,  |OA| = |OC|,  |OB| = |OD|'], sq: ['두 대각선은 길이가 같고, 서로 다른 것을 수직이등분한다.', '|AC| = |BD|,  |AC| ⊥ |BD|'], trap: ['두 대각선의 길이가 같다.', '|AC| = |BD|']};
+FIG.quadDiag = {n:'사각형의 대각선의 성질', w: 165, a: 0.8, wbg: 1, lws: 1, big: 1.35, tip: '주황 점을 끌어 모양 바꾸기 · 설정 ▾에서 사각형 종류',
+  init: o => ({k: (o && o.k) || 'para', a: [-0.3, -0.36], w: 0.42, h: 0.3, tw: 0.25}),
+  pts(p){ const k = p.k, w = p.w, h = p.h, cy = -0.03;
+    if(k === 'para'){ const A = p.a, B = [-0.6, 0.3], C = [0.42, 0.3]; return [A, B, C, [A[0] + C[0] - B[0], A[1] + C[1] - B[1]]]; }
+    if(k === 'rect') return [[-w, cy - h], [-w, cy + h], [w, cy + h], [w, cy - h]];
+    if(k === 'sq') return [[-h, cy - h], [-h, cy + h], [h, cy + h], [h, cy - h]];
+    if(k === 'rhom') return [[0, cy - h], [-w, cy], [0, cy + h], [w, cy]];
+    return [[-p.tw, cy - h], [-w, cy + h], [w, cy + h], [p.tw, cy - h]]; },
+  draw(U, s, p){ const A0 = figA(s), P = this.pts(p), [A, B, C, D] = P, k = p.k, O = gX(A, vsub(C, A), B, vsub(D, B)) || gMid(A, C);
+    U.text(T(QDN[k]), -0.95, -A0 + 0.08, {s: 13, al: 'left', b: 1, c: '#ffffff', bg: '#333333'});
+    const dc = {para: [GC.orange, GC.blue], rect: [GC.green, GC.green], rhom: [GC.purple, '#e8a33a'], sq: ['#ae3ec9', '#ae3ec9'], trap: ['#333333', '#333333']}[k];
+    U.path(P, {z: 1, w: 2}); U.line(A[0], A[1], C[0], C[1], {w: 1.6, c: dc[0]}); U.line(B[0], B[1], D[0], D[1], {w: 1.6, c: dc[1]});
+    if(k === 'para'){ gArr(U, A, D, 1); gArr(U, B, C, 1); gArr(U, A, B, 2); gArr(U, D, C, 2); gTick(U, A, O, 1, dc[0]); gTick(U, O, C, 1, dc[0]); gTick(U, B, O, 2, dc[1]); gTick(U, O, D, 2, dc[1]); }
+    if(k === 'rect' || k === 'sq'){ [A, B, C, D].forEach((Q, i) => { const n1 = P[(i + 1)%4], n2 = P[(i + 3)%4]; U.right(Q[0], Q[1], n1[0] - Q[0], n1[1] - Q[1], n2[0] - Q[0], n2[1] - Q[1], 0.045, {w: 1}); }); [A, B, C, D].forEach(Q => gTick(U, Q, O, 2, dc[0])); }
+    if(k === 'sq'){ [[A, B], [B, C], [C, D], [D, A]].forEach(([X, Y]) => gTick(U, X, Y, 1)); }
+    if(k === 'rhom' || k === 'sq'){ U.right(O[0], O[1], D[0] - O[0], D[1] - O[1], A[0] - O[0], A[1] - O[1], 0.04, {w: 1}); }
+    if(k === 'rhom'){ gTick(U, A, O, 1, dc[0]); gTick(U, O, C, 1, dc[0]); gTick(U, B, O, 2, dc[1]); gTick(U, O, D, 2, dc[1]); [[A, B], [B, C], [C, D], [D, A]].forEach(([X, Y]) => { const M = gMid(X, Y); U.circ(M[0], M[1], 0.014, {w: 1.2, rm: 1}); }); }
+    if(k === 'trap'){ gArr(U, A, D, 1); gArr(U, B, C, 1); gTick(U, A, B, 1); gTick(U, D, C, 1); gTick(U, A, O, 2); gTick(U, O, D, 2); gSec(U, B, C, A, 0.06, '#c9a227'); gSec(U, C, B, D, 0.06, '#c9a227'); }
+    if(k !== 'trap') U.text('O', O[0] + 0.02, O[1] + 0.07, {m: 1, s: 15});
+    gQuadLab(U, P, ['A', 'B', 'C', 'D']); { const t = T(QDT[k][0]); if(t.length > 34){ const m = t.lastIndexOf(t.includes(', ') ? ', ' : ' ', Math.floor(t.length*0.6)); U.text(t.slice(0, m + 1), 0, A0 - 0.29, {s: 12}); U.text(t.slice(m + 1).trim(), 0, A0 - 0.19, {s: 12}); } else U.text(t, 0, A0 - 0.2, {s: 12}); } gF(U, QDT[k][1], 0, A0 - 0.07, {s: 15}); },
+  hd(s, p){ const P = this.pts(p); if(p.k === 'para') return [{id: 'a', x: p.a[0], y: p.a[1], c: '#f97316'}];
+    if(p.k === 'trap') return [{id: 'tw', x: P[3][0], y: P[3][1], c: '#f97316'}, {id: 'wb', x: P[2][0], y: P[2][1], c: '#f97316'}];
+    if(p.k === 'rhom') return [{id: 'rw', x: P[3][0], y: P[3][1], c: '#f97316'}, {id: 'rh', x: P[0][0], y: P[0][1], c: '#f97316'}];
+    return [{id: 'wh', x: P[3][0], y: P[3][1], c: '#f97316'}]; },
+  drag(s, id, x, y, p){ const cy = -0.03;
+    if(id === 'a'){ p.a = [clamp(x, -0.8, 0.1), clamp(y, -0.5, 0.05)]; return; }
+    if(id === 'tw'){ p.tw = clamp(x, 0.06, p.w - 0.04); p.h = clamp(cy - y, 0.12, 0.34); return; }
+    if(id === 'wb'){ p.w = clamp(x, p.tw + 0.04, 0.8); return; }
+    if(id === 'rw'){ p.w = clamp(x, 0.12, 0.8); return; } if(id === 'rh'){ p.h = clamp(cy - y, 0.1, 0.34); return; }
+    if(p.k === 'sq'){ p.h = clamp(Math.max(x, cy - y), 0.12, 0.34); return; } p.w = clamp(x, 0.12, 0.8); p.h = clamp(cy - y, 0.1, 0.34); },
+  opt(s, p){ return Object.keys(QDN).map(k => ({t: (p.k === k ? '✓ ' : '') + T(QDN[k]), f: () => { p.k = k; }})); }
+};
+FIG.quadArea = {n:'사각형의 넓이 (대각선)', w: 165, a: 0.9, wbg: 1, lws: 1, big: 1.35, tip: '꼭짓점(주황)을 끌어 모양 바꾸기 · 대각선에 평행한 선으로 평행사변형 EFGH',
+  init: o => ({m: (o && o.m) || 'acute', v: (o && o.m) === 'obtuse' ? [[-0.2, -0.28], [-0.45, 0.2], [0.26, 0.18], [0.18, -0.32]] : [[-0.28, -0.16], [-0.48, 0.2], [0.22, 0.2], [0.12, -0.28]]}),
+  draw(U, s, p){ const A0 = figA(s), [A, B, C, D] = p.v, u = vsub(C, A), v = vsub(D, B), X = gX(A, u, B, v);
+    const E = gX(A, v, D, u), F = gX(A, v, B, u), G = gX(C, v, B, u), H = gX(C, v, D, u);
+    if(E && F && G && H){ U.path([E, F, G, H], {z: 1, w: 1.6, c: GC.blue}); [[E, 'E', 0], [F, 'F', 0], [G, 'G', 0], [H, 'H', 0]].forEach(([Q, t]) => gLab(U, t, Q, X || A, 0.07, {s: 16})); }
+    U.path([A, B, C, D], {z: 1, f: '#a5d8f3', fa: 0.6, w: 2.2}); U.line(A[0], A[1], C[0], C[1], {w: 1.8}); U.line(B[0], B[1], D[0], D[1], {w: 1.8});
+    if(X){ const ob = p.m === 'obtuse', d1 = gAngDeg(X, C, D) < 90 ? (ob ? [D, A] : [C, D]) : (ob ? [C, D] : [D, A]); gSec(U, X, d1[0], d1[1], 0.07, ob ? '#7048e8' : '#e03131', 0.85);
+      const mid = gUn(vsub(gMid(gAdd(X, gUn(vsub(d1[0], X)), 1), gAdd(X, gUn(vsub(d1[1], X)), 1)), X)); U.text('x', X[0] + mid[0]*0.13, X[1] + mid[1]*0.13, {m: 1, s: 16}); }
+    gQuadLab(U, [A, B, C, D], ['A', 'B', 'C', 'D']);
+    U.text(T(p.m === 'obtuse' ? '둔각이 주어진 경우' : '예각이 주어진 경우'), -0.95, -A0 + 0.08, {s: 12, al: 'left', b: 1});
+    gF(U, p.m === 'obtuse' ? '□ABCD = ½ □EFGH = ½ab sin(180° − x)' : '□ABCD = ½ □EFGH = ½ab sin x', 0, A0 - 0.16, {s: 14}); gF(U, T('(a, b: 두 대각선의 길이)'), 0, A0 - 0.05, {s: 11, c: '#555555'}); },
+  hd(s, p){ return p.v.map((q, i) => ({id: 'v' + i, x: q[0], y: q[1], c: '#f97316'})); },
+  drag(s, id, x, y, p){ const A = figA(s); p.v[+id.slice(1)] = [clamp(x, -0.55, 0.55), clamp(y, -A + 0.38, A - 0.5)]; const [a, b, c, d] = p.v, X = gX(a, vsub(c, a), b, vsub(d, b)); if(X) figLbl = 'x = ' + Math.round(gAngDeg(X, c, d)) + '°'; },
+  opt(s, p){ return [['acute', '예각이 주어진 경우'], ['obtuse', '둔각이 주어진 경우']].map(([k, n]) => ({t: (p.m === k ? '✓ ' : '') + T(n), f: () => { p.m = k; }})); }
+};
+FIG.parArea = {n:'평행선과 삼각형의 넓이', w: 165, a: 0.66, wbg: 1, lws: 1, big: 1.35, tip: '점 A, D(주황)를 직선 l 위에서 움직여도 넓이는 같아요',
+  init: () => ({a: -0.62, d: 0.18}),
+  draw(U, s, p){ const A0 = figA(s), yl = -0.36, ym = 0.24, A = [p.a, yl], D = [p.d, yl], B = [-0.62, ym], C = [0.0, ym];
+    U.arrow(-0.85, yl, 0.62, yl, {w: 1.6, hs: 0.6}); U.arrow(-0.85, ym, 0.62, ym, {w: 1.6, hs: 0.6}); U.text('l', 0.68, yl, {m: 1, s: 17}); U.text('m', 0.68, ym, {m: 1, s: 17});
+    U.path([A, B, C], {z: 1, f: '#f3e66a', fa: 0.75, w: 1.8}); U.path([D, B, C], {z: 1, f: '#8e6cc8', fa: 0.6, w: 1.8});
+    U.line(0.5, yl, 0.5, ym, {w: 1.4}); U.right(0.5, yl, -1, 0, 0, 1, 0.035, {w: 1}); U.right(0.5, ym, -1, 0, 0, -1, 0.035, {w: 1}); U.text('h', 0.56, (yl + ym)/2, {m: 1, s: 16});
+    U.text('a', (B[0] + C[0])/2, ym + 0.07, {m: 1, s: 16}); [[A, 'A', -1], [D, 'D', -1], [B, 'B', 1], [C, 'C', 1]].forEach(([Q, t, sg]) => U.text(t, Q[0], Q[1] + sg*0.07, {m: 1, s: 17}));
+    gF(U, T('l ∥ m 이면  △ABC = △DBC = ½ah'), 0, A0 - 0.16, {s: 15}); U.text(T('두 삼각형의 밑변의 길이와 높이가 같으면 넓이도 같다'), 0, A0 - 0.05, {s: 11, c: GC.red}); },
+  hd(s, p){ return [{id: 'a', x: p.a, y: -0.36, c: '#f97316'}, {id: 'd', x: p.d, y: -0.36, c: '#f97316'}]; },
+  drag(s, id, x, y, p){ p[id] = clamp(x, -0.82, 0.42); }
+};
+FIG.eqArea = {n:'넓이가 같은 도형 찾기', w: 165, a: 0.66, wbg: 1, lws: 1, big: 1.35, tip: '주황 점 D를 끌어 보기 · 설정 ▾에서 사각형 ↔ 삼각형',
+  init: () => ({d: [-0.18, -0.34], st: 0}),
+  draw(U, s, p){ const A0 = figA(s), A = [-0.62, -0.36], B = [-0.78, 0.3], C = [0.0, 0.3], D = p.d, E = gX(D, vsub(C, A), B, [1, 0]) || [0.4, 0.3];
+    U.line(C[0], C[1], E[0], E[1], {w: 1.6});
+    if(p.st) U.path([A, B, E], {z: 1, f: '#e8a0b4', fa: 0.6, w: 2}); else U.path([A, B, C, D], {z: 1, f: '#9bc45a', fa: 0.75, w: 2});
+    U.path([A, B, C, D], {z: 1, w: 1.8}); U.line(A[0], A[1], C[0], C[1], {w: 1.5}); U.line(D[0], D[1], E[0], E[1], {w: 1.5}); U.line(A[0], A[1], E[0], E[1], {w: 1.2, d: p.st ? 0 : 1});
+    gArr(U, C, A, 1); gArr(U, E, D, 1); [[A, 'A', -1], [D, 'D', -1], [B, 'B', 1], [C, 'C', 1], [E, 'E', 1]].forEach(([Q, t, sg]) => U.text(t, Q[0] + (t === 'E' ? 0.06 : 0), Q[1] + sg*0.07, {m: 1, s: 17}));
+    gF(U, T('|AC| ∥ |DE| 이면'), 0.62, -A0 + 0.12, {s: 13}); ['□ABCD = △ABC + △DAC', '= △ABC + △EAC', '= △ABE'].forEach((t, i) => gF(U, t, 0.95, -A0 + 0.27 + i*0.11, {s: 12, al: 'right', c: i === 2 ? GC.pink : undefined}));
+    U.text(T(p.st ? '삼각형 ABE로 바꿈' : '사각형 ABCD'), 0, A0 - 0.06, {s: 12, c: '#555555'}); },
+  hd(s, p){ return [{id: 'd', x: p.d[0], y: p.d[1], c: '#f97316'}]; },
+  drag(s, id, x, y, p){ p.d = [clamp(x, -0.5, 0.0), clamp(y, -0.5, 0.05)]; },
+  opt(s, p){ return [{t: (p.st ? '' : '✓ ') + T('사각형 ABCD'), f: () => { p.st = 0; }}, {t: (p.st ? '✓ ' : '') + T('삼각형 ABE로 바꿈'), f: () => { p.st = 1; }}]; }
+};
+
+/* ── 원의 성질 ── */
+const TPF = {1: '|OT| ⊥ l', 2: '∠PAO = 90°', 3: '|PA| = |PB|', 4: '∠APB + ∠AOB = 180°', 5: '|AB| + |BC| + |CA| = |AD| + |AF| = 2|AF|'};
+FIG.tanProp = {n:'원의 접선의 성질', w: 165, a: 0.72, wbg: 1, lws: 1, big: 1.35, tip: '주황 점을 끌어 보기 · 설정 ▾에서 ①~⑤',
+  init: o => ({k: (o && o.k) || 1, t: 90, P: [-0.78, 0.0], e: 10}),
+  draw(U, s, p){ const A0 = figA(s), k = p.k, O = k === 5 ? [0.3, -0.12] : [0.15, -0.08], r = 0.36;
+    U.circ(O[0], O[1], r, {w: 2}); U.dot(O[0], O[1], 3.2); U.text('O', O[0] + 0.06, O[1] - 0.04, {m: 1, s: 17});
+    if(k === 1){ const T1 = gOnC(O, r, p.t*D2R), u = gTanDir(O, T1); U.line(T1[0] - u[0]*0.7, T1[1] - u[1]*0.7, T1[0] + u[0]*0.7, T1[1] + u[1]*0.7, {w: 1.8});
+      U.line(O[0], O[1], T1[0], T1[1], {w: 1.6}); U.right(T1[0], T1[1], u[0], u[1], O[0] - T1[0], O[1] - T1[1], 0.045, {c: GC.red, w: 1.2}); U.dot(T1[0], T1[1], 4, GC.blue); gLab(U, 'T', T1, O, 0.08);
+      U.text(T('접점'), T1[0] - 0.15, T1[1] + 0.1, {s: 12, b: 1, c: '#ffffff', bg: GC.blue}); { const ou = gUn(vsub(T1, O)), q = gAdd(gAdd(T1, u, 0.45), ou, -0.08); U.text(T('접선'), q[0], q[1], {s: 12, b: 1, c: '#ffffff', bg: GC.pink}); } U.text('l', T1[0] + u[0]*0.75, T1[1] + u[1]*0.75, {m: 1, s: 17});
+      U.text(T('원의 접점에서 접선과 반지름은 수직으로 만나!'), 0, A0 - 0.2, {s: 11, c: GC.red}); }
+    else if(k <= 4){ const P = p.P, tp = gTanPts(O, r, P) || [O, O], [A1, B1] = tp[0][1] < tp[1][1] ? tp : [tp[1], tp[0]];
+      if(k === 3){ U.line(P[0], P[1], A1[0], A1[1], {w: 7, c: '#f5d742', a: 0.7, rm: 1}); U.line(P[0], P[1], B1[0], B1[1], {w: 7, c: '#f5d742', a: 0.7, rm: 1}); }
+      if(k === 4){ gSec(U, P, A1, B1, 0.07, '#e64980', 0.5); gSec(U, O, A1, B1, 0.06, '#e64980', 0.5); }
+      const pts = k === 2 ? [A1] : [A1, B1];
+      pts.forEach(Q => { U.line(P[0], P[1], Q[0], Q[1], {w: 1.8}); U.line(O[0], O[1], Q[0], Q[1], {w: 1.6}); U.right(Q[0], Q[1], P[0] - Q[0], P[1] - Q[1], O[0] - Q[0], O[1] - Q[1], 0.045, {c: GC.red, w: 1.2}); });
+      U.line(P[0], P[1], O[0], O[1], {w: 1.4}); if(k === 3){ gTick(U, P, A1, 2, GC.red); gTick(U, P, B1, 2, GC.red); }
+      U.text('P', P[0] - 0.07, P[1], {m: 1, s: 17}); gLab(U, 'A', A1, O, 0.08); if(k !== 2) gLab(U, 'B', B1, O, 0.08); }
+    else { const Ap = [-0.82, 0.24], tp = gTanPts(O, r, Ap); if(tp){ const [D1, F1] = tp[0][1] < tp[1][1] ? tp : [tp[1], tp[0]], b0 = gAngOf(O, Ap), e = clamp(p.e, -50, 50)*D2R*0.9 + b0, E1 = gOnC(O, r, e), u = gTanDir(O, E1);
+      const Bp = gX(E1, u, Ap, vsub(D1, Ap)), Cp = gX(E1, u, Ap, vsub(F1, Ap));
+      U.line(Ap[0], Ap[1], ...gAdd(D1, gUn(vsub(D1, Ap)), 0.25), {w: 1.8}); U.line(Ap[0], Ap[1], ...gAdd(F1, gUn(vsub(F1, Ap)), 0.3), {w: 1.8});
+      if(Bp && Cp){ U.line(Bp[0], Bp[1], Cp[0], Cp[1], {w: 1.8, c: GC.teal}); gLab(U, 'B', Bp, O, 0.08); gLab(U, 'C', Cp, O, 0.08); }
+      [[D1, 'D'], [E1, 'E'], [F1, 'F']].forEach(([Q, t]) => { U.line(O[0], O[1], Q[0], Q[1], {w: 1.4}); const w2 = t === 'E' ? u : gUn(vsub(Ap, Q)); U.right(Q[0], Q[1], w2[0], w2[1], O[0] - Q[0], O[1] - Q[1], 0.04, {c: GC.red, w: 1.2}); gLab(U, t, Q, O, 0.08, {s: 15}); });
+      U.text('A', Ap[0] - 0.05, Ap[1] + 0.06, {m: 1, s: 17}); } }
+    gF(U, TPF[k], 0, A0 - 0.07, {s: 16}); },
+  hd(s, p){ const k = p.k, O = k === 5 ? [0.3, -0.12] : [0.15, -0.08], r = 0.36;
+    if(k === 1){ const q = gOnC(O, r, p.t*D2R); return [{id: 't', x: q[0], y: q[1], c: '#f97316'}]; }
+    if(k <= 4) return [{id: 'P', x: p.P[0], y: p.P[1], c: '#f97316'}];
+    const b0 = gAngOf(O, [-0.82, 0.24]), q = gOnC(O, r, clamp(p.e, -50, 50)*D2R*0.9 + b0); return [{id: 'e', x: q[0], y: q[1], c: '#f97316'}]; },
+  drag(s, id, x, y, p){ const A = figA(s), k = p.k, O = k === 5 ? [0.3, -0.12] : [0.15, -0.08];
+    if(id === 't'){ p.t = Math.round(gAngOf(O, [x, y])/D2R); return; }
+    if(id === 'P'){ let q = [clamp(x, -0.9, 0.9), clamp(y, -A + 0.1, A - 0.25)]; if(vlen(vsub(q, O)) < 0.45){ const u = gUn(vsub(q, O)); q = gAdd(O, u, 0.45); } p.P = q; return; }
+    const b0 = gAngOf(O, [-0.82, 0.24]); let d = (gAngOf(O, [x, y]) - b0)/D2R; while(d > 180) d -= 360; while(d < -180) d += 360; p.e = clamp(d/0.9, -50, 50); },
+  opt(s, p){ return [1, 2, 3, 4, 5].map(k => ({t: (p.k === k ? '✓ ' : '') + '①②③④⑤'[k - 1] + ' ' + TPF[k].replace(/\|/g, ''), f: () => { p.k = k; }})); }
+};
+FIG.circumQuad = {n:'원에 외접하는 사각형', w: 165, a: 0.82, wbg: 1, lws: 1, big: 1.35, tip: '접점(주황)을 원 위에서 움직여 보기',
+  init: () => ({t: [-100, 190, 95, -5]}),
+  draw(U, s, p){ const A0 = figA(s), O = [0, -0.1], r = 0.38, [h, e, f, g] = p.t.map(a => gOnC(O, r, a*D2R)), tl = Q => [Q, gTanDir(O, Q)];
+    const X = (P1, P2) => { const [a, u] = tl(P1), [b, v] = tl(P2); return gX(a, u, b, v); }, A = X(h, e), B = X(e, f), C = X(f, g), D = X(g, h);
+    U.circ(O[0], O[1], r, {w: 2}); U.dot(O[0], O[1], 3.2); U.text('O', O[0], O[1] + 0.07, {m: 1, s: 16});
+    if(A && B && C && D){ [[A, e, GC.blue], [A, h, GC.blue], [B, e, GC.green], [B, f, GC.green], [C, f, GC.red], [C, g, GC.red], [D, g, GC.orange], [D, h, GC.orange]].forEach(([P, Q, c], i) => { U.line(P[0], P[1], Q[0], Q[1], {w: 2.2, c}); if(i < 4) gTick(U, P, Q, i < 2 ? 1 : 2, c); else { const M = gMid(P, Q); U.circ(M[0], M[1], 0.014, {w: 1.2, c, rm: 1}); } });
+      [[A, 'A'], [B, 'B'], [C, 'C'], [D, 'D']].forEach(([P, t]) => gLab(U, t, P, O, 0.07)); }
+    [[e, 'E'], [f, 'F'], [g, 'G'], [h, 'H']].forEach(([P, t]) => gLab(U, t, P, O, 0.08, {s: 15}));
+    gF(U, '|AE| = |AH|,  |BE| = |BF|,  |CF| = |CG|,  |DG| = |DH|', 0, A0 - 0.18, {s: 12}); gF(U, '→  |AB| + |CD| = |AD| + |BC|', 0, A0 - 0.06, {s: 15, b: 1}); },
+  hd(s, p){ const O = [0, -0.1]; return p.t.map((a, i) => { const q = gOnC(O, 0.38, a*D2R); return {id: 't' + i, x: q[0], y: q[1], c: '#f97316'}; }); },
+  drag(s, id, x, y, p){ const i = +id.slice(1), a = gAngOf([0, -0.1], [x, y])/D2R, base = [-100, 190, 95, -5][i]; let d = a - base; while(d > 180) d -= 360; while(d < -180) d += 360; p.t[i] = base + clamp(d, -35, 35); }
+};
+FIG.cyclicQ = {n:'원에 내접하는 사각형', w: 165, a: 0.8, wbg: 1, lws: 1, big: 1.35, tip: '꼭짓점(주황)을 원 위에서 움직여 보기 · 설정 ▾에서 ①②',
+  init: o => ({k: (o && o.k) || 1, t: [-155, 150, 30, -70]}),
+  draw(U, s, p){ const A0 = figA(s), O = [0, -0.08], r = 0.4, [A, B, C, D] = p.t.map(a => gOnC(O, r, a*D2R));
+    U.circ(O[0], O[1], r, {w: 2});
+    if(p.k === 1){ gSec(U, A, B, D, 0.07, GC.orange); gSec(U, C, B, D, 0.07, GC.orange); gSec(U, B, A, C, 0.07, '#339af0'); gSec(U, D, A, C, 0.07, '#339af0'); }
+    else { const E = gAdd(C, gUn(vsub(C, B)), 0.3); U.line(C[0], C[1], E[0], E[1], {w: 1.8}); U.dot(E[0], E[1], 3); U.text('E', E[0], E[1] + 0.07, {m: 1, s: 16}); gSec(U, A, B, D, 0.07, GC.green); gSec(U, C, D, E, 0.07, GC.green); }
+    U.path([A, B, C, D], {z: 1, w: 2}); [[A, 'A'], [B, 'B'], [C, 'C'], [D, 'D']].forEach(([P, t]) => gLab(U, t, P, O, 0.08));
+    gF(U, p.k === 1 ? '∠A + ∠C = ∠B + ∠D = 180°' : '∠DCE = ∠A', 0, A0 - 0.17, {s: 16, b: 1}); U.text(T(p.k === 1 ? '한 쌍의 대각의 크기의 합은 180°이다.' : '외각의 크기는 그 각에 이웃한 내각의 대각의 크기와 같다.'), 0, A0 - 0.05, {s: 11, c: '#555555'}); },
+  hd(s, p){ const O = [0, -0.08]; return p.t.map((a, i) => { const q = gOnC(O, 0.4, a*D2R); return {id: 't' + i, x: q[0], y: q[1], c: '#f97316'}; }); },
+  drag(s, id, x, y, p){ const i = +id.slice(1), a = gAngOf([0, -0.08], [x, y])/D2R, base = [-155, 150, 30, -70][i]; let d = a - base; while(d > 180) d -= 360; while(d < -180) d += 360; p.t[i] = base + clamp(d, -40, 40);
+    const O = [0, -0.08], [A, B, C, D] = p.t.map(t => gOnC(O, 0.4, t*D2R)); figLbl = '∠A = ' + Math.round(gAngDeg(A, B, D)) + '°, ∠C = ' + Math.round(gAngDeg(C, B, D)) + '°'; },
+  opt(s, p){ return [[1, '① 대각의 합'], [2, '② 외각과 내대각']].map(([k, n]) => ({t: (p.k === k ? '✓ ' : '') + T(n), f: () => { p.k = k; }})); }
+};
+FIG.twoCirc = {n:'두 원의 공통인 접선과 평행선', w: 170, a: 0.8, wbg: 1, lws: 1, big: 1.35, tip: '점 A, B(주황)를 원 위에서 움직여 보기 · 설정 ▾에서 외접·내접',
+  init: o => ({m: (o && o.m) || 'ext', a: -120, b: 140}),
+  geo(m){ return m === 'ext' ? {O1: [-0.38, -0.08], r1: 0.32, O2: [0.32, -0.08], r2: 0.38, Tp: [-0.06, -0.08]} : {O1: [0, -0.06], r1: 0.44, O2: [0.22, -0.06], r2: 0.22, Tp: [0.44, -0.06]}; },
+  draw(U, s, p){ const A0 = figA(s), g = this.geo(p.m), Tp = g.Tp, A = gOnC(g.O1, g.r1, p.a*D2R), B = gOnC(g.O1, g.r1, p.b*D2R), uA = gUn(vsub(Tp, A)), uB = gUn(vsub(Tp, B));
+    const C = gSecond(g.O2, Tp, p.m === 'ext' ? uA : [-uA[0], -uA[1]]), D = gSecond(g.O2, Tp, p.m === 'ext' ? uB : [-uB[0], -uB[1]]);
+    U.circ(g.O1[0], g.O1[1], g.r1, {w: 2}); U.circ(g.O2[0], g.O2[1], g.r2, {w: 2}); U.line(Tp[0], Tp[1] - 0.5, Tp[0], Tp[1] + 0.5, {w: 1.8}); U.dot(Tp[0], Tp[1] - 0.42, 3); U.dot(Tp[0], Tp[1] + 0.42, 3);
+    U.text('P', Tp[0] - 0.06, Tp[1] - 0.42, {m: 1, s: 16}); U.text('Q', Tp[0] - 0.06, Tp[1] + 0.44, {m: 1, s: 16}); U.text('T', Tp[0] + 0.06, Tp[1] + 0.05, {m: 1, s: 16});
+    const col = p.m === 'ext' ? '#e64980' : GC.green;
+    if(p.m === 'ext'){ U.line(A[0], A[1], C[0], C[1], {w: 1.6}); U.line(B[0], B[1], D[0], D[1], {w: 1.6}); gSec(U, A, B, Tp, 0.06, col, 0.5); gSec(U, C, D, Tp, 0.06, col, 0.5); gSec(U, Tp, B, [Tp[0], Tp[1] + 1], 0.05, col, 0.5); gSec(U, Tp, D, [Tp[0], Tp[1] - 1], 0.05, col, 0.5); }
+    else { U.line(A[0], A[1], Tp[0], Tp[1], {w: 1.6}); U.line(B[0], B[1], Tp[0], Tp[1], {w: 1.6}); gSec(U, A, B, Tp, 0.06, col, 0.6); gSec(U, D, C, Tp, 0.05, col, 0.6); gSec(U, Tp, B, [Tp[0], Tp[1] + 1], 0.05, col, 0.6); }
+    U.line(A[0], A[1], B[0], B[1], {w: 2, c: GC.red}); U.line(D[0], D[1], C[0], C[1], {w: 2, c: GC.red}); gArr(U, B, A, 1, GC.red); gArr(U, C, D, 1, GC.red);
+    gLab(U, 'A', A, g.O1, 0.07); gLab(U, 'B', B, g.O1, 0.07); gLab(U, 'C', C, p.m === 'ext' ? g.O2 : g.O1, 0.07); gLab(U, 'D', D, p.m === 'ext' ? g.O2 : g.O1, 0.07);
+    if(p.m === 'ext'){ gF(U, T('∠A = ∠BTQ, ∠C = ∠PTD (접선과 현)'), 0, A0 - 0.29, {s: 13}); gF(U, T('∠BTQ = ∠PTD (맞꼭지각)'), 0, A0 - 0.18, {s: 13}); gF(U, '∠A = ∠C  →  |AB| ∥ |DC|', 0, A0 - 0.06, {s: 15, b: 1}); }
+    else { gF(U, T('∠A = ∠BTQ = ∠CDT (접선과 현)'), 0, A0 - 0.29, {s: 13}); gF(U, T('동위각의 크기가 같으므로'), 0, A0 - 0.18, {s: 13}); gF(U, '→  |AB| ∥ |DC|', 0, A0 - 0.06, {s: 15, b: 1}); } },
+  hd(s, p){ const g = this.geo(p.m); return [['a', p.a], ['b', p.b]].map(([id, a]) => { const q = gOnC(g.O1, g.r1, a*D2R); return {id, x: q[0], y: q[1], c: '#f97316'}; }); },
+  drag(s, id, x, y, p){ const g = this.geo(p.m); let a = gAngOf(g.O1, [x, y])/D2R; if(p.m === 'ext'){ a = id === 'a' ? clamp(a, -170, -30) : (a < 0 ? (a < -90 ? 180 : 30) : clamp(a, 30, 180)); } else { a = id === 'a' ? clamp(a, -170, -40) : (a < 0 ? (a < -90 ? 175 : 40) : clamp(a, 40, 175)); } p[id] = a; },
+  opt(s, p){ return [['ext', '두 원이 외접할 때'], ['int', '두 원이 내접할 때']].map(([k, n]) => ({t: (p.m === k ? '✓ ' : '') + T(n), f: () => { p.m = k; }})); }
+};
+FIG.incTri = {n:'삼각형과 내접원', w: 165, a: 0.8, wbg: 1, lws: 1, big: 1.35, tip: '꼭짓점(주황)을 끌어 모양 바꾸기 · 설정 ▾에서 길이·넓이',
+  init: o => ({k: (o && o.k) || 'len', v: [[-0.3, -0.48], [-0.66, 0.3], [0.68, 0.3]]}),
+  draw(U, s, p){ const A0 = figA(s), [A, B, C] = p.v, a = vlen(vsub(B, C)), b = vlen(vsub(C, A)), c = vlen(vsub(A, B)), I = [(a*A[0] + b*B[0] + c*C[0])/(a + b + c), (a*A[1] + b*B[1] + c*C[1])/(a + b + c)];
+    const ar = Math.abs((B[0]-A[0])*(C[1]-A[1]) - (C[0]-A[0])*(B[1]-A[1]))/2, r = 2*ar/(a + b + c), ft = (P, Q) => { const d = vsub(Q, P), t = vdot(vsub(I, P), d)/vdot(d, d); return [P[0] + d[0]*t, P[1] + d[1]*t]; }, D = ft(A, B), E = ft(B, C), F = ft(C, A);
+    if(p.k === 'area'){ U.fill([I, A, B], '#f3d98a', 0.85); U.fill([I, B, C], '#a48ad6', 0.8); U.fill([I, C, A], '#7cc6c6', 0.8); [A, B, C].forEach(P => U.line(I[0], I[1], P[0], P[1], {w: 1.4}));
+      [[D, A], [E, B], [F, C]].forEach(([Q, P]) => { U.line(I[0], I[1], Q[0], Q[1], {w: 1.6, c: GC.red}); U.right(Q[0], Q[1], P[0] - Q[0], P[1] - Q[1], I[0] - Q[0], I[1] - Q[1], 0.04, {w: 1}); const M = gMid(I, Q); U.text('r', M[0] + 0.03, M[1] - 0.03, {m: 1, s: 14, c: GC.red}); }); }
+    U.circ(I[0], I[1], r, {w: 2});
+    if(p.k === 'len'){ [[A, D, GC.blue], [A, F, GC.blue], [B, D, GC.green], [B, E, GC.green], [C, E, GC.red], [C, F, GC.red]].forEach(([P, Q, col]) => U.line(P[0], P[1], Q[0], Q[1], {w: 2.6, c: col}));
+      [[A, D, 'x'], [A, F, 'x'], [B, D, 'y'], [B, E, 'y'], [C, E, 'z'], [C, F, 'z']].forEach(([P, Q, t]) => { const M = gMid(P, Q), u = gUn(vsub(M, I)); U.text(t, M[0] + u[0]*0.07, M[1] + u[1]*0.07, {m: 1, s: 15}); }); }
+    else U.path([A, B, C], {z: 1, w: 2});
+    U.dot(I[0], I[1], 3.2); U.text('O', I[0] + 0.03, I[1] + 0.07, {m: 1, s: 15}); [[A, 'A'], [B, 'B'], [C, 'C']].forEach(([P, t]) => gLab(U, t, P, I, 0.08)); [[D, 'D'], [E, 'E'], [F, 'F']].forEach(([P, t]) => gLab(U, t, P, I, 0.07, {s: 14}));
+    if(p.k === 'len'){ gF(U, '|AD| = |AF|,  |BD| = |BE|,  |CE| = |CF|', 0, A0 - 0.17, {s: 13}); gF(U, T('(△ABC의 둘레의 길이) = a + b + c = 2(x + y + z)'), 0, A0 - 0.05, {s: 12}); }
+    else { gF(U, '△ABC = △OAB + △OBC + △OCA', 0, A0 - 0.17, {s: 13}); gF(U, '= ½r(a + b + c)', 0, A0 - 0.05, {s: 15, b: 1}); } },
+  hd(s, p){ return p.v.map((q, i) => ({id: 'v' + i, x: q[0], y: q[1], c: '#f97316'})); },
+  drag(s, id, x, y, p){ const A = figA(s); p.v[+id.slice(1)] = [clamp(x, -0.92, 0.92), clamp(y, -A + 0.08, A - 0.3)]; },
+  opt(s, p){ return [['len', '① ② 접선의 길이·둘레'], ['area', '③ 넓이 = ½r(a+b+c)']].map(([k, n]) => ({t: (p.k === k ? '✓ ' : '') + T(n), f: () => { p.k = k; }})); }
+};
+
+/* ── 삼각형의 각의 이등분선 ── */
+FIG.angBis = {n:'삼각형의 각의 이등분선', w: 165, a: 0.72, wbg: 1, lws: 1, big: 1.35, tip: '꼭짓점(주황)을 끌어 보기 · 비율이 그대로 유지돼요',
+  init: o => ({m: (o && o.m) || 'in', v: (o && o.m) === 'ex' ? [[-0.38, -0.18], [-0.9, 0.3], [-0.4, 0.3]] : [[0.05, -0.42], [-0.62, 0.28], [0.55, 0.28]]}),
+  draw(U, s, p){ const A0 = figA(s), [A, B, C] = p.v, c = vlen(vsub(A, B)), b = vlen(vsub(A, C)), R1 = '#c2255c', N1 = GC.navy;
+    const num = (t, P, col) => { U.circ(P[0], P[1], 0.035, {f: col, fa: 1, c: col, w: 1, rm: 1}); U.text(t, P[0], P[1] + 0.002, {s: 11, c: '#ffffff', b: 1}); };
+    if(p.m === 'in'){ const D = [B[0] + (C[0] - B[0])*c/(b + c), B[1] + (C[1] - B[1])*c/(b + c)];
+      U.path([A, B, C], {z: 1, w: 2}); U.line(A[0], A[1], D[0], D[1], {w: 2});
+      const g = gUn(vsub(D, A)), uB = gUn(vsub(B, A)), uC = gUn(vsub(C, A)), b1 = gUn([g[0] + uB[0], g[1] + uB[1]]), c1 = gUn([g[0] + uC[0], g[1] + uC[1]]); U.dot(A[0] + b1[0]*0.08, A[1] + b1[1]*0.08, 2.6); U.dot(A[0] + c1[0]*0.08, A[1] + c1[1]*0.08, 2.6);
+      num('1', gAdd(gMid(A, B), gUn([-(B[1] - A[1]), B[0] - A[0]]), 0.08), R1); num('2', gAdd(gMid(A, C), gUn([C[1] - A[1], -(C[0] - A[0])]), 0.08), R1); num('3', [(B[0] + D[0])/2, D[1] + 0.08], N1); num('4', [(D[0] + C[0])/2, D[1] + 0.08], N1);
+      U.dot(D[0], D[1], 3); U.text('D', D[0], D[1] + 0.07, {m: 1, s: 15}); gF(U, T('삼각형의 내각의 이등분선'), -0.95, -A0 + 0.08, {s: 12, al: 'left', b: 1}); }
+    else { const k = c/b; if(Math.abs(k - 1) < 0.03){ U.path([A, B, C], {z: 1, w: 2}); U.text(T('AB = AC이면 외각의 이등분선은 BC와 평행해요'), 0, 0.42, {s: 11, c: GC.red}); }
+      else { const D = [(k*C[0] - B[0])/(k - 1), (k*C[1] - B[1])/(k - 1)];
+        U.path([A, B, C], {z: 1, w: 2}); U.clip(() => { U.line(C[0], C[1], D[0], D[1], {w: 2}); U.line(B[0], B[1], D[0], D[1], {w: 1.2}); U.line(A[0], A[1], D[0], D[1], {w: 2}); });
+        const ext = gAdd(A, gUn(vsub(A, B)), 0.3); U.line(A[0], A[1], ext[0], ext[1], {w: 1.6}); const g = gUn(vsub(D, A)), ue = gUn(vsub(ext, A)), uC = gUn(vsub(C, A)), e1 = gUn([g[0] + ue[0], g[1] + ue[1]]), c1 = gUn([g[0] + uC[0], g[1] + uC[1]]);
+        U.dot(A[0] + e1[0]*0.08, A[1] + e1[1]*0.08, 2.6); U.dot(A[0] + c1[0]*0.08, A[1] + c1[1]*0.08, 2.6); if(Math.abs(D[0]) < 0.97 && Math.abs(D[1]) < A0) { U.dot(D[0], D[1], 3); U.text('D', D[0], D[1] + 0.07, {m: 1, s: 15}); } else U.text(T('점 D가 그림 밖에 있어요 (AB와 AC의 길이가 비슷할수록 멀어져요)'), 0, A0 - 0.2, {s: 11, c: GC.red});
+        num('1', gAdd(gMid(A, B), gUn([-(B[1] - A[1]), B[0] - A[0]]), -0.08), R1); num('2', gAdd(gMid(A, C), [0.05, 0.02], 1), R1); num('3', [(B[0] + D[0])/2, B[1] + 0.12], N1); num('4', [(C[0] + D[0])/2, C[1] + 0.06], N1); }
+      gF(U, T('삼각형의 외각의 이등분선'), -0.95, -A0 + 0.08, {s: 12, al: 'left', b: 1}); }
+    [[A, 'A', -1], [B, 'B', 1], [C, 'C', 1]].forEach(([P, t, sg]) => U.text(t, P[0] + (t === 'B' ? -0.05 : 0.04), P[1] + sg*0.06, {m: 1, s: 17}));
+    gF(U, '|AB| : |AC| = |BD| : |CD|', 0, A0 - 0.07, {s: 17, b: 1}); },
+  hd(s, p){ return p.v.map((q, i) => ({id: 'v' + i, x: q[0], y: q[1], c: '#f97316'})); },
+  drag(s, id, x, y, p){ const A = figA(s); p.v[+id.slice(1)] = [clamp(x, -0.9, 0.9), clamp(y, -A + 0.12, A - 0.25)]; const [a, b, c] = p.v; figLbl = 'AB : AC = ' + (vlen(vsub(a, b))/vlen(vsub(a, c))).toFixed(2) + ' : 1'; },
+  opt(s, p){ return [['in', '내각의 이등분선'], ['ex', '외각의 이등분선']].map(([k, n]) => ({t: (p.m === k ? '✓ ' : '') + T(n), f: () => { p.m = k; p.v = FIG.angBis.init({m: k}).v; }})); }
+};
+
+/* ── 삼각비의 값의 대소 ── */
+FIG.trigCmp = {n:'삼각비의 값의 대소 관계', w: 150, a: 0.95, wbg: 1, lws: 1, big: 1.35, tip: '주황 점을 끌어 ∠x를 0°에서 90°로 바꿔 보기',
+  init: o => ({k: (o && o.k) || 'sin', x: 40}),
+  draw(U, s, p){ const A0 = figA(s), O = [-0.6, A0 - 0.42], R = 0.95, x = clamp(p.x, 2, 88)*D2R, Ap = [O[0] + R*Math.cos(x), O[1] - R*Math.sin(x)], H = [Ap[0], O[1]], Dp = [O[0] + R, O[1]];
+    const arc = []; for(let i = 0; i <= 30; i++){ const t = Math.PI/2*i/30; arc.push([O[0] + R*Math.cos(t), O[1] - R*Math.sin(t)]); }
+    U.path(arc, {w: 1.8}); U.line(O[0], O[1], O[0], O[1] - R, {w: 1.8}); U.line(O[0], O[1], O[0] + R + 0.05, O[1], {w: 1.8}); U.text('1', O[0] - 0.07, O[1] - R/2, {m: 1, s: 15}); U.text('O', O[0] - 0.05, O[1] + 0.06, {m: 1, s: 16});
+    const vals = {sin: Math.sin(x), cos: Math.cos(x), tan: Math.tan(x)};
+    if(p.k === 'all'){ const Cp = [Dp[0], O[1] - R*Math.tan(x)];
+      U.clip(() => { U.fill([O, Dp, Cp], '#f3c6e0', 0.45); U.fill([O, Ap, H], '#f3c6e0', 0.6); U.line(O[0], O[1], Cp[0], Cp[1], {w: 1.4}); });
+      U.line(Dp[0], O[1], Dp[0], -A0 + 0.04, {w: 2.4, c: GC.green}); U.line(Ap[0], Ap[1], H[0], H[1], {w: 2.6, c: GC.blue}); U.line(O[0], O[1], H[0], H[1], {w: 2.8, c: '#a61e4d'});
+      U.right(H[0], H[1], -1, 0, 0, -1, 0.035, {w: 1}); U.right(Dp[0], Dp[1], -1, 0, 0, -1, 0.035, {w: 1}); U.text('A', Ap[0] - 0.05, Ap[1] - 0.05, {m: 1, s: 15}); U.text('B', H[0], H[1] + 0.07, {m: 1, s: 15}); U.text('D', Dp[0] + 0.05, Dp[1] + 0.05, {m: 1, s: 15});
+      if(Cp[1] > -A0 + 0.04){ U.dot(Cp[0], Cp[1], 3.5); U.text('C', Cp[0] + 0.06, Cp[1], {m: 1, s: 15}); }
+      [['sin x = |AB| = ' + vals.sin.toFixed(2), GC.blue], ['cos x = |OB| = ' + vals.cos.toFixed(2), '#a61e4d'], ['tan x = |CD| = ' + (x > 87*D2R ? '∞' : vals.tan.toFixed(2)), GC.green]].forEach(([t, c], i) => gF(U, t, -0.95, -A0 + 0.1 + i*0.11, {s: 13, al: 'left', c})); }
+    else if(p.k === 'tan'){ const Cp = [Dp[0], O[1] - R*Math.tan(x)], top = Math.max(Cp[1], -A0 + 0.04); U.clip(() => { U.fill([O, Dp, Cp], '#f3c6e0', 0.8); U.line(O[0], O[1], Cp[0], Cp[1], {w: 1.6}); });
+      U.line(Dp[0], O[1], Dp[0], -A0 + 0.04, {w: 2.4, c: GC.green}); U.right(Dp[0], Dp[1], -1, 0, 0, -1, 0.04, {w: 1}); U.text('D', Dp[0] + 0.05, Dp[1] + 0.05, {m: 1, s: 15}); if(Cp[1] > -A0 + 0.04){ U.dot(Cp[0], Cp[1], 3.5); U.text('C', Cp[0] + 0.06, Cp[1], {m: 1, s: 15}); }
+      U.text('tan x = ' + (x > 87*D2R ? '∞' : vals.tan.toFixed(2)), Dp[0] - 0.06, -A0 + 0.1, {m: 1, s: 14, c: GC.green, al: 'right'}); }
+    else { U.fill([O, Ap, H], '#f3c6e0', 0.8); U.line(O[0], O[1], Ap[0], Ap[1], {w: 1.6}); U.right(H[0], H[1], -1, 0, 0, -1, 0.035, {w: 1});
+      if(p.k === 'sin') U.line(Ap[0], Ap[1], H[0], H[1], {w: 2.6, c: GC.blue}); else { U.line(Ap[0], Ap[1], H[0], H[1], {w: 1.2}); U.line(O[0], O[1], H[0], H[1], {w: 2.8, c: '#a61e4d'}); U.text('B', H[0], H[1] + 0.07, {m: 1, s: 15}); }
+      U.text('A', Ap[0] + 0.05, Ap[1] - 0.04, {m: 1, s: 15}); U.text((p.k === 'sin' ? 'sin x = ' + vals.sin : 'cos x = ' + vals.cos).replace(/(\d\.\d\d)\d*/, '$1'), 0.92, -A0 + 0.1, {m: 1, s: 14, al: 'right', c: p.k === 'sin' ? GC.blue : '#a61e4d'}); }
+    gSec(U, O, Dp, Ap, 0.09, '#2b8a3e', 0.85); U.text('x', O[0] + 0.15*Math.cos(x/2), O[1] - 0.15*Math.sin(x/2), {m: 1, s: 14, c: '#2b8a3e'});
+    const L = {sin: ['sin0° = 0  →  sin90° = 1', '0 ≤ sin x ≤ 1'], cos: ['cos0° = 1  →  cos90° = 0', '0 ≤ cos x ≤ 1'], tan: [T('tan0° = 0, tan90°는 정할 수 없다'), 'tan x ≥ 0'], all: ['0 ≤ sin x ≤ 1,  0 ≤ cos x ≤ 1', T('tan x ≥ 0 (tan90°는 정할 수 없다)')]}[p.k];
+    gF(U, L[0], 0.12, A0 - 0.2, {s: 12}); gF(U, L[1], 0.12, A0 - 0.07, {s: 15, b: 1}); },
+  hd(s, p){ const A0 = figA(s), O = [-0.6, A0 - 0.42], x = clamp(p.x, 2, 88)*D2R, R = 0.95; if(p.k === 'tan'){ const yC = O[1] - R*Math.tan(x); if(yC > -A0 + 0.06) return [{id: 'x', x: O[0] + R, y: yC, c: '#f97316'}]; }   /* all은 호 위의 점으로 */
+    return [{id: 'x', x: O[0] + R*Math.cos(x), y: O[1] - R*Math.sin(x), c: '#f97316'}]; },
+  drag(s, id, x, y, p){ const A0 = figA(s), O = [-0.6, A0 - 0.42]; p.x = clamp(Math.round(Math.atan2(O[1] - y, x - O[0])/D2R), 2, 88); figLbl = 'x = ' + p.x + '°'; },
+  opt(s, p){ return [['sin', 'sin x의 값'], ['cos', 'cos x의 값'], ['tan', 'tan x의 값'], ['all', 'sin·cos·tan 한 번에']].map(([k, n]) => ({t: (p.k === k ? '✓ ' : '') + T(n), f: () => { p.k = k; }})); }
+};
+
+/* ── 피타고라스 정리를 이용한 성질 ── */
+FIG.pythProp = {n:'피타고라스 정리를 이용한 성질', w: 160, a: 0.8, wbg: 1, lws: 1, big: 1.35, tip: '주황 점을 끌어 모양 바꾸기 · 설정 ▾에서 ①~④',
+  init: o => ({k: (o && o.k) || 1, t: 250, d: 0.45, e: 0.5, q: [0.45, 0.42, 0.38, 0.55]}),
+  draw(U, s, p){ const A0 = figA(s), k = p.k;
+    if(k <= 2){ const B = [-0.42, 0.12], C = [0.42, 0.12], M = gMid(B, C), A = gOnC(M, 0.42, clamp(p.t, 212, 328)*D2R);
+      const sAB = gSemi(A, B, C), sAC = gSemi(A, C, B), sBC = gSemi(B, C, A);
+      if(k === 1){ U.path(sBC.pts, {z: 1, f: '#e6b3e0', fa: 0.85, w: 1.8}); U.path(sAB.pts, {z: 1, f: '#a9d3ef', fa: 0.85, w: 1.8}); U.path(sAC.pts, {z: 1, f: '#a9d3ef', fa: 0.85, w: 1.8});
+        U.text('S₁', gMid(sAB.M, sAB.mid)[0], gMid(sAB.M, sAB.mid)[1], {m: 1, s: 16}); U.text('S₂', gMid(sAC.M, sAC.mid)[0], gMid(sAC.M, sAC.mid)[1], {m: 1, s: 16}); U.text('S₃', M[0], M[1] + 0.22, {m: 1, s: 16}); gF(U, 'S₁ + S₂ = S₃', 0.6, A0 - 0.08, {s: 16, b: 1}); }
+      else { const big = []; for(let i = 0; i <= 40; i++) big.push(gOnC(M, 0.42, Math.PI + Math.PI*i/40)); U.path(sAB.pts, {z: 1, f: '#9d7fd6', fa: 0.9, w: 1.8}); U.path(sAC.pts, {z: 1, f: '#9d7fd6', fa: 0.9, w: 1.8}); U.path(big, {z: 1, f: '#ffffff', fa: 1, w: 1.8}); gF(U, T('(색칠한 부분의 넓이) = △ABC'), 0.2, A0 - 0.08, {s: 13, b: 1}); }
+      U.path([A, B, C], {z: 1, w: 2}); U.right(A[0], A[1], B[0] - A[0], B[1] - A[1], C[0] - A[0], C[1] - A[1], 0.045, {w: 1});
+      U.text('A', A[0], A[1] - 0.07, {m: 1, s: 17}); U.text('B', B[0] - 0.07, B[1] + 0.02, {m: 1, s: 17}); U.text('C', C[0] + 0.07, C[1] + 0.02, {m: 1, s: 17}); U.text('a', M[0], M[1] + 0.07, {m: 1, s: 14}); }
+    else if(k === 3){ const B = [-0.68, 0.32], C = [0.68, 0.32], A = [-0.2, -0.38], u = clamp(p.d, 0.15, 0.85), v = clamp(p.e, 0.15, 0.85), D = [A[0] + (B[0] - A[0])*u, A[1] + (B[1] - A[1])*u], E = [A[0] + (C[0] - A[0])*v, A[1] + (C[1] - A[1])*v];
+      U.path([A, B, C], {z: 1, w: 2}); U.right(A[0], A[1], B[0] - A[0], B[1] - A[1], C[0] - A[0], C[1] - A[1], 0.05, {w: 1});
+      U.line(D[0], D[1], E[0], E[1], {w: 2, c: '#364fc7'}); U.line(B[0], B[1], C[0], C[1], {w: 2, c: '#364fc7'}); U.line(B[0], B[1], E[0], E[1], {w: 2, c: GC.red}); U.line(C[0], C[1], D[0], D[1], {w: 2, c: GC.red});
+      [[A, 'A', 0, -0.07], [B, 'B', -0.06, 0.03], [C, 'C', 0.06, 0.03], [D, 'D', -0.07, 0], [E, 'E', 0.07, -0.02]].forEach(([P, t, dx, dy]) => U.text(t, P[0] + dx, P[1] + dy, {m: 1, s: 17}));
+      gF(U, '|DE|² + |BC|² = |BE|² + |CD|²', 0, A0 - 0.08, {s: 16, b: 1}); }
+    else { const [a, b, c, d] = p.q, O = [0, -0.05], A = [0, O[1] - a], B = [O[0] - b, O[1]], C = [0, O[1] + c], D = [O[0] + d, O[1]];
+      U.line(A[0], A[1], C[0], C[1], {w: 1.8}); U.line(B[0], B[1], D[0], D[1], {w: 1.8}); U.right(O[0], O[1], 1, 0, 0, -1, 0.04, {w: 1});
+      U.line(A[0], A[1], B[0], B[1], {w: 2.2, c: '#364fc7'}); U.line(C[0], C[1], D[0], D[1], {w: 2.2, c: '#364fc7'}); U.line(A[0], A[1], D[0], D[1], {w: 2.2, c: GC.red}); U.line(B[0], B[1], C[0], C[1], {w: 2.2, c: GC.red});
+      [[A, 'A', 0, -0.07], [B, 'B', -0.07, 0], [C, 'C', 0, 0.07], [D, 'D', 0.07, 0]].forEach(([P, t, dx, dy]) => U.text(t, P[0] + dx, P[1] + dy, {m: 1, s: 17})); U.text('O', O[0] - 0.05, O[1] + 0.06, {m: 1, s: 15});
+      gF(U, '|AB|² + |CD|² = |AD|² + |BC|²', 0, A0 - 0.08, {s: 16, b: 1}); }
+    U.text('①②③④'[k - 1], -0.92, -A0 + 0.09, {s: 15, c: '#283593', b: 1}); },
+  hd(s, p){ const k = p.k; if(k <= 2){ const q = gOnC([0, 0.12], 0.42, clamp(p.t, 212, 328)*D2R); return [{id: 't', x: q[0], y: q[1], c: '#f97316'}]; }
+    if(k === 3){ const A = [-0.2, -0.38], B = [-0.68, 0.32], C = [0.68, 0.32], u = p.d, v = p.e; return [{id: 'd', x: A[0] + (B[0] - A[0])*u, y: A[1] + (B[1] - A[1])*u, c: '#f97316'}, {id: 'e', x: A[0] + (C[0] - A[0])*v, y: A[1] + (C[1] - A[1])*v, c: '#f97316'}]; }
+    const [a, b, c, d] = p.q, O = [0, -0.05]; return [{id: 'q0', x: 0, y: O[1] - a}, {id: 'q1', x: -b, y: O[1]}, {id: 'q2', x: 0, y: O[1] + c}, {id: 'q3', x: d, y: O[1]}].map(h => Object.assign(h, {c: '#f97316'})); },
+  drag(s, id, x, y, p){ if(id === 't'){ let a = gAngOf([0, 0.12], [x, y])/D2R; if(a < 0) a += 360; p.t = clamp(a, 195, 345); return; }
+    if(id === 'd' || id === 'e'){ const A = [-0.2, -0.38], P2 = id === 'd' ? [-0.68, 0.32] : [0.68, 0.32], w = vsub(P2, A); p[id] = clamp(vdot(vsub([x, y], A), w)/vdot(w, w), 0.12, 0.88); return; }
+    const i = +id.slice(1), O = [0, -0.05], v = [O[1] - y, -x, y - O[1], x][i]; p.q[i] = clamp(v, 0.15, i % 2 ? 0.8 : 0.5); },
+  opt(s, p){ return [[1, '① S₁ + S₂ = S₃'], [2, '② 히포크라테스의 초승달'], [3, '③ DE² + BC² = BE² + CD²'], [4, '④ 대각선이 수직인 사각형']].map(([k, n]) => ({t: (p.k === k ? '✓ ' : '') + T(n), f: () => { p.k = k; }})); }
+};
+
 // 10.51: 평면의 법선벡터 — 진짜 3D로 돌려 봄 (옆에서 보면 정확히 90°)
 FIG.nvec = {n:'평면의 법선벡터', w: 170, a: 0.85, rot: 2, rc: false, lws: 1, wbg: 1, big: 1.3, tip: '주황 점: 평면 위 직선 돌리기 · 보라 점: 아래는 좌우로 돌리기, 오른쪽은 평면 기울이기',
   init: () => ({yaw: -0.55, pit: 0, lr: 25}),
@@ -7793,7 +8242,15 @@ $('fxIn').addEventListener('focus', () => { fxLift(true); setTimeout(() => fxLif
 $('fxIn').addEventListener('blur', () => setTimeout(() => { if(document.activeElement !== $('fxIn')) fxLift(false); }, 200));
 if(window.visualViewport) visualViewport.addEventListener('resize', () => { if(document.activeElement === $('fxIn')) fxLift(true); });
 $('selOpt').onclick = () => { if(!selSet || selSet.shapes.length !== 1) return; const sh = selSet.shapes[0], F = FIG[sh.t]; if(!F || !F.opt) return; const r = $('selOpt').getBoundingClientRect();
-  popMenu(r.left, r.bottom + 6, F.opt(sh, sh.p).map(it => ({t: it.t, f: () => { snap(); it.f(); figFit(sh); selBox(); renderBg(); renderInk(); touch(); }}))); };
+  const items = F.opt(sh, sh.p), run = it => { snap(); it.f(); figFit(sh); selBox(); renderBg(); renderInk(); touch(); };
+  // 10.60: 설정은 글자 목록 대신 그림 미리보기로 — 고르면 어떻게 바뀌는지 미리 그려 봄
+  const save = JSON.stringify(sh.p), back = () => { const o = JSON.parse(save); Object.keys(sh.p).forEach(k => delete sh.p[k]); Object.assign(sh.p, o); };
+  const pvs = items.map(it => { try{ it.f(); const v = JSON.parse(JSON.stringify(sh.p)); back(); return v; }catch(_){ back(); return null; } });
+  if(pvs.some(v => !v)){ popMenu(r.left, r.bottom + 6, items.map(it => ({t: it.t, f: () => run(it)}))); return; }
+  $('vpTitle').textContent = T('설정'); $('vpGrid').classList.toggle('many', items.length > 6);
+  $('vpGrid').innerHTML = items.map((it, i) => `<button data-oi="${i}"><canvas class="fpC"></canvas>${esc(it.t)}</button>`).join('');
+  const f = $('varPick'); f.classList.remove('hidden'); placeNear(f, $('selOpt'));
+  $('vpGrid').querySelectorAll('button').forEach(bt => { const i = +bt.dataset.oi; fpThumb(bt.querySelector('canvas'), sh.t, undefined, pvs[i]); bt.onclick = () => { f.classList.add('hidden'); run(items[i]); }; }); };
 $('selFx').onclick = () => { if(selSet && selSet.shapes[0] && selSet.shapes[0].t === 'fx') fxEdit(selSet.shapes[0]); };
 $('fxGo').onclick = () => { const v = $('fxIn').value.trim(); if(!v){ $('fxIn').focus(); return; } fxInsert(v); };
 $('fxIn').onkeydown = e => { if(e.key === 'Enter') $('fxGo').onclick(); };
