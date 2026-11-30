@@ -217,6 +217,15 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 #sbridge::selection,#sbridge *::selection{background:transparent;color:transparent}
 #sbridge div{height:10px}
 #selBar{position:absolute;z-index:3;display:flex;gap:6px}
+#flyBgx{width:316px;grid-template-columns:repeat(3,minmax(0,1fr));max-height:80vh;overflow:auto}
+#flyBgx button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;min-height:58px;padding:4px 2px}#flyBgx button.on{box-shadow:0 0 0 2px var(--acc)}
+#flyBgx button.wide{grid-column:1/-1;min-height:42px;font-size:15px}#flyBgx .mybg{position:relative;padding:3px}#flyBgx .mybg img{width:100%;height:52px;object-fit:contain}#flyBgx .mybg i{position:absolute;top:2px;right:2px;font-style:normal;font-size:11px;background:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;box-shadow:0 1px 3px #0003}
+#flyBgx .mybgAdd{font-size:12px}#flyBgx .bcRow button{min-height:34px;padding:0}.bcPick{position:relative;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #d4d4d8;cursor:pointer;font-size:16px}.bcPick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#recBar{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:14;background:#fff;border:1px solid #fecaca;border-radius:999px;box-shadow:0 4px 14px #0002;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;font-size:15px;color:#b91c1c}
+#recBar .dot{width:10px;height:10px;border-radius:50%;background:#dc2626;animation:recp 1.2s infinite}#recBar b{font-variant-numeric:tabular-nums;color:#111}#recBar button{min-height:34px;border-radius:999px;padding:0 14px;font-size:14px}
+@keyframes recp{50%{opacity:.25}}#tRec.rec{color:#dc2626;background:#fee2e2}
+#playBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:14;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #0003;display:flex;align-items:center;gap:6px;padding:8px 10px;width:min(760px,94vw)}
+#playBar input{flex:1;min-width:60px}#playBar button{min-height:38px;min-width:40px;padding:0 10px;font-size:14px}#plTime{font-variant-numeric:tabular-nums;font-size:13px;min-width:84px;text-align:center}
 #selBar button{min-height:36px;padding:4px 14px;border-radius:18px;background:#1b2430;color:#fff;border:0;font-size:14px;box-shadow:0 4px 12px #0003}
 #live{pointer-events:none}
 #wrap canvas{position:absolute;left:0;top:0;width:100%;height:100%}
@@ -790,6 +799,9 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
     <div data-g="import" class="tg solo">
       <button id="tImport" class="ic" title="사진·PDF 가져오기" aria-label="사진·PDF 가져오기"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg></button>
     </div>
+    <div data-g="tape" class="tg solo"><button id="tTape" class="ic" title="가리개 (네모로 끌어 붙이고 톡 눌러 열기)" aria-label="가리개"><svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="8" rx="1.5" fill="#f4d35e" stroke="currentColor"/><path d="M7 8l-2 8M12 8l-2 8M17 8l-2 8" stroke-width="1.1" opacity=".5"/></svg></button></div>
+    <div data-g="bgc" class="tg solo"><button id="tBgc" class="ic" title="배경 (종류·플래너·색)" aria-label="배경"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14h16M10 3.5v17" stroke-width="1.1" opacity=".6"/></svg></button></div>
+    <div data-g="rec" class="tg solo"><button id="tRec" class="ic" title="수업 녹음 (목소리 + 필기 순서)" aria-label="녹음"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg></button></div>
     <div data-g="undo" class="tg solo"><button id="undo" class="ic" title="되돌리기" aria-label="되돌리기"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button></div>
     <div data-g="redo" class="tg solo"><button id="redo" class="ic" title="다시 실행" aria-label="다시 실행"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button></div>
     <div data-g="more" class="tg">
@@ -826,8 +838,11 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <div id="lsEL" class="hidden"><h5>입체</h5><button data-s="stack">쌓기나무</button><h5>수업 도구</h5><button data-eqo="el" class="wide">수식 도장 (초등)</button></div>
   <p class="hint lsTip">그림을 꾹 누르면 ★ 즐겨찾기 (맨 위에 모여요)</p></div>
 <input type="file" id="imgFile" accept="image/*" class="hidden"><input type="file" id="pdfFile" accept="application/pdf" class="hidden"><input type="file" id="bookFile" class="hidden"><input type="file" id="ansFile" class="hidden"><input type="file" id="anyFile" accept="image/*,application/pdf,.pdf" class="hidden">
-<div id="flyMore" class="fly hidden"><button id="setBtn" class="wide" style="display:none">설정</button><button id="pdfBtn" class="wide" style="display:none">PDF로 내보내기</button><button id="printBtn" class="wide">이 노트 인쇄</button><h5>이 페이지 배경</h5>
-  <button data-bg="grid">격자</button><button data-bg="lined">줄노트</button><button data-bg="dots">점</button><button data-bg="blank">무지</button>
+<div id="flyBgx" class="fly hidden"></div><input type="file" id="myBgFile" accept="image/*,application/pdf,.pdf" class="hidden">
+<div id="recBar" class="hidden"><span class="dot"></span><span>녹음 중</span><b id="recTime">0:00</b><button id="recStopBtn">멈추기</button></div>
+<div id="playBar" class="hidden"><button id="plPlay">▶</button><button id="plBack">−10</button><input type="range" id="plRange" min="0" max="1000" value="0" step="100"><button id="plFwd">+10</button><span id="plTime">0:00</span><button id="plSpeed">1×</button><button id="plExport">파일로 보내기</button><button id="plClose" aria-label="닫기">✕</button></div>
+<div id="flyMore" class="fly hidden"><button id="setBtn" class="wide" style="display:none">설정</button><button id="pdfBtn" class="wide" style="display:none">PDF로 내보내기</button><button id="printBtn" class="wide">이 노트 인쇄</button><button id="recListBtn" class="wide">녹음 다시 보기</button><h5>이 페이지 배경</h5>
+  <button data-bg="grid">격자</button><button data-bg="lined">줄노트</button><button data-bg="dots">점</button><button data-bg="blank">무지</button><button id="bgMoreBtn" class="wide">배경 더 고르기…</button>
   <h5>격자 크기</h5>
   <div class="gridRow"><button id="gridMinus" aria-label="격자 작게">−</button><span id="gridVal">8mm</span><button id="gridPlus" aria-label="격자 크게">+</button></div>
   <h5>줄 간격 (줄노트)</h5>
@@ -994,7 +1009,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.66';
+const APP_VER = '10.67';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -2588,12 +2603,12 @@ function setGrid(g){ gridG = Math.max(20, Math.min(120, g)); try{ localStorage.s
 let lineG = 0;
 try{ lineG = parseFloat(localStorage.getItem('mn2-line')) || 0; }catch(_){}
 function setLine(g){ lineG = Math.max(24, Math.min(90, g)); try{ localStorage.setItem('mn2-line', String(lineG)); }catch(_){} }
-function bgBase(bg){ const b = String(bg || 'grid').split('|')[0]; return /^(grid|lined|dots|blank)$/.test(b) ? b : 'grid'; }   // 9.9.41 칠판 등 모르는 배경은 격자로
+function bgBase(bg){ const b = String(bg || 'grid').split('|')[0]; return /^(grid|lined|dots|blank|axgrid|staff|cornell|manu|split|pday|pweek|pmonth|ptime|ptodo|img)$/.test(b) ? b : 'grid'; }   // 9.9.41 칠판 등 모르는 배경은 격자로
 function bgColor(bg){ return String(bg || '').split('|')[1] || ''; }
 function drawBg(ctx, bg, w, h){
-  ctx.fillStyle = bgColor(bg) || '#fff'; ctx.fillRect(0,0,w,h); bg = bgBase(bg);
+  const raw = bg; ctx.fillStyle = bgColor(bg) || '#fff'; ctx.fillRect(0,0,w,h); bg = bgBase(bg);
   const g = gridG || 44;   // 격자·점 간격 (화면에서 약 8mm)
-  if(bg === 'grid'){
+  if(bg === 'grid' || bg === 'axgrid' || bg === 'split'){
     const m = 14, nx = Math.max(1, Math.floor((w - 2*m) / g)), ny = Math.max(1, Math.floor((h - 2*m) / g));
     const x0 = Math.round((w - nx*g) / 2), y0 = Math.round((h - ny*g) / 2), x1 = x0 + nx*g, y1 = y0 + ny*g;
     ctx.lineWidth = 1.2;
@@ -2611,6 +2626,7 @@ function drawBg(ctx, bg, w, h){
     for(let i=1;i<nx;i++) for(let j=1;j<ny;j++){ ctx.beginPath(); ctx.arc(x0 + i*g, y0 + j*g, 1.6, 0, 7); ctx.fill(); }
     ctx.strokeStyle = '#b3c0d1'; ctx.lineWidth = 1.5; ctx.strokeRect(x0 + .5, y0 + .5, nx*g, ny*g);
   }
+  if(bg !== 'grid' && bg !== 'lined' && bg !== 'dots' && bg !== 'blank'){ try{ drawBgX(ctx, bg, w, h, raw, g); }catch(_){} }   // 10.67: 새 배경들
 }
 /* ----- 그래프·도형의 실제 선 모양 (올가미로 고르기·누르기·강조 표시에 씀) ----- */
 // 손잡이로 휜 곡선: 점 7개를 매끄럽게 잇는 곡선
@@ -3058,7 +3074,7 @@ function drawStroke(ctx, st){
   ctx.restore();
   if(st.ar && pts.length > 1 && st.k !== 'e') arrowHeads(ctx, pts[0], pts[pts.length-1], st.ar, st.w, st.c);
 }
-function renderBg(){ rq.bg = false; bctx.setTransform(dpr*scale,0,0,dpr*scale,0,0); drawBg(bctx, P().bg, LW, LH); P().shapes.forEach(s => drawShape(bctx, s, s===sel)); drawAnsOvl(bctx); }
+function renderBg(){ rq.bg = false; bctx.setTransform(dpr*scale,0,0,dpr*scale,0,0); drawBg(bctx, P().bg, LW, LH); P().shapes.forEach(s => { if(!play || playShapeOk(s)) drawShape(bctx, s, s===sel); }); drawAnsOvl(bctx); }
 function inkLiveHide(st){ /* 표시만: 지금 선은 renderInk 에서 그려짐 */ }
 /* 10.14: 다 그린 획은 한 장의 그림(캐시)으로 깔아 두고, 바뀐 것이 있을 때만 다시 그림
    - 고른(올가미) 선은 캐시에서 빼고 위에 따로 그림 → 옮기거나 돌리는 동안 나머지 획은 다시 그리지 않음
@@ -3074,7 +3090,7 @@ function inkSigOk(list, skip){
   return true;
 }
 function inkFromCache(){
-  const list = P().strokes, skip = new Set(selSet && selSet.strokes || []);
+  const list = play ? playStrokes(P().strokes) : P().strokes, skip = new Set(selSet && selSet.strokes || []);
   if(stroke) skip.add(stroke);   // 지금 쓰는 선은 아직 캐시에 넣지 않음
   // 지우개 획(옛 방식)이 있고 고른 선이 있으면 겹치는 순서가 달라질 수 있어서 그냥 전부 그림
   if(skip.size && list.some(st => st.k === 'e')){ ictx.setTransform(dpr*scale,0,0,dpr*scale,0,0); list.forEach(st => drawStroke(ictx, st)); return; }
@@ -3096,7 +3112,7 @@ function renderInk(){
   ictx.setTransform(1,0,0,1,0,0); ictx.clearRect(0,0,inkC.width,inkC.height);
   inkFromCache();
   ictx.setTransform(dpr*scale,0,0,dpr*scale,0,0);
-  { const tops = P().shapes.filter(q => FIG[q.t] && FIG[q.t].top); if(tops.length){ figTopPass = true; try{ tops.forEach(q => drawShape(ictx, q, false)); }finally{ figTopPass = false; } } }   // 가림막은 필기 위에
+  { const tops = P().shapes.filter(q => FIG[q.t] && FIG[q.t].top && (!play || playShapeOk(q))); if(tops.length){ figTopPass = true; try{ tops.forEach(q => drawShape(ictx, q, false)); }finally{ figTopPass = false; } } }   // 가림막은 필기 위에
   const c = ictx;
   if(lasso && lasso.length > 1){
     c.save(); c.setLineDash([6,5]); c.strokeStyle = '#2563eb'; c.lineWidth = 1.6/scale*1.4; c.fillStyle = '#2563eb14';
@@ -3372,8 +3388,10 @@ $('wrap').addEventListener('pointerdown', e => {
     if(touches.size === 2){ cancelTouchStroke(); drag = null; gesture = {}; return; }
     if(gesture) return;
   }
+  if(splitHit(x, y) && !(e.pointerType === 'touch' && penSeen && Date.now() - lastPenT < 700)){ drag = {k:'split'}; activeId = e.pointerId; try{ inkC.setPointerCapture(e.pointerId); }catch(_){} return; }   // 10.67: 좌우 2단 손잡이
   // S펜 버튼을 누른 채 닿으면 올가미·색 바꾸기 중이어도 바로 지우개
   const btnEr = e.pointerType === 'pen' && ((barrelOn && (evBtnMode ? btnDown(e) : natBtn)) || penBtnHeld || btnDown(e));
+  if(tool === 'tape' && !btnEr){ if(e.pointerType === 'touch' && penSeen && Date.now() - lastPenT < 700) return; drag = {k:'tape', x0:x, y0:y, x1:x, y1:y, hit: tapeAt(x, y, true)}; activeId = e.pointerId; try{ inkC.setPointerCapture(e.pointerId); }catch(_){} return; }   // 10.67: 가리개
   if(btnEr && (selSet || lasso)){ selSet = null; lasso = null; renderInk(); }
   if(tool === 'cap' && !btnEr){   // 캡처: 네모로 끌기
     if(e.pointerType === 'touch' && penSeen && Date.now() - lastPenT < 700) return;
@@ -3471,6 +3489,7 @@ $('wrap').addEventListener('pointerdown', e => {
       return;
     }
   }
+  if((tool === 'pen' || tool === 'hi') && !btnEr){ const tp = tapeAt(x, y, false); if(tp){ if(e.pointerType === 'touch' && penSeen) return; tapeToggle(tp); return; } }   // 10.67: 닫힌 가리개를 펜으로 톡 → 열기
   if((tool === 'pen' || tool === 'hi') && !btnEr){ const cv = coverAt(x, y); if(cv){ if(e.pointerType === 'touch' && penSeen) return; coverTap(cv); return; } }   // 10.21 가림막: 톡 → 한 줄 열기
   const fingerErase = fingerEr && e.pointerType === 'touch';
   if(e.pointerType === 'touch' && penSeen && !btnDown(e) && !fingerErase) return;   // 손바닥 무시
@@ -3507,6 +3526,8 @@ $('wrap').addEventListener('pointermove', e => {
   if(lasso){ const [x,y] = pos(e); if(selRect){ const [x0,y0] = lasso[0]; lasso.length = 1; lasso.push([x,y0],[x,y],[x0,y],[x0,y0]); } else lasso.push([x,y]); frame('live', () => { if(lasso) drawLasso(); }); return; }
   if(drag && drag.k === 'paint'){ const [x,y] = pos(e); paintAt(x, y); return; }
   if(drag && drag.k === 'cap'){ const [x,y] = pos(e); drag.x1 = x; drag.y1 = y; frame('live', capDraw); return; }
+  if(drag && drag.k === 'split'){ const [x] = pos(e); P().bg = mkBg('split', bgColor(P().bg), clamp(x/LW, 0.2, 0.8).toFixed(3)); frame('bg', renderBg); return; }
+  if(drag && drag.k === 'tape'){ const [x,y] = pos(e); drag.x1 = x; drag.y1 = y; if(Math.hypot(x - drag.x0, y - drag.y0) > 8/scale){ drag.mv = true; const D = drag; frame('live', () => tapeLive(D)); } return; }
   if(drag && drag.k === 'aerase'){ const evs = evPts(e); for(const ev of evs){ const [x,y] = pos(ev); aeraseTo(x, y); } return; }
   if(drag && drag.k === 'serase'){ const evs = evPts(e);
     for(const ev of evs){ const [x,y] = pos(ev); if(drag.sl && Math.hypot(x-drag.sl[0], y-drag.sl[1]) < 4/scale) continue; drag.sl = [x, y]; strokeEraseAt(x, y); }
@@ -4231,7 +4252,7 @@ $('selFlipV').onclick = () => flipSel(false);
 $('selFlipD').onclick = () => flipSel('d');
 // 자석: 그래프 원점을 가장 가까운 격자(또는 점) 교차점에
 function gridNode(x, y){
-  const bg = bgBase(P().bg); if(bg !== 'grid' && bg !== 'dots') return null;
+  const bg = bgBase(P().bg); if(bg !== 'grid' && bg !== 'dots' && bg !== 'axgrid' && bg !== 'split') return null;
   const g = gridG || 44, m = 14, nx = Math.max(1, Math.floor((LW - 2*m) / g)), ny = Math.max(1, Math.floor((LH - 2*m) / g));
   const x0 = Math.round((LW - nx*g) / 2), y0 = Math.round((LH - ny*g) / 2);
   const i = Math.max(1, Math.min(nx-1, Math.round((x - x0) / g))), j = Math.max(1, Math.min(ny-1, Math.round((y - y0) / g)));
@@ -4552,6 +4573,8 @@ function endInput(e){
   }
   if(e.pointerId !== activeId) return;
   if(drag && drag.k === 'cap'){ const D = drag; drag = null; activeId = null; clearLive(); finishCap(D); return; }
+  if(drag && drag.k === 'split'){ drag = null; activeId = null; renderBg(); touch(); return; }
+  if(drag && drag.k === 'tape'){ const D = drag; drag = null; activeId = null; rq.fns && rq.fns.delete && rq.fns.delete('live'); clearLive(); if(D.mv) tapeMake(D); else if(D.hit) tapeToggle(D.hit); return; }
   if(lasso){ finishLasso(); activeId = null; return; }
   if(drag && drag.k === 'aerase' && drag.last){ const [x,y] = pos(e); aeraseTo(x, y, true); }
   if(drag && (drag.k === 'paint' || drag.k === 'serase' || drag.k === 'aerase')){ rq.fns.delete('live'); const n = drag.n, dirty = drag.dirty; drag = null; activeId = null; clearLive(); if(dirty) renderInk(); if(n) touch(); else undoStack.pop(), updateUR(); return; }
@@ -4610,7 +4633,7 @@ if($('dbg')) $('dbg').onclick = () => { $('setBox').classList.add('hidden'); dbg
 
 /* ----- 도구 ----- */
 let fingerEr = false, lastDraw = 'pen';
-function setTool(t){ hidePasteBub(); const prev = tool; tool = t; autoSel = false; if((selSet || lasso) && t !== prev){ selSet = null; lasso = null; renderInk(); } setTimeout(renderSizes); if(t==='pen'||t==='hi') lastDraw = t; [['tPen','pen'],['tHi','hi'],['tEraser','eraser'],['tSel','sel'],['tShape','shape'],['tPaint','paint'],['tCap','cap']].forEach(([id,v]) => $(id).classList.toggle('on', v===t)); if(prev === 'cap' && t !== 'cap') clearLive(); if(t!=='shape' && sel){ sel = null; renderBg(); } if(t === 'hi' || prev === 'hi' || t === 'paint' || prev === 'paint') renderSwatches(); }
+function setTool(t){ hidePasteBub(); const prev = tool; tool = t; autoSel = false; if((selSet || lasso) && t !== prev){ selSet = null; lasso = null; renderInk(); } setTimeout(renderSizes); if(t==='pen'||t==='hi') lastDraw = t; [['tPen','pen'],['tHi','hi'],['tEraser','eraser'],['tSel','sel'],['tShape','shape'],['tPaint','paint'],['tCap','cap'],['tTape','tape']].forEach(([id,v]) => $(id).classList.toggle('on', v===t)); if(prev === 'cap' && t !== 'cap') clearLive(); if(t!=='shape' && sel){ sel = null; renderBg(); } if(t === 'hi' || prev === 'hi' || t === 'paint' || prev === 'paint') renderSwatches(); }
 // 10.14: 옵션은 모두 '꾹 누르기'로 통일 (한 번 더 누르기로는 열리지 않음)
 [['tPen','pen'],['tHi','hi'],['tEraser','eraser']].forEach(([id,t]) => { const b = $(id); let lt = null, fired = false;
   b.addEventListener('pointerdown', () => { fired = false; clearTimeout(lt); lt = setTimeout(() => { fired = true; closeFlys(); if(tool !== t) setTool(t); openPop(t, b); popOpenAt = Date.now(); }, 480); });
@@ -4657,7 +4680,7 @@ try{ ['hi','eraser'].forEach(t => { const v = JSON.parse(localStorage.getItem('m
 for(const t in SZ){ if(!SZ[t].includes(sizes[t])) sizes[t] = SZ[t].reduce((a,b) => Math.abs(b-sizes[t]) < Math.abs(a-sizes[t]) ? b : a); }
 function renderSizes(){
   const row = $('sizeRow'); if(!row) return;
-  const t = (tool==='sel' || tool==='shape' || tool==='paint' || tool==='cap') ? lastDraw : tool, list = SZ[t];
+  const t = (tool==='sel' || tool==='shape' || tool==='paint' || tool==='cap' || tool==='tape') ? lastDraw : tool, list = SZ[t];
   const vert = $('ed').dataset.dock !== 'bottom';
   const near = list.reduce((a,b) => Math.abs(b-sizes[t]) < Math.abs(a-sizes[t]) ? b : a);
   row.innerHTML = list.map((v,i) => { const d = Math.round(5 + i*12/(list.length-1)); return TT`<button class="szb ${v===near?'on':''}" data-v="${v}" aria-label="굵기 ${i+1}단"><i style="width:${d}px;height:${d}px;${t==='hi'?`background:${hiColor};opacity:.55`:t==='eraser'?'background:none;border:1.5px solid #64748b':`background:${color}`}"></i></button>`; }).join('');
@@ -4670,7 +4693,7 @@ function renderSizes(){
     b.addEventListener('contextmenu', e => e.preventDefault());
     b.onclick = () => { if(fired){ fired = false; return; }
     sizes[t] = +b.dataset.v; try{ localStorage.setItem('mn2-sizes', JSON.stringify(sizes)); }catch(_){}
-    if(tool==='sel' || tool==='shape' || tool==='paint' || tool==='cap') setTool(t); renderSizes(); updateDots(); };
+    if(tool==='sel' || tool==='shape' || tool==='paint' || tool==='cap' || tool==='tape') setTool(t); renderSizes(); updateDots(); };
   });
 }
 const LV_RANGE = {pen:[0.5, 14, 0.5], hi:[6, 50, 1], eraser:[6, 120, 2]};
@@ -4879,11 +4902,11 @@ function dupPage(){
 function showGrid(){ $('gridVal').textContent = TT`약 ${gridMM().toFixed(1)}mm`; }
 $('gridMinus').onclick = () => { setGrid(gridG * 0.97); showGrid(); renderBg(); };
 $('gridPlus').onclick = () => { setGrid(gridG / 0.97); showGrid(); renderBg(); };
-document.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => { const c = bgColor(P().bg); P().bg = b.dataset.bg + (c ? '|' + c : ''); renderAll(); touch(); });
+document.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => { const c = bgColor(P().bg); P().bg = mkBg(b.dataset.bg, c); renderAll(); touch(); });
 const BG_COLORS = [['',T('흰색')], ['#fbf4e0',T('미색')], ['#f4e6c6',T('연습장 (옅은 황토)')], ['#fcebee',T('연분홍')], ['#e9f2fb',T('연하늘')], ['#edf6e5',T('연두')], ['#f1ecf8',T('연보라')]];
 function markBc(){ const c = pages.length ? bgColor(P().bg) : ''; document.querySelectorAll('[data-bc]').forEach(b => b.classList.toggle('on', b.dataset.bc === c)); }
 $('bcRow').innerHTML = BG_COLORS.map(([c, n]) => TT`<button data-bc="${c}" style="background:${c || '#fff'}" title="${n}" aria-label="배경색 ${n}"></button>`).join('');
-document.querySelectorAll('[data-bc]').forEach(b => b.onclick = () => { const c = b.dataset.bc; P().bg = bgBase(P().bg) + (c ? '|' + c : ''); renderAll(); touch(); });
+document.querySelectorAll('[data-bc]').forEach(b => b.onclick = () => { const c = b.dataset.bc; P().bg = mkBg(bgBase(P().bg), c, bgParam(P().bg)); renderAll(); touch(); });
 $('bgAll').onclick = () => { const bg = P().bg; pages.forEach(pg => { if(pg.bg !== bg && !pg.shapes.some(sh => sh.pdf)){ pg.bg = bg; dirty.add(pg.id); } }); touch(); toast(T('모든 페이지에 같은 배경을 적용했어요')); };
 function lineMM(){ return (lineG || 40) * scale / DP_PER_INCH * 25.4; }
 function showLine(){ $('lineVal').textContent = TT`약 ${lineMM().toFixed(1)}mm`; }
@@ -4900,8 +4923,8 @@ document.querySelectorAll('button[data-dock]').forEach(b => b.onclick = () => se
 
 /* 툴바 순서 바꾸기 (더보기는 항상 맨 끝) */
 // 10.14: 묶음 대신 버튼 하나하나를 따로 넣고 빼고 옮김 (펜·올가미·색 바꾸기 등)
-const G_NAMES = {pen:T('펜'), dash:T('실선·점선'), hi:T('형광펜'), eraser:T('지우개'), sel:T('올가미'), paint:T('색 바꾸기'), cap:T('캡처하기'), colors:T('색'), sizes:T('굵기'), insert:T('그래프'), import:T('사진·PDF 가져오기'), undo:T('되돌리기'), redo:T('다시 실행')};
-const G_DEFAULT = ['pen','dash','hi','eraser','sel','paint','cap','colors','sizes','insert','import','undo','redo'];
+const G_NAMES = {pen:T('펜'), dash:T('실선·점선'), hi:T('형광펜'), eraser:T('지우개'), sel:T('올가미'), paint:T('색 바꾸기'), cap:T('캡처하기'), colors:T('색'), sizes:T('굵기'), insert:T('그래프'), import:T('사진·PDF 가져오기'), undo:T('되돌리기'), redo:T('다시 실행'), tape:T('가리개'), bgc:T('배경'), rec:T('녹음')};
+const G_DEFAULT = ['pen','dash','hi','eraser','sel','paint','cap','colors','sizes','insert','import','tape','bgc','rec','undo','redo'];
 const G_OLD = {tools:['pen','dash','hi','eraser'], select:['sel','paint','cap'], history:['undo','redo']};   // 예전(묶음) 설정을 버튼 단위로 풀기
 const gExpand = a => a.flatMap(g => G_OLD[g] || [g]);
 let gOff = [];
@@ -7718,12 +7741,12 @@ FIG.oddEven = {n:'기함수·우함수의 정적분', w: 180, a: 0.76, tip: '주
   draw(U, s, p){ const A = figA(s), X = x => x*0.4, Y = y => Math.max(0, A - 0.62) - y*0.28, f = p.even ? (x => 0.45*x*x + 0.3) : (x => 0.32*x*x*x - 0.9*x), a = p.a;
     axes2(U, -2.4, 2.45, -2.0, 2.0, X, Y);
     const reg = (lo, hi, c) => { const Q = [[X(lo), Y(0)], ...curvePts(f, lo, hi, X, Y, 60), [X(hi), Y(0)]]; U.fill(Q, c, 0.28); };
-    if(p.even){ reg(-a, 0, FIGC[0]); reg(0, a, FIGC[0]); U.text('S', X(-a/2), Y(f(a/2)*0.4), {m: 1, s: 18, c: FIGC[0]}); U.text('S', X(a/2), Y(f(a/2)*0.4), {m: 1, s: 18, c: FIGC[0]}); }
+    if(p.even){ reg(-a, 0, FIGC[0]); reg(0, a, FIGC[0]); U.text('S', X(-a/2), Y(f(a/2)*0.4), {m: 1, s: 15, c: FIGC[0]}); U.text('S', X(a/2), Y(f(a/2)*0.4), {m: 1, s: 15, c: FIGC[0]}); }
     else { [[-a, 0], [0, a]].forEach(([lo, hi]) => { const xs = []; for(let i = 0; i <= 40; i++) xs.push(lo + (hi-lo)*i/40); let cur = lo; for(let i = 1; i <= 40; i++){ if(f(xs[i-1])*f(xs[i]) < 0 || i === 40){ const seg = [cur, xs[i]]; reg(seg[0], seg[1], f((seg[0]+seg[1])/2) > 0 ? FIGC[0] : FIGC[1]); cur = xs[i]; } } }); }
     U.clip(() => U.path(curvePts(f, -2.3, 2.3, X, Y), {w: 2.4})); U.line(X(-a), Y(-1.9), X(-a), Y(1.9), {d: 2, w: 1, a: 0.6}); U.line(X(a), Y(-1.9), X(a), Y(1.9), {d: 2, w: 1, a: 0.6});
-    U.text('−a', X(-a), Y(0) + 0.07, {m: 1, s: 16}); U.text('a', X(a), Y(0) + 0.07, {m: 1, s: 16});
-    U.eq(p.even ? '\\int_{-a}^{a} f(x)dx = 2\\int_{0}^{a} f(x)dx' : '\\int_{-a}^{a} f(x)dx = 0', 0.97, -A + 0.11, {s: 21, al: 'right', c: FIGC[0], bg: '#fff'});   // 10.25: 수식 도장 글꼴로
-    U.text(p.even ? T('우함수: y축 대칭') : T('기함수: 원점 대칭'), -0.96, -A + 0.11, {s: 12, al: 'left', b: 1, bg: '#fff'}); },
+    U.text('−a', X(-a) - 0.03, Y(0) + 0.07, {m: 1, s: 14, bg: '#ffffff'}); U.text('a', X(a) + 0.03, Y(0) + 0.07, {m: 1, s: 14, bg: '#ffffff'});
+    U.eq(p.even ? '\\int_{-a}^{a} f(x)dx = 2\\int_{0}^{a} f(x)dx' : '\\int_{-a}^{a} f(x)dx = 0', 0.97, -A + 0.11, {s: 16, al: 'right', c: FIGC[0], bg: '#fff'});   // 10.25: 수식 도장 글꼴로
+    U.text(p.even ? T('우함수: y축 대칭') : T('기함수: 원점 대칭'), -0.96, -A + 0.1, {s: 11, al: 'left', b: 1, bg: '#fff'}); },
   hd(s, p){ return [{id: 'a', x: p.a*0.4, y: Math.max(0, figA(s) - 0.62), c: '#f97316'}]; },
   drag(s, id, x, y, p){ p.a = clamp(Math.round(x/0.4*20)/20, 0.3, 2.3); },
   opt(s, p){ return [{t: p.even ? T('기함수로 바꾸기') : T('우함수로 바꾸기'), f: () => { p.even = p.even ? 0 : 1; }}]; }
@@ -7776,13 +7799,13 @@ const AREA_K = {
 };
 FIG.areaF = {n:'정적분 넓이 공식', w: 200, a: 0.78, fit: p => p && p.kind === 'c3' ? 1.08 : 0.78, tip: '설정 ▾에서 다른 넓이 공식 그림으로 바꿀 수 있어요',
   init: o => ({kind: (o && o.kind && AREA_K[o.kind]) ? o.kind : 'q1'}),
-  draw(U, s, p){ const A = figA(s), K = AREA_K[p.kind] || AREA_K.q1, [x0, x1] = K.xr, [y0, y1] = K.yr, yt = -A + (K.hh || 0.3), yb = A - 0.15;
+  draw(U, s, p){ const A = figA(s), K = AREA_K[p.kind] || AREA_K.q1, [x0, x1] = K.xr, [y0, y1] = K.yr, yt = -A + (K.hh || 0.3), yb = A - (p.kind === 'q5' ? 0.24 : 0.16);   /* 10.67: 글자 겹침·크기 정리 */
     const X = x => -0.92 + (x - x0)/(x1 - x0)*1.84, Y = y => yb - (y - y0)/(y1 - y0)*(yb - yt), G = FIGC[2], f = K.f, g = K.g || (x => 0), a = K.a, b = K.b;
     const clipG = fn => { const c = U.ctx, kk = U.k; c.save(); c.beginPath(); c.rect(-kk*1.02, (yt - 0.03)*kk, kk*2.04, (A + 0.02 - yt + 0.03)*kk); c.clip(); fn(); c.restore(); };
     const band = (lo, hi, F1, F2, c, al) => { const P = curvePts(F1, lo, hi, X, Y, 60).concat(curvePts(F2, lo, hi, X, Y, 60).reverse()); U.fill(P, c || G, al == null ? 0.3 : al); };
-    const lab = (t, x, y, o) => U.text(t, X(x), Y(y), Object.assign({m: 1, s: 17}, o));
+    const lab = (t, x, y, o) => U.text(t, X(x), Y(y), Object.assign({m: 1, s: 15}, o));
     const foot = x => { if(!K.ax) U.line(X(x), Y(g(x)), X(x), yb + 0.02, {d: 1, w: 1.1, a: 0.7}); };
-    const ab = (xa, xb) => { const yy = K.ax ? Y(0) + 0.08 : yb + 0.08; U.text('α', X(xa) - (K.ax ? 0.04 : 0), yy, {m: 1, s: 17}); U.text('β', X(xb) + (K.ax ? 0.04 : 0), yy, {m: 1, s: 17}); };
+    const ab = (xa, xb) => { const yy = K.ax ? Y(0) + 0.08 : yb + 0.08; U.text('α', X(xa) - (K.ax ? 0.045 : 0), yy, {m: 1, s: 14}); U.text('β', X(xb) + (K.ax ? 0.045 : 0), yy, {m: 1, s: 14}); };
     const k = p.kind;
     // 색칠
     if(k === 'q4'){ band(-2, -1, f, g, G); band(-1, 1, f, g, FIGC[0], 0.22); band(1, 2, f, g, G); }
@@ -7795,33 +7818,33 @@ FIG.areaF = {n:'정적분 넓이 공식', w: 200, a: 0.78, fit: p => p && p.kind
     // 축·직선
     if(K.ax) U.arrow(X(x0), Y(0), X(x1), Y(0), {w: 1.5});
     clipG(() => { U.path(curvePts(f, x0, x1, X, Y, 240), {w: 2.4}); if(K.g && k !== 'q3') U.line(X(x0), Y(g(x0)), X(x1), Y(g(x1)), {w: 1.8, c: FIGC[1]}); });
-    if(K.gl) U.text(K.gl === '접선' ? T('접선') : K.gl, X(x0) + 0.02, Y(g(x0)) - 0.07, {m: K.gl !== '접선', s: 13, c: FIGC[1], al: 'left'});
-    if(k === 'q3'){ U.text('y = ax² + bx + c', X(-1.55) + 0.06, Y(f(-1.55)) + 0.03, {m: 1, s: 12, al: 'left'}); U.text("y = a′x² + b′x + c′", X(1.55) - 0.02, Y(g(1.55)) + 0.08, {m: 1, s: 12, c: FIGC[1], al: 'right'}); }
+    if(K.gl){ const L = k !== 'f2', xg = L ? x0 : x1; U.text(K.gl === '접선' ? T('접선') : K.gl, X(xg) + (L ? 0.02 : -0.02), Y(g(xg)) + 0.075, {m: K.gl !== '접선', s: 11, c: FIGC[1], al: L ? 'left' : 'right'}); }   // 직선 끝 아래 (곡선과 안 겹치는 쪽)
+    if(k === 'q3'){ U.text('y = ax² + bx + c', X(-1.5) + 0.07, Y(f(-1.5)) + 0.02, {m: 1, s: 11, al: 'left'}); U.text("y = a′x² + b′x + c′", X(1.6) - 0.01, Y(-0.25), {m: 1, s: 11, c: FIGC[1], al: 'right'}); }
     // 종류별 표시
     if(k === 'q3'){ clipG(() => U.path(curvePts(g, x0, x1, X, Y, 200), {w: 2.4, c: FIGC[1]})); [a, b].forEach(foot); }
     if(['q2', 'c2', 'f2', 'f4'].includes(k)) [a, b].forEach(foot);
     if(k === 'q4'){ [-2, 2].forEach(x => U.line(X(x), Y(0), X(x), Y(f(x)), {w: 1.6})); const yy = Y(0) + 0.05;
       [-2, -1, 0, 1, 2].forEach(x => U.line(X(x), yy - 0.025, X(x), yy + 0.025, {w: 1.3})); [-1.5, -0.5, 0.5, 1.5].forEach(x => { U.line(X(x) - 0.012, yy - 0.02, X(x) + 0.004, yy + 0.02, {w: 1.2}); U.line(X(x) + 0.008, yy - 0.02, X(x) + 0.024, yy + 0.02, {w: 1.2}); });
-      lab('S₁', -1.62, 0.9, {s: 15}); lab('S₂', 0, -0.5, {s: 15}); lab('S₃', 1.62, 0.9, {s: 15}); U.text('α', X(-1) + 0.04, Y(0) + 0.1, {m: 1, s: 15}); U.text('β', X(1) - 0.04, Y(0) + 0.1, {m: 1, s: 15}); }
+      lab('S₁', -1.68, 0.75, {s: 14}); lab('S₂', 0, -0.55, {s: 14}); lab('S₃', 1.68, 0.75, {s: 14}); U.text('α', X(-1), Y(0) + 0.125, {m: 1, s: 14}); U.text('β', X(1), Y(0) + 0.125, {m: 1, s: 14}); }
     else if(k === 'q5'){ const m = (a + b)/2; U.path([[X(a), Y(f(a))], [X(b), Y(f(b))], [X(m), Y(f(m))]], {z: 1, w: 1.6, c: FIGC[0]});
       clipG(() => U.line(X(m - 0.9), Y(f(m) + 0.4*(-0.9)), X(m + 0.9), Y(f(m) + 0.4*0.9), {d: 1, w: 1.3, c: FIGC[1]})); U.dot(X(m), Y(f(m)), 3.8, FIGC[0]); [a, b, m].forEach(foot);
-      U.eq('\\frac{α + β}{2}', X(m), yb + 0.13, {s: 13}); U.text(T('넓이 비  4 : 3'), -0.96, -A + 0.2, {s: 12, b: 1, al: 'left', c: FIGC[0]}); }
+      U.eq('\\frac{α + β}{2}', X(m), yb + 0.15, {s: 11}); U.text(T('넓이 비  4 : 3'), -0.96, -A + 0.19, {s: 11, b: 1, al: 'left', c: FIGC[0]}); }
     else if(k === 'q6'){ const m = (a + b)/2, T1 = x => f(a) + 2*a*(x - a), T2 = x => f(b) + 2*b*(x - b);
       clipG(() => { U.line(X(a - 0.35), Y(T1(a - 0.35)), X(m), Y(T1(m)), {w: 1.6, c: FIGC[1]}); U.line(X(m), Y(T2(m)), X(b + 0.3), Y(T2(b + 0.3)), {w: 1.6, c: FIGC[1]}); U.line(X(a - 0.3), Y(f(a) - 0.3*(f(b) - f(a))/(b - a)), X(b + 0.3), Y(f(b) + 0.3*(f(b) - f(a))/(b - a)), {w: 1.4}); });
-      U.dot(X(m), Y(T1(m)), 4, FIGC[1]); lab('2', 0.2, 1.0, {s: 18, b: 1}); lab('1', 0.2, -0.45, {s: 18, b: 1}); U.line(X(a), Y(f(a)), X(a), yb + 0.02, {d: 1, w: 1, a: 0.6}); U.line(X(b), Y(f(b)), X(b), yb + 0.02, {d: 1, w: 1, a: 0.6});
-      U.text(T('두 접점을 지나는 직선'), X(b + 0.3), Y(f(b)) + 0.1, {s: 11, c: '#64748b', al: 'right'}); U.text(T('접선'), X(m) + 0.06, Y(T1(m)), {s: 12, c: FIGC[1], al: 'left'}); }
+      U.dot(X(m), Y(T1(m)), 4, FIGC[1]); lab('2', 0.2, 1.0, {s: 15, b: 1}); lab('1', 0.2, -0.45, {s: 15, b: 1}); U.line(X(a), Y(f(a)), X(a), yb + 0.02, {d: 1, w: 1, a: 0.6}); U.line(X(b), Y(f(b)), X(b), yb + 0.02, {d: 1, w: 1, a: 0.6});
+      U.text(T('검은 직선: 두 접점을 지나는 직선'), -0.96, -A + 0.18, {s: 10, c: '#64748b', al: 'left'}); U.text(T('접선'), X(m) + 0.05, Y(T1(m)) + 0.01, {s: 10, c: FIGC[1], al: 'left'}); }
     else if(k === 'q7'){ U.path([[X(-1), Y(0)], [X(1), Y(0)], [X(1), Y(-1)], [X(-1), Y(-1)]], {z: 1, w: 1.3}); U.line(X(0), Y(0), X(0), Y(-1), {d: 1, w: 1.1});
-      lab('2', -0.5, -0.42, {s: 17, b: 1}); lab('2', 0.5, -0.42, {s: 17, b: 1}); lab('1', -0.86, -0.82, {s: 13, b: 1}); lab('1', 0.86, -0.82, {s: 13, b: 1}); ab(-1, 1); }
-    else if(k === 'c3'){ const c = K.g3; lab('S₁', (a + b)/2, f((a + b)/2)*0.45, {s: 17, b: 1}); lab('S₂', (b + c)/2, f((b + c)/2)*0.45, {s: 17, b: 1});
-      U.text('α', X(a) - 0.06, Y(0) - 0.07, {m: 1, s: 17}); U.text('β', X(b) + 0.04, Y(0) - 0.07, {m: 1, s: 17}); U.text('γ', X(c) + 0.06, Y(0) + 0.08, {m: 1, s: 17}); }
-    else { if(K.S) lab('S', K.S[0], K.S[1], {s: 19, b: 1}); ab(a, b); }
+      lab('2', -0.5, -0.42, {s: 15, b: 1}); lab('2', 0.5, -0.42, {s: 15, b: 1}); lab('1', -0.86, -0.85, {s: 12, b: 1}); lab('1', 0.86, -0.85, {s: 12, b: 1}); ab(-1, 1); }
+    else if(k === 'c3'){ const c = K.g3; lab('S₁', (a + b)/2, f((a + b)/2)*0.45, {s: 15, b: 1}); lab('S₂', (b + c)/2, f((b + c)/2)*0.45, {s: 15, b: 1});
+      U.text('α', X(a) - 0.06, Y(0) - 0.07, {m: 1, s: 14}); U.text('β', X(b) + 0.05, Y(0) - 0.07, {m: 1, s: 14}); U.text('γ', X(c) + 0.06, Y(0) + 0.08, {m: 1, s: 14}); }
+    else { if(K.S) lab('S', K.S[0], K.S[1], {s: 16, b: 1}); ab(a, b); }
     if(k === 'q1') {}
     if(K.ab) ab(a, b);
-    (K.tp || []).forEach(x => { U.circ(X(x), Y(g(x)), 0.045, {w: 1.3, c: '#be185d'}); U.text(T('접한다'), X(x), Y(g(x)) - 0.08, {s: 11, c: '#be185d'}); });
+    (K.tp || []).forEach(x => { U.circ(X(x), Y(g(x)), 0.04, {w: 1.2, c: '#be185d'}); U.text(T('접한다'), X(x), Y(g(x)) - 0.075, {s: 10, c: '#be185d', bg: '#ffffff'}); });
     // 위쪽: 이름 · 공식
-    U.text(T(K.n), -0.96, -A + 0.08, {s: 12, b: 1, al: 'left', c: '#64748b'});
-    if(K.eq2){ U.eq(K.eq, -0.9, -A + 0.29, {s: 19, al: 'left', c: FIGC[0]}); U.eq(K.eq2, -0.9, -A + 0.6, {s: 19, al: 'left', c: FIGC[0]}); }
-    else U.eq(K.eq, 0.96, -A + 0.16, {s: 16, al: 'right', c: FIGC[0]}); },
+    U.text(T(K.n), -0.96, -A + 0.08, {s: 11, b: 1, al: 'left', c: '#64748b'});
+    if(K.eq2){ U.eq(K.eq, -0.9, -A + 0.27, {s: 15, al: 'left', c: FIGC[0]}); U.eq(K.eq2, -0.9, -A + 0.53, {s: 15, al: 'left', c: FIGC[0]}); }
+    else U.eq(K.eq, 0.96, -A + 0.15, {s: 14, al: 'right', c: FIGC[0]}); },
   opt(s, p){ return Object.keys(AREA_K).map(k => ({t: (p.kind === k ? '✓ ' : '') + ({q: T('이차'), c: T('삼차'), f: T('사차')}[k[0]]) + ' · ' + T(AREA_K[k].n), f: () => { p.kind = k; }})); }
 };
 // 10.30: 정다면체 (마우스/펜으로 돌려 볼 수 있음)
@@ -8032,33 +8055,37 @@ FIG.combF = {n:'조합 공식 정리', w: 170, a: 0.82, wbg: 1, lws: 1, big: 1.3
     const y0 = -A + 0.3, dy = (2*A - 0.38)/L.length;
     L.forEach(([e, n], i) => { const y = y0 + dy*i; U.text(String(i + 1), -0.9, y, {s: 11, c: '#ffffff', bg: [FIGC[0], FIGC[0], FIGC[2], FIGC[2], FIGC[1], FIGC[1], FIGC[4]][i]}); U.eq(e, -0.8, y, {s: 17, al: 'left'}); if(n) U.text(n, 0.95, y, {s: 11, al: 'right', c: '#555555'}); }); }
 };
-FIG.hexPath = {n:'벌집 모양 길 (경우의 수 · 확률)', w: 170, a: 0.82, wbg: 1, lws: 1, big: 1.35, tip: '주황 점을 칸으로 끌어 도착할 곳 고르기 · 설정 ▾에서 경우의 수 ↔ 확률, 모양, 줄 수',
-  init: o => ({m: (o && o.m) || 'cnt', sh: (o && o.sh) || 'tri', n: (o && o.n) || 5, t: null}),
+FIG.hexPath = {n:'벌집 모양 길 (경우의 수 · 확률)', w: 170, a: 0.82, wbg: 1, lws: 1, big: 1.35, tip: '선을 따라 아래로만 내려가요 · 주황 점을 꼭짓점으로 끌어 도착점 B 고르기 · 설정 ▾에서 경우의 수 ↔ 확률, 모양, 줄 수',
+  init: o => ({m: (o && o.m) || 'cnt', sh: (o && o.sh) || 'tri', n: (o && o.n) || 3, t: null, nums: 1}),   /* 10.67: 칸이 아니라 육각형의 변을 따라 내려감 */
   geo(s, p){ const A = figA(s), n = p.n, rows = []; if(p.sh === 'dia'){ const h = Math.ceil(n/2); for(let r = 0; r < n; r++) rows.push(r < h ? r + 1 : n - r); } else for(let r = 0; r < n; r++) rows.push(r + 1);
-    const mw = Math.max(...rows), top = -A + 0.2, bot = A - 0.26, R = Math.min(1.7/(mw*Math.sqrt(3)), (bot - top)/(1.5*(n - 1) + 2)), w = R*Math.sqrt(3), C = [];
-    rows.forEach((k, r) => { const row = []; for(let c = 0; c < k; c++){ const X = 2*c - (k - 1); row.push({r, c, X, x: X*w/2, y: top + R + r*1.5*R}); } C.push(row); });
-    const cnt = C.map(row => row.map(() => 0)), pr = C.map(row => row.map(() => 0)); cnt[0][0] = 1; pr[0][0] = 1;
-    for(let r = 0; r < n - 1; r++) C[r].forEach((q, c) => { const ch = C[r + 1].map((u, j) => Math.abs(u.X - q.X) === 1 ? j : -1).filter(j => j >= 0); ch.forEach(j => { cnt[r + 1][j] += cnt[r][c]; pr[r + 1][j] += pr[r][c]*(ch.length === 2 ? 1 : 2); }); });
-    return {C, R, w, cnt, pr}; },
-  tg(G, p){ if(p.t && G.C[p.t[0]] && G.C[p.t[0]][p.t[1]]) return p.t; const r = p.sh === 'dia' ? Math.floor(p.n/2) : p.n - 1; return [r, Math.floor((G.C[r].length - 1)/2)]; },
-  frac(N, r){ let d = Math.pow(2, r); while(N % 2 === 0 && d > 1){ N /= 2; d /= 2; } return d === 1 ? String(N) : N + '/' + d; },
-  draw(U, s, p){ const A = figA(s), G = this.geo(s, p), t = this.tg(G, p);
-    const hex = q => { const P = []; for(let i = 0; i < 6; i++){ const a = Math.PI/6 + i*Math.PI/3; P.push([q.x + G.R*Math.cos(a), q.y + G.R*Math.sin(a)]); } return P; };
-    const fs = Math.max(9, Math.min(18, G.R*105));
-    G.C.forEach((row, r) => row.forEach((q, c) => { const st = r === 0, tg = r === t[0] && c === t[1];
-      U.path(hex(q), {z: 1, w: 1.5, c: '#b7791f', f: st ? '#fde68a' : tg ? '#fdba74' : '#fff8e1', fa: 1});
-      const v = p.m === 'prob' ? this.frac(G.pr[r][c], r) : String(G.cnt[r][c]);
-      U.text(st ? 'A' : tg ? 'B' : v, q.x, q.y + (st || tg ? 0 : 0.005), {m: st || tg ? 1 : 0, s: st || tg ? fs*1.1 : (v.length > 4 ? fs*0.7 : fs), b: st || tg ? 1 : 0, c: st || tg ? '#111111' : p.m === 'prob' ? FIGC[4] : FIGC[0]}); }));
-    const q0 = G.C[0][0], d = G.R*1.15; U.arrow(q0.x - G.w*0.9, q0.y - 0.02, q0.x - G.w*0.9 - d*0.5, q0.y - 0.02 + d*0.8, {w: 1.5, hs: 0.5}); U.arrow(q0.x + G.w*0.9, q0.y - 0.02, q0.x + G.w*0.9 + d*0.5, q0.y - 0.02 + d*0.8, {w: 1.5, hs: 0.5});
-    U.text(T('아래 칸으로만 이동'), 0.95, -A + 0.09, {s: 11, al: 'right', c: '#555555'});
-    U.text(T(p.m === 'prob' ? '확률 (갈림길마다 ½씩)' : '경우의 수 (위 두 칸의 합)'), -0.95, -A + 0.09, {s: 12, al: 'left', b: 1, c: '#ffffff', bg: p.m === 'prob' ? FIGC[4] : FIGC[0]});
-    const v = p.m === 'prob' ? this.frac(G.pr[t[0]][t[1]], t[0]) : String(G.cnt[t[0]][t[1]]);
-    U.text(p.m === 'prob' ? TT`A에서 출발해 B에 도착할 확률 = ${v}` : TT`A에서 B까지 가는 경우의 수 = ${v}가지`, 0, A - 0.09, {s: 14, b: 1, c: p.m === 'prob' ? FIGC[4] : FIGC[0]}); },
-  hd(s, p){ const G = this.geo(s, p), t = this.tg(G, p), q = G.C[t[0]][t[1]]; return [{id: 't', x: q.x, y: q.y + G.R*0.55, c: '#f97316'}]; },
-  drag(s, id, x, y, p){ const G = this.geo(s, p); let b = null, bd = 1e9; G.C.forEach((row, r) => row.forEach((q, c) => { if(r === 0) return; const dd = Math.hypot(q.x - x, q.y + G.R*0.55 - y); if(dd < bd){ bd = dd; b = [r, c]; } })); if(b) p.t = b; },
+    const mw = Math.max(...rows), top = -A + 0.24, bot = A - 0.26, R = Math.min(1.6/(mw*Math.sqrt(3)), (bot - top)/(1.5*(n - 1) + 2)), w = R*Math.sqrt(3), H = [];
+    rows.forEach((k, r) => { for(let c = 0; c < k; c++) H.push({x: (2*c - (k - 1))*w/2, y: top + R + r*1.5*R}); });
+    const V = [], key = new Map(), vid = (x, y) => { const k = Math.round(x*1e4) + ',' + Math.round(y*1e4); if(!key.has(k)){ key.set(k, V.length); V.push({x, y, out: [], inn: []}); } return key.get(k); };
+    const E = new Set(), EL = [];
+    H.forEach(h => { const ids = []; for(let i = 0; i < 6; i++){ const a = -Math.PI/2 + i*Math.PI/3; ids.push(vid(h.x + R*Math.cos(a), h.y + R*Math.sin(a))); }
+      for(let i = 0; i < 6; i++){ let u = ids[i], v = ids[(i + 1)%6]; if(V[u].y > V[v].y + 1e-6) [u, v] = [v, u]; const k = u + '>' + v; if(E.has(k)) continue; E.add(k); EL.push([u, v]); V[u].out.push(v); V[v].inn.push(u); } });
+    const ord = V.map((_, i) => i).sort((i, j) => V[i].y - V[j].y || V[i].x - V[j].x), a0 = ord[0];
+    const cnt = V.map(() => 0), pr = V.map(() => 0); cnt[a0] = 1; pr[a0] = 1;
+    ord.forEach(u => V[u].out.forEach(v => { cnt[v] += cnt[u]; pr[v] += pr[u]/V[u].out.length; }));
+    return {H, V, EL, R, w, cnt, pr, a0, ord}; },
+  frac(x){ if(x <= 0) return '0'; for(let d = 1; d <= (1 << 20); d *= 2){ const N = Math.round(x*d); if(Math.abs(N/d - x) < 1e-9) return d === 1 ? String(N) : N + '/' + d; } return x.toFixed(3); },
+  tg(G, p){ if(p.t != null && G.V[p.t] && p.t !== G.a0) return p.t; const my = Math.max(...G.V.map(q => q.y)); let b = 0, bd = 1e9; G.V.forEach((q, i) => { if(q.y > my - 1e-6 && Math.abs(q.x) < bd){ bd = Math.abs(q.x); b = i; } }); return b; },
+  draw(U, s, p){ const A = figA(s), G = this.geo(s, p), t = this.tg(G, p), pm = p.m === 'prob';
+    G.H.forEach(h => { const P = []; for(let i = 0; i < 6; i++){ const a = -Math.PI/2 + i*Math.PI/3; P.push([h.x + G.R*Math.cos(a), h.y + G.R*Math.sin(a)]); } U.path(P, {z: 1, w: 0.1, c: '#fff8e1', f: '#fff3c4', fa: 1, nos: 1}); });
+    G.EL.forEach(([u, v]) => U.line(G.V[u].x, G.V[u].y, G.V[v].x, G.V[v].y, {w: 2.4, c: '#b7791f'}));
+    const fs = Math.max(8, Math.min(13, G.R*62)), col = pm ? FIGC[4] : FIGC[0];
+    G.V.forEach((q, i) => { const tg = i === t, st = i === G.a0; U.dot(q.x, q.y, tg || st ? 4.5 : 2.6, tg || st ? '#111111' : '#8a5a12');
+      if(p.nums && !st && !tg && G.cnt[i] > 0){ const v = pm ? this.frac(G.pr[i]) : String(G.cnt[i]); let dx = 0, dy = 0; q.out.concat(q.inn).forEach(j => { const u = gUn([G.V[j].x - q.x, G.V[j].y - q.y]); dx += u[0]; dy += u[1]; }); let L = Math.hypot(dx, dy); if(L < 0.3){ dx = 1; dy = 0; L = 1; } const od = 0.045 + (v.length > 2 ? 0.015 : 0); U.text(v, q.x - dx/L*od, q.y - dy/L*od*0.8, {s: v.length > 4 ? fs*0.8 : fs, b: 1, c: tg ? '#c2410c' : col, bg: '#ffffff'}); } });
+    const a = G.V[G.a0], b = G.V[t]; U.text('A', a.x, a.y - 0.06, {m: 1, s: 16, b: 1}); U.text('B', b.x + 0.055, b.y + 0.045, {m: 1, s: 16, b: 1});
+    U.text(T(pm ? '확률 (갈림길마다 똑같이 나눠요)' : '경우의 수 (들어오는 길의 수를 더해요)'), -0.95, -A + 0.09, {s: 11, al: 'left', b: 1, c: '#ffffff', bg: col});
+    const v = pm ? this.frac(G.pr[t]) : String(G.cnt[t]);
+    U.text(pm ? TT`A에서 출발해 B에 도착할 확률 = ${v}` : TT`A에서 B까지 가는 경우의 수 = ${v}가지`, 0, A - 0.07, {s: 13, b: 1, c: col}); },
+  hd(s, p){ const G = this.geo(s, p), q = G.V[this.tg(G, p)]; return [{id: 't', x: q.x, y: q.y, c: '#f97316'}]; },
+  drag(s, id, x, y, p){ const G = this.geo(s, p); let b = null, bd = 1e9; G.V.forEach((q, i) => { if(i === G.a0) return; const d = Math.hypot(q.x - x, q.y - y); if(d < bd){ bd = d; b = i; } }); if(b != null) p.t = b; },
   opt(s, p){ const ck = (b, t) => (b ? '✓ ' : '') + T(t); const out = [{t: ck(p.m === 'cnt', '경우의 수'), f: () => { p.m = 'cnt'; }}, {t: ck(p.m === 'prob', '확률'), f: () => { p.m = 'prob'; }},
-    {t: ck(p.sh === 'tri', '모양: 삼각형'), f: () => { p.sh = 'tri'; p.t = null; }}, {t: ck(p.sh === 'dia', '모양: 마름모'), f: () => { p.sh = 'dia'; p.t = null; if(p.n % 2 === 0) p.n++; }}];
-    (p.sh === 'dia' ? [5, 7, 9] : [4, 5, 6, 7]).forEach(k => out.push({t: (p.n === k ? '✓ ' : '') + TT`${k}줄`, f: () => { p.n = k; p.t = null; }})); return out; }
+    {t: ck(p.sh === 'tri', '모양: 삼각형'), f: () => { p.sh = 'tri'; p.t = null; if(p.n > 4) p.n = 3; }}, {t: ck(p.sh === 'dia', '모양: 마름모'), f: () => { p.sh = 'dia'; p.t = null; if(p.n % 2 === 0) p.n++; }},
+    {t: ck(p.nums, '꼭짓점마다 수 보이기'), f: () => { p.nums = p.nums ? 0 : 1; }}];
+    (p.sh === 'dia' ? [3, 5] : [2, 3, 4]).forEach(k => out.push({t: (p.n === k ? '✓ ' : '') + TT`${k}줄`, f: () => { p.n = k; p.t = null; }})); return out; }
 };
 const tgDeg = (P, Q, R) => Math.round(gAngDeg(P, Q, R));
 FIG.trigArea = {n:'삼각비를 이용한 넓이', w: 165, a: 0.82, wbg: 1, lws: 1, big: 1.35, tip: '꼭짓점(주황)을 끌어 모양 바꾸기 · 둔각이어도 같은 공식',
@@ -8132,13 +8159,13 @@ FIG.shoe = {n:'신발끈 공식', w: 175, a: 0.72, wbg: 1, lws: 1, big: 1.35, ti
 };
 if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'조합 공식 정리': 'Combination formulas', '조합의 수': 'Combinations', '순열': 'permutation', '조합 ₙCᵣ의 정의와 성질': 'Definition and properties of ₙCᵣ',
   '벌집 모양 길 (경우의 수 · 확률)': 'Honeycomb paths (counting · probability)', '주황 점을 칸으로 끌어 도착할 곳 고르기 · 설정 ▾에서 경우의 수 ↔ 확률, 모양, 줄 수': 'Drag the orange dot to a cell to pick the end · Settings ▾: count ↔ probability, shape, rows',
-  '아래 칸으로만 이동': 'Move only to the cells below', '확률 (갈림길마다 ½씩)': 'Probability (½ at each fork)', '경우의 수 (위 두 칸의 합)': 'Number of ways (sum of the two cells above)', '경우의 수': 'Number of ways', '확률': 'Probability', '모양: 삼각형': 'Shape: triangle', '모양: 마름모': 'Shape: diamond',
+  '아래 칸으로만 이동': 'Move only to the cells below', '확률 (갈림길마다 ½씩)': 'Probability (½ at each fork)', '경우의 수 (위 두 칸의 합)': 'Number of ways (sum of the two cells above)', '경우의 수': 'Number of ways', '확률': 'Probability', '확률 (갈림길마다 똑같이 나눠요)': 'Probability (split evenly at each fork)', '경우의 수 (들어오는 길의 수를 더해요)': 'Number of ways (add the incoming paths)', '선을 따라 아래로만': 'Only downward along the lines', '꼭짓점마다 수 보이기': 'Show numbers at vertices', '선을 따라 아래로만 내려가요 · 주황 점을 꼭짓점으로 끌어 도착점 B 고르기 · 설정 ▾에서 경우의 수 ↔ 확률, 모양, 줄 수': 'Move down along the lines only · drag the orange dot to a vertex to choose B · Settings ▾: count ↔ probability, shape, rows', '모양: 삼각형': 'Shape: triangle', '모양: 마름모': 'Shape: diamond',
   '삼각비를 이용한 넓이': 'Area using trigonometry', '꼭짓점(주황)을 끌어 모양 바꾸기 · 둔각이어도 같은 공식': 'Drag the orange vertices · same formula for obtuse angles', '평행사변형의 넓이': 'Area of a parallelogram', ' (둔각이면 sin θ = sin(180° − θ))': ' (if obtuse, sin θ = sin(180° − θ))', '삼각형의 넓이': 'Area of a triangle', 'C가 둔각이면 h = b sin(180° − C) = b sin C': 'If C is obtuse, h = b sin(180° − C) = b sin C',
   '헤론의 공식': "Heron's formula", '꼭짓점(주황)을 끌면 a, b, c와 넓이가 바뀌어요': 'Drag the orange vertices to change a, b, c and the area', '세 변의 길이로 넓이 구하기': 'Area from three side lengths',
   '브라마굽타의 공식': "Brahmagupta's formula", '원 위의 꼭짓점(주황)을 돌려 모양 바꾸기 · d = 0이면 헤론의 공식': "Move the orange vertices around the circle · d = 0 gives Heron's formula", '원에 내접하는 사각형': 'Cyclic quadrilateral',
   '신발끈 공식': 'Shoelace formula', '꼭짓점(주황)을 끌어 옮기기 (격자점) · 설정 ▾에서 삼각형 ↔ 사각형': 'Drag the orange vertices (grid points) · Settings ▾: triangle ↔ quadrilateral', '↘ 곱의 합': '↘ products', '↙ 곱의 합': '↙ products', '삼각형': 'Triangle', '사각형': 'Quadrilateral',
   '삼각비 고르기': 'Choose trigonometry', '삼각형의 넓이 (½ab sin C)': 'Triangle area (½ab sin C)', '평행사변형의 넓이 (ab sin θ)': 'Parallelogram area (ab sin θ)', '사각형의 넓이 (½pq sin θ)': 'Quadrilateral area (½pq sin θ)',
-  '벌집 모양 · 경우의 수': 'Honeycomb · counting', '벌집 모양 · 확률': 'Honeycomb · probability', '입체의 부피 · 단면 원': 'Solid volume · circular sections', '입체의 부피 · 단면 정사각형': 'Solid volume · square sections', '입체의 부피 · 단면 정삼각형': 'Solid volume · triangle sections', '주황 점을 x축 따라 끌면 그 단면이 강조돼요': 'Drag the orange dot along the x-axis to highlight that section'});
+  '벌집 모양 · 경우의 수': 'Honeycomb · counting', '넓이가 같은 세 부분': 'Three equal areas', '검은 직선: 두 접점을 지나는 직선': 'Black line: through both tangent points', '벌집 모양 · 확률': 'Honeycomb · probability', '입체의 부피 · 단면 원': 'Solid volume · circular sections', '입체의 부피 · 단면 정사각형': 'Solid volume · square sections', '입체의 부피 · 단면 정삼각형': 'Solid volume · triangle sections', '주황 점을 x축 따라 끌면 그 단면이 강조돼요': 'Drag the orange dot along the x-axis to highlight that section'});
   Object.assign(I18N_ALL.en.tpl, {'A에서 출발해 B에 도착할 확률 = {}': 'Probability of reaching B from A = {}', 'A에서 B까지 가는 경우의 수 = {}가지': 'Ways from A to B = {}', '{}줄': '{} rows'}); }
 
 /* ----- 수식 도장: 작은 수식 조판 (\frac{}{} \sqrt{} ^{} _{} \sum \int \lim \vec{} 등) ----- */
@@ -8261,6 +8288,239 @@ FIG.cover = {n:'가림막', w: 220, top: 1, tip: '가림막을 톡 누를 때마
 };
 function coverAt(x, y){ const L = P().shapes; for(let i = L.length - 1; i >= 0; i--){ const sh = L[i]; if(sh.t !== 'cover') continue; const [u, v] = worldToShape(sh, x, y); if(Math.abs(u) <= 1 && Math.abs(v) <= 1) return sh; } return null; }
 function coverTap(sh){ snap(); sh.p.open++; if(sh.p.open >= sh.p.rows){ P().shapes = P().shapes.filter(q => q !== sh); toast(T('가림막을 다 열었어요'), 1400); } renderBg(); renderInk(); touch(); }
+
+/* =====================  10.67 배경 더하기 · 가리개 · 수업 녹음  ===================== */
+const BG_KINDS = [['grid','격자'], ['lined','줄노트'], ['dots','점'], ['blank','무지'], ['axgrid','좌표축 격자'], ['staff','오선지'], ['cornell','코넬 노트'], ['manu','원고지'], ['split','좌우 2단']];
+const BG_PLAN = [['pday','일간'], ['pweek','주간'], ['pmonth','월간'], ['ptime','수업 계획표'], ['ptodo','할 일 목록']];
+const bgParam = bg => String(bg || '').split('|')[2] || '';
+const mkBg = (b, c, pm) => b + ((c || pm) ? '|' + (c || '') : '') + (pm ? '|' + pm : '');
+const splitR = bg => { const r = parseFloat(bgParam(bg)); return isFinite(r) ? clamp(r, 0.2, 0.8) : 0.5; };
+const bgImgs = new Map();
+function bgImgOf(id){ let o = bgImgs.get(id); if(o) return o.ok ? o.im : null; o = {im: new Image(), ok: false}; bgImgs.set(id, o);
+  kv.get('mn2-mybg-' + id).then(d => { if(!d) return; o.im.onload = () => { o.ok = true; try{ renderBg(); }catch(_){} }; o.im.src = d; }); return null; }
+function drawBgX(ctx, bg, w, h, raw, g){
+  const L = (x1, y1, x2, y2, c, lw, d) => { ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = lw || 1; if(d) ctx.setLineDash(d); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore(); };
+  const TX = (t, x, y, o) => { o = o || {}; ctx.save(); ctx.fillStyle = o.c || '#7b8794'; ctx.font = `${o.b ? '700 ' : ''}${o.s || 15}px "Samsung One","Noto Sans KR",Roboto,"Apple SD Gothic Neo",sans-serif`; ctx.textAlign = o.al || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); ctx.restore(); };
+  const BX = (x, y, ww, hh, c, lw) => { ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = lw || 1; ctx.strokeRect(x + .5, y + .5, ww, hh); ctx.restore(); };
+  const CK = (x, y, s) => BX(x, y - s/2, s, s, '#9aa5b1', 1.3);
+  const ln = '#cfd8e3', dk = '#8a97a8', hc = '#334155', M = 48, hd = 112;
+  const title = (t) => { TX(T(t), M, 54, {s: 26, b: 1, c: hc}); TX(T('날짜'), w*0.56, 56, {s: 15}); L(w*0.56 + 46, 68, w - M, 68, dk, 1.2); L(M, hd - 18, w - M, hd - 18, hc, 1.6); };
+  if(bg === 'axgrid'){ const m = 14, nx = Math.max(1, Math.floor((w - 2*m)/g)), ny = Math.max(1, Math.floor((h - 2*m)/g)), x0 = Math.round((w - nx*g)/2), y0 = Math.round((h - ny*g)/2), cx = x0 + Math.round(nx/2)*g, cy = y0 + Math.round(ny/2)*g;
+    ctx.save(); ctx.strokeStyle = ctx.fillStyle = '#334155'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x0, cy + .5); ctx.lineTo(x0 + nx*g - 4, cy + .5); ctx.moveTo(cx + .5, y0 + ny*g); ctx.lineTo(cx + .5, y0 + 4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0 + nx*g + 2, cy + .5); ctx.lineTo(x0 + nx*g - 14, cy - 6); ctx.lineTo(x0 + nx*g - 14, cy + 7); ctx.closePath(); ctx.moveTo(cx + .5, y0 - 2); ctx.lineTo(cx - 6, y0 + 14); ctx.lineTo(cx + 7, y0 + 14); ctx.closePath(); ctx.fill(); ctx.restore();
+    TX('x', x0 + nx*g - 12, cy + 20, {s: 20, c: '#334155'}); TX('y', cx + 12, y0 + 12, {s: 20, c: '#334155'}); TX('O', cx - 16, cy + 16, {s: 18, c: '#334155'}); return; }
+  if(bg === 'split'){ const X = Math.round(w*splitR(raw)); L(X + .5, 0, X + .5, h, '#64748b', 2.4); ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X, 34, 15, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X - 9, 34); ctx.lineTo(X - 3, 29); ctx.moveTo(X - 9, 34); ctx.lineTo(X - 3, 39); ctx.moveTo(X + 9, 34); ctx.lineTo(X + 3, 29); ctx.moveTo(X + 9, 34); ctx.lineTo(X + 3, 39); ctx.stroke(); ctx.restore(); return; }
+  if(bg === 'staff'){ const sp = 13, top0 = 96; for(let y = top0; y + 4*sp < h - 40; y += 4*sp + 62){ for(let i = 0; i < 5; i++) L(M, y + i*sp + .5, w - M, y + i*sp + .5, '#6b7280', 1.1); L(M + .5, y, M + .5, y + 4*sp, '#6b7280', 1.6); L(w - M + .5, y, w - M + .5, y + 4*sp, '#6b7280', 1.6); } return; }
+  if(bg === 'cornell'){ const cw = Math.round(w*0.28), sy = Math.round(h - Math.max(190, h*0.19)), lg = lineG || 40;
+    for(let y = hd + lg; y < sy - 6; y += lg) L(M, y + .5, w - M, y + .5, ln, 1); L(cw + .5, hd - 18, cw + .5, sy, '#e29a9a', 1.8); L(M, sy + .5, w - M, sy + .5, hc, 1.6);
+    TX(T('제목'), M, 52, {s: 15}); L(M + 44, 66, w*0.62, 66, dk, 1.2); TX(T('날짜'), w*0.66, 52, {s: 15}); L(w*0.66 + 44, 66, w - M, 66, dk, 1.2); L(M, hd - 18, w - M, hd - 18, hc, 1.6);
+    TX(T('키워드 · 질문'), M + 4, hd + 2, {s: 13}); TX(T('필기'), cw + 12, hd + 2, {s: 13}); TX(T('요약'), M + 4, sy + 20, {s: 13});
+    for(let y = sy + lg + 10; y < h - 30; y += lg) L(M, y + .5, w - M, y + .5, ln, 1); return; }
+  if(bg === 'manu'){ const c = 46, gp = 14, n = Math.floor((w - 2*M)/c), x0 = Math.round((w - n*c)/2), col = '#e59a9a';
+    for(let y = 70; y + c < h - 40; y += c + gp){ BX(x0, y, n*c, c, col, 1.6); for(let i = 1; i < n; i++) L(x0 + i*c + .5, y, x0 + i*c + .5, y + c, col, 1); } return; }
+  if(bg === 'pday'){ title('하루 계획'); const x1 = Math.round(w*0.58), rows = 16, top = hd, rh = (h - top - 50)/rows;
+    for(let i = 0; i <= rows; i++){ const y = Math.round(top + i*rh) + .5; L(M, y, x1, y, i ? ln : dk, 1); if(i < rows){ TX(String(7 + i), M + 24, y + rh/2, {s: 14, al: 'center', c: '#64748b'}); L(M + 48, y + rh/2, x1, y + rh/2, '#e6ebf1', 1, [4, 5]); } }
+    L(M + 48.5, top, M + 48.5, top + rows*rh, dk, 1); BX(M, top, x1 - M, rows*rh, dk, 1.2);
+    const rx = x1 + 30, half = Math.round(top + (h - top)*0.55); TX(T('할 일'), rx, top + 12, {s: 16, b: 1, c: hc}); for(let y = top + 52; y < half - 20; y += 44){ CK(rx, y - 10, 18); L(rx + 28, y + .5, w - M, y + .5, ln, 1); }
+    TX(T('메모'), rx, half + 10, {s: 16, b: 1, c: hc}); for(let y = half + 50; y < h - 50; y += 40) L(rx, y + .5, w - M, y + .5, ln, 1); return; }
+  if(bg === 'pweek'){ title('주간 계획'); const days = ['월', '화', '수', '목', '금', '토', '일', '메모'], cw = (w - 2*M - 20)/2, rh = (h - hd - 40 - 3*16)/4;
+    days.forEach((d, i) => { const x = M + (i % 2)*(cw + 20), y = hd + Math.floor(i/2)*(rh + 16); BX(x, y, cw, rh, dk, 1.2); TX(T(d), x + 12, y + 20, {s: 16, b: 1, c: d === '일' ? '#dc2626' : d === '토' ? '#2563eb' : hc}); L(x, y + 40.5, x + cw, y + 40.5, ln, 1); for(let yy = y + 80; yy < y + rh - 10; yy += 40) L(x + 10, yy + .5, x + cw - 10, yy + .5, '#e6ebf1', 1); }); return; }
+  if(bg === 'pmonth'){ TX(T('월간 계획'), M, 54, {s: 26, b: 1, c: hc}); TX(LANG === 'ko' ? '년' : 'Year', w*0.62, 56, {s: 15}); L(w*0.62 - 86, 68, w*0.62 - 8, 68, dk, 1.2); TX(LANG === 'ko' ? '월' : 'Month', w - M - 8, 56, {s: 15, al: 'right'}); L(w*0.62 + 30, 68, w - M - 30, 68, dk, 1.2); L(M, hd - 18, w - M, hd - 18, hc, 1.6);
+    const dn = ['일', '월', '화', '수', '목', '금', '토'], cw = (w - 2*M)/7, top = hd, hh = 38, rh = (h - top - hh - 40)/6;
+    dn.forEach((d, i) => TX(T(d), M + cw*i + cw/2, top + hh/2, {s: 15, b: 1, al: 'center', c: i === 0 ? '#dc2626' : i === 6 ? '#2563eb' : hc}));
+    for(let i = 0; i <= 7; i++) L(Math.round(M + cw*i) + .5, top + hh, Math.round(M + cw*i) + .5, top + hh + 6*rh, dk, 1); for(let j = 0; j <= 6; j++) L(M, Math.round(top + hh + j*rh) + .5, w - M, Math.round(top + hh + j*rh) + .5, dk, 1); return; }
+  if(bg === 'ptime'){ title('수업 계획표'); const dn = ['시간', '월', '화', '수', '목', '금', '토', '일'], c0 = 90, cw = (w - 2*M - c0)/7, top = hd, hh = 40, hrs = 9, rh = (h - top - hh - 40)/hrs;
+    dn.forEach((d, i) => TX(T(d), i ? M + c0 + cw*(i - 1) + cw/2 : M + c0/2, top + hh/2, {s: 15, b: 1, al: 'center', c: i === 7 ? '#dc2626' : i === 6 ? '#2563eb' : hc}));
+    for(let j = 0; j < hrs; j++){ const y = top + hh + j*rh; TX((14 + j) + ':00', M + c0/2, y + 16, {s: 13, al: 'center', c: '#64748b'}); L(M + c0, y + rh/2 + .5, w - M, y + rh/2 + .5, '#e6ebf1', 1, [4, 5]); }
+    for(let i = 0; i <= 8; i++){ const x = i ? M + c0 + cw*(i - 1) : M; L(Math.round(x) + .5, top, Math.round(x) + .5, top + hh + hrs*rh, dk, 1); } L(w - M + .5, top, w - M + .5, top + hh + hrs*rh, dk, 1);
+    for(let j = 0; j <= hrs + 1; j++){ const y = j ? top + hh + (j - 1)*rh : top; L(M, Math.round(y) + .5, w - M, Math.round(y) + .5, j === 1 ? hc : dk, j === 1 ? 1.6 : 1); } return; }
+  if(bg === 'ptodo'){ title('할 일 목록'); const top = hd, hh = 40, x1 = M + 50, x2 = w - M - 170, x3 = w - M - 60;
+    TX(T('할 일'), x1 + 12, top + hh/2, {s: 15, b: 1, c: hc}); TX(T('마감'), (x2 + x3)/2, top + hh/2, {s: 15, b: 1, al: 'center', c: hc}); TX('★', (x3 + w - M)/2, top + hh/2, {s: 17, al: 'center', c: '#f59e0b'});
+    L(M, top + hh + .5, w - M, top + hh + .5, hc, 1.6); for(let y = top + hh + 52; y < h - 40; y += 52){ CK(M + 16, y - 26, 20); L(M, y + .5, w - M, y + .5, ln, 1); }
+    [x1, x2, x3].forEach(x => L(x + .5, top, x + .5, h - 40, '#e6ebf1', 1)); return; }
+  if(bg === 'img'){ const im = bgImgOf(bgParam(raw)); if(!im) return; const k = Math.min(w/im.naturalWidth, h/im.naturalHeight), iw = im.naturalWidth*k, ih = im.naturalHeight*k; ctx.drawImage(im, (w - iw)/2, 0, iw, ih); return; }
+}
+
+/* 배경 고르기 창 (툴바 '배경' 버튼 · 더보기) */
+const BG_COLORS2 = [['#fff4d6', '연노랑'], ['#fde2cc', '살구'], ['#e6f4f1', '민트'], ['#d8ecff', '하늘'], ['#eef0f3', '연회색'], ['#dde3ea', '회색'], ['#fff0f6', '벚꽃'], ['#f3f0e6', '종이']];
+let bcCustom = ''; try{ bcCustom = localStorage.getItem('mn2-bccustom') || ''; }catch(_){}
+const bgIcon = k => { const S = (d, x) => `<svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><rect x="1" y="1" width="38" height="26" rx="3" fill="#fff" stroke="#cbd5e1"/>${d}</svg>`, l = 'stroke="#94a3b8" stroke-width="1"', b = 'stroke="#475569" stroke-width="1.4"';
+  return S({grid: `<path d="M8 1v26M16 1v26M24 1v26M32 1v26M1 8h38M1 15h38M1 22h38" ${l}/>`, lined: `<path d="M3 8h34M3 14h34M3 20h34" ${l}/><path d="M9 1v26" stroke="#f3b4b4"/>`, dots: `<g fill="#94a3b8"><circle cx="9" cy="8" r="1"/><circle cx="17" cy="8" r="1"/><circle cx="25" cy="8" r="1"/><circle cx="33" cy="8" r="1"/><circle cx="9" cy="16" r="1"/><circle cx="17" cy="16" r="1"/><circle cx="25" cy="16" r="1"/><circle cx="33" cy="16" r="1"/><circle cx="9" cy="23" r="1"/><circle cx="17" cy="23" r="1"/><circle cx="25" cy="23" r="1"/><circle cx="33" cy="23" r="1"/></g>`, blank: '',
+    axgrid: `<path d="M8 1v26M16 1v26M24 1v26M32 1v26M1 8h38M1 21h38" ${l}/><path d="M3 15h34M20 26V3" ${b}/>`, staff: `<path d="M4 6h32M4 9h32M4 12h32M4 15h32M4 18h32" ${l}/>`, cornell: `<path d="M3 7h34M13 7v14M3 21h34" ${b}/><path d="M15 11h21M15 15h21" ${l}/>`,
+    manu: `<path d="M4 5h32v8H4zM4 16h32v8H4z" stroke="#e59a9a" fill="none"/><path d="M12 5v8M20 5v8M28 5v8M12 16v8M20 16v8M28 16v8" stroke="#e59a9a"/>`, split: `<path d="M8 1v26M16 1v26M30 1v26M1 8h38M1 15h38M1 22h38" ${l}/><path d="M22 1v26" ${b}/>`,
+    pday: `<path d="M3 6h34" ${b}/><path d="M3 10h20M3 14h20M3 18h20M3 22h20M23 6v20" ${l}/><path d="M26 11h4v4h-4zM26 18h4v4h-4z" ${l}/>`, pweek: `<path d="M3 6h34" ${b}/><path d="M3 9h16v5H3zM21 9h16v5H21zM3 16h16v5H3zM21 16h16v5H21z" ${l} fill="none"/>`,
+    pmonth: `<path d="M3 6h34" ${b}/><path d="M3 9h34v16H3zM8 9v16M13 9v16M18 9v16M23 9v16M28 9v16M33 9v16M3 14h34M3 19h34" ${l} fill="none"/>`, ptime: `<path d="M3 6h34" ${b}/><path d="M3 9h34v16H3zM10 9v16M17 9v16M24 9v16M31 9v16M3 13h34M3 17h34M3 21h34" ${l} fill="none"/>`,
+    ptodo: `<path d="M3 6h34" ${b}/><path d="M4 10h3v3H4zM4 16h3v3H4zM4 22h3v3H4z" ${l} fill="none"/><path d="M9 13h27M9 19h27M9 25h27" ${l}/>`}[k] || '', ''); };
+async function myBgList(){ return (await kv.get('mn2-mybg')) || []; }
+async function renderBgFly(){
+  const f = $('flyBgx'), cur = P().bg, b = bgBase(cur), c = bgColor(cur), mine = await myBgList();
+  const kb = ([k, n]) => `<button data-bgk="${k}" class="${b === k ? 'on' : ''}">${bgIcon(k)}<span>${esc(T(n))}</span></button>`;
+  const cols = BG_COLORS.concat(BG_COLORS2.map(([v, n]) => [v, T(n)])).concat(bcCustom ? [[bcCustom, T('내가 고른 색')]] : []);
+  f.innerHTML = `<h5>${T('배경 종류')}</h5>${BG_KINDS.map(kb).join('')}<h5>${T('플래너')}</h5>${BG_PLAN.map(kb).join('')}
+    <h5>${T('내 배경')}</h5>${mine.map(m => `<button data-mybg="${m.id}" class="mybg ${b === 'img' && bgParam(cur) === m.id ? 'on' : ''}"><img src="${m.th}" alt=""><i data-mydel="${m.id}" title="${T('지우기')}">✕</i></button>`).join('')}<button id="myBgAdd" class="mybgAdd">＋ ${T('사진·PDF 추가')}</button>
+    <h5>${T('배경색')}</h5><div class="bcRow">${cols.map(([v, n]) => `<button data-bcx="${v}" class="${v === c ? 'on' : ''}" style="background:${v || '#fff'}" title="${esc(n)}" aria-label="${esc(n)}"></button>`).join('')}<label class="bcPick" title="${T('직접 고르기')}">🎨<input type="color" id="bcPick" value="${c || '#ffffff'}"></label></div>
+    <button id="bgAll2" class="wide">${T('모든 페이지에 이 배경 적용')}</button>`;
+  const set = bg => { P().bg = bg; renderAll(); touch(); renderBgFly(); markBc(); };
+  f.querySelectorAll('[data-bgk]').forEach(x => x.onclick = () => { const k = x.dataset.bgk; set(mkBg(k, bgColor(P().bg), k === 'split' ? (bgBase(P().bg) === 'split' ? bgParam(P().bg) : '0.5') : '')); if(k === 'split') toast(T('위쪽 동그라미 손잡이를 끌면 왼쪽·오른쪽 폭이 바뀌어요'), 2600); });
+  f.querySelectorAll('[data-mybg]').forEach(x => x.onclick = e => { if(e.target.closest('[data-mydel]')) return; set(mkBg('img', bgColor(P().bg), x.dataset.mybg)); });
+  f.querySelectorAll('[data-mydel]').forEach(x => x.onclick = async e => { e.stopPropagation(); if(!await dialog({title: T('이 배경을 목록에서 지울까요?'), text: T('이미 이 배경을 쓴 페이지는 흰 바탕으로 보여요.'), ok: T('지우기'), danger: true})) return; const id = x.dataset.mydel; await kv.set('mn2-mybg', (await myBgList()).filter(m => m.id !== id)); await kv.del('mn2-mybg-' + id); bgImgs.delete(id); renderBgFly(); renderBg(); });
+  f.querySelectorAll('[data-bcx]').forEach(x => x.onclick = () => set(mkBg(bgBase(P().bg), x.dataset.bcx, bgParam(P().bg))));
+  $('bcPick').oninput = e => { const v = e.target.value; P().bg = mkBg(bgBase(P().bg), v, bgParam(P().bg)); renderBg(); };
+  $('bcPick').onchange = e => { bcCustom = e.target.value; try{ localStorage.setItem('mn2-bccustom', bcCustom); }catch(_){} set(mkBg(bgBase(P().bg), bcCustom, bgParam(P().bg))); };
+  $('myBgAdd').onclick = () => $('myBgFile').click();
+  $('bgAll2').onclick = () => $('bgAll').click();
+}
+function openBgFly(anchor){ const f = $('flyBgx'), was = !f.classList.contains('hidden'); closeFlys(); closePop(); if(was) return; f.classList.remove('hidden'); renderBgFly().then(() => placeNear(f, anchor)); placeNear(f, anchor); }
+$('tBgc').onclick = () => openBgFly($('tBgc'));
+$('bgMoreBtn').onclick = () => openBgFly($('fMore'));
+function bgShrink(src, max){ return new Promise(res => { const im = new Image(); im.onload = () => { const k = Math.min(1, max/Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth*k); c.height = Math.round(im.naturalHeight*k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); res(c); }; im.onerror = () => res(null); im.src = src; }); }
+async function myBgSave(canvas, name){ const id = uid6(), d = canvas.toDataURL('image/jpeg', 0.86), t = document.createElement('canvas'), k = 120/Math.max(canvas.width, canvas.height); t.width = Math.round(canvas.width*k); t.height = Math.round(canvas.height*k); t.getContext('2d').drawImage(canvas, 0, 0, t.width, t.height);
+  if(!await kv.set('mn2-mybg-' + id, d)){ toast(T('기기 저장 공간이 부족해요'), 3000); return null; } const L = await myBgList(); L.push({id, name: name || '', th: t.toDataURL('image/jpeg', 0.7)}); await kv.set('mn2-mybg', L); return id; }
+$('myBgFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return; let first = null;
+  try{
+    if(/pdf/i.test(f.type) || /\.pdf$/i.test(f.name)){ toast(T('PDF 쪽을 배경으로 만드는 중…'), 20000); const Lb = await loadPdfJs(), doc = await Lb.getDocument(pdfOpts(new Uint8Array(await f.arrayBuffer()))).promise, n = Math.min(doc.numPages, 20);
+      for(let i = 1; i <= n; i++){ const pg = await doc.getPage(i), v0 = pg.getViewport({scale: 1}), vp = pg.getViewport({scale: Math.min(3, 1800/Math.max(v0.width, v0.height))}), c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); await pg.render({canvasContext: x, viewport: vp}).promise; const id = await myBgSave(c, f.name + ' ' + i); if(!first) first = id; c.width = c.height = 0; }
+      try{ doc.destroy(); }catch(_){} toast(TT`PDF ${n}쪽을 내 배경에 넣었어요`, 2600); }
+    else { const src = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); }), c = await bgShrink(src, 1800); if(!c){ toast(T('사진을 열지 못했어요'), 2500); return; } first = await myBgSave(c, f.name); toast(T('내 배경에 넣었어요'), 1800); }
+  }catch(_){ toast(T('파일을 열지 못했어요'), 3000); return; }
+  if(first && note){ P().bg = mkBg('img', bgColor(P().bg), first); renderAll(); touch(); } if(!$('flyBgx').classList.contains('hidden')) renderBgFly(); };
+
+/* 좌우 2단: 위쪽 손잡이로 폭 조정 */
+function splitHit(x, y){ if(bgBase(P().bg) !== 'split') return false; const X = LW*splitR(P().bg); return Math.hypot(x - X, y - 34) < Math.max(26, 30/scale); }
+
+/* 가리개: 네모로 끌어 붙이고, 톡 누르면 열고 닫기 */
+let tapeColor = '#f4d35e'; try{ tapeColor = localStorage.getItem('mn2-tapec') || tapeColor; }catch(_){}
+const TAPE_C = [['#f4d35e', '노랑'], ['#cfd8e3', '회색'], ['#a5d8ff', '하늘'], ['#ffc9de', '분홍'], ['#b2f2bb', '연두']];
+FIG.tape = {n:'가리개', w: 160, a: 0.3, wbg: 0, top: 1, tip: '가리개를 톡 누르면 열리고, 다시 누르면 닫혀요',
+  init: o => ({open: 0, tc: (o && o.tc) || tapeColor}),
+  draw(U, s, p){ const ctx = U.ctx, k = U.k, A = figA(s), W = k, H = A*k; ctx.save(); ctx.setLineDash([]);
+    if(p.open){ ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.3; ctx.setLineDash([7, 6]); ctx.strokeRect(-W, -H, 2*W, 2*H); ctx.setLineDash([]); ctx.fillStyle = p.tc; ctx.beginPath(); ctx.moveTo(W, -H); ctx.lineTo(W - 18, -H); ctx.lineTo(W, -H + 18); ctx.closePath(); ctx.fill(); }
+    else { ctx.fillStyle = p.tc; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(-W, -H, 2*W, 2*H, 4); else ctx.rect(-W, -H, 2*W, 2*H); ctx.fill();
+      ctx.save(); ctx.clip(); ctx.strokeStyle = '#ffffff'; ctx.globalAlpha = 0.22; ctx.lineWidth = 6; for(let x = -W - 2*H; x < W; x += 22){ ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + 2*H, -H); ctx.stroke(); } ctx.restore();
+      ctx.strokeStyle = '#00000022'; ctx.lineWidth = 1; ctx.strokeRect(-W + .5, -H + .5, 2*W - 1, 2*H - 1);
+      if(2*W > 120 && 2*H > 28){ ctx.fillStyle = '#00000066'; ctx.font = `600 ${Math.min(15, H*0.7)}px "Samsung One","Noto Sans KR",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(T('톡 눌러 열기'), 0, 0); } }
+    ctx.restore(); },
+  opt(s, p){ return TAPE_C.map(([c, n]) => ({t: (p.tc === c ? '✓ ' : '') + T(n), f: () => { p.tc = c; tapeColor = c; try{ localStorage.setItem('mn2-tapec', c); }catch(_){} }})).concat([{t: p.open ? T('닫기 (가리기)') : T('열기'), f: () => { p.open = p.open ? 0 : 1; }}]); }
+};
+function tapeAt(x, y, any){ const Lr = P().shapes; for(let i = Lr.length - 1; i >= 0; i--){ const sh = Lr[i]; if(sh.t !== 'tape' || (!any && sh.p.open)) continue; const [u, v] = worldToShape(sh, x, y); if(Math.abs(u) <= 1 && Math.abs(v) <= 1) return sh; } return null; }
+function tapeToggle(sh){ snap(); sh.p.open = sh.p.open ? 0 : 1; renderBg(); renderInk(); touch(); }
+function tapeLive(D){ clearLive(); const x0 = Math.min(D.x0, D.x1), y0 = Math.min(D.y0, D.y1), w = Math.abs(D.x1 - D.x0), h = Math.abs(D.y1 - D.y0); lctx.setTransform(dpr*scale, 0, 0, dpr*scale, 0, 0); lctx.save(); lctx.globalAlpha = 0.75; lctx.fillStyle = tapeColor; lctx.fillRect(x0, y0, w, h); lctx.restore(); }
+function tapeMake(D){ const x0 = Math.min(D.x0, D.x1), y0 = Math.min(D.y0, D.y1), w = Math.abs(D.x1 - D.x0), h = Math.abs(D.y1 - D.y0); if(w < 16 || h < 10) return false;
+  snap(); const s = {t: 'tape', x: x0 + w/2, y: y0 + h/2, w: w/2, h: h/2, w0: w/2, c: '#111111', f: false, lw: 2.5, p: FIG.tape.init()}; P().shapes.push(s); renderBg(); renderInk(); touch(); return true; }
+$('tTape').onclick = () => { closeFlys(); closePop(); if(tool === 'tape'){ popMenu($('tTape').getBoundingClientRect().right + 6, $('tTape').getBoundingClientRect().top, TAPE_C.map(([c, n]) => ({t: (tapeColor === c ? '✓ ' : '') + TT`가리개 색: ${T(n)}`, f: () => { tapeColor = c; try{ localStorage.setItem('mn2-tapec', c); }catch(_){} }}))); return; } setTool('tape'); toast(T('네모로 끌어서 가리개 붙이기 · 가리개를 톡 누르면 열고 닫혀요 · 지우려면 올가미로 골라서 삭제'), 3200); };
+
+/* =====================  수업 녹음: 목소리 + 필기 순서  ===================== */
+let recState = null, recPre = null, play = null;
+const recNow = () => recState ? Date.now() - recState.at : 0;
+const fmtT = ms => { const s = Math.max(0, Math.floor(ms/1000)), h = Math.floor(s/3600), m = Math.floor(s/60) % 60, ss = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(ss).padStart(2, '0'); };
+function recMark(){ if(!recState || !note || note.id !== recState.noteId) return; const id = recState.id, now = recNow();
+  P().strokes.forEach(st => { if(st.rt || recPre.has(st) || st === stroke) return; const est = Math.min(1500, Math.max(120, st.p.length*9)); st.rt = [id, Math.max(0, st.t0 ? st.t0 - recState.at : now - est)]; recPre.add(st); });
+  P().shapes.forEach(sh => { if(sh.rt || recPre.has(sh)) return; sh.rt = [id, now]; recPre.add(sh); }); }
+{ const touch0 = touch; touch = function(){ try{ if(recState) recMark(); }catch(_){} return touch0.apply(this, arguments); }; }
+{ const go0 = go; go = function(i, dir){ const r = go0(i, dir); try{ if(recState && note && note.id === recState.noteId){ const ev = recState.ev, pid = P().id; if(!ev.length || ev[ev.length - 1][1] !== pid) ev.push([recNow(), pid]); } }catch(_){} return r; }; }
+async function recStart(){
+  if(!note){ toast(T('노트를 연 다음 녹음할 수 있어요'), 2400); return; }
+  if(play) playClose();
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){ toast(T('이 기기에서는 녹음을 쓸 수 없어요'), 3000); return; }
+  let stream; try{ stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }catch(_){ await dialog({title: T('마이크를 쓸 수 없어요'), text: T('마이크 권한을 허용해 주세요.\n갤럭시 앱은 설정 → 애플리케이션 → 수학노트 → 권한 → 마이크에서 허용할 수 있어요.'), ok: T('확인')}); return; }
+  const mime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/aac'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+  let mr; try{ mr = new MediaRecorder(stream, mime ? {mimeType: mime, audioBitsPerSecond: 32000} : {audioBitsPerSecond: 32000}); }catch(_){ mr = new MediaRecorder(stream); }
+  recPre = new WeakSet(); pages.forEach(pg => { pg.strokes.forEach(o => recPre.add(o)); pg.shapes.forEach(o => recPre.add(o)); });
+  recState = {id: uid6(), at: Date.now(), noteId: note.id, ev: [[0, P().id]], mr, stream, chunks: [], mime: mr.mimeType || mime || 'audio/webm'};
+  mr.ondataavailable = e => { if(e.data && e.data.size) recState && recState.chunks.push(e.data); };
+  mr.start(1000); $('tRec').classList.add('rec'); $('recBar').classList.remove('hidden'); recTick(); toast(T('녹음을 시작했어요 · 다시 누르면 멈춰요'), 2000);
+}
+function recTick(){ if(!recState) return; $('recTime').textContent = fmtT(recNow()); if(!note || note.id !== recState.noteId){ recStop(); return; } setTimeout(recTick, 500); }
+async function recStop(){ const R = recState; if(!R) return; try{ recMark(); }catch(_){} recState = null; $('tRec').classList.remove('rec'); $('recBar').classList.add('hidden');
+  const done = new Promise(res => { R.mr.onstop = res; }); try{ R.mr.stop(); }catch(_){} await Promise.race([done, new Promise(r => setTimeout(r, 2500))]); try{ R.stream.getTracks().forEach(t => t.stop()); }catch(_){}
+  const d = Date.now() - R.at, blob = new Blob(R.chunks, {type: R.mime}); if(d < 1500 || !blob.size){ toast(T('녹음이 너무 짧아서 저장하지 않았어요'), 2200); return; }
+  const buf = await blob.arrayBuffer(); if(!await kv.set('mn2-reca-' + R.id, {type: R.mime, buf})){ toast(T('기기 저장 공간이 부족해서 녹음을 저장하지 못했어요'), 3500); return; }
+  const L = (await kv.get('mn2-recs-' + R.noteId)) || []; L.push({id: R.id, at: R.at, d, ev: R.ev, mime: R.mime}); await kv.set('mn2-recs-' + R.noteId, L);
+  if(note && note.id === R.noteId){ dirty.add(P().id); try{ await flush(); }catch(_){} }
+  toast(TT`녹음을 저장했어요 (${fmtT(d)}) · 더보기 → 녹음 다시 보기`, 3000); }
+$('tRec').onclick = () => { closeFlys(); closePop(); if(recState) recStop(); else recStart(); };
+$('recStopBtn').onclick = () => recStop();
+async function recListOpen(){ closeFlys(); if(!note) return; const L = (await kv.get('mn2-recs-' + note.id)) || [];
+  if(!L.length){ toast(T('이 노트에는 녹음이 없어요 · 툴바의 녹음 버튼을 눌러 시작해요'), 3000); return; }
+  const r = $('fMore').getBoundingClientRect(), dt = t => { const D = new Date(t); return `${D.getMonth() + 1}/${D.getDate()} ${String(D.getHours()).padStart(2, '0')}:${String(D.getMinutes()).padStart(2, '0')}`; };
+  popMenu(r.left - 200, r.bottom + 6, L.slice().reverse().map(x => ({t: `▶ ${dt(x.at)} · ${fmtT(x.d)}`, f: () => playOpen(x)})).concat([{t: T('녹음 지우기…'), danger: true, f: () => popMenu(r.left - 200, r.bottom + 6, L.slice().reverse().map(x => ({t: `✕ ${dt(x.at)} · ${fmtT(x.d)}`, danger: true, f: () => recDelete(x)})))}])); }
+async function recDelete(x){ if(!await dialog({title: T('이 녹음을 지울까요?'), text: T('필기는 그대로 남고 소리만 지워져요.'), ok: T('지우기'), danger: true})) return; await kv.del('mn2-reca-' + x.id); const L = ((await kv.get('mn2-recs-' + note.id)) || []).filter(q => q.id !== x.id); await kv.set('mn2-recs-' + note.id, L); toast(T('녹음을 지웠어요'), 1600); }
+$('recListBtn').onclick = () => recListOpen();
+// 재생: 그 녹음 동안 쓴 획은 쓴 때에 맞춰 나타남
+function playStrokes(Ls){ const id = play.id, t = play.t, out = []; Ls.forEach(st => { const r = st.rt; if(!r || r[0] !== id){ out.push(st); return; } if(r[1] > t) return; const dd = Math.min(1500, Math.max(120, st.p.length*9)), f = (t - r[1])/dd; if(f >= 1){ out.push(st); return; } out.push(Object.assign({}, st, {p: st.p.slice(0, Math.max(1, Math.floor(st.p.length*f))), ar: 0})); }); return out; }
+const playShapeOk = sh => !play || !sh.rt || sh.rt[0] !== play.id || sh.rt[1] <= play.t;
+async function playOpen(x){ if(recState){ toast(T('녹음 중에는 다시 볼 수 없어요'), 2000); return; } playClose(true);
+  const a = await kv.get('mn2-reca-' + x.id); if(!a){ toast(T('녹음 파일을 찾지 못했어요'), 2500); return; }
+  const url = URL.createObjectURL(new Blob([a.buf], {type: a.type || x.mime})), au = new Audio(url); au.preload = 'auto';
+  play = {id: x.id, rec: x, au, url, t: 0, raf: 0}; $('plRange').max = x.d; $('plRange').value = 0; $('playBar').classList.remove('hidden'); playUI(); playFollow(); renderAll();
+  au.onended = () => { play && (play.t = play.rec.d); playUI(); renderAll(); };
+  au.play().catch(() => {}); playLoop(); }
+function playLoop(){ if(!play) return; cancelAnimationFrame(play.raf); const step = () => { if(!play) return; if(!play.au.paused){ play.t = play.au.currentTime*1000; playFollow(); playUI(); renderBg(); renderInk(); } play.raf = requestAnimationFrame(step); }; play.raf = requestAnimationFrame(step); }
+function playFollow(){ const ev = play.rec.ev; let pid = ev[0] && ev[0][1]; ev.forEach(([t, p]) => { if(t <= play.t) pid = p; }); const i = pages.findIndex(p => p.id === pid); if(i >= 0 && i !== cur){ cur = i; sel = null; selSet = null; renderAll(); } }
+function playUI(){ if(!play) return; $('plTime').textContent = fmtT(play.t) + ' / ' + fmtT(play.rec.d); $('plRange').value = play.t; $('plPlay').textContent = play.au.paused ? '▶' : '❚❚'; }
+function playClose(quiet){ if(!play) return; cancelAnimationFrame(play.raf); try{ play.au.pause(); }catch(_){} URL.revokeObjectURL(play.url); play = null; $('playBar').classList.add('hidden'); if(!quiet) renderAll(); }
+$('plPlay').onclick = () => { if(!play) return; if(play.au.paused){ if(play.t >= play.rec.d - 200){ play.t = 0; play.au.currentTime = 0; } play.au.play().catch(() => {}); } else play.au.pause(); playUI(); };
+$('plRange').oninput = () => { if(!play) return; play.t = +$('plRange').value; try{ play.au.currentTime = play.t/1000; }catch(_){} playFollow(); playUI(); renderBg(); renderInk(); };
+$('plBack').onclick = () => { if(!play) return; play.t = Math.max(0, play.t - 10000); try{ play.au.currentTime = play.t/1000; }catch(_){} playFollow(); playUI(); renderBg(); renderInk(); };
+$('plFwd').onclick = () => { if(!play) return; play.t = Math.min(play.rec.d, play.t + 10000); try{ play.au.currentTime = play.t/1000; }catch(_){} playFollow(); playUI(); renderBg(); renderInk(); };
+$('plSpeed').onclick = () => { if(!play) return; const S = [1, 1.25, 1.5, 2], i = (S.indexOf(play.au.playbackRate) + 1) % S.length; play.au.playbackRate = S[i]; $('plSpeed').textContent = S[i] + '×'; };
+$('plClose').onclick = () => playClose();
+$('plExport').onclick = () => playExport();
+// 파일로 보내기: 어디서나 브라우저로 열어 볼 수 있는 재생 파일(.html)
+async function playExport(){ if(!play) return; const x = play.rec; toast(T('재생 파일을 만드는 중…'), 20000);
+  try{
+    const a = await kv.get('mn2-reca-' + x.id), b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(new Blob([a.buf], {type: a.type || x.mime})); });
+    const pids = [...new Set(x.ev.map(e => e[1]))].filter(id => pages.some(p => p.id === id)), PG = {};
+    for(const id of pids){ const pg = pages.find(p => p.id === id), H = Math.round(LH), c = document.createElement('canvas'); c.width = LW; c.height = H; const g = c.getContext('2d'); drawBg(g, pg.bg, LW, H); pg.shapes.forEach(s => { if(!(s.rt && s.rt[0] === x.id)) drawShape(g, s, false); });
+      const sh = []; for(const s of pg.shapes){ if(!(s.rt && s.rt[0] === x.id)) continue; const cc = document.createElement('canvas'); cc.width = LW; cc.height = H; drawShape(cc.getContext('2d'), s, false); sh.push({t: s.rt[1], im: cc.toDataURL('image/png')}); }
+      const st = pg.strokes.filter(s => s.k !== 'e').map(s => ({c: s.c, w: +(+s.w).toFixed(1), k: s.k, d: s.d || 0, t: s.rt && s.rt[0] === x.id ? s.rt[1] : -1, p: s.p.map(q => [Math.round(q[0]*10)/10, Math.round(q[1]*10)/10])}));
+      PG[id] = {bg: c.toDataURL('image/jpeg', 0.85), w: LW, h: H, st, sh}; }
+    const data = {title: note.title || T('수학노트'), d: x.d, ev: x.ev.filter(e => PG[e[1]]), pages: PG};
+    const html = playerHtml(data, b64), name = `${safeName(note.title || T('수학노트'))}_${T('녹음')}_${fmtT(x.d).replace(/:/g, '-')}.html`, file = new File([html], name, {type: 'text/html'});
+    if(capPlugins() || (navigator.canShare && navigator.canShare({files: [file]}))){ await shareFiles([file], T('녹음 보내기')); toast(T('받은 사람은 크롬이나 사파리로 열면 재생돼요'), 3000); }
+    else { const r = await saveFile(name, file); toast(r === 'saved' ? T('재생 파일을 저장했어요 · 크롬이나 사파리로 열면 재생돼요') : T('파일을 저장하지 못했어요'), 3500); }
+  }catch(e){ toast(T('재생 파일을 만들지 못했어요'), 3000); } }
+function playerHtml(D, audio){ const J = JSON.stringify(D).replace(/</g, '\\u003c');
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(D.title)}</title>
+<style>body{margin:0;background:#e5e7eb;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}#v{display:block;margin:0 auto 90px;max-width:100%;background:#fff;box-shadow:0 2px 12px #0002}h1{font-size:16px;margin:10px 14px;color:#334155}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d4d4d8;display:flex;align-items:center;gap:8px;padding:10px 12px}#bar button{font-size:16px;min-width:44px;height:40px;border:1px solid #d4d4d8;border-radius:10px;background:#fff}#bar input{flex:1}#tm{font-variant-numeric:tabular-nums;font-size:14px;color:#334155;min-width:96px;text-align:center}</style></head>
+<body><h1>${esc(D.title)}</h1><canvas id="v"></canvas><audio id="a" src="${audio}" preload="auto"></audio>
+<div id="bar"><button id="pp">▶</button><button id="bk">−10초</button><input id="rg" type="range" min="0" max="${D.d}" value="0" step="100"><button id="fw">+10초</button><span id="tm"></span><button id="sp">1×</button></div>
+<script>const D=${J};const a=document.getElementById('a'),cv=document.getElementById('v'),x=cv.getContext('2d'),rg=document.getElementById('rg'),pp=document.getElementById('pp'),tm=document.getElementById('tm');let t=0;const IM={};
+function im(s){if(!IM[s]){IM[s]=new Image();IM[s].onload=draw;IM[s].src=s;}return IM[s];}
+const f=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function pg(){let p=D.ev[0][1];D.ev.forEach(e=>{if(e[0]<=t)p=e[1];});return D.pages[p];}
+function draw(){const P=pg();if(!P)return;const W=Math.min(innerWidth,1000),k=W/P.w;cv.width=Math.round(P.w*k*devicePixelRatio);cv.height=Math.round(P.h*k*devicePixelRatio);cv.style.width=Math.round(P.w*k)+'px';cv.style.height=Math.round(P.h*k)+'px';
+x.setTransform(k*devicePixelRatio,0,0,k*devicePixelRatio,0,0);const b=im(P.bg);if(b.complete)x.drawImage(b,0,0,P.w,P.h);P.sh.forEach(s=>{if(s.t<=t){const i=im(s.im);if(i.complete)x.drawImage(i,0,0,P.w,P.h);}});
+P.st.forEach(s=>{let p=s.p;if(s.t>=0){if(s.t>t)return;const dd=Math.min(1500,Math.max(120,p.length*9)),q=(t-s.t)/dd;if(q<1)p=p.slice(0,Math.max(1,Math.floor(p.length*q)));}
+x.save();x.strokeStyle=x.fillStyle=s.c;x.lineCap='round';x.lineJoin='round';x.lineWidth=s.w;if(s.k==='h')x.globalAlpha=.35;if(s.d===1)x.setLineDash([Math.max(6,s.w*3),Math.max(6,s.w*2.6)]);if(s.d===2){x.setLineDash([.01,Math.max(4.5,s.w*2.1)]);}
+if(p.length===1){x.beginPath();x.arc(p[0][0],p[0][1],s.w*.7,0,7);x.fill();}else{x.beginPath();x.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)x.lineTo(p[i][0],p[i][1]);x.stroke();}x.restore();});
+tm.textContent=f(t)+' / '+f(D.d);rg.value=t;pp.textContent=a.paused?'▶':'❚❚';}
+function loop(){if(!a.paused){t=a.currentTime*1000;draw();}requestAnimationFrame(loop);}
+pp.onclick=()=>{if(a.paused){if(t>=D.d-200){t=0;a.currentTime=0;}a.play();}else a.pause();draw();};
+rg.oninput=()=>{t=+rg.value;a.currentTime=t/1000;draw();};
+document.getElementById('bk').onclick=()=>{t=Math.max(0,t-10000);a.currentTime=t/1000;draw();};
+document.getElementById('fw').onclick=()=>{t=Math.min(D.d,t+10000);a.currentTime=t/1000;draw();};
+document.getElementById('sp').onclick=e=>{const S=[1,1.25,1.5,2],i=(S.indexOf(a.playbackRate)+1)%S.length;a.playbackRate=S[i];e.target.textContent=S[i]+'×';};
+a.onended=()=>{t=D.d;draw();};addEventListener('resize',draw);draw();loop();<\/script></body></html>`; }
+
+if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'좌표축 격자': 'Grid with axes', '오선지': 'Music staff', '코넬 노트': 'Cornell notes', '원고지': 'Manuscript grid', '좌우 2단': 'Two columns', '일간': 'Daily', '주간': 'Weekly', '월간': 'Monthly', '수업 계획표': 'Class timetable', '할 일 목록': 'To-do list',
+  '날짜': 'Date', '하루 계획': 'Daily plan', '할 일': 'To do', '메모': 'Memo', '주간 계획': 'Weekly plan', '월': 'Mon', '화': 'Tue', '수': 'Wed', '목': 'Thu', '금': 'Fri', '토': 'Sat', '일': 'Sun', '월간 계획': 'Monthly plan', '격자': 'Grid', '줄노트': 'Lined', '점': 'Dots', '무지': 'Blank', '시간': 'Time', '마감': 'Due', '제목': 'Title', '키워드 · 질문': 'Cues · questions', '필기': 'Notes', '요약': 'Summary',
+  '배경 종류': 'Background', '플래너': 'Planner', '내 배경': 'My backgrounds', '사진·PDF 추가': 'Add photo·PDF', '배경색': 'Background color', '내가 고른 색': 'My color', '직접 고르기': 'Pick a color', '모든 페이지에 이 배경 적용': 'Apply to all pages', '지우기': 'Delete',
+  '연노랑': 'Light yellow', '살구': 'Apricot', '민트': 'Mint', '하늘': 'Sky', '연회색': 'Light gray', '회색': 'Gray', '벚꽃': 'Blossom', '종이': 'Paper', '이 배경을 목록에서 지울까요?': 'Remove this background?', '이미 이 배경을 쓴 페이지는 흰 바탕으로 보여요.': 'Pages using it will show a white background.',
+  '위쪽 동그라미 손잡이를 끌면 왼쪽·오른쪽 폭이 바뀌어요': 'Drag the round handle at the top to resize the columns', 'PDF 쪽을 배경으로 만드는 중…': 'Making backgrounds from the PDF…', '사진을 열지 못했어요': "Couldn't open the photo", '내 배경에 넣었어요': 'Added to My backgrounds', '파일을 열지 못했어요': "Couldn't open the file",
+  '가리개': 'Cover tape', '가리개를 톡 누르면 열리고, 다시 누르면 닫혀요': 'Tap the tape to open it, tap again to close', '톡 눌러 열기': 'Tap to reveal', '노랑': 'Yellow', '분홍': 'Pink', '연두': 'Light green', '닫기 (가리기)': 'Close (cover)', '열기': 'Open',
+  '네모로 끌어서 가리개 붙이기 · 가리개를 톡 누르면 열고 닫혀요 · 지우려면 올가미로 골라서 삭제': 'Drag a box to add tape · tap tape to open/close · to remove, select it with the lasso and delete',
+  '녹음': 'Recording', '노트를 연 다음 녹음할 수 있어요': 'Open a note to record', '이 기기에서는 녹음을 쓸 수 없어요': "Recording isn't available on this device", '마이크를 쓸 수 없어요': "Can't use the microphone",
+  '마이크 권한을 허용해 주세요.\n갤럭시 앱은 설정 → 애플리케이션 → 수학노트 → 권한 → 마이크에서 허용할 수 있어요.': 'Please allow microphone access.\nOn Android: Settings → Apps → MathNote → Permissions → Microphone.',
+  '녹음을 시작했어요 · 다시 누르면 멈춰요': 'Recording started · tap again to stop', '녹음이 너무 짧아서 저장하지 않았어요': 'Too short — not saved', '기기 저장 공간이 부족해서 녹음을 저장하지 못했어요': 'Not enough storage to save the recording',
+  '이 노트에는 녹음이 없어요 · 툴바의 녹음 버튼을 눌러 시작해요': 'No recordings in this note · tap the record button to start', '녹음 지우기…': 'Delete a recording…', '이 녹음을 지울까요?': 'Delete this recording?', '필기는 그대로 남고 소리만 지워져요.': 'Your writing stays; only the audio is deleted.', '녹음을 지웠어요': 'Recording deleted',
+  '녹음 중에는 다시 볼 수 없어요': "Can't play while recording", '녹음 파일을 찾지 못했어요': "Couldn't find the recording", '재생 파일을 만드는 중…': 'Making the playback file…', '녹음 보내기': 'Share recording', '받은 사람은 크롬이나 사파리로 열면 재생돼요': 'Open it in Chrome or Safari to play',
+  '재생 파일을 저장했어요 · 크롬이나 사파리로 열면 재생돼요': 'Saved · open it in Chrome or Safari to play', '파일을 저장하지 못했어요': "Couldn't save the file", '재생 파일을 만들지 못했어요': "Couldn't make the playback file",
+  '배경': 'Background', '녹음 다시 보기': 'Play recordings', '배경 더 고르기…': 'More backgrounds…', '녹음 중': 'Recording', '멈추기': 'Stop', '파일로 보내기': 'Share as file'});
+  Object.assign(I18N_ALL.en.tpl, {'PDF {}쪽을 내 배경에 넣었어요': 'Added {} PDF pages to My backgrounds', '가리개 색: {}': 'Tape color: {}', '녹음을 저장했어요 ({}) · 더보기 → 녹음 다시 보기': 'Recording saved ({}) · More → Play recordings'});
+  Object.assign(I18N_ALL.en.html, {'가리개': 'Cover tape', '배경': 'Background', '녹음': 'Record', '녹음 다시 보기': 'Play recordings', '배경 더 고르기…': 'More backgrounds…', '녹음 중': 'Recording', '멈추기': 'Stop', '파일로 보내기': 'Share as file'}); }
 
 /* =====================  10.20 식으로 그리는 그래프 (실제 비율)  ===================== */
 // 안전한 수식 해석기: x, 숫자, + - * / ^, 괄호, |…|, sin cos tan sqrt √ abs ln log log2 exp, π e, 곱하기 생략(2x, 3(x+1), x sin x)
