@@ -219,10 +219,10 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 #sbridge::selection,#sbridge *::selection{background:transparent;color:transparent}
 #sbridge div{height:10px}
 #selBar{position:absolute;z-index:3;display:flex;gap:6px}
-#flyBgx{width:316px;grid-template-columns:repeat(3,minmax(0,1fr));max-height:80vh;overflow:auto}
-#flyBgx button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;min-height:58px;padding:4px 2px}#flyBgx button.on{box-shadow:0 0 0 2px var(--acc)}
-#flyBgx button.wide{grid-column:1/-1;min-height:42px;font-size:15px}#flyBgx .mybg{position:relative;padding:3px}#flyBgx .mybg img{width:100%;height:52px;object-fit:contain}#flyBgx .mybg i{position:absolute;top:2px;right:2px;font-style:normal;font-size:11px;background:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;box-shadow:0 1px 3px #0003}
-#flyBgx .mybgAdd{font-size:12px}#flyBgx .bcRow button{min-height:34px;padding:0}.bcPick{position:relative;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #d4d4d8;cursor:pointer;font-size:16px}.bcPick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#flyMore{width:316px}.bgPanel{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#flyMore .bgPanel button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;min-height:58px;padding:4px 2px}#flyMore .bgPanel button.on{box-shadow:0 0 0 2px var(--acc)}
+#flyMore .bgPanel button.wide{grid-column:1/-1;min-height:42px;font-size:15px}#flyMore .bgPanel .mybg{position:relative;padding:3px}#flyMore .bgPanel .mybg img{width:100%;height:52px;object-fit:contain}#flyMore .bgPanel .mybg i{position:absolute;top:2px;right:2px;font-style:normal;font-size:11px;background:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;box-shadow:0 1px 3px #0003}
+#flyMore .bgPanel .mybgAdd{font-size:12px}#flyMore .bgPanel .bcRow button{min-height:34px;padding:0}.bcPick{position:relative;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #d4d4d8;cursor:pointer;font-size:16px}.bcPick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 #recBar{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:14;background:#fff;border:1px solid #fecaca;border-radius:999px;box-shadow:0 4px 14px #0002;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;font-size:15px;color:#b91c1c}
 #recBar .dot{width:10px;height:10px;border-radius:50%;background:#dc2626;animation:recp 1.2s infinite}#recBar b{font-variant-numeric:tabular-nums;color:#111}#recBar button{min-height:34px;border-radius:999px;padding:0 14px;font-size:14px}
 @keyframes recp{50%{opacity:.25}}#tRec.rec{color:#dc2626;background:#fee2e2}
@@ -801,8 +801,6 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
     <div data-g="import" class="tg solo">
       <button id="tImport" class="ic" title="사진·PDF 가져오기" aria-label="사진·PDF 가져오기"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg></button>
     </div>
-    <div data-g="tape" class="tg solo"><button id="tTape" class="ic" title="가리개 (네모로 끌어 붙이고 톡 눌러 열기)" aria-label="가리개"><svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="8" rx="1.5" fill="#f4d35e" stroke="currentColor"/><path d="M7 8l-2 8M12 8l-2 8M17 8l-2 8" stroke-width="1.1" opacity=".5"/></svg></button></div>
-    <div data-g="bgc" class="tg solo"><button id="tBgc" class="ic" title="배경 (종류·플래너·색)" aria-label="배경"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14h16M10 3.5v17" stroke-width="1.1" opacity=".6"/></svg></button></div>
     <div data-g="rec" class="tg solo"><button id="tRec" class="ic" title="수업 녹음 (목소리 + 필기 순서)" aria-label="녹음"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg></button></div>
     <div data-g="undo" class="tg solo"><button id="undo" class="ic" title="되돌리기" aria-label="되돌리기"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button></div>
     <div data-g="redo" class="tg solo"><button id="redo" class="ic" title="다시 실행" aria-label="다시 실행"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button></div>
@@ -835,21 +833,21 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <h5>미적분</h5><button data-ch="oddEven">기함수·우함수 정적분</button><button data-ch="cubR">삼차함수 비율</button>
   <button data-ch="riemann">구분구적법</button><button data-ch="area">정적분 넓이 공식</button>
   <h5>공간도형 · 공간좌표</h5><button data-ch="coord">공간좌표</button><button data-ch="solid3">공간도형</button>
-  <h5>수업 도구</h5><button data-eqo="mh" class="wide">수식 도장</button>
+  <h5>수업 도구</h5><button data-ch="tapeP">가리개</button><button data-eqo="mh">수식 도장</button>
   </div>
   <div id="lsEL" class="hidden"><h5>입체</h5><button data-s="stack">쌓기나무</button><h5>수업 도구</h5><button data-eqo="el" class="wide">수식 도장 (초등)</button></div>
   <p class="hint lsTip">그림을 꾹 누르면 ★ 즐겨찾기 (맨 위에 모여요)</p></div>
 <input type="file" id="imgFile" accept="image/*" class="hidden"><input type="file" id="pdfFile" accept="application/pdf" class="hidden"><input type="file" id="bookFile" class="hidden"><input type="file" id="ansFile" class="hidden"><input type="file" id="anyFile" accept="image/*,application/pdf,.pdf" class="hidden">
-<div id="flyBgx" class="fly hidden"></div><input type="file" id="myBgFile" accept="image/*,application/pdf,.pdf" class="hidden">
+<input type="file" id="myBgFile" accept="image/*,application/pdf,.pdf" class="hidden">
 <div id="recBar" class="hidden"><span class="dot"></span><span>녹음 중</span><b id="recTime">0:00</b><button id="recStopBtn">멈추기</button></div>
 <div id="playBar" class="hidden"><button id="plPlay">▶</button><button id="plBack">−10</button><input type="range" id="plRange" min="0" max="1000" value="0" step="100"><button id="plFwd">+10</button><span id="plTime">0:00</span><button id="plSpeed">1×</button><button id="plExport">파일로 보내기</button><button id="plClose" aria-label="닫기">✕</button></div>
 <div id="flyMore" class="fly hidden"><button id="setBtn" class="wide" style="display:none">설정</button><button id="pdfBtn" class="wide" style="display:none">PDF로 내보내기</button><button id="printBtn" class="wide">이 노트 인쇄</button><button id="recListBtn" class="wide">녹음 다시 보기</button><h5>이 페이지 배경</h5>
-  <button data-bg="grid">격자</button><button data-bg="lined">줄노트</button><button data-bg="dots">점</button><button data-bg="blank">무지</button><button id="bgMoreBtn" class="wide">배경 더 고르기…</button>
+  <div id="bgPanel" class="bgPanel"></div>
   <h5>격자 크기</h5>
   <div class="gridRow"><button id="gridMinus" aria-label="격자 작게">−</button><span id="gridVal">8mm</span><button id="gridPlus" aria-label="격자 크게">+</button></div>
   <h5>줄 간격 (줄노트)</h5>
   <div class="gridRow"><button id="lineMinus" aria-label="줄 간격 좁게">−</button><span id="lineVal">8mm</span><button id="linePlus" aria-label="줄 간격 넓게">+</button></div>
-  <h5>배경색</h5><div class="bcRow" id="bcRow"></div>
+  <div class="bcRow hidden" id="bcRow"></div>
   <button id="bgAll" class="wide">모든 페이지에 이 배경 적용</button>
   <h5>툴바 색 개수</h5><div class="seg" id="segCols"><button data-n="3">3개</button><button data-n="4">4개</button><button data-n="5">5개</button></div>
   <h5>펜 굵기 단계</h5><div class="seg" id="segLv"><button data-n="3">3단</button><button data-n="4">4단</button><button data-n="5">5단</button></div>
@@ -1011,7 +1009,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.68';
+const APP_VER = '10.70';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1050,8 +1048,8 @@ function popMenu(x, y, items){
   m.innerHTML = items.map((it,i)=>`<button data-i="${i}" style="${it.danger?'color:#dc2626':''}">${esc(it.t)}</button>`).join('');
   m.classList.remove('hidden');
   const r = m.getBoundingClientRect();
-  m.style.left = Math.min(x, innerWidth - r.width - 8) + 'px';
-  m.style.top = Math.min(y, innerHeight - r.height - 8) + 'px';
+  m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';   // 10.69: 화면 왼쪽 밖으로 나가지 않게
+  m.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
   m.onclick = e => { const b = e.target.closest('button'); if(!b) return; m.classList.add('hidden'); items[+b.dataset.i].f(); };
 }
 document.addEventListener('pointerdown', e => { if(!e.target.closest('#menu') && !e.target.closest('.more')) $('menu').classList.add('hidden'); }, true);
@@ -3509,7 +3507,7 @@ $('wrap').addEventListener('pointerdown', e => {
       return;
     }
   }
-  if((tool === 'pen' || tool === 'hi') && !btnEr){ const tp = tapeAt(x, y, false); if(tp){ if(e.pointerType === 'touch' && penSeen) return; tapeToggle(tp); return; } }   // 10.67: 닫힌 가리개를 펜으로 톡 → 열기
+  if((tool === 'pen' || tool === 'hi') && !btnEr){ const tp = tapeAt(x, y, false) || tapeFlap(x, y); if(tp){ if(e.pointerType === 'touch' && penSeen) return; tapeToggle(tp); return; } }   // 10.67: 닫힌 가리개를 펜으로 톡 → 열기
   if((tool === 'pen' || tool === 'hi') && !btnEr){ const cv = coverAt(x, y); if(cv){ if(e.pointerType === 'touch' && penSeen) return; coverTap(cv); return; } }   // 10.21 가림막: 톡 → 한 줄 열기
   const fingerErase = fingerEr && e.pointerType === 'touch';
   if(e.pointerType === 'touch' && penSeen && !btnDown(e) && !fingerErase) return;   // 손바닥 무시
@@ -4653,7 +4651,7 @@ if($('dbg')) $('dbg').onclick = () => { $('setBox').classList.add('hidden'); dbg
 
 /* ----- 도구 ----- */
 let fingerEr = false, lastDraw = 'pen';
-function setTool(t){ hidePasteBub(); const prev = tool; tool = t; autoSel = false; if((selSet || lasso) && t !== prev){ selSet = null; lasso = null; renderInk(); } setTimeout(renderSizes); if(t==='pen'||t==='hi') lastDraw = t; [['tPen','pen'],['tHi','hi'],['tEraser','eraser'],['tSel','sel'],['tShape','shape'],['tPaint','paint'],['tCap','cap'],['tTape','tape']].forEach(([id,v]) => $(id).classList.toggle('on', v===t)); if(prev === 'cap' && t !== 'cap') clearLive(); if(t!=='shape' && sel){ sel = null; renderBg(); } if(t === 'hi' || prev === 'hi' || t === 'paint' || prev === 'paint') renderSwatches(); }
+function setTool(t){ hidePasteBub(); const prev = tool; tool = t; autoSel = false; if((selSet || lasso) && t !== prev){ selSet = null; lasso = null; renderInk(); } setTimeout(renderSizes); if(t==='pen'||t==='hi') lastDraw = t; [['tPen','pen'],['tHi','hi'],['tEraser','eraser'],['tSel','sel'],['tShape','shape'],['tPaint','paint'],['tCap','cap']].forEach(([id,v]) => $(id).classList.toggle('on', v===t)); if(prev === 'cap' && t !== 'cap') clearLive(); if(t!=='shape' && sel){ sel = null; renderBg(); } if(t === 'hi' || prev === 'hi' || t === 'paint' || prev === 'paint') renderSwatches(); }
 // 10.14: 옵션은 모두 '꾹 누르기'로 통일 (한 번 더 누르기로는 열리지 않음)
 [['tPen','pen'],['tHi','hi'],['tEraser','eraser']].forEach(([id,t]) => { const b = $(id); let lt = null, fired = false;
   b.addEventListener('pointerdown', () => { fired = false; clearTimeout(lt); lt = setTimeout(() => { fired = true; closeFlys(); if(tool !== t) setTool(t); openPop(t, b); popOpenAt = Date.now(); }, 480); });
@@ -4808,7 +4806,7 @@ function closeFlys(){ document.querySelectorAll('.fly').forEach(f => f.classList
 [['fShapes','flyShapes'],['fMore','flyMore']].forEach(([b,f]) => $(b).onclick = () => {
   const was = !$(f).classList.contains('hidden'); closeFlys(); closePop(); if(was) return;
   if(f === 'flyShapes'){ gMode = 'ax'; }
-  $(f).classList.remove('hidden'); $(b).classList.add('on'); placeNear($(f), $(b)); if(f === 'flyMore'){ showGrid(); showLine(); markBc(); renderSet(); }
+  $(f).classList.remove('hidden'); $(b).classList.add('on'); placeNear($(f), $(b)); if(f === 'flyMore'){ showGrid(); showLine(); markBc(); renderSet(); renderBgFly().then(() => placeNear($(f), $(b))); }
 });
 /* 10.14: 위쪽 '수업 도구' — 평면도형·집합·입체도형 (중고등부 / 초등반) */
 $('tLesson').onclick = () => {
@@ -4876,6 +4874,7 @@ const FP = {
   prob: {title: '확률 고르기', items: [['확률 벤다이어그램', 'pvenn'], ['최단경로 (평면)', 'grid2'], ['최단경로 (입체)', 'grid3'], ['파스칼의 삼각형', 'pascal'], ['조합 공식 정리', 'combF'], ['벌집 모양 · 경우의 수', 'hexPath', {m: 'cnt'}], ['벌집 모양 · 확률', 'hexPath', {m: 'prob'}]]},
   oddEven: {title: '기함수·우함수 정적분 고르기', items: [['기함수 정적분', 'oddEven'], ['우함수 정적분', 'oddEven', {even: 1}]]},
   cubR: {title: '삼차함수 비율 고르기', items: [['접선과 다시 만나는 점', 'cubR', null, {mode: 'tan'}], ['극값을 지나는 수평선', 'cubR', null, {mode: 'ext'}]]},
+  tapeP: {title: '가리개 고르기', items: [['노랑', 'tape', {tc: '#f4d35e'}], ['회색', 'tape', {tc: '#cfd8e3'}], ['하늘', 'tape', {tc: '#a5d8ff'}], ['분홍', 'tape', {tc: '#ffc9de'}], ['연두', 'tape', {tc: '#b2f2bb'}]]},   /* 10.70: 가리개는 수업 도구에서 */
   riemann: {title: '구분구적법 고르기', items: [['넓이 (오른쪽 끝)', 'riem'], ['넓이 (왼쪽 끝)', 'riem', null, {side: 'l'}], ['부피 · 원뿔', 'riemV', {kind: 'cone'}], ['부피 · 사각뿔', 'riemV', {kind: 'sq'}], ['부피 · 삼각뿔', 'riemV', {kind: 'tri'}], ['부피 · 반구', 'riemV', {kind: 'hemi'}], ['입체의 부피 · 단면 원', 'volX', null, {sh: 'circ'}], ['입체의 부피 · 단면 정사각형', 'volX', null, {sh: 'sq'}], ['입체의 부피 · 단면 정삼각형', 'volX', null, {sh: 'tri'}]]},   /* 10.66: 단면 모양은 미리보기로 */
   area: {title: '정적분 넓이 공식 고르기', items: () => Object.keys(AREA_K).map(k => [({q: '이차', c: '삼차', f: '사차'}[k[0]]) + ' · ' + AREA_K[k].n, 'areaF', {kind: k}])},
   coord: {title: '공간좌표 고르기', items: [['공간 좌표축', null, null, null, AX3_SVG, () => { closeFlys(); startShape('axes3', $('tLesson')); }], ['세 좌표평면', 'planes3'], ['구의 방정식', 'sphEq'], ['좌표 공간의 직육면체', 'cubeCoord']]},
@@ -4943,8 +4942,8 @@ document.querySelectorAll('button[data-dock]').forEach(b => b.onclick = () => se
 
 /* 툴바 순서 바꾸기 (더보기는 항상 맨 끝) */
 // 10.14: 묶음 대신 버튼 하나하나를 따로 넣고 빼고 옮김 (펜·올가미·색 바꾸기 등)
-const G_NAMES = {pen:T('펜'), dash:T('실선·점선'), hi:T('형광펜'), eraser:T('지우개'), sel:T('올가미'), paint:T('색 바꾸기'), cap:T('캡처하기'), colors:T('색'), sizes:T('굵기'), insert:T('그래프'), import:T('사진·PDF 가져오기'), undo:T('되돌리기'), redo:T('다시 실행'), tape:T('가리개'), bgc:T('배경'), rec:T('녹음')};
-const G_DEFAULT = ['pen','dash','hi','eraser','sel','paint','cap','colors','sizes','insert','import','tape','bgc','rec','undo','redo'];
+const G_NAMES = {pen:T('펜'), dash:T('실선·점선'), hi:T('형광펜'), eraser:T('지우개'), sel:T('올가미'), paint:T('색 바꾸기'), cap:T('캡처하기'), colors:T('색'), sizes:T('굵기'), insert:T('그래프'), import:T('사진·PDF 가져오기'), undo:T('되돌리기'), redo:T('다시 실행'), rec:T('녹음')};
+const G_DEFAULT = ['pen','dash','hi','eraser','sel','paint','cap','colors','sizes','insert','import','rec','undo','redo'];
 const G_OLD = {tools:['pen','dash','hi','eraser'], select:['sel','paint','cap'], history:['undo','redo']};   // 예전(묶음) 설정을 버튼 단위로 풀기
 const gExpand = a => a.flatMap(g => G_OLD[g] || [g]);
 let gOff = [];
@@ -8374,13 +8373,13 @@ const bgIcon = k => { const S = (d, x) => `<svg viewBox="0 0 40 28" width="40" h
     ptodo: `<path d="M3 6h34" ${b}/><path d="M4 10h3v3H4zM4 16h3v3H4zM4 22h3v3H4z" ${l} fill="none"/><path d="M9 13h27M9 19h27M9 25h27" ${l}/>`}[k] || '', ''); };
 async function myBgList(){ return (await kv.get('mn2-mybg')) || []; }
 async function renderBgFly(){
-  const f = $('flyBgx'), cur = P().bg, b = bgBase(cur), c = bgColor(cur), mine = await myBgList();
+  const f = $('bgPanel'), cur = P().bg, b = bgBase(cur), c = bgColor(cur), mine = await myBgList();
   const kb = ([k, n]) => `<button data-bgk="${k}" class="${b === k ? 'on' : ''}">${bgIcon(k)}<span>${esc(T(n))}</span></button>`;
   const cols = BG_COLORS.concat(BG_COLORS2.map(([v, n]) => [v, T(n)])).concat(bcCustom ? [[bcCustom, T('내가 고른 색')]] : []);
   f.innerHTML = `<h5>${T('배경 종류')}</h5>${BG_KINDS.map(kb).join('')}<h5>${T('플래너')}</h5>${BG_PLAN.map(kb).join('')}
     <h5>${T('내 배경')}</h5>${mine.map(m => `<button data-mybg="${m.id}" class="mybg ${b === 'img' && bgParam(cur) === m.id ? 'on' : ''}"><img src="${m.th}" alt=""><i data-mydel="${m.id}" title="${T('지우기')}">✕</i></button>`).join('')}<button id="myBgAdd" class="mybgAdd">＋ ${T('사진·PDF 추가')}</button>
     <h5>${T('배경색')}</h5><div class="bcRow">${cols.map(([v, n]) => `<button data-bcx="${v}" class="${v === c ? 'on' : ''}" style="background:${v || '#fff'}" title="${esc(n)}" aria-label="${esc(n)}"></button>`).join('')}<label class="bcPick" title="${T('직접 고르기')}">🎨<input type="color" id="bcPick" value="${c || '#ffffff'}"></label></div>
-    <button id="bgAll2" class="wide">${T('모든 페이지에 이 배경 적용')}</button>`;
+`;
   const set = bg => { P().bg = bg; renderAll(); touch(); renderBgFly(); markBc(); };
   f.querySelectorAll('[data-bgk]').forEach(x => x.onclick = () => { const k = x.dataset.bgk; set(mkBg(k, bgColor(P().bg), k === 'split' ? (bgBase(P().bg) === 'split' ? bgParam(P().bg) : '0.5') : '')); if(k === 'split') toast(T('위쪽 동그라미 손잡이를 끌면 왼쪽·오른쪽 폭이 바뀌어요'), 2600); });
   f.querySelectorAll('[data-mybg]').forEach(x => x.onclick = e => { if(e.target.closest('[data-mydel]')) return; set(mkBg('img', bgColor(P().bg), x.dataset.mybg)); });
@@ -8389,11 +8388,7 @@ async function renderBgFly(){
   $('bcPick').oninput = e => { const v = e.target.value; P().bg = mkBg(bgBase(P().bg), v, bgParam(P().bg)); renderBg(); };
   $('bcPick').onchange = e => { bcCustom = e.target.value; try{ localStorage.setItem('mn2-bccustom', bcCustom); }catch(_){} set(mkBg(bgBase(P().bg), bcCustom, bgParam(P().bg))); };
   $('myBgAdd').onclick = () => $('myBgFile').click();
-  $('bgAll2').onclick = () => $('bgAll').click();
 }
-function openBgFly(anchor){ const f = $('flyBgx'), was = !f.classList.contains('hidden'); closeFlys(); closePop(); if(was) return; f.classList.remove('hidden'); renderBgFly().then(() => placeNear(f, anchor)); placeNear(f, anchor); }
-$('tBgc').onclick = () => openBgFly($('tBgc'));
-$('bgMoreBtn').onclick = () => openBgFly($('fMore'));
 function bgShrink(src, max){ return new Promise(res => { const im = new Image(); im.onload = () => { const k = Math.min(1, max/Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth*k); c.height = Math.round(im.naturalHeight*k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); res(c); }; im.onerror = () => res(null); im.src = src; }); }
 async function myBgSave(canvas, name){ const id = uid6(), d = canvas.toDataURL('image/jpeg', 0.86), t = document.createElement('canvas'), k = 120/Math.max(canvas.width, canvas.height); t.width = Math.round(canvas.width*k); t.height = Math.round(canvas.height*k); t.getContext('2d').drawImage(canvas, 0, 0, t.width, t.height);
   if(!await kv.set('mn2-mybg-' + id, d)){ toast(T('기기 저장 공간이 부족해요'), 3000); return null; } const L = await myBgList(); L.push({id, name: name || '', th: t.toDataURL('image/jpeg', 0.7)}); await kv.set('mn2-mybg', L); return id; }
@@ -8404,7 +8399,7 @@ $('myBgFile').onchange = async e => { const f = e.target.files[0]; e.target.valu
       try{ doc.destroy(); }catch(_){} toast(TT`PDF ${n}쪽을 내 배경에 넣었어요`, 2600); }
     else { const src = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); }), c = await bgShrink(src, 1800); if(!c){ toast(T('사진을 열지 못했어요'), 2500); return; } first = await myBgSave(c, f.name); toast(T('내 배경에 넣었어요'), 1800); }
   }catch(_){ toast(T('파일을 열지 못했어요'), 3000); return; }
-  if(first && note){ P().bg = mkBg('img', bgColor(P().bg), first); renderAll(); touch(); } if(!$('flyBgx').classList.contains('hidden')) renderBgFly(); };
+  if(first && note){ P().bg = mkBg('img', bgColor(P().bg), first); renderAll(); touch(); } if(!$('flyMore').classList.contains('hidden')) renderBgFly(); };
 
 /* 좌우 2단: 위쪽 손잡이로 폭 조정 */
 function splitHit(x, y){ if(bgBase(P().bg) !== 'split') return false; const X = LW*splitR(P().bg); return Math.hypot(x - X, y - 34) < Math.max(26, 30/scale); }
@@ -8412,7 +8407,7 @@ function splitHit(x, y){ if(bgBase(P().bg) !== 'split') return false; const X = 
 /* 가리개: 네모로 끌어 붙이고, 톡 누르면 열고 닫기 */
 let tapeColor = '#f4d35e'; try{ tapeColor = localStorage.getItem('mn2-tapec') || tapeColor; }catch(_){}
 const TAPE_C = [['#f4d35e', '노랑'], ['#cfd8e3', '회색'], ['#a5d8ff', '하늘'], ['#ffc9de', '분홍'], ['#b2f2bb', '연두']];
-FIG.tape = {n:'가리개', w: 160, a: 0.3, wbg: 0, top: 1, tip: '가리개를 톡 누르면 열리고, 다시 누르면 닫혀요',
+FIG.tape = {n:'가리개', w: 160, a: 0.3, wbg: 0, top: 1, tip: '모서리 네모로 크기 맞추기 · 펜으로 톡 누르면 열리고, 열린 가리개의 오른쪽 위 세모를 누르면 다시 닫혀요',
   init: o => ({open: 0, tc: (o && o.tc) || tapeColor}),
   draw(U, s, p){ const ctx = U.ctx, k = U.k, A = figA(s), W = k, H = A*k; ctx.save(); ctx.setLineDash([]);
     if(p.open){ ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.3; ctx.setLineDash([7, 6]); ctx.strokeRect(-W, -H, 2*W, 2*H); ctx.setLineDash([]); ctx.fillStyle = p.tc; ctx.beginPath(); ctx.moveTo(W, -H); ctx.lineTo(W - 18, -H); ctx.lineTo(W, -H + 18); ctx.closePath(); ctx.fill(); }
@@ -8424,11 +8419,11 @@ FIG.tape = {n:'가리개', w: 160, a: 0.3, wbg: 0, top: 1, tip: '가리개를 �
   opt(s, p){ return TAPE_C.map(([c, n]) => ({t: (p.tc === c ? '✓ ' : '') + T(n), f: () => { p.tc = c; tapeColor = c; try{ localStorage.setItem('mn2-tapec', c); }catch(_){} }})).concat([{t: p.open ? T('닫기 (가리기)') : T('열기'), f: () => { p.open = p.open ? 0 : 1; }}]); }
 };
 function tapeAt(x, y, any){ const Lr = P().shapes; for(let i = Lr.length - 1; i >= 0; i--){ const sh = Lr[i]; if(sh.t !== 'tape' || (!any && sh.p.open)) continue; const [u, v] = worldToShape(sh, x, y); if(Math.abs(u) <= 1 && Math.abs(v) <= 1) return sh; } return null; }
+function tapeFlap(x, y){ const Lr = P().shapes; for(let i = Lr.length - 1; i >= 0; i--){ const sh = Lr[i]; if(sh.t !== 'tape' || !sh.p.open) continue; const [u, v] = worldToShape(sh, x, y); if(u <= 1.02 && v >= -1.02 && (1 - u)*sh.w < 30 && (v + 1)*sh.h < 30) return sh; } return null; }   // 열린 가리개의 오른쪽 위 세모
 function tapeToggle(sh){ snap(); sh.p.open = sh.p.open ? 0 : 1; renderBg(); renderInk(); touch(); }
 function tapeLive(D){ clearLive(); const x0 = Math.min(D.x0, D.x1), y0 = Math.min(D.y0, D.y1), w = Math.abs(D.x1 - D.x0), h = Math.abs(D.y1 - D.y0); lctx.setTransform(dpr*scale, 0, 0, dpr*scale, 0, 0); lctx.save(); lctx.globalAlpha = 0.75; lctx.fillStyle = tapeColor; lctx.fillRect(x0, y0, w, h); lctx.restore(); }
 function tapeMake(D){ const x0 = Math.min(D.x0, D.x1), y0 = Math.min(D.y0, D.y1), w = Math.abs(D.x1 - D.x0), h = Math.abs(D.y1 - D.y0); if(w < 16 || h < 10) return false;
   snap(); const s = {t: 'tape', x: x0 + w/2, y: y0 + h/2, w: w/2, h: h/2, w0: w/2, c: '#111111', f: false, lw: 2.5, p: FIG.tape.init()}; P().shapes.push(s); renderBg(); renderInk(); touch(); return true; }
-$('tTape').onclick = () => { closeFlys(); closePop(); if(tool === 'tape'){ popMenu($('tTape').getBoundingClientRect().right + 6, $('tTape').getBoundingClientRect().top, TAPE_C.map(([c, n]) => ({t: (tapeColor === c ? '✓ ' : '') + TT`가리개 색: ${T(n)}`, f: () => { tapeColor = c; try{ localStorage.setItem('mn2-tapec', c); }catch(_){} }}))); return; } setTool('tape'); toast(T('네모로 끌어서 가리개 붙이기 · 가리개를 톡 누르면 열고 닫혀요 · 지우려면 올가미로 골라서 삭제'), 3200); };
 
 /* =====================  수업 녹음: 목소리 + 필기 순서  ===================== */
 let recState = null, recPre = null, play = null;
@@ -8463,7 +8458,7 @@ $('tRec').onclick = () => { closeFlys(); closePop(); if(recState) recStop(); els
 $('recStopBtn').onclick = () => recStop();
 async function recListOpen(){ closeFlys(); if(!note) return; const L = (await kv.get('mn2-recs-' + note.id)) || [];
   if(!L.length){ toast(T('이 노트에는 녹음이 없어요 · 툴바의 녹음 버튼을 눌러 시작해요'), 3000); return; }
-  const r = $('fMore').getBoundingClientRect(), dt = t => { const D = new Date(t); return `${D.getMonth() + 1}/${D.getDate()} ${String(D.getHours()).padStart(2, '0')}:${String(D.getMinutes()).padStart(2, '0')}`; };
+  const r0 = $('fMore').getBoundingClientRect(), r = {left: r0.left < innerWidth/2 ? r0.right + 210 : r0.left, bottom: Math.min(r0.bottom, innerHeight*0.5)}, dt = t => { const D = new Date(t); return `${D.getMonth() + 1}/${D.getDate()} ${String(D.getHours()).padStart(2, '0')}:${String(D.getMinutes()).padStart(2, '0')}`; };
   popMenu(r.left - 200, r.bottom + 6, L.slice().reverse().map(x => ({t: `▶ ${dt(x.at)} · ${fmtT(x.d)}`, f: () => playOpen(x)})).concat([{t: T('녹음 지우기…'), danger: true, f: () => popMenu(r.left - 200, r.bottom + 6, L.slice().reverse().map(x => ({t: `✕ ${dt(x.at)} · ${fmtT(x.d)}`, danger: true, f: () => recDelete(x)})))}])); }
 async function recDelete(x){ if(!await dialog({title: T('이 녹음을 지울까요?'), text: T('필기는 그대로 남고 소리만 지워져요.'), ok: T('지우기'), danger: true})) return; await kv.del('mn2-reca-' + x.id); const L = ((await kv.get('mn2-recs-' + note.id)) || []).filter(q => q.id !== x.id); await kv.set('mn2-recs-' + note.id, L); toast(T('녹음을 지웠어요'), 1600); }
 $('recListBtn').onclick = () => recListOpen();
@@ -8530,7 +8525,7 @@ if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'좌표축 격자': 'Grid with 
   '배경 종류': 'Background', '플래너': 'Planner', '내 배경': 'My backgrounds', '사진·PDF 추가': 'Add photo·PDF', '배경색': 'Background color', '내가 고른 색': 'My color', '직접 고르기': 'Pick a color', '모든 페이지에 이 배경 적용': 'Apply to all pages', '지우기': 'Delete',
   '연노랑': 'Light yellow', '살구': 'Apricot', '민트': 'Mint', '하늘': 'Sky', '연회색': 'Light gray', '회색': 'Gray', '벚꽃': 'Blossom', '종이': 'Paper', '이 배경을 목록에서 지울까요?': 'Remove this background?', '이미 이 배경을 쓴 페이지는 흰 바탕으로 보여요.': 'Pages using it will show a white background.',
   '위쪽 동그라미 손잡이를 끌면 왼쪽·오른쪽 폭이 바뀌어요': 'Drag the round handle at the top to resize the columns', 'PDF 쪽을 배경으로 만드는 중…': 'Making backgrounds from the PDF…', '사진을 열지 못했어요': "Couldn't open the photo", '내 배경에 넣었어요': 'Added to My backgrounds', '파일을 열지 못했어요': "Couldn't open the file",
-  '가리개': 'Cover tape', '가리개를 톡 누르면 열리고, 다시 누르면 닫혀요': 'Tap the tape to open it, tap again to close', '톡 눌러 열기': 'Tap to reveal', '노랑': 'Yellow', '분홍': 'Pink', '연두': 'Light green', '닫기 (가리기)': 'Close (cover)', '열기': 'Open',
+  '가리개': 'Cover tape', '가리개 고르기': 'Choose cover tape', '모서리 네모로 크기 맞추기 · 펜으로 톡 누르면 열리고, 열린 가리개의 오른쪽 위 세모를 누르면 다시 닫혀요': 'Resize with the corner square · tap with the pen to open; tap the top-right triangle of an open tape to close it', '톡 눌러 열기': 'Tap to reveal', '노랑': 'Yellow', '분홍': 'Pink', '연두': 'Light green', '닫기 (가리기)': 'Close (cover)', '열기': 'Open',
   '네모로 끌어서 가리개 붙이기 · 가리개를 톡 누르면 열고 닫혀요 · 지우려면 올가미로 골라서 삭제': 'Drag a box to add tape · tap tape to open/close · to remove, select it with the lasso and delete',
   '녹음': 'Recording', '노트를 연 다음 녹음할 수 있어요': 'Open a note to record', '이 기기에서는 녹음을 쓸 수 없어요': "Recording isn't available on this device", '마이크를 쓸 수 없어요': "Can't use the microphone",
   '마이크 권한을 허용해 주세요.\n갤럭시 앱은 설정 → 애플리케이션 → 수학노트 → 권한 → 마이크에서 허용할 수 있어요.': 'Please allow microphone access.\nOn Android: Settings → Apps → MathNote → Permissions → Microphone.',
@@ -8540,7 +8535,7 @@ if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'좌표축 격자': 'Grid with 
   '재생 파일을 저장했어요 · 크롬이나 사파리로 열면 재생돼요': 'Saved · open it in Chrome or Safari to play', '파일을 저장하지 못했어요': "Couldn't save the file", '재생 파일을 만들지 못했어요': "Couldn't make the playback file",
   '배경': 'Background', '녹음 다시 보기': 'Play recordings', '배경 더 고르기…': 'More backgrounds…', '녹음 중': 'Recording', '멈추기': 'Stop', '파일로 보내기': 'Share as file'});
   Object.assign(I18N_ALL.en.tpl, {'PDF {}쪽을 내 배경에 넣었어요': 'Added {} PDF pages to My backgrounds', '가리개 색: {}': 'Tape color: {}', '녹음을 저장했어요 ({}) · 더보기 → 녹음 다시 보기': 'Recording saved ({}) · More → Play recordings'});
-  G_NAMES.tape = T('가리개'); G_NAMES.bgc = T('배경'); G_NAMES.rec = T('녹음');
+  G_NAMES.rec = T('녹음');
   Object.assign(I18N_ALL.en.html, {'가리개': 'Cover tape', '배경': 'Background', '녹음': 'Record', '녹음 다시 보기': 'Play recordings', '배경 더 고르기…': 'More backgrounds…', '녹음 중': 'Recording', '멈추기': 'Stop', '파일로 보내기': 'Share as file'}); }
 
 /* =====================  10.20 식으로 그리는 그래프 (실제 비율)  ===================== */
