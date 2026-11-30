@@ -924,6 +924,7 @@ if(I18N_ALL.en) Object.assign(I18N_ALL.en.lit, {   // 10.47: 아이패드 백업
   '아이패드에서 쓸 때':'Using on iPad','홈 화면에 추가해서 쓰세요':'Use it from the Home Screen',
   'Safari 공유 버튼 → ‘홈 화면에 추가’를 누르면 앱처럼 쓸 수 있어요.':'In Safari, tap Share → ‘Add to Home Screen’ to use it like an app.',
   '홈 화면 아이콘을 지우면 노트도 같이 지워져요.':'Deleting the Home Screen icon also deletes your notes.',
+  '새 버전은 앱을 완전히 닫았다가 다시 열어야 적용돼요. (화면 아래에서 위로 쓸어 올려 앱 창을 위로 밀어 닫기)':'Updates apply after you fully close and reopen the app. (Swipe up from the bottom, then swipe the app window up to close it)',
   '자동 백업이 안 돼요. 하루 한 번 백업해 주세요.':'There is no auto backup here. Please back up once a day.',
   '저장할 때 ‘파일’ › iCloud Drive를 고르면 안전해요.':'When saving, choose ‘Files’ › iCloud Drive to keep it safe.',
   '지금 백업하기':'Back up now','백업할 때가 됐어요':'Time to back up','마지막 백업: 아직 없음':'Last backup: none yet',
@@ -987,7 +988,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.57';
+const APP_VER = '10.58';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1150,6 +1151,7 @@ function bkTip(){
   el.innerHTML = `<b>${T('아이패드에서 쓸 때')}</b>
     ${home ? '' : `<p class="hm">📲 <u>${T('홈 화면에 추가해서 쓰세요')}</u><br>${T('Safari 공유 버튼 → ‘홈 화면에 추가’를 누르면 앱처럼 쓸 수 있어요.')}</p>`}
     <p>⚠️ ${T('홈 화면 아이콘을 지우면 노트도 같이 지워져요.')}</p>
+    <p>🔄 ${T('새 버전은 앱을 완전히 닫았다가 다시 열어야 적용돼요. (화면 아래에서 위로 쓸어 올려 앱 창을 위로 밀어 닫기)')}</p>
     <p>💾 ${T('자동 백업이 안 돼요. 하루 한 번 백업해 주세요.')} ${T('저장할 때 ‘파일’ › iCloud Drive를 고르면 안전해요.')}</p>
     <small>${due ? '🔴 ' + T('백업할 때가 됐어요') + ' · ' : ''}${last}</small>
     <button>${T('지금 백업하기')}</button>`;
