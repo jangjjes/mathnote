@@ -219,7 +219,7 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 #sbridge::selection,#sbridge *::selection{background:transparent;color:transparent}
 #sbridge div{height:10px}
 #selBar{position:absolute;z-index:3;display:flex;gap:6px}
-#flyMore{width:316px}.bgPanel{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#flyMore{width:316px}#cpick,#flyPaint{width:300px}.bgPanel{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #flyMore .bgPanel button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;min-height:58px;padding:4px 2px}#flyMore .bgPanel button.on{box-shadow:0 0 0 2px var(--acc)}
 #flyMore .bgPanel button.wide{grid-column:1/-1;min-height:42px;font-size:15px}#flyMore .bgPanel .mybg{position:relative;padding:3px}#flyMore .bgPanel .mybg img{width:100%;height:52px;object-fit:contain}#flyMore .bgPanel .mybg i{position:absolute;top:2px;right:2px;font-style:normal;font-size:11px;background:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;box-shadow:0 1px 3px #0003}
 #flyMore .bgPanel .mybgAdd{font-size:12px}#flyMore .bgPanel .bcRow button{min-height:34px;padding:0}.bcPick{position:relative;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #d4d4d8;cursor:pointer;font-size:16px}.bcPick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
@@ -850,6 +850,8 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <div class="bcRow hidden" id="bcRow"></div>
   <button id="bgAll" class="wide">모든 페이지에 이 배경 적용</button>
   <h5>툴바 색 개수</h5><div class="seg" id="segCols"><button data-n="3">3개</button><button data-n="4">4개</button><button data-n="5">5개</button></div>
+  <h5>팔레트 모양</h5><div class="seg" id="segPalK"><button data-pk2="art">화가 팔레트</button><button data-pk2="wheel">둥근 색상환</button></div>
+  <h5>색 모양</h5><div class="seg" id="segPalS"><button data-ps="dot">동그라미</button><button data-ps="paw">발바닥</button><button data-ps="cat">고양이</button></div>
   <h5>펜 굵기 단계</h5><div class="seg" id="segLv"><button data-n="3">3단</button><button data-n="4">4단</button><button data-n="5">5단</button></div>
   <p class="hint">툴바의 색·굵기를 꾹 누르면 그 칸을 바꿀 수 있어요</p>
   <h5>두 손가락으로 페이지 넘기기</h5><div class="seg" id="segDir"><button data-d="h">좌우로</button><button data-d="v">위아래로</button></div>
@@ -1009,7 +1011,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.70';
+const APP_VER = '10.72';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -4874,7 +4876,7 @@ const FP = {
   prob: {title: '확률 고르기', items: [['확률 벤다이어그램', 'pvenn'], ['최단경로 (평면)', 'grid2'], ['최단경로 (입체)', 'grid3'], ['파스칼의 삼각형', 'pascal'], ['조합 공식 정리', 'combF'], ['벌집 모양 · 경우의 수', 'hexPath', {m: 'cnt'}], ['벌집 모양 · 확률', 'hexPath', {m: 'prob'}]]},
   oddEven: {title: '기함수·우함수 정적분 고르기', items: [['기함수 정적분', 'oddEven'], ['우함수 정적분', 'oddEven', {even: 1}]]},
   cubR: {title: '삼차함수 비율 고르기', items: [['접선과 다시 만나는 점', 'cubR', null, {mode: 'tan'}], ['극값을 지나는 수평선', 'cubR', null, {mode: 'ext'}]]},
-  tapeP: {title: '가리개 고르기', items: [['노랑', 'tape', {tc: '#f4d35e'}], ['회색', 'tape', {tc: '#cfd8e3'}], ['하늘', 'tape', {tc: '#a5d8ff'}], ['분홍', 'tape', {tc: '#ffc9de'}], ['연두', 'tape', {tc: '#b2f2bb'}]]},   /* 10.70: 가리개는 수업 도구에서 */
+  tapeP: {title: '가리개 고르기', items: [['노랑', '#f4d35e'], ['회색', '#cfd8e3'], ['하늘', '#a5d8ff'], ['분홍', '#ffc9de'], ['연두', '#b2f2bb']].map(([n, c]) => [n, 'tape', {tc: c}, null, null, () => tapeStart(c)])},   /* 10.72: 고르면 가리개 붙이기 모드 (도형처럼 바로 넣지 않음) */
   riemann: {title: '구분구적법 고르기', items: [['넓이 (오른쪽 끝)', 'riem'], ['넓이 (왼쪽 끝)', 'riem', null, {side: 'l'}], ['부피 · 원뿔', 'riemV', {kind: 'cone'}], ['부피 · 사각뿔', 'riemV', {kind: 'sq'}], ['부피 · 삼각뿔', 'riemV', {kind: 'tri'}], ['부피 · 반구', 'riemV', {kind: 'hemi'}], ['입체의 부피 · 단면 원', 'volX', null, {sh: 'circ'}], ['입체의 부피 · 단면 정사각형', 'volX', null, {sh: 'sq'}], ['입체의 부피 · 단면 정삼각형', 'volX', null, {sh: 'tri'}]]},   /* 10.66: 단면 모양은 미리보기로 */
   area: {title: '정적분 넓이 공식 고르기', items: () => Object.keys(AREA_K).map(k => [({q: '이차', c: '삼차', f: '사차'}[k[0]]) + ' · ' + AREA_K[k].n, 'areaF', {kind: k}])},
   coord: {title: '공간좌표 고르기', items: [['공간 좌표축', null, null, null, AX3_SVG, () => { closeFlys(); startShape('axes3', $('tLesson')); }], ['세 좌표평면', 'planes3'], ['구의 방정식', 'sphEq'], ['좌표 공간의 직육면체', 'cubeCoord']]},
@@ -8420,6 +8422,7 @@ FIG.tape = {n:'가리개', w: 160, a: 0.3, wbg: 0, top: 1, tip: '모서리 네�
 };
 function tapeAt(x, y, any){ const Lr = P().shapes; for(let i = Lr.length - 1; i >= 0; i--){ const sh = Lr[i]; if(sh.t !== 'tape' || (!any && sh.p.open)) continue; const [u, v] = worldToShape(sh, x, y); if(Math.abs(u) <= 1 && Math.abs(v) <= 1) return sh; } return null; }
 function tapeFlap(x, y){ const Lr = P().shapes; for(let i = Lr.length - 1; i >= 0; i--){ const sh = Lr[i]; if(sh.t !== 'tape' || !sh.p.open) continue; const [u, v] = worldToShape(sh, x, y); if(u <= 1.02 && v >= -1.02 && (1 - u)*sh.w < 30 && (v + 1)*sh.h < 30) return sh; } return null; }   // 열린 가리개의 오른쪽 위 세모
+function tapeStart(c){ closeFlys(); closePop(); tapeColor = c; try{ localStorage.setItem('mn2-tapec', c); }catch(_){} setTool('tape'); toast(T('가릴 곳을 네모로 끌어서 붙여요 · 붙인 가리개를 톡 누르면 열고 닫혀요 · 다 붙였으면 펜을 눌러요'), 3500); }
 function tapeToggle(sh){ snap(); sh.p.open = sh.p.open ? 0 : 1; renderBg(); renderInk(); touch(); }
 function tapeLive(D){ clearLive(); const x0 = Math.min(D.x0, D.x1), y0 = Math.min(D.y0, D.y1), w = Math.abs(D.x1 - D.x0), h = Math.abs(D.y1 - D.y0); lctx.setTransform(dpr*scale, 0, 0, dpr*scale, 0, 0); lctx.save(); lctx.globalAlpha = 0.75; lctx.fillStyle = tapeColor; lctx.fillRect(x0, y0, w, h); lctx.restore(); }
 function tapeMake(D){ const x0 = Math.min(D.x0, D.x1), y0 = Math.min(D.y0, D.y1), w = Math.abs(D.x1 - D.x0), h = Math.abs(D.y1 - D.y0); if(w < 16 || h < 10) return false;
@@ -8525,7 +8528,7 @@ if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'좌표축 격자': 'Grid with 
   '배경 종류': 'Background', '플래너': 'Planner', '내 배경': 'My backgrounds', '사진·PDF 추가': 'Add photo·PDF', '배경색': 'Background color', '내가 고른 색': 'My color', '직접 고르기': 'Pick a color', '모든 페이지에 이 배경 적용': 'Apply to all pages', '지우기': 'Delete',
   '연노랑': 'Light yellow', '살구': 'Apricot', '민트': 'Mint', '하늘': 'Sky', '연회색': 'Light gray', '회색': 'Gray', '벚꽃': 'Blossom', '종이': 'Paper', '이 배경을 목록에서 지울까요?': 'Remove this background?', '이미 이 배경을 쓴 페이지는 흰 바탕으로 보여요.': 'Pages using it will show a white background.',
   '위쪽 동그라미 손잡이를 끌면 왼쪽·오른쪽 폭이 바뀌어요': 'Drag the round handle at the top to resize the columns', 'PDF 쪽을 배경으로 만드는 중…': 'Making backgrounds from the PDF…', '사진을 열지 못했어요': "Couldn't open the photo", '내 배경에 넣었어요': 'Added to My backgrounds', '파일을 열지 못했어요': "Couldn't open the file",
-  '가리개': 'Cover tape', '가리개 고르기': 'Choose cover tape', '모서리 네모로 크기 맞추기 · 펜으로 톡 누르면 열리고, 열린 가리개의 오른쪽 위 세모를 누르면 다시 닫혀요': 'Resize with the corner square · tap with the pen to open; tap the top-right triangle of an open tape to close it', '톡 눌러 열기': 'Tap to reveal', '노랑': 'Yellow', '분홍': 'Pink', '연두': 'Light green', '닫기 (가리기)': 'Close (cover)', '열기': 'Open',
+  '가리개': 'Cover tape', '가리개 고르기': 'Choose cover tape', '가릴 곳을 네모로 끌어서 붙여요 · 붙인 가리개를 톡 누르면 열고 닫혀요 · 다 붙였으면 펜을 눌러요': 'Drag a box over what to hide · tap a tape to open or close it · tap the pen when you are done', '모서리 네모로 크기 맞추기 · 펜으로 톡 누르면 열리고, 열린 가리개의 오른쪽 위 세모를 누르면 다시 닫혀요': 'Resize with the corner square · tap with the pen to open; tap the top-right triangle of an open tape to close it', '톡 눌러 열기': 'Tap to reveal', '노랑': 'Yellow', '분홍': 'Pink', '연두': 'Light green', '닫기 (가리기)': 'Close (cover)', '열기': 'Open',
   '네모로 끌어서 가리개 붙이기 · 가리개를 톡 누르면 열고 닫혀요 · 지우려면 올가미로 골라서 삭제': 'Drag a box to add tape · tap tape to open/close · to remove, select it with the lasso and delete',
   '녹음': 'Recording', '노트를 연 다음 녹음할 수 있어요': 'Open a note to record', '이 기기에서는 녹음을 쓸 수 없어요': "Recording isn't available on this device", '마이크를 쓸 수 없어요': "Can't use the microphone",
   '마이크 권한을 허용해 주세요.\n갤럭시 앱은 설정 → 애플리케이션 → 수학노트 → 권한 → 마이크에서 허용할 수 있어요.': 'Please allow microphone access.\nOn Android: Settings → Apps → MathNote → Permissions → Microphone.',
@@ -8537,6 +8540,57 @@ if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'좌표축 격자': 'Grid with 
   Object.assign(I18N_ALL.en.tpl, {'PDF {}쪽을 내 배경에 넣었어요': 'Added {} PDF pages to My backgrounds', '가리개 색: {}': 'Tape color: {}', '녹음을 저장했어요 ({}) · 더보기 → 녹음 다시 보기': 'Recording saved ({}) · More → Play recordings'});
   G_NAMES.rec = T('녹음');
   Object.assign(I18N_ALL.en.html, {'가리개': 'Cover tape', '배경': 'Background', '녹음': 'Record', '녹음 다시 보기': 'Play recordings', '배경 더 고르기…': 'More backgrounds…', '녹음 중': 'Recording', '멈추기': 'Stop', '파일로 보내기': 'Share as file'}); }
+
+/* =====================  10.71 색 고르기 팔레트 (화가 팔레트 · 둥근 색상환 / 동그라미 · 발바닥 · 고양이)  ===================== */
+let palKind = 'wheel', palShape = 'dot';
+try{ palKind = localStorage.getItem('mn2-palk') === 'art' ? 'art' : 'wheel'; palShape = ['dot', 'paw', 'cat'].includes(localStorage.getItem('mn2-pals')) ? localStorage.getItem('mn2-pals') : 'dot'; }catch(_){}
+const PAL_SH = {
+  dot: c => `<circle r="12" fill="${c}"/>`,
+  paw: c => `<g transform="scale(.62)"><path d="M0 -2 C6 -2 14 8 13 14 C12 19 6 18 0 18 C-6 18 -12 19 -13 14 C-14 8 -6 -2 0 -2 Z" fill="${c}"/><ellipse cx="-14" cy="-4" rx="4.2" ry="5.4" transform="rotate(-20 -14 -4)" fill="${c}"/><ellipse cx="-5.5" cy="-13" rx="4.3" ry="5.8" transform="rotate(-6 -5.5 -13)" fill="${c}"/><ellipse cx="5.5" cy="-13" rx="4.3" ry="5.8" transform="rotate(6 5.5 -13)" fill="${c}"/><ellipse cx="14" cy="-4" rx="4.2" ry="5.4" transform="rotate(20 14 -4)" fill="${c}"/></g>`,
+  cat: c => `<g transform="scale(.62) translate(-4 0)"><path d="M-9 -16 L-8.5 -27 L-2.5 -21 Q0 -21.5 2.5 -21 L8.5 -27 L9 -16 Q10 -9 4 -7 C10 -2 12 8 11 16 Q11 20 7 21 L-6 21 Q-9 20.5 -9 17 C-9.5 8 -8.5 -1 -4 -7 Q-10 -9 -9 -16 Z" fill="${c}" stroke="${c === '#ffffff' ? '#cbd5e1' : 'none'}"/><path d="M9 19 Q17 20.5 18 14 Q18.5 10.5 21 11" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="-3.6" cy="-14" r="2.4" fill="#fff"/><circle cx="3.6" cy="-14" r="2.4" fill="#fff"/><circle cx="-3.3" cy="-13.7" r="1.2" fill="#111"/><circle cx="3.9" cy="-13.7" r="1.2" fill="#111"/><path d="M-0.8 -10.6 L0.8 -10.6 L0 -9.6 Z" fill="#f472b6"/></g>`
+};
+// 색 목록 cols, 지금 색 cur → 팔레트 SVG를 el 안에 그리고, 누르면 pick(c)
+function palRender(el, cols, cur, pick, hi){
+  cols = [...new Set(cols)]; const n = cols.length, P = [];
+  let s, W = 300, H;
+  if(palKind === 'wheel'){
+    const one = n <= 9; H = one ? 220 : 270; const cx = 150, cy = H/2, R = one ? 100 : 128;
+    s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#d4d4d8" stroke-width="1.5"/>`;
+    if(one) cols.forEach((c, i) => { const a = -Math.PI/2 + i*2*Math.PI/n; P.push([cx + 74*Math.cos(a), cy + 74*Math.sin(a)]); });
+    else { const no = Math.ceil(n*0.62), ni = n - no; cols.forEach((c, i) => { const outer = i < no, k = outer ? i : i - no, m = outer ? no : ni, r = outer ? 104 : 60, a = -Math.PI/2 + k*2*Math.PI/m + (outer ? 0 : Math.PI/m); P.push([cx + r*Math.cos(a), cy + r*Math.sin(a)]); }); }
+    s += `<g transform="translate(${cx} ${cy}) scale(${one ? 1.9 : 1.4})" opacity="${hi ? .8 : 1}">${PAL_SH[palShape](cur)}</g>`;
+  } else {
+    H = n <= 10 ? 220 : 270; const k = H/220;
+    s = `<g transform="scale(1 ${k})"><path d="M48 50 C120 8 268 22 290 98 C308 160 236 208 166 198 C134 193 142 166 114 166 C82 166 80 198 42 185 C4 170 0 80 48 50 Z" fill="#f3e3c6" stroke="#c9a46a" stroke-width="2"/><ellipse cx="104" cy="140" rx="17" ry="14" fill="#fff" stroke="#c9a46a" stroke-width="2"/></g>`;
+    const path = t => { const a = Math.PI*(1.08 + 1.55*t); return [160 + 118*Math.cos(a)*(1 - 0.06*Math.sin(a)), (106 + 74*Math.sin(a))*k]; };
+    if(n <= 10) cols.forEach((c, i) => P.push(path(n === 1 ? 0.5 : i/(n - 1))));
+    else { const no = Math.ceil(n*0.6), ni = n - no; cols.forEach((c, i) => { if(i < no) P.push(path(i/(no - 1))); else { const t = (i - no)/Math.max(1, ni - 1), a = Math.PI*(1.25 + 1.2*t); P.push([178 + 70*Math.cos(a), (108 + 40*Math.sin(a))*k]); } }); }
+    if(n <= 10) s += `<rect x="150" y="${92*k}" width="62" height="40" rx="10" fill="#fff" stroke="#d9c39a"/><g transform="translate(181 ${112*k}) scale(1.2)" opacity="${hi ? .8 : 1}">${PAL_SH[palShape](cur)}</g>`;
+  }
+  const sc = n > 12 ? 0.82 : 1;
+  cols.forEach((c, i) => { const [x, y] = P[i], on = c.toLowerCase() === String(cur).toLowerCase();
+    s += `<g data-pc="${c}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${17*sc}" fill="transparent"/><g transform="translate(${x} ${y}) scale(${(on ? 1.12 : 1)*sc})" opacity="${hi ? .82 : 1}">${PAL_SH[palShape](c)}</g>${on ? `<circle cx="${x}" cy="${y}" r="${18*sc}" fill="none" stroke="#f97316" stroke-width="2.4"/>` : ''}</g>`; });
+  el.style.display = 'block'; el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;touch-action:none" role="img" aria-label="${T('색 팔레트')}">${s}</svg>`;
+  el.querySelectorAll('[data-pc]').forEach(g => g.addEventListener('click', e => { e.stopPropagation(); pick(g.dataset.pc); }));
+}
+// 펜·형광펜 굵기 창: 펜 종류 → 팔레트 → 굵기 순서로
+{ const pop = $('pop'); pop.insertBefore($('popCols'), $('popRange')); }
+const HI_PCOLS = ['#fde047','#facc15','#fdba74','#f9a8d4','#c4b5fd','#93c5fd','#67e8f9','#86efac','#bef264'];
+function popPal(){ if(!popTool || popTool === 'eraser') return; const hi = popTool === 'hi', cur = hi ? hiColor : color;
+  palRender($('popCols'), hi ? HI_PCOLS.concat(hiSlots) : PCOLS.concat(slots), cur, c => { if(hi) setHiColor(c); else { const t0 = tool; pickColor(c); } popPal(); drawPopPrev(); renderSwatches(); }, hi); }
+{ const op = openPop; openPop = function(t, a){ op(t, a); try{ popPal(); placeNear($('pop'), a); }catch(_){} }; }
+// 툴바 색 칸 꾹 누르기 → 그 칸 색 바꾸기
+{ const oc = openColorPick; openColorPick = function(i, a){ oc(i, a); const hi = tool === 'hi', ss = hi ? hiSlots : slots;
+  const L = hi ? [...new Set(hiSlots.concat(['#fde047','#facc15','#fdba74','#fb923c','#f9a8d4','#f472b6','#c4b5fd','#a78bfa','#93c5fd','#60a5fa','#67e8f9','#86efac','#4ade80','#bef264','#d6d3d1']))] : CP_PRESETS;
+  palRender($('cpGrid'), L, ss[i], c => setSlot(c), hi); placeNear($('cpick'), a); }; }
+// 색 바꾸기 도구
+{ const opp = openPaintPick; openPaintPick = function(){ opp(); palRender($('ppGrid'), [...new Set(slots.concat(CP_PRESETS))], paintColor, c => { setPaintColor(c); closeFlys(); toast(T('바꿀 선이나 도형을 문질러 주세요')); }); placeNear($('flyPaint'), $('tPaint')); }; }
+// 설정: 팔레트 모양 · 색 모양
+function markPalSet(){ document.querySelectorAll('#segPalK button').forEach(b => b.classList.toggle('on', b.dataset.pk2 === palKind)); document.querySelectorAll('#segPalS button').forEach(b => b.classList.toggle('on', b.dataset.ps === palShape)); }
+document.querySelectorAll('#segPalK button').forEach(b => b.onclick = () => { palKind = b.dataset.pk2; try{ localStorage.setItem('mn2-palk', palKind); }catch(_){} markPalSet(); });
+document.querySelectorAll('#segPalS button').forEach(b => b.onclick = () => { palShape = b.dataset.ps; try{ localStorage.setItem('mn2-pals', palShape); }catch(_){} markPalSet(); });
+{ const rs = renderSet; renderSet = function(){ rs.apply(this, arguments); markPalSet(); }; }
+if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'색 팔레트': 'Color palette'}); Object.assign(I18N_ALL.en.html, {'팔레트 모양': 'Palette shape', '화가 팔레트': "Painter's palette", '둥근 색상환': 'Color wheel', '색 모양': 'Color shape', '동그라미': 'Circle', '발바닥': 'Paw', '고양이': 'Cat'}); }
 
 /* =====================  10.20 식으로 그리는 그래프 (실제 비율)  ===================== */
 // 안전한 수식 해석기: x, 숫자, + - * / ^, 괄호, |…|, sin cos tan sqrt √ abs ln log log2 exp, π e, 곱하기 생략(2x, 3(x+1), x sin x)
