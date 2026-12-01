@@ -248,6 +248,15 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 .book small.mt{margin-top:1px;font-size:11.5px;opacity:.85}
 .dcGuide{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:6px 0 4px}.dcGuide div{display:flex;gap:8px;align-items:center;font-size:12.5px;line-height:1.35;color:#5b5047}.dcGuide canvas{flex:none;background:#f6efe6;border-radius:8px}.dcGuide b{display:block;color:#3a2a1c;font-size:13px}
 @media(max-width:600px){.dcGuide{grid-template-columns:1fr}}
+#libFrame .fw .fp{aspect-ratio:1/1}
+#lib.hasRoom.hasTower #shelfWrap{padding-left:68px}
+#lib.ballDrag,#lib.ballDrag *{touch-action:none!important}
+.book.ph{background:transparent!important;box-shadow:none!important;outline:1.5px dashed rgba(150,120,90,.2);outline-offset:-2px;pointer-events:none}
+.book.ph .pv{background:transparent!important;outline:0!important;display:flex;align-items:center;justify-content:center}
+.book.ph b,.book.ph small{visibility:hidden}
+.book.ph.first{pointer-events:auto;cursor:pointer;outline-color:rgba(242,107,33,.35)}.book.ph.first i{font-style:normal;font-size:34px;font-weight:300;color:rgba(242,107,33,.55)}
+#bkHead{position:relative}#bkHead .bkDot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#f5b14a}
+#bkTipBox #bkTip2{margin:0!important}
 .covPhRow{display:flex;gap:8px;margin:10px 0 2px}.covPhRow button{border:1.5px solid #e6dfd5;background:#fff;border-radius:10px;padding:8px 12px;min-height:40px}
 .dcPhoto{display:flex;gap:14px;align-items:center}.dcPhoto>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dcPhoto .xHint{width:100%;margin:2px 0 0}
 .dcShelf,.dcProps{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
@@ -317,7 +326,7 @@ button.round:active{background:#ececf0}
 #libHead .ttl{margin-right:auto;display:flex;flex-direction:column;gap:2px}
 #libHead h1{font-size:30px;font-weight:700;letter-spacing:-0.02em;margin:0}
 #storeNote{font-size:13px;color:var(--mut)}
-#libBody{grid-template-columns:230px minmax(0,1fr)}
+#libBody{grid-template-columns:260px minmax(0,1fr)}
 #folders{background:var(--bg);border-right:0;padding:8px 10px 12px 14px}
 #bkTip{margin:18px 2px 8px;padding:12px 12px 12px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06);font-size:12.5px;line-height:1.5;color:#48484a}
 #bkTip b{display:block;font-size:13.5px;color:#1c1c1e;margin-bottom:6px}
@@ -794,7 +803,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
     <button id="bookBtn" class="round langBtn" aria-label="교재 추가"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg><span>교재 추가</span></button>
     <button id="helpBtn" class="round langBtn" aria-label="도움말"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.1-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span>도움말</span></button>
     <button id="langBtn" class="round langBtn" aria-label="언어 · Language"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><span>KO</span></button>
-    <button id="libSearchBtn" class="round" aria-label="검색"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button>
+    <button id="libSearchBtn" class="round" aria-label="검색"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.3" fill="rgba(186,220,245,.35)" stroke="#64748b" stroke-width="1.7"/><path d="M7.4 9.2a3.4 3.4 0 0 1 2.4-2.3" stroke="#fff" stroke-width="1.6"/><path d="M15.3 15.3L20 20" stroke="#64748b" stroke-width="2.6"/></svg></button>
     <button id="libMore" class="round" aria-label="더보기"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg></button>
     <button id="backupBtn" class="hidden">백업</button>
     <button id="restoreBtn" class="hidden">복원</button>
@@ -1071,7 +1080,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.76';
+const APP_VER = '10.77';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -9269,6 +9278,7 @@ if(I18N_ALL.de) Object.assign(I18N_ALL.de.lit, {"같이 노는 법": "So spielst
 if(I18N_ALL.fr) Object.assign(I18N_ALL.fr.lit, {"같이 노는 법": "Comment jouer", "머리 쓰다듬기": "Caresser la tête", "머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.": "Caressez doucement la tête. Le chat file dans sa cachette si vous insistez trop.", "엉덩이 톡톡": "Tapoter le derrière", "고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.": "Le chat lève son derrière, le chiot tourne sur lui-même.", "배 문지르기": "Gratter le ventre", "누워 있는 강아지 배를 문지르면 발라당 뒤집어요.": "Grattez le ventre d'un chiot allongé : il se met sur le dos.", "공 던지기": "Lancer la balle", "빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.": "Faites glisser la balle rouge et lâchez-la d'un coup : le chiot la rapporte.", "간식 주기": "Donner une friandise", "간식 통을 누르면 간식을 줘요. 하루 3번까지예요.": "Touchez le pot à friandises. Jusqu'à 3 fois par jour.", "숨숨집": "Cachette", "숨은 고양이는 숨숨집을 누르면 나와요.": "Touchez la cachette pour faire sortir le chat.", "가만히 있을 때": "Quand on les laisse", "몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.": "Ils bougent seuls toutes les quelques minutes et finissent par s'endormir. Touchez pour les réveiller.", "반겨 주기": "Accueil", "12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.": "Après 12 heures, ils se font les griffes et vont et viennent tout contents."});
 if(I18N_ALL.es) Object.assign(I18N_ALL.es.lit, {"같이 노는 법": "Cómo jugar", "머리 쓰다듬기": "Acariciar la cabeza", "머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.": "Frota la cabeza suavemente. Los gatos huyen a su escondite si te pasas.", "엉덩이 톡톡": "Toquecitos en el trasero", "고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.": "Los gatos levantan el trasero y los perritos dan vueltas.", "배 문지르기": "Rascar la barriga", "누워 있는 강아지 배를 문지르면 발라당 뒤집어요.": "Frota la barriga de un perrito tumbado y se pone panza arriba.", "공 던지기": "Lanzar la pelota", "빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.": "Arrastra la pelota roja y suéltala de golpe: el perrito la trae.", "간식 주기": "Dar premios", "간식 통을 누르면 간식을 줘요. 하루 3번까지예요.": "Toca el bote de premios. Hasta 3 veces al día.", "숨숨집": "Escondite", "숨은 고양이는 숨숨집을 누르면 나와요.": "Toca el escondite y el gato escondido sale.", "가만히 있을 때": "Cuando los dejas", "몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.": "Se mueven solos cada pocos minutos y acaban durmiéndose. Tócalos para despertarlos.", "반겨 주기": "Bienvenida", "12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.": "Tras 12 horas, arañan el rascador y corren de un lado a otro de alegría."});
 if(I18N_ALL.tw) Object.assign(I18N_ALL.tw.lit, {"같이 노는 법": "怎麼玩", "머리 쓰다듬기": "摸摸頭", "머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.": "輕輕摸頭。摸太多次貓會躲進貓窩。", "엉덩이 톡톡": "拍拍屁股", "고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.": "貓會翹起屁股，狗狗會轉圈圈。", "배 문지르기": "摸肚子", "누워 있는 강아지 배를 문지르면 발라당 뒤집어요.": "摸躺著的狗狗肚子，牠會翻過來。", "공 던지기": "丟球", "빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.": "拖動紅球再用力放開，狗狗會撿回來。", "간식 주기": "給點心", "간식 통을 누르면 간식을 줘요. 하루 3번까지예요.": "點點心罐就會給點心。一天最多3次。", "숨숨집": "貓窩", "숨은 고양이는 숨숨집을 누르면 나와요.": "點貓窩，躲著的貓就會出來。", "가만히 있을 때": "放著不管時", "몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.": "每隔幾分鐘會自己動，放久了會睡著。點一下就醒。", "반겨 주기": "歡迎回來", "12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.": "隔了12小時再打開，貓會抓貓抓板，開心地跑來跑去。"});
+/* 10.77 */ (()=>{ const m={en:{'백업':'Backup'},ja:{'백업':'バックアップ'},de:{'백업':'Backup'},fr:{'백업':'Sauvegarde'},es:{'백업':'Copia'},tw:{'백업':'備份'}}; for(const k in m) if(I18N_ALL[k]) Object.assign(I18N_ALL[k].lit, m[k]); })();
 /* =====================  10.75 다이어리 꾸미기: 스티커 · 마스킹 테이프 · 표지 사진 · 무늬 속지  ===================== */
 const STK_TXT = {exam: ['시험 범위', '#f9a8c0', '#9d2950'], imp: ['중요', '#fca5a5', '#991b1b'], rev: ['다시 보기', '#93c5fd', '#1e3a8a'], mem: ['외우기', '#c4b5fd', '#4c1d95'], warn: ['틀림 주의', '#fde68a', '#92400e']};
 function stkPath(ctx, k, R){ ctx.beginPath();
@@ -9401,7 +9411,7 @@ function drawCat(a){ const X = RX, t = RT, p = a.pose, C = CAT_C[a.coat] || CAT_
   X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(0, 0, 18, 3, 0, 0, 7); X.fill();
   const stripes = (y0) => { if(C.d === C.b || C.pat) return; X.strokeStyle = C.d; X.lineWidth = 2.2; for(let i = 0; i < 4; i++){ X.beginPath(); X.moveTo(-8 + i*6, y0); X.lineTo(-6 + i*6, y0 + 6); X.stroke(); } };
   if(p === 'walk'){ const l = Math.sin(t*12)*4; X.fillStyle = shd(C.b, -.1); rr2(-12 - l, -10, 5, 10, 2.5); X.fill(); rr2(9 + l, -10, 5, 10, 2.5); X.fill(); X.fillStyle = lg2(0, -26, 0, -4, shd(C.b, .12), C.b); X.beginPath(); X.ellipse(0, -15, 18, 10, 0, 0, 7); X.fill(); stripes(-24); X.fillStyle = C.b; rr2(-9 + l, -10, 5, 10, 2.5); X.fill(); rr2(5 - l, -10, 5, 10, 2.5); X.fill(); catTail(C, 16, -18, 1, t); catHead(a, C, -17, -26); }
-  else if(p === 'stretch' || p === 'butt'){ X.save(); X.rotate(-.3); X.fillStyle = lg2(0, -24, 0, -6, shd(C.b, .12), C.b); X.beginPath(); X.ellipse(6, -14, 19, 9, 0, 0, 7); X.fill(); X.restore(); X.fillStyle = C.b; rr2(14, -16, 6, 16, 3); X.fill(); rr2(-32, -5, 24, 5, 2.5); X.fill(); X.fillStyle = C.l; X.beginPath(); X.ellipse(-31, -2.5, 3.5, 2.5, 0, 0, 7); X.fill(); catTail(C, 22, -24, 1, t); catHead(a, C, -20, -12, p === 'butt' ? 'happy' : 'closed', .25); }
+  else if(p === 'stretch' || p === 'butt' || p === 'hunt'){ if(p === 'hunt') X.rotate(Math.sin(t*14)*.05); X.save(); X.rotate(-.3); X.fillStyle = lg2(0, -24, 0, -6, shd(C.b, .12), C.b); X.beginPath(); X.ellipse(6, -14, 19, 9, 0, 0, 7); X.fill(); X.restore(); X.fillStyle = C.b; rr2(14, -16, 6, 16, 3); X.fill(); rr2(-32, -5, 24, 5, 2.5); X.fill(); X.fillStyle = C.l; X.beginPath(); X.ellipse(-31, -2.5, 3.5, 2.5, 0, 0, 7); X.fill(); catTail(C, 22, -24, 1, t); catHead(a, C, -20, -12, p === 'butt' ? 'happy' : 'closed', .25); }
   else if(p === 'scratch'){ X.fillStyle = shd(C.b, -.05); X.beginPath(); X.ellipse(4, -6, 9, 7, 0, 0, 7); X.fill(); X.fillStyle = lg2(0, -48, 0, 0, shd(C.b, .12), C.b); X.beginPath(); X.ellipse(0, -26, 10, 22, 0, 0, 7); X.fill(); X.fillStyle = C.l; X.beginPath(); X.ellipse(-4, -28, 5, 12, 0, 0, 7); X.fill(); const s = Math.sin(t*20)*5; X.fillStyle = C.b; rr2(-18, -62 + s, 13, 5, 2.5); X.fill(); rr2(-18, -52 - s, 13, 5, 2.5); X.fill(); X.fillStyle = C.l; X.beginPath(); X.arc(-17, -59.5 + s, 2.6, 0, 7); X.arc(-17, -49.5 - s, 2.6, 0, 7); X.fill(); catTail(C, 8, -4, 0, t); catHead(a, C, -2, -52, 'closed', -.15); }
   else if(p === 'play'){ X.save(); X.rotate(-.15); X.fillStyle = lg2(0, -24, 0, -4, shd(C.b, .12), C.b); X.beginPath(); X.ellipse(0, -12, 16, 10, 0, 0, 7); X.fill(); X.restore(); const k = Math.sin(t*16)*6; X.fillStyle = C.b; rr2(8, -14 + k, 14, 5, 2.5); X.fill(); rr2(-28 - Math.abs(Math.sin(t*9))*6, -22, 18, 5, 2.5); X.fill(); catTail(C, 14, -8, 1, t, 1); catHead(a, C, -12, -24, 'open', -.2); }
   else { catSit(a, C, t, p === 'happy' || p === 'petme', p === 'annoyed');
@@ -9451,67 +9461,98 @@ function drawHouse(hx, hy){ const X = RX; X.fillStyle = lg2(hx - 26, 0, hx + 26,
 function drawPeek(a, hx, hy){ const X = RX, C = CAT_C[a.coat] || CAT_C.cheese; X.fillStyle = C.b; X.beginPath(); X.ellipse(hx, hy - 9, 9, 7.5, 0, 0, 7); X.fill(); X.beginPath(); X.moveTo(hx - 8, hy - 12); X.lineTo(hx - 6, hy - 19); X.lineTo(hx - 2, hy - 15); X.moveTo(hx + 8, hy - 12); X.lineTo(hx + 6, hy - 19); X.lineTo(hx + 2, hy - 15); X.fill(); X.strokeStyle = light(C.b) ? '#5a4636' : '#d8d2c8'; X.lineWidth = 1.3; [-3.5, 3.5].forEach(x => { X.beginPath(); X.arc(hx + x, hy - 10, 2, .15*Math.PI, .85*Math.PI); X.stroke(); }); X.fillStyle = '#E98A9B'; X.beginPath(); X.arc(hx, hy - 7, 1, 0, 7); X.fill(); }
 
 /* ── 방 (책장 아래 바닥) ── */
-const R = {cv: null, W: 0, H: 130, FL: 116, CT: 76, x0: 0, cx0: 0, cx1: 0, hX: 0, hY: 0, jar: 0, cush: 0, tx: 44, tower: false, lv: [], pets: [], ball: {x: 0, y: 0, vx: 0, vy: 0, held: null}, hearts: [], drag: null, tPtr: 0, last: 0, nextAct: 0, openAt: Date.now(), slept: false, bubble: null};
-/* 10.76: 방은 책장 아래 바닥 + 왼쪽 액자 밑의 높은 캣타워. 캔버스는 손가락을 막지 않고(pointer-events:none) 동물·공·간식 통을 누를 때만 가로챔 */
-function roomLayout(){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBody'); if(!cv || !sw || !lb) return;
+const R = {cv: null, W: 0, H: 130, FL: 116, CT: 76, x0: 0, cx0: 0, cx1: 0, hX: 0, hY: 0, jar: 0, cush: 0, tx: 44, tower: false, lv: [], ac: [], sc: [], rows: [], pom: {x: 0, y: 0, amp: 0, ph: 0, taps: []}, pets: [], ball: {x: 0, y: 0, vx: 0, vy: 0, held: null}, hearts: [], drag: null, tPtr: 0, last: 0, nextAct: 0, openAt: Date.now(), slept: false, bubble: null, sig: ''};
+/* 10.77: 캔버스가 책장 전체를 덮음 (손가락은 통과). 왼쪽 아래 낮은 캣타워 · 벽의 투명 선반 · 고양이마다 벽 스크래쳐 · 셋째 줄부터 책장 선반 */
+const swTop = () => { const sw = $('shelfWrap'), lb = $('libBody'); return sw.getBoundingClientRect().top - lb.getBoundingClientRect().top; };
+function measureRows(){ const sw = $('shelfWrap'), lb = $('libBody'); if(!sw || !lb) return; const lt = lb.getBoundingClientRect().top, ll = lb.getBoundingClientRect().left, rows = [];
+  [...$('shelf').querySelectorAll('.book')].forEach(b => { const r = b.getBoundingClientRect(); if(!r.height) return; const yc = r.bottom + 5 - lt + sw.scrollTop; let row = rows.find(q => Math.abs(q.yc - yc) < 8); if(!row){ row = {yc, x0: r.left - ll, x1: r.right - ll, cards: []}; rows.push(row); } row.x0 = Math.min(row.x0, r.left - ll); row.x1 = Math.max(row.x1, r.right - ll); row.cards.push({x0: r.left - ll, x1: r.right - ll, ph: b.classList.contains('ph'), id: b.dataset.id}); });
+  rows.sort((a, b) => a.yc - b.yc); R.rows = rows; }
+const rowY = i => { const r = R.rows[i]; return r ? r.yc - $('shelfWrap').scrollTop : null; };
+const rowOk = i => { const y = rowY(i); return i >= 2 && y != null && y > swTop() + 50 && y < R.FL - 110; };
+function roomLayout(force){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBody'); if(!cv || !sw || !lb) return;
   const ok = sw.offsetWidth >= 320; cv.style.display = ok ? 'block' : 'none'; $('lib').classList.toggle('hasRoom', ok); if(!ok) return;
   const lr = lb.getBoundingClientRect(), side = sw.offsetLeft, strip = innerWidth <= 600 ? 104 : 130, fr = $('libFrame');
-  let top = lr.height - strip, tower = false;
-  if(fr && side > 120 && fr.offsetParent){ const t = fr.getBoundingClientRect().bottom - lr.top + 6; if(lr.height - t > strip + 16){ top = t; tower = true; } }
-  const sig = [lr.width, lr.height, Math.round(top), tower, side].join(); if(sig === R.sig) return; R.sig = sig;
-  cv.style.top = top + 'px'; cv.style.height = (lr.height - top) + 'px'; cv.style.left = '0px'; cv.style.width = lr.width + 'px';
-  const w = lr.width, h = lr.height - top, d = devicePixelRatio || 1; cv.width = Math.round(w*d); cv.height = Math.round(h*d);
+  let tower = false, fb = 0; if(fr && side > 120 && fr.offsetParent){ fb = fr.getBoundingClientRect().bottom - lr.top; if(lr.height - fb > strip + 16) tower = true; }
+  $('lib').classList.toggle('hasTower', tower);
+  const sig = [lr.width, lr.height, Math.round(fb), tower, side, sw.offsetWidth].join(); measureRows(); if(sig === R.sig && !force) return; R.sig = sig;
+  cv.style.top = '0px'; cv.style.height = lr.height + 'px'; cv.style.left = '0px'; cv.style.width = lr.width + 'px';
+  const w = lr.width, h = lr.height, d = devicePixelRatio || 1; cv.width = Math.round(w*d); cv.height = Math.round(h*d);
   R.W = w; R.H = h; R.FL = h - 14; R.CT = R.FL - 40; R.x0 = side; R.tower = tower;
-  const cw = Math.min(400, (w - side)*0.56); R.cx1 = w - 14; R.cx0 = R.cx1 - cw; R.jar = R.cx0 + 18; R.k = strip < 120 ? .82 : w - side > 700 ? 1.1 : .95;
-  R.tx = tower ? Math.round(side/2) : side + 44; R.cush = Math.max(side + 150, R.cx0 - 62);
-  R.lv = []; if(tower){ const topY = 36, bot = R.FL - 56, n = Math.max(2, Math.min(5, Math.round((bot - topY)/70) + 1)), st = (bot - topY)/(n - 1); for(let k = 1; k <= n; k++){ const y = Math.round(bot - (k - 1)*st); R.lv.push({x: k === n ? R.tx : R.tx + (k % 2 ? 30 : -30), y}); } R.hX = R.tx; R.hY = R.lv[R.lv.length - 1].y; }
+  const cw = Math.min(400, (w - side)*0.5); R.cx1 = w - 14; R.cx0 = R.cx1 - cw; R.jar = R.cx0 + 18; R.k = strip < 120 ? .82 : w - side > 700 ? 1.1 : .95;
+  R.tx = tower ? Math.round(side*0.42) : side + 44;
+  const nc = Math.max(1, room.cats.length); R.sc = []; for(let i = 0; i < Math.min(2, room.cats.length); i++) R.sc.push({x: side + (tower ? 96 : 120) + i*58});
+  R.cush = Math.max(side + (tower ? 96 : 120) + nc*58 + 70, R.cx0 - 62);
+  R.lv = []; R.ac = [];
+  if(tower){ const room0 = R.FL - fb, th = Math.max(70, Math.min(210, room0*0.5)), topY = R.FL - th, bot = R.FL - 52, n = Math.max(2, Math.min(4, Math.round((bot - topY)/55) + 1)), st = (bot - topY)/Math.max(1, n - 1);
+    for(let k = 1; k <= n; k++){ const y = Math.round(bot - (k - 1)*st); R.lv.push({x: k === n ? R.tx : R.tx + (k % 2 ? 30 : -30), y}); }
+    R.hX = R.tx; R.hY = R.lv[n - 1].y;
+    const ax = side + 30; for(let k = 0, y = R.hY - 46; k < 3 && y > swTop() + 90; k++, y -= 66) R.ac.push({x: ax, y: Math.round(y)});
+    const L1 = R.lv[0]; R.pom = Object.assign(R.pom, {x: L1.x + (L1.x > R.tx ? 22 : -22), y: L1.y + 40, top: L1.y + 9}); }
   else { R.hX = R.cx1 - 34; R.hY = R.CT; }
-  R.pets.forEach(a => { a.k = R.k; if(a.lv === 'f' || a.lv == null){ a.y = R.FL; a.lv = 'f'; } else if(a.lv === 'c'){ a.y = R.CT; a.x = Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, a.x)); } else if(typeof a.lv === 'number'){ if(!tower){ a.lv = 'f'; a.y = R.FL; } else { const L = R.lv[Math.min(a.lv, R.lv.length) - 1]; a.lv = Math.min(a.lv, R.lv.length); a.x = L.x; a.y = L.y; } } a.x = Math.max(12, Math.min(w - 12, a.x)); pclr(a); });
-  if(!R.ball.x || R.ball.x > w || R.ball.x < side) R.ball = {x: Math.min(side + (w - side)*0.32, R.cush - 50), y: R.FL - 6, vx: 0, vy: 0, held: null}; else R.ball.y = Math.min(R.ball.y, R.FL - 6); }
+  R.pets.forEach(a => { a.k = R.k; pclr(a); if(a.lv === 'n' || String(a.lv)[0] === 'a' || a.lv === 'h' || typeof a.lv === 'number'){ if(tower){ const T = R.lv[R.lv.length - 1]; a.lv = R.lv.length; a.x = T.x; a.y = T.y; } else { a.lv = 'f'; a.y = R.FL; } } else if(a.lv === 'c'){ a.y = R.CT; a.x = Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, a.x)); } else { a.lv = 'f'; a.y = R.FL; } a.x = Math.max(12, Math.min(w - 12, a.x)); if(a.pose === 'house') a.pose = 'sit'; });
+  if(!R.ball.x || R.ball.x > w || R.ball.x < side) R.ball = {x: Math.min(side + (w - side)*0.34, R.cush - 50), y: R.FL - 6, vx: 0, vy: 0, held: null}; else R.ball.y = Math.min(R.ball.y, R.FL - 6); }
 function roomPets(){ const old = R.pets; R.pets = [];
-  room.cats.slice(0, 2).forEach((coat, i) => { const o = old.find(a => a.kind === 'c' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'c', i, coat, x: i ? R.cx0 + 70 : R.tx + 40, y: i ? R.CT : R.FL, lv: i ? 'c' : 'f', pose: 'sit', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); });
-  room.dogs.slice(0, 2).forEach((coat, i) => { const o = old.find(a => a.kind === 'd' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'd', i, coat, x: R.cush - i*46, y: R.FL, lv: 'f', pose: 'lie', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); }); }
+  room.cats.slice(0, 2).forEach((coat, i) => { const o = old.find(a => a.kind === 'c' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'c', i, coat, x: i ? R.cx0 + 70 : (R.sc[0] ? R.sc[0].x + 30 : R.tx + 40), y: i ? R.CT : R.FL, lv: i ? 'c' : 'f', pose: 'sit', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); });
+  room.dogs.slice(0, 2).forEach((coat, i) => { const o = old.find(a => a.kind === 'd' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'd', i, coat, x: R.cush - i*46, y: R.FL, lv: 'f', pose: 'lie', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); });
+  R.sig = ''; roomLayout(); }
 const cats = () => R.pets.filter(a => a.kind === 'c'), dogs = () => R.pets.filter(a => a.kind === 'd');
-const pgo = (a, x, y) => a.q.push({m: 1, x, y}), ppo = (a, p, d, f) => a.q.push({p, d: d || 1.6, f}), pclr = a => { a.q = []; a.hop = null; a.st = 0; }, plv = (a, v) => a.q.push({lv: v});
-/* 어디 있는지(a.lv): 'f' 바닥 · 'c' 장식장 위 · 숫자 = 캣타워 몇 층 · 'h' 숨숨집 안. 계획은 큐에 쌓으면서 마지막 위치를 따라감 */
+const pgo = (a, x, y, row) => a.q.push({m: 1, x, y, row}), ppo = (a, p, d, f) => a.q.push({p, d: d || 1.6, f}), pclr = a => { a.q = []; a.hop = null; a.st = 0; }, plv = (a, v, row) => a.q.push({lv: v, row});
+/* 길: 바닥 F(0) – 캣타워 1..n – 투명 선반 a0..a(m-1) – 책장 선반 N. 숨숨집 h는 캣타워 꼭대기, 장식장 c는 바닥에 붙어 있음 */
 function qlv(a){ for(let i = a.q.length - 1; i >= 0; i--) if(a.q[i].lv != null) return a.q[i].lv; return a.pose === 'house' ? 'h' : a.lv; }
-function outHouse(a){ if(qlv(a) !== 'h') return; if(R.tower){ const n = R.lv.length; if(a.pose === 'house' && !a.q.length){ a.x = R.hX; a.y = R.hY; } plv(a, n); } else { if(a.pose === 'house' && !a.q.length){ a.x = R.hX; a.y = R.hY; } plv(a, 'c'); } }
-function toFloor(a){ outHouse(a); const v = qlv(a); if(typeof v === 'number'){ for(let k = v - 1; k >= 1; k--) pgo(a, R.lv[k - 1].x, R.lv[k - 1].y); pgo(a, R.tx + 30, R.FL); plv(a, 'f'); } else if(v === 'c'){ pgo(a, R.cx0 - 14, R.FL); plv(a, 'f'); } }
-function toShelf(a, x){ const v = (outHouse(a), qlv(a)); if(v !== 'c'){ toFloor(a); pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); plv(a, 'c'); } else pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); }
-function toTower(a, k){ if(!R.tower){ toShelf(a, R.hX - 40); return; } outHouse(a); let v = qlv(a); if(typeof v !== 'number'){ toFloor(a); pgo(a, R.tx + 30, R.FL); v = 0; }
-  if(k > v) for(let j = v + 1; j <= k; j++) pgo(a, R.lv[j - 1].x, R.lv[j - 1].y); else for(let j = v - 1; j >= k; j--) pgo(a, R.lv[j - 1].x, R.lv[j - 1].y); plv(a, k); }
-function goHouse(a, sec){ if(R.tower) toTower(a, R.lv.length); else toShelf(a, R.hX); plv(a, 'h'); ppo(a, 'house', sec || 30); }
+const nT = () => R.lv.length, idxOf = v => v === 'f' ? 0 : typeof v === 'number' ? v : String(v)[0] === 'a' ? nT() + 1 + +String(v).slice(1) : v === 'n' ? nT() + R.ac.length + 1 : 0;
+const nodeAt = i => i === 0 ? {x: R.tx + 30, y: R.FL, lv: 'f'} : i <= nT() ? {x: R.lv[i - 1].x, y: R.lv[i - 1].y, lv: i} : {x: R.ac[i - nT() - 1].x, y: R.ac[i - nT() - 1].y, lv: 'a' + (i - nT() - 1)};
+function outHouse(a){ if(qlv(a) !== 'h') return; if(a.pose === 'house' && !a.q.length){ a.x = R.hX; a.y = R.hY; } plv(a, R.tower ? nT() : 'c'); }
+function walkTo(a, j){ outHouse(a); let v = qlv(a); if(v === 'c'){ pgo(a, R.cx0 - 14, R.FL); plv(a, 'f'); v = 'f'; }
+  if(v === 'n'){ const k = acNear(a._planY != null ? a._planY : a.y); pgo(a, R.ac[k].x, R.ac[k].y); plv(a, 'a' + k); v = 'a' + k; }
+  let i = idxOf(v); if(!R.tower){ if(j > 0){ toShelf(a, R.hX - 40); } return; }
+  while(i !== j){ i += j > i ? 1 : -1; const N = nodeAt(i); pgo(a, N.x, N.y); plv(a, N.lv); } }
+function acNear(y){ let best = 0, bd = 1e9; R.ac.forEach((A, k) => { const d = Math.abs(A.y - y); if(d < bd){ bd = d; best = k; } }); return best; }
+function toFloor(a){ walkTo(a, 0); }
+function toShelf(a, x){ const v = (outHouse(a), qlv(a)); if(v !== 'c'){ if(v !== 'f') walkTo(a, 0); pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); plv(a, 'c'); } else pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); }
+function toTower(a, k){ if(!R.tower){ toShelf(a, R.hX - 40); return; } walkTo(a, k); }
+function goHouse(a, sec){ if(R.tower) walkTo(a, nT()); else toShelf(a, R.hX); plv(a, 'h'); ppo(a, 'house', sec || 30); }
+/* 책장 선반: 빈 칸(자리 표시) > 카드 사이 틈 > 줄 끝 */
+function rowSpot(i, avoidX){ const r = R.rows[i]; if(!r) return null; const c = r.cards, cand = [];
+  c.forEach(q => { if(q.ph) cand.push((q.x0 + q.x1)/2); }); for(let j = 0; j + 1 < c.length; j++){ if(!c[j].ph && !c[j + 1].ph) cand.push((c[j].x1 + c[j + 1].x0)/2); }
+  if(r.x1 < R.W - 60) cand.push(Math.min(R.W - 30, r.x1 + 30)); if(!cand.length) cand.push(r.x0 + 30);
+  const f = cand.filter(x => avoidX == null || Math.abs(x - avoidX) > 40); const L = f.length ? f : cand; return L[Math.floor(Math.random()*L.length)]; }
+function toNoteShelf(a){ if(!R.tower || !R.ac.length) return false; const ok = R.rows.map((_, i) => i).filter(rowOk); if(!ok.length) return false;
+  const i = ok[Math.floor(Math.random()*ok.length)], x = rowSpot(i); if(x == null) return false; const ry = rowY(i), k = acNear(ry);
+  walkTo(a, nT() + 1 + k); pgo(a, x, ry, i); plv(a, 'n', i); a._planY = ry; return true; }
 function pstep(a, dt){
-  if(!a.q.length){ if(!a.ball && !['house', 'sleep'].includes(a.pose)) a.pose = a.kind === 'c' ? 'sit' : (a.pose === 'bow' ? 'bow' : 'lie'); if(a.pose === 'house' && a.lv !== 'h'){ a.pose = 'sit'; } return; }
+  if(a.lv === 'n' && !a.hop){ const y = rowY(a.row); if(y == null || !rowOk(a.row)){ a.off = (a.off || 0) + dt; if(a.off > 2.5){ a.off = 0; pclr(a); const T = R.lv[nT() - 1]; if(T){ a.lv = nT(); a.x = T.x; a.y = T.y; } else { a.lv = 'f'; a.y = R.FL; } } } else { a.off = 0; a.y = y; } }
+  if(!a.q.length){ if(!a.ball && !['house', 'sleep'].includes(a.pose)) a.pose = a.kind === 'c' ? 'sit' : (a.pose === 'bow' ? 'bow' : 'lie'); if(a.pose === 'house' && a.lv !== 'h') a.pose = 'sit'; return; }
   const s = a.q[0];
-  if(s.lv != null){ a.lv = s.lv; a.q.shift(); return; }
+  if(s.lv != null){ a.lv = s.lv; if(s.row != null) a.row = s.row; a._planY = null; a.q.shift(); return; }
   if(s.chase){ a.pose = 'run'; const b = R.ball; if(b.held && b.held !== a){ a.q.shift(); return; } const dx = b.x - (a.x - 20*a.flip*a.k); if(Math.abs(dx) > 4){ a.flip = dx < 0 ? 1 : -1; a.x += Math.sign(dx)*Math.min(Math.abs(dx), 170*dt); }
     if(!b.held && Math.abs(dx) < 12 && b.y > R.FL - 16 && Math.abs(b.vx) < 150){ a.ball = true; b.held = a; a.q.shift(); } if((s.tt = (s.tt || 0) + dt) > 9) a.q.shift(); return; }
-  if(s.m){ if(!a.hop) a.hop = {x0: a.x, y0: a.y, t: 0, d: Math.max(.35, Math.hypot(s.x - a.x, s.y - a.y)/(a.kind === 'd' ? 140 : 95))};
-    const h = a.hop; h.t += dt; const u = Math.min(1, h.t/h.d), up = h.y0 - s.y; a.x = h.x0 + (s.x - h.x0)*u; const lift = Math.abs(up) > 4 ? Math.sin(Math.PI*u)*(up > 0 ? 22 + up*0.25 : 18) : 0; a.y = h.y0 + (s.y - h.y0)*u - lift;
+  if(s.m){ const ty = s.row != null ? (rowY(s.row) ?? s.y) : s.y; if(!a.hop) a.hop = {x0: a.x, y0: a.y, t: 0, d: Math.max(.35, Math.hypot(s.x - a.x, ty - a.y)/(a.kind === 'd' ? 140 : 95))};
+    const h = a.hop; h.t += dt; const u = Math.min(1, h.t/h.d), up = h.y0 - ty; a.x = h.x0 + (s.x - h.x0)*u; const lift = Math.abs(up) > 4 ? Math.sin(Math.PI*u)*(up > 0 ? 22 + up*0.25 : 18) : 0; a.y = h.y0 + (ty - h.y0)*u - lift;
     if(Math.abs(s.x - h.x0) > 1) a.flip = s.x < h.x0 ? 1 : -1; a.pose = a.kind === 'c' ? 'walk' : 'run'; if(u >= 1){ a.hop = null; a.q.shift(); } }
   else { a.pose = s.p; a.st += dt; if(s.f){ const f = s.f; s.f = null; f(); } if(a.st >= s.d){ a.st = 0; a.q.shift(); } } }
 function rheart(x, y){ R.hearts.push({x, y, t: 0}); }
 function roomMsg(t){ toast(t, 2200); }
+function scratchOwn(a, d){ toFloor(a); const S = R.sc[a.i] || R.sc[0]; if(S && Math.random() < .85){ pgo(a, S.x + 18, R.FL); ppo(a, 'scratch', d || 2.4, () => { a.flip = 1; }); } else { pgo(a, R.tx + 18, R.FL); ppo(a, 'scratch', d || 2.4, () => { a.flip = 1; }); } }
 /* 할 일 고르기 (가끔 한 번씩) */
 function roomIdle(){ const now = Date.now(); if(now < R.nextAct) return; R.nextAct = now + (60 + Math.random()*100)*1000;
   const longStay = now - R.openAt > 6*60*1000;
   const cs = cats().filter(a => !a.q.length), ds = dogs().filter(a => !a.q.length);
-  if(longStay && !R.slept){ R.slept = true; cs.forEach((a, i) => { pclr(a); if(i === 0) goHouse(a, 1e9); else { if(R.tower) toTower(a, Math.max(1, R.lv.length - 1)); else { toFloor(a); pgo(a, R.tx + 30, R.FL); } ppo(a, 'sleep', 1e9); } }); ds.forEach(a => { pclr(a); pgo(a, R.cush - a.i*46, R.FL); ppo(a, 'sleep', 1e9); }); return; }
-  if(cs.length >= 2 && Math.random() < .2){ catPlay(); return; }
+  if(longStay && !R.slept){ R.slept = true; cs.forEach((a, i) => { pclr(a); if(i === 0) goHouse(a, 1e9); else { if(R.tower) toTower(a, Math.max(1, nT() - 1)); else { toFloor(a); pgo(a, R.tx + 30, R.FL); } ppo(a, 'sleep', 1e9); } }); ds.forEach(a => { pclr(a); pgo(a, R.cush - a.i*46, R.FL); ppo(a, 'sleep', 1e9); }); return; }
+  if(cs.length >= 2 && Math.random() < .18){ catPlay(); return; }
   if(cs.length){ const a = cs[Math.floor(Math.random()*cs.length)], r = Math.random();
-    if(a.pose === 'house') outHouse(a), R.tower ? toTower(a, Math.max(1, R.lv.length - 1)) : pgo(a, R.hX - 50, R.CT);
-    else if(r < .16){ toFloor(a); pgo(a, R.tx + 18, R.FL); ppo(a, 'scratch', 2.4, () => { a.flip = 1; }); ppo(a, 'sit', .6); }
-    else if(r < .4 && R.tower){ toTower(a, 1 + Math.floor(Math.random()*R.lv.length)); if(Math.random() < .5) ppo(a, 'sit', 20); }
-    else if(r < .5) goHouse(a, 40 + Math.random()*40);
-    else if(r < .62) toShelf(a, R.cx0 + 40 + Math.random()*(R.cx1 - R.cx0 - 120));
-    else if(r < .74){ toFloor(a); pgo(a, R.x0 + 30 + Math.random()*Math.max(40, R.cx0 - R.x0 - 80), R.FL); }
+    if(a.pose === 'house'){ outHouse(a); R.tower ? toTower(a, Math.max(1, nT() - 1)) : pgo(a, R.hX - 50, R.CT); }
+    else if(r < .16){ scratchOwn(a); ppo(a, 'sit', .6); }
+    else if(r < .32 && toNoteShelf(a)){ ppo(a, Math.random() < .5 ? 'sit' : 'groom', 15 + Math.random()*20); toTower(a, nT()); }
+    else if(r < .46 && R.tower){ const i = R.ac.length && Math.random() < .5 ? nT() + 1 + Math.floor(Math.random()*R.ac.length) : 1 + Math.floor(Math.random()*nT()); walkTo(a, i); ppo(a, 'sit', 20); }
+    else if(r < .56) goHouse(a, 40 + Math.random()*40);
+    else if(r < .66) toShelf(a, R.cx0 + 40 + Math.random()*(R.cx1 - R.cx0 - 120));
+    else if(r < .76){ toFloor(a); pgo(a, R.x0 + 30 + Math.random()*Math.max(40, R.cx0 - R.x0 - 80), R.FL); }
     else ppo(a, ['groom', 'stretch', 'neck', 'groom'][Math.floor(Math.random()*4)], 2.4); }
   if(ds.length && Math.random() < .5){ const a = ds[Math.floor(Math.random()*ds.length)], r = Math.random();
     if(r < .3) ppo(a, 'sit', 3); else if(r < .55){ pgo(a, R.x0 + 60 + Math.random()*Math.max(40, R.cx0 - R.x0 - 120), R.FL); pgo(a, R.cush - a.i*46, R.FL); } else if(r < .7) ppo(a, 'spin', 1.2); } }
-function catPlay(){ const [a, b] = cats(); if(!a || !b) return; [a, b].forEach(pclr); toFloor(a); toFloor(b); const mx = Math.max(R.x0 + 60, Math.min(R.cx0 - 60, R.x0 + (R.W - R.x0)*0.3)); pgo(a, mx + 22, R.FL); pgo(b, mx - 22, R.FL);
+function catPlay(){ const [a, b] = cats(); if(!a || !b) return; [a, b].forEach(pclr); toFloor(a); toFloor(b); const mx = Math.max(R.x0 + 80, Math.min(R.cx0 - 60, R.x0 + (R.W - R.x0)*0.3)); pgo(a, mx + 22, R.FL); pgo(b, mx - 22, R.FL);
   a.q.push({p: 'punch', d: 1.4, f(){ a.flip = 1; }}); b.q.push({p: 'sit', d: .7, f(){ b.flip = -1; }}); b.q.push({p: 'punch', d: 1.4}); a.q.push({p: 'play', d: 1.4}); b.q.push({p: 'play', d: 1.2}); a.q.push({p: 'groom', d: 1.8}); b.q.push({p: 'groom', d: 1.8}); }
-function roomGreet(){ const cs = cats(), ds = dogs(); cs.forEach((a, i) => { pclr(a); toFloor(a); pgo(a, R.tx + 18 + i*26, R.FL); a.q.push({p: 'scratch', d: 1.8, f(){ a.flip = 1; }}); pgo(a, R.x0 + (R.W - R.x0)*0.3 + i*44, R.FL); ppo(a, 'petme', 4, () => { a.flip = 1; }); });
+function roomGreet(){ const cs = cats(), ds = dogs(); cs.forEach((a, i) => { pclr(a); scratchOwn(a, 1.8); pgo(a, R.x0 + (R.W - R.x0)*0.3 + i*44, R.FL); ppo(a, 'petme', 4, () => { a.flip = 1; }); });
   ds.forEach((a, i) => { pclr(a); const L = R.x0 + 80, Rr = R.cx0 - 30; [Rr, L, Rr, L, (L + Rr)/2 + i*40].forEach(x => pgo(a, x, R.FL)); ppo(a, 'wiggle', 2.4); }); }
 function treatGive(){ let tr = {}; try{ tr = JSON.parse(localStorage.getItem('mn2-treat')) || {}; }catch(_){} const today = dayKey(); if(tr.d !== today) tr = {d: today, c: 0, g: 0};
   const cs = cats(), ds = dogs(); if(!cs.length && !ds.length) return; let any = false;
@@ -9521,43 +9562,62 @@ function treatGive(){ let tr = {}; try{ tr = JSON.parse(localStorage.getItem('mn
   roomMsg(any ? TT`간식을 줬어요 · 오늘 고양이 ${Math.min(3, tr.c)}/3 · 강아지 ${Math.min(3, tr.g)}/3` : T('오늘 간식은 다 먹었어요 · 내일 또 줘요')); }
 function fetchBall(){ dogs().forEach((d, i) => { pclr(d); d.ball = false; d.q.push({p: 'sit', d: .2 + i*.25}); d.q.push({chase: 1}); d.q.push({p: 'run', d: .01, f(){ if(!d.ball) d.q.length = 1; }}); pgo(d, R.x0 + (R.W - R.x0)*0.36 - i*30, R.FL);
   d.q.push({p: 'bow', d: 3, f(){ if(d.ball){ d.ball = false; R.ball.held = null; R.ball.x = d.x - 24*d.flip*d.k; R.ball.y = R.FL - 6; R.ball.vx = R.ball.vy = 0; } d.flip = 1; }}); }); }
+/* 캣타워 방울: 건드리면 흔들리고, 가까운 고양이가 사냥 자세 → 앞발로 툭툭 (너무 자주 건드리면 쳐다보기만) */
+function pomHit(){ const P = R.pom, now = Date.now(); P.amp = 1; P.taps = P.taps.filter(t => now - t < 30000).concat(now); const bored = P.taps.length > 4;
+  const cs = cats().filter(a => a.pose !== 'house' && a.lv !== 'n'); if(!cs.length) return; cs.sort((a, b) => Math.hypot(a.x - P.x, a.y - P.y) - Math.hypot(b.x - P.x, b.y - P.y)); const a = cs[0];
+  pclr(a); if(a.lv !== 'f' && a.lv !== 1) toFloor(a); const sx = P.x + 26; if(bored){ ppo(a, 'sit', 3, () => { a.flip = 1; }); return; }
+  if(a.lv === 'f' || a.lv === 'c' || typeof a.lv !== 'number'){ pgo(a, sx, R.FL); }
+  ppo(a, 'hunt', 1, () => { a.flip = 1; }); ppo(a, 'punch', 1.6, () => { a.flip = 1; R.pom.amp = Math.max(R.pom.amp, .8); }); ppo(a, 'sit', .4);
+  if(cs[1]){ const b = cs[1]; pclr(b); toFloor(b); pgo(b, sx + 46, R.FL); ppo(b, 'sit', 4, () => { b.flip = 1; }); } }
+function drawAcrylic(A){ const X = RX; X.fillStyle = 'rgba(200,225,245,.38)'; rr2(A.x - 24, A.y, 48, 7, 2); X.fill(); X.strokeStyle = 'rgba(255,255,255,.95)'; X.lineWidth = 1.2; X.beginPath(); X.moveTo(A.x - 22, A.y + .8); X.lineTo(A.x + 22, A.y + .8); X.stroke(); X.strokeStyle = 'rgba(120,150,175,.45)'; X.lineWidth = 1; rr2(A.x - 24, A.y, 48, 7, 2); X.stroke(); X.fillStyle = 'rgba(150,160,170,.6)'; X.fillRect(A.x - 18, A.y + 7, 3, 8); X.fillRect(A.x + 15, A.y + 7, 3, 8); }
+function drawWallScratch(S, i){ const X = RX, FL = R.FL, top = FL - 78, c = CAT_C[room.cats[i]] || CAT_C.cheese; X.fillStyle = 'rgba(0,0,0,.1)'; X.fillRect(S.x - 13, top + 3, 28, 72); X.fillStyle = '#8E603C'; rr2(S.x - 15, top, 30, 74, 4); X.fill(); X.fillStyle = '#E4CC9C'; X.fillRect(S.x - 11, top + 8, 22, 60); X.strokeStyle = '#B99A68'; X.lineWidth = 1.3; for(let y = top + 10; y < top + 66; y += 3.5){ X.beginPath(); X.moveTo(S.x - 11, y); X.lineTo(S.x + 11, y + 1.2); X.stroke(); }
+  X.fillStyle = c.b; X.beginPath(); X.arc(S.x, top + 4, 5, 0, 7); X.fill(); X.strokeStyle = '#fff'; X.lineWidth = 1.4; X.stroke(); }
 function drawTower(){ const X = RX, tx = R.tx, FL = R.FL, top = R.hY;
   X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(tx, FL + 1, 44, 4, 0, 0, 7); X.fill();
   X.fillStyle = '#E4CC9C'; X.fillRect(tx - 8, top, 16, FL - top); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = top + 4; y < FL - 6; y += 3.5){ X.beginPath(); X.moveTo(tx - 8, y); X.lineTo(tx + 8, y + 1.5); X.stroke(); }
   R.lv.forEach((L, i) => { if(i === R.lv.length - 1) return; const px = L.x, y = L.y; X.fillStyle = '#E4CC9C'; X.fillRect(Math.min(px, tx) - 2, y + 4, Math.abs(px - tx) + 4, 6); X.fillStyle = '#8E603C'; rr2(px - 30, y, 60, 9, 4); X.fill(); X.fillStyle = '#C79A6B'; rr2(px - 28, y - 3, 56, 6, 3); X.fill(); });
-  const L1 = R.lv[0]; if(L1){ const sw = Math.sin(RT*1.6)*5, ax = L1.x + (L1.x > tx ? 22 : -22); X.strokeStyle = '#8a7d70'; X.lineWidth = 1; X.beginPath(); X.moveTo(ax, L1.y + 9); X.lineTo(ax + sw, L1.y + 36); X.stroke(); X.fillStyle = '#F29BB0'; X.beginPath(); X.arc(ax + sw, L1.y + 40, 5, 0, 7); X.fill(); X.fillStyle = 'rgba(255,255,255,.6)'; X.beginPath(); X.arc(ax + sw - 1.5, L1.y + 38.5, 1.6, 0, 7); X.fill(); }
-  X.fillStyle = '#7A5233'; rr2(tx - 34, top - 2, 68, 8, 3); X.fill();
+  const P = R.pom; if(P.top){ const ang = P.amp*Math.sin(P.ph)*0.9, len = P.y - P.top, bx = P.x + Math.sin(ang)*len, by = P.top + Math.cos(ang)*len; X.strokeStyle = '#8a7d70'; X.lineWidth = 1; X.beginPath(); X.moveTo(P.x, P.top); X.lineTo(bx, by); X.stroke(); X.fillStyle = '#F29BB0'; X.beginPath(); X.arc(bx, by + 4, 6, 0, 7); X.fill(); X.fillStyle = 'rgba(255,255,255,.6)'; X.beginPath(); X.arc(bx - 1.8, by + 2.3, 1.8, 0, 7); X.fill(); P.bx = bx; P.by = by + 4; }
+  X.fillStyle = '#7A5233'; rr2(tx - 46, top - 2, 92, 9, 3); X.fill();
   X.fillStyle = '#8E603C'; rr2(tx - 40, FL - 8, 80, 8, 3); X.fill(); }
+function roomBusy(){ return R.pets.some(a => a.q.length || a.hop) || R.hearts.length || R.drag || Math.abs(R.ball.vx) + Math.abs(R.ball.vy) > 4 || R.pom.amp > .03; }
 function roomDraw(){ const X = RX = R.cv.getContext('2d'), d = R.cv.width/R.W; X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, R.W, R.H);
   const c = SHELF_C[room.shelf] || SHELF_C.oak, FL = R.FL;
   X.fillStyle = lg2(0, FL, 0, R.H, '#C99A6B', '#A77A4E'); X.fillRect(0, FL, R.W, R.H - FL); X.strokeStyle = 'rgba(90,60,35,.18)'; X.lineWidth = 1; for(let x = 40; x < R.W; x += 90){ X.beginPath(); X.moveTo(x, FL); X.lineTo(x - 6, R.H); X.stroke(); }
   X.fillStyle = 'rgba(255,255,255,.9)'; X.fillRect(0, FL - 6, R.W, 6); X.fillStyle = 'rgba(0,0,0,.07)'; X.fillRect(0, FL, R.W, 2);
+  R.sc.forEach(drawWallScratch);
   const cx0 = R.cx0, cw = R.cx1 - R.cx0, CT = R.CT; X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(cx0 + cw/2, FL + 1, cw/2 + 4, 4, 0, 0, 7); X.fill();
   X.fillStyle = lg2(0, CT, 0, FL, shd(c[0], -.05), shd(c[0], -.2)); rr2(cx0, CT + 6, cw, FL - CT - 8, 3); X.fill(); X.fillStyle = shd(c[0], -.28); X.fillRect(cx0 + 6, FL - 3, 5, 3); X.fillRect(R.cx1 - 11, FL - 3, 5, 3);
   X.strokeStyle = shd(c[0], -.3); X.lineWidth = 1; X.beginPath(); X.moveTo(cx0 + cw/2, CT + 10); X.lineTo(cx0 + cw/2, FL - 6); X.stroke(); X.fillStyle = shd(c[1], -.1); X.beginPath(); X.arc(cx0 + cw/2 - 7, CT + 22, 1.8, 0, 7); X.arc(cx0 + cw/2 + 7, CT + 22, 1.8, 0, 7); X.fill();
   X.fillStyle = c[0]; rr2(cx0 - 4, CT, cw + 8, 7, 2); X.fill(); X.fillStyle = c[1]; X.fillRect(cx0 - 2, CT, cw + 4, 2);
-  if(R.tower) drawTower(); else { const post = R.tx; X.fillStyle = '#7A5233'; rr2(post - 22, FL - 80, 44, 7, 2); X.fill(); X.fillStyle = '#E4CC9C'; X.fillRect(post - 8, FL - 73, 16, 67); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = FL - 70; y < FL - 8; y += 3.5){ X.beginPath(); X.moveTo(post - 8, y); X.lineTo(post + 8, y + 1.5); X.stroke(); } X.fillStyle = '#8E603C'; rr2(post - 24, FL - 8, 48, 8, 2); X.fill(); }
+  if(R.tower){ drawTower(); R.ac.forEach(drawAcrylic); } else { const post = R.tx; X.fillStyle = '#7A5233'; rr2(post - 22, FL - 80, 44, 7, 2); X.fill(); X.fillStyle = '#E4CC9C'; X.fillRect(post - 8, FL - 73, 16, 67); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = FL - 70; y < FL - 8; y += 3.5){ X.beginPath(); X.moveTo(post - 8, y); X.lineTo(post + 8, y + 1.5); X.stroke(); } X.fillStyle = '#8E603C'; rr2(post - 24, FL - 8, 48, 8, 2); X.fill(); }
   if(dogs().length){ const two = dogs().length > 1; X.fillStyle = '#C7A3AA'; X.beginPath(); X.ellipse(R.cush - (two ? 22 : 0), FL - 3, 40 + (two ? 24 : 0), 9, 0, 0, 7); X.fill(); X.fillStyle = '#E9CDD2'; X.beginPath(); X.ellipse(R.cush - (two ? 22 : 0), FL - 6, 32 + (two ? 24 : 0), 6, 0, 0, 7); X.fill(); }
   drawJar(R.jar, CT);
   const houseOnShelf = cats().length && !R.tower, slots = room.props.filter(k => PROP_W[k]), x1 = (houseOnShelf ? R.hX - 40 : R.cx1 - 14), xs = R.jar + 30; let x = xs; const gap = slots.length ? Math.max(6, (x1 - xs - slots.reduce((s, k) => s + PROP_W[k], 0))/(slots.length + 1)) : 0;
   slots.forEach(k => { x += gap; if(x + PROP_W[k] <= x1 + 6) drawProp(k, x + PROP_W[k]/2, CT); x += PROP_W[k]; });
-  if(cats().length || R.tower){ drawHouse(R.hX, R.hY); cats().forEach(a => { if(a.pose === 'house') drawPeek(a, R.hX, R.hY); }); }
-  R.pets.slice().sort((a, b) => a.y - b.y).forEach(a => a.kind === 'c' ? drawCat(a) : drawDog(a));
+  const hs = R.tower ? 1.5 : 1; if(cats().length || R.tower){ X.save(); X.translate(R.hX, R.hY); X.scale(hs, hs); drawHouse(0, 0); cats().forEach(a => { if(a.pose === 'house') drawPeek(a, 0, 0); }); X.restore(); }
+  R.pets.filter(a => !(a.lv === 'n' && !a.hop && a.off > 0)).sort((a, b) => a.y - b.y).forEach(a => a.kind === 'c' ? drawCat(a) : drawDog(a));
   const b = R.ball; if(dogs().length && (!b.held || b.held === 'hand')){ X.fillStyle = 'rgba(0,0,0,.15)'; X.beginPath(); X.ellipse(b.x, FL, 6*Math.max(.3, 1 - (FL - b.y)/150), 1.8, 0, 0, 7); X.fill(); X.fillStyle = '#E0503F'; X.beginPath(); X.arc(b.x, b.y, 6.5, 0, 7); X.fill(); X.strokeStyle = '#fff'; X.lineWidth = 1.3; X.beginPath(); X.arc(b.x, b.y, 6.5, -.6, .9); X.stroke(); X.fillStyle = 'rgba(255,255,255,.5)'; X.beginPath(); X.arc(b.x - 2, b.y - 2.5, 1.6, 0, 7); X.fill(); }
   R.hearts.forEach(h => { X.globalAlpha = Math.max(0, 1 - h.t/1.2); X.fillStyle = '#e0607a'; X.font = '16px sans-serif'; X.textAlign = 'center'; X.fillText('♥', h.x, h.y - h.t*26); }); X.globalAlpha = 1; }
 function roomTick(ts){ requestAnimationFrame(roomTick); if(!R.cv || R.cv.style.display === 'none') return;
-  const libOn = !$('lib').classList.contains('hidden') && !document.hidden, busy = Date.now() - busyT < 1200 && Date.now() - R.tPtr > 1200;
-  if(!libOn) return; if(!R.last){ R.last = ts; roomDraw(); return; } const dt0 = (ts - R.last)/1000; if(dt0 < (room.still || busy ? 1 : 1/30)) return; R.last = ts; const dt = Math.min(.05, dt0);
+  const libOn = !$('lib').classList.contains('hidden') && !document.hidden, busy = Date.now() - busyT < 1200 && Date.now() - R.tPtr > 1200 && !R.drag, onShelf = R.pets.some(a => a.lv === 'n');
+  if(!libOn) return; if(!R.last){ R.last = ts; roomDraw(); return; } const dt0 = (ts - R.last)/1000, need = room.still ? 1 : busy ? (onShelf ? 1/30 : 1) : roomBusy() ? 1/30 : 1/8; if(dt0 < need) return; R.last = ts; const dt = Math.min(.05, dt0);
+  if(busy && onShelf) R.pets.forEach(a => { if(a.lv === 'n' && !a.hop){ const y = rowY(a.row); if(y != null) a.y = y; } });
   if(!room.still && !busy){ RT += dt; R.pets.forEach(a => { pstep(a, dt); a.blink = (RT*0.37 + a.i) % 4 < .12; }); roomIdle();
-    const b = R.ball; if(!b.held){ b.vy += 520*dt; b.x += b.vx*dt; b.y += b.vy*dt; if(b.y > R.FL - 6){ b.y = R.FL - 6; b.vy *= -.4; b.vx *= Math.pow(.25, dt); } if(b.x < R.x0 + 8 || b.x > R.W - 8){ b.vx *= -.6; b.x = Math.max(R.x0 + 8, Math.min(R.W - 8, b.x)); } if(b.y < R.H - 150){ b.y = R.H - 150; b.vy *= -.5; } }
+    const P = R.pom; P.ph += dt*5; P.amp *= Math.exp(-0.9*dt);
+    const b = R.ball; if(!b.held){ b.vy += 520*dt; b.x += b.vx*dt; b.y += b.vy*dt; if(b.y > R.FL - 6){ b.y = R.FL - 6; b.vy *= -.4; b.vx *= Math.pow(.25, dt); } if(b.x < R.x0 + 8 || b.x > R.W - 8){ b.vx *= -.6; b.x = Math.max(R.x0 + 8, Math.min(R.W - 8, b.x)); } if(b.y < R.FL - 150){ b.y = R.FL - 150; b.vy *= -.5; } }
     R.hearts.forEach(h => h.t += dt); R.hearts = R.hearts.filter(h => h.t < 1.2); }
   roomDraw(); }
 function roomPt(e){ const r = R.cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
-/* 누른 곳에 동물·공·간식 통·숨숨집이 있으면 할 일을 돌려줌 (없으면 null → 책장은 평소처럼) */
-function roomHit(p, e){ if(!R.cv || R.cv.style.display === 'none' || $('lib').classList.contains('hidden')) return null; if(p.x < 0 || p.y < 0 || p.x > R.W || p.y > R.H) return null; const b = R.ball, k = R.k;
-  if(dogs().length && !b.held && Math.hypot(p.x - b.x, p.y - b.y) < 26) return () => { R.drag = [{x: p.x, y: p.y, t: performance.now()}]; b.held = 'hand'; b.vx = b.vy = 0; dogs().forEach(d => { pclr(d); ppo(d, 'sit', 60); }); };
+const catBox = (a, p) => Math.abs(p.x - a.x) < 22*a.k && p.y < a.y + 4 && p.y > a.y - 62*a.k;
+/* 누른 곳에 동물·공·간식 통·숨숨집·방울이 있으면 할 일을 돌려줌 (없으면 null → 책장은 평소처럼) */
+function roomHit(p, e){ if(!R.cv || R.cv.style.display === 'none' || $('lib').classList.contains('hidden') || $('lib').classList.contains('selecting')) return null; if(p.x < 0 || p.y < 0 || p.x > R.W || p.y > R.H) return null; const b = R.ball, k = R.k;
+  for(const a of cats()){ if(a.lv === 'n' && !a.hop && catBox(a, p)){ const el = e && document.elementFromPoint(e.clientX, e.clientY), card = el && el.closest && el.closest('.book:not(.ph)');
+    if(card){ setTimeout(() => { pclr(a); const x = rowSpot(a.row, a.x); if(x != null && Math.random() < .6) pgo(a, x, rowY(a.row), a.row); else { const kk = acNear(a.y); a._planY = a.y; pgo(a, R.ac[kk].x, R.ac[kk].y); plv(a, 'a' + kk); toTower(a, nT()); } }, 0); return null; } } }
+  if(dogs().length && !b.held && Math.hypot(p.x - b.x, p.y - b.y) < 34) return () => { R.drag = [{x: p.x, y: p.y, t: performance.now()}]; b.held = 'hand'; b.vx = b.vy = 0; scrollLock(true); dogs().forEach(d => { pclr(d); ppo(d, 'sit', 60); }); };
   if(Math.abs(p.x - R.jar) < 16 && Math.abs(p.y - (R.CT - 12)) < 18) return treatGive;
-  for(const a of cats()){ if(a.pose === 'house' && Math.abs(p.x - R.hX) < 26 && p.y > R.hY - 36 && p.y < R.hY + 4) return () => { pclr(a); a.x = R.hX; a.y = R.hY; outHouse(a); R.tower ? toTower(a, Math.max(1, R.lv.length - 1)) : pgo(a, R.hX - 50, R.CT); };
+  if(R.tower && R.pom.bx != null && Math.hypot(p.x - R.pom.bx, p.y - R.pom.by) < 20) return pomHit;
+  const hs = R.tower ? 1.5 : 1;
+  for(const a of cats()){ if(a.pose === 'house' && Math.abs(p.x - R.hX) < 27*hs && p.y > R.hY - 36*hs && p.y < R.hY + 4) return () => { pclr(a); a.x = R.hX; a.y = R.hY; outHouse(a); R.tower ? toTower(a, Math.max(1, nT() - 1)) : pgo(a, R.hX - 50, R.CT); };
     if(a.pose === 'house') continue; const hy = a.y - 48*k, hx = a.x;
     if(Math.hypot(p.x - hx, p.y - hy) < 18) return () => { a.pet++; rheart(hx, hy - 14); clearTimeout(a.petT); a.petT = setTimeout(() => { a.pet = 0; }, 20000);
       if(a.pet > 5){ a.pet = 0; pclr(a); goHouse(a, 25); } else if(a.pet > 3){ pclr(a); ppo(a, 'annoyed', 1.6); } else { pclr(a); ppo(a, 'happy', 1.6); } };
@@ -9565,30 +9625,49 @@ function roomHit(p, e){ if(!R.cv || R.cv.style.display === 'none' || $('lib').cl
   for(const d of dogs()){ const lie = ['lie', 'sleep'].includes(d.pose), hx = d.x - (lie ? 20 : 0)*d.flip*k, hy = d.y - (lie ? 23 : 50)*k;
     if(Math.hypot(p.x - hx, p.y - hy) < 18) return () => { pclr(d); d.pet++; rheart(hx, hy - 14); if(d.pet > 3){ d.pet = 0; ppo(d, 'belly', 2.8); ppo(d, 'lie', .2); } else ppo(d, 'wiggle', 1.6); };
     if(Math.hypot(p.x - (d.x + 12*d.flip*k), p.y - (d.y - 12*k)) < 18) return () => { pclr(d); if(lie && Math.abs(p.x - d.x) < 10){ ppo(d, 'belly', 2.8); ppo(d, 'lie', .2); } else ppo(d, 'spin', 1.4); rheart(d.x, d.y - 30); }; }
-  if(Math.abs(p.x - R.hX) < 26 && p.y > R.hY - 36 && p.y < R.hY + 4 && cats().length) return () => { const a = cats().find(c => c.pose !== 'house') || cats()[0]; pclr(a); goHouse(a, 20); };
+  if(Math.abs(p.x - R.hX) < 27*hs && p.y > R.hY - 36*hs && p.y < R.hY + 4 && cats().length) return () => { const a = cats().find(c => c.pose !== 'house') || cats()[0]; pclr(a); goHouse(a, 20); };
   return null; }
+/* 공을 잡는 동안에는 책장·폴더 스크롤을 잠깐 멈춤 */
+function scrollLock(on){ ['shelfWrap', 'folders'].forEach(id => { const el = $(id); if(el) el.style.overflow = on ? 'hidden' : ''; }); $('lib').classList.toggle('ballDrag', on); }
+function ballMove(cx, cy){ if(!R.drag) return; const r = R.cv.getBoundingClientRect(), b = R.ball; b.x = Math.max(R.x0 + 8, Math.min(R.W - 8, cx - r.left)); b.y = Math.max(R.FL - 150, Math.min(R.FL - 6, cy - r.top)); R.drag.push({x: b.x, y: b.y, t: performance.now()}); if(R.drag.length > 8) R.drag.shift(); R.tPtr = Date.now(); }
+function ballUp(){ if(!R.drag) return; const now = performance.now(), D = R.drag, a = D.find(q => now - q.t < 90) || D[0], z = D[D.length - 1], dt = Math.max(.016, (z.t - a.t)/1000), b = R.ball; b.held = null; b.vx = Math.max(-1100, Math.min(1100, (z.x - a.x)/dt)); b.vy = Math.max(-700, Math.min(500, (z.y - a.y)/dt)); R.drag = null; scrollLock(false);
+  if(Math.hypot(b.vx, b.vy) < 60){ dogs().forEach(pclr); return; } fetchBall(); }
 function roomInit(){ if(R.cv) return; const cv = document.createElement('canvas'); cv.id = 'room'; $('libBody').appendChild(cv); R.cv = cv; $('lib').classList.add('hasRoom');
-  roomLayout(); roomPets(); addEventListener('resize', () => { if(R.cv) roomLayout(); });
+  roomLayout(true); roomPets(); addEventListener('resize', () => { if(R.cv) roomLayout(); });
   const lib0 = $('lib');
   lib0.addEventListener('pointermove', e => { if(!R.cv) return; rptr = roomPt(e); }, {passive: true});
   lib0.addEventListener('pointerdown', e => { const p = roomPt(e), f = roomHit(p, e); if(!f) return; e.stopPropagation(); e.preventDefault(); R.tPtr = Date.now(); rptr = p; f(); }, true);
   lib0.addEventListener('touchstart', e => { const t = e.touches[0]; if(t && roomHit(roomPt(t))) e.preventDefault(); }, {capture: true, passive: false});
-  addEventListener('pointermove', e => { if(!R.drag) return; const p = roomPt(e), b = R.ball; b.x = Math.max(R.x0 + 8, Math.min(R.W - 8, p.x)); b.y = Math.max(R.H - 150, Math.min(R.FL - 6, p.y)); R.drag.push({x: b.x, y: b.y, t: performance.now()}); if(R.drag.length > 8) R.drag.shift(); R.tPtr = Date.now(); });
-  const up = () => { if(!R.drag) return; const now = performance.now(), D = R.drag, a = D.find(q => now - q.t < 90) || D[0], z = D[D.length - 1], dt = Math.max(.016, (z.t - a.t)/1000), b = R.ball; b.held = null; b.vx = Math.max(-1100, Math.min(1100, (z.x - a.x)/dt)); b.vy = Math.max(-700, Math.min(500, (z.y - a.y)/dt)); R.drag = null;
-    if(Math.hypot(b.vx, b.vy) < 60){ dogs().forEach(pclr); return; } fetchBall(); };
-  addEventListener('pointerup', up); addEventListener('pointercancel', up);
-  $('folders').addEventListener('scroll', () => roomLayout(), {passive: true}); $('folders').addEventListener('toggle', () => setTimeout(roomLayout, 30), true);
+  addEventListener('touchmove', e => { if(!R.drag) return; e.preventDefault(); const t = e.touches[0]; if(t) ballMove(t.clientX, t.clientY); }, {passive: false});
+  addEventListener('touchend', () => { if(R.drag) ballUp(); });
+  addEventListener('pointermove', e => { if(R.drag && e.pointerType !== 'touch') ballMove(e.clientX, e.clientY); else if(R.drag) ballMove(e.clientX, e.clientY); });
+  addEventListener('pointerup', () => { if(R.drag) ballUp(); });
+  $('folders').addEventListener('scroll', () => roomLayout(), {passive: true}); $('folders').addEventListener('toggle', () => setTimeout(() => roomLayout(), 30), true);
+  $('shelfWrap').addEventListener('scroll', () => { if(Math.abs(($('shelfWrap').scrollHeight || 0) - (R.sh || 0)) > 2){ R.sh = $('shelfWrap').scrollHeight; measureRows(); } }, {passive: true});
   try{ new ResizeObserver(() => roomLayout()).observe($('folders')); }catch(_){}
   requestAnimationFrame(roomTick); }
 function roomOpened(){ R.openAt = Date.now(); R.slept = false; R.pets.forEach(a => { if(a.pose === 'sleep' || (a.q[0] && a.q[0].d === 1e9)){ pclr(a); if(a.pose === 'sleep') a.pose = a.kind === 'c' ? 'sit' : 'lie'; } });
   let g = 0; try{ g = +localStorage.getItem('mn2-greet') || 0; }catch(_){} if(Date.now() - g > 12*3600*1000 && R.pets.length && !room.still){ try{ localStorage.setItem('mn2-greet', String(Date.now())); }catch(_){} setTimeout(roomGreet, 600); }
   R.nextAct = Date.now() + 40000; }
+/* 빈 선반 (채워 가는 느낌): 화면을 채울 만큼 빈 칸을 깔고, 첫 빈 칸은 '새 노트' */
+function shelfFill(){ const sh = $('shelf'), sw = $('shelfWrap'); if(!sh || !sw) return; sh.querySelectorAll('.book.ph').forEach(x => x.remove());
+  if(curFolder === TRASH || libQuery.trim() || innerWidth <= 600) return;
+  const cards = sh.querySelectorAll('.book'), cols = Math.max(1, getComputedStyle(sh).gridTemplateColumns.split(' ').filter(Boolean).length), n = cards.length;
+  const probe = document.createElement('div'); probe.className = 'book ph'; probe.innerHTML = '<span class="pv"></span><b>&nbsp;</b><small>&nbsp;</small><small class="mt">&nbsp;</small>'; sh.appendChild(probe); const h = probe.getBoundingClientRect().height + 30; probe.remove();
+  const avail = sw.clientHeight - 170, rows = Math.max(Math.ceil(n/cols), Math.ceil(avail/Math.max(60, h))), add = Math.max(cols - (n % cols || cols), rows*cols - n);
+  for(let i = 0; i < add; i++){ const d = document.createElement('div'); d.className = 'book ph' + (i === 0 ? ' first' : ''); d.setAttribute('aria-hidden', 'true'); d.innerHTML = `<span class="pv">${i === 0 ? '<i>+</i>' : ''}</span><b>&nbsp;</b><small>&nbsp;</small><small class="mt">&nbsp;</small>`; if(i === 0) d.onclick = e => { e.stopPropagation(); $('newNote').click(); }; sh.appendChild(d); }
+  if(!n && add) $('empty').classList.add('hidden'); }
+/* 아이패드 웹앱 안내는 위쪽 '백업' 버튼으로 */
+function bkHeadSync(){ const tip = $('bkTip'); let b = $('bkHead'); if(!tip){ if(b) b.remove(); return; } tip.classList.add('hidden');
+  if(!b){ b = document.createElement('button'); b.id = 'bkHead'; b.className = 'round langBtn'; $('libHead').insertBefore(b, $('bookBtn')); }
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span>${T('백업')}</span>${tip.classList.contains('due') ? '<i class="bkDot"></i>' : ''}`;
+  b.onclick = () => { const c = xOpen(`<div id="bkTipBox"></div><div class="xBtns"><button id="bkTipX">${T('닫기')}</button></div>`); const cl = tip.cloneNode(true); cl.id = 'bkTip2'; cl.classList.remove('hidden'); const dt = cl.querySelector('details'); if(dt) dt.open = true; $('bkTipBox').appendChild(cl); cl.querySelector('button').onclick = () => { xClose(); $('backupBtn').click(); }; $('bkTipX').onclick = xClose; }; }
 
 /* ── 액자 (책장 왼쪽) ── */
-function libFrameRender(){ const el = $('libFrame'); if(!el) return; el.querySelector('.fp').innerHTML = frameSrc ? `<img src="${frameSrc}" alt="">` : `<span class="ph"><svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#cfe4f3"/><circle cx="92" cy="20" r="9" fill="#fff3c4"/><path d="M0 80L34 40L56 62L78 34L120 80Z" fill="#9cc79a"/></svg><em>${T('사진 넣기')}</em></span>`; }
+function libFrameRender(){ const el = $('libFrame'); if(!el) return; el.querySelector('.fp').innerHTML = frameSrc ? `<img src="${frameSrc}" alt="">` : `<span class="ph"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="80" fill="#cfe4f3"/><circle cx="92" cy="20" r="9" fill="#fff3c4"/><path d="M0 80L34 40L56 62L78 34L120 80Z" fill="#9cc79a"/></svg><em>${T('사진 넣기')}</em></span>`; }
 function libFrameAdd(){ if(window.innerWidth <= 600) return; const f = $('folders'); if(!f || $('libFrame')) return; const b = document.createElement('button'); b.id = 'libFrame'; b.setAttribute('aria-label', T('책장 꾸미기'));
   b.innerHTML = '<span class="fw"><span class="fp"></span></span>'; f.appendChild(b); b.onclick = () => { frameHint(true); decorOpen(); }; libFrameRender(); }
-{ const rl = renderLib; renderLib = function(){ const r = rl.apply(this, arguments); try{ roomInit(); libFrameAdd(); R.sig = ''; roomLayout(); frameHintMaybe(); }catch(e){ console.error(e); } return r; }; }
+{ const rl = renderLib; renderLib = function(){ const r = rl.apply(this, arguments); try{ roomInit(); libFrameAdd(); shelfFill(); bkHeadSync(); roomLayout(); frameHintMaybe(); }catch(e){ console.error(e); } return r; }; }
 { const ex = backupExtras; backupExtras = async function(){ const o = await ex(); try{ o.room = room; const f = await kv.get('mn2-frame'); if(f) o.frame = f; }catch(_){} return o; }; }
 { const rx = restoreExtras; restoreExtras = async function(e2, a, b){ await rx(e2, a, b); try{ if(e2 && e2.frame){ await kv.set('mn2-frame', e2.frame); frameSrc = e2.frame; libFrameRender(); } if(e2 && e2.room){ room = Object.assign(room, e2.room); roomSave(); shelfApply(); roomPets(); } }catch(_){} }; }
 /* 액자 알림 말풍선: 한 번도 안 눌렀으면 일주일마다, 눌렀지만 안 바꿨으면 보름마다, 최대 4번 */
