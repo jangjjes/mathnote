@@ -1084,7 +1084,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.83';
+const APP_VER = '10.84';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -5291,6 +5291,8 @@ function printCanvas(pg){
   return c;
 }
 $('printBtn').onclick = async () => {
+  /* 안드로이드 앱·아이패드 홈 화면 앱은 인쇄 창(window.print)이 열리지 않음 → PDF를 만들어 공유 → 인쇄 */
+  if(capPlugins() || (IOS && (navigator.standalone || matchMedia('(display-mode: standalone)').matches))){ prtVia = true; $('pdfBtn').click(); return; }
   closeFlys(); toast(T('인쇄할 페이지를 준비하는 중…'), 10000);
   await loadImgs(pages);
   let box = $('printArea'); if(!box){ box = document.createElement('div'); box.id = 'printArea'; document.body.appendChild(box); }
@@ -6724,6 +6726,7 @@ function capPlugins(){
   const call = (pl, m) => o => C.nativePromise(pl, m, o);
   return {Filesystem: {writeFile: call('Filesystem', 'writeFile'), appendFile: call('Filesystem', 'appendFile'), getUri: call('Filesystem', 'getUri'), readdir: call('Filesystem', 'readdir'), deleteFile: call('Filesystem', 'deleteFile'), rename: call('Filesystem', 'rename')}, Share: {share: call('Share', 'share')}};
 }
+let prtVia = false;
 $('pdfBtn').onclick = async () => {
   closeFlys(); if(!note) return;
   const nt = note, pgs = pages.slice();
@@ -6736,7 +6739,7 @@ $('pdfBtn').onclick = async () => {
     const imgs = pgs.map(pg => { const c = printCanvas(pg); return {w: c.width, h: c.height, jpg: jpegBytes(c)}; });
     const blob = makePdf(imgs), name = `${safeName(nt.name)}.pdf`;
     pdfOut = {blob, name, file: new File([blob], name, {type: 'application/pdf'})};
-    $('pdfInfo').textContent = TT`${pgs.length}쪽 · ${(blob.size/1024/1024).toFixed(1)}MB`;
+    $('pdfInfo').textContent = TT`${pgs.length}쪽 · ${(blob.size/1024/1024).toFixed(1)}MB` + (prtVia ? ' · ' + T('인쇄하려면 공유를 누른 뒤 \'인쇄\'를 골라 주세요') : ''); prtVia = false;
     const C = capPlugins();
     const canShare = (C && C.Share) || (navigator.canShare && navigator.canShare({files: [pdfOut.file]}));
     $('pdfShare').disabled = !canShare;
@@ -9299,6 +9302,7 @@ if(I18N_ALL.es) Object.assign(I18N_ALL.es.lit, {"같이 노는 법": "Cómo juga
 if(I18N_ALL.tw) Object.assign(I18N_ALL.tw.lit, {"같이 노는 법": "怎麼玩", "머리 쓰다듬기": "摸摸頭", "머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.": "輕輕摸頭。摸太多次貓會躲進貓窩。", "엉덩이 톡톡": "拍拍屁股", "고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.": "貓會翹起屁股，狗狗會轉圈圈。", "배 문지르기": "摸肚子", "누워 있는 강아지 배를 문지르면 발라당 뒤집어요.": "摸躺著的狗狗肚子，牠會翻過來。", "공 던지기": "丟球", "빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.": "拖動紅球再用力放開，狗狗會撿回來。", "간식 주기": "給點心", "간식 통을 누르면 간식을 줘요. 하루 3번까지예요.": "點點心罐就會給點心。一天最多3次。", "숨숨집": "貓窩", "숨은 고양이는 숨숨집을 누르면 나와요.": "點貓窩，躲著的貓就會出來。", "가만히 있을 때": "放著不管時", "몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.": "每隔幾分鐘會自己動，放久了會睡著。點一下就醒。", "반겨 주기": "歡迎回來", "12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.": "隔了12小時再打開，貓會抓貓抓板，開心地跑來跑去。"});
 /* 10.77 */ (()=>{ const m={en:{'백업':'Backup'},ja:{'백업':'バックアップ'},de:{'백업':'Backup'},fr:{'백업':'Sauvegarde'},es:{'백업':'Copia'},tw:{'백업':'備份'}}; for(const k in m) if(I18N_ALL[k]) Object.assign(I18N_ALL[k].lit, m[k]); })();
 /* 10.83 */ (()=>{ const k='누르면 페이지에 미리 보여요. 마음에 들면 확인을 눌러요.', m={en:'Tap to preview on the page, then press OK.',ja:'タップするとページでプレビューできます。気に入ったらOKを押してください。',de:'Tippen für eine Vorschau auf der Seite, dann OK drücken.',fr:'Touchez pour prévisualiser sur la page, puis appuyez sur OK.',es:'Toca para ver en la página y luego pulsa Aceptar.',tw:'點一下即可在頁面上預覽，喜歡就按確定。'}; for(const l in m) if(I18N_ALL[l]) I18N_ALL[l].lit[k] = m[l]; })();
+/* 10.84 */ (()=>{ const k="인쇄하려면 공유를 누른 뒤 '인쇄'를 골라 주세요", m={en:"To print, tap Share and choose 'Print'",ja:"印刷するには共有をタップして「印刷」を選んでください",de:"Zum Drucken auf Teilen tippen und „Drucken“ wählen",fr:"Pour imprimer, touchez Partager puis « Imprimer »",es:"Para imprimir, toca Compartir y elige «Imprimir»",tw:"要列印，請點分享後選擇「列印」"}; for(const l in m) if(I18N_ALL[l]) I18N_ALL[l].lit[k] = m[l]; })();
 /* =====================  10.75 다이어리 꾸미기: 스티커 · 마스킹 테이프 · 표지 사진 · 무늬 속지  ===================== */
 const STK_TXT = {exam: ['시험 범위', '#f9a8c0', '#9d2950'], imp: ['중요', '#fca5a5', '#991b1b'], rev: ['다시 보기', '#93c5fd', '#1e3a8a'], mem: ['외우기', '#c4b5fd', '#4c1d95'], warn: ['틀림 주의', '#fde68a', '#92400e']};
 function stkPath(ctx, k, R){ ctx.beginPath();
