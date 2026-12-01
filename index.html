@@ -223,7 +223,7 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 #shelfWrap{background:var(--wall,#f6efe6)}
 #lib.hasRoom #shelfWrap{padding-bottom:160px}#lib.hasRoom #fab{bottom:150px}
 #libBody{position:relative}
-#room{position:absolute;left:230px;right:0;bottom:0;height:130px;width:calc(100% - 230px);z-index:3;touch-action:none;display:block}
+#room{position:absolute;left:0;bottom:0;height:130px;width:100%;z-index:3;pointer-events:none;display:block}
 #lib.selecting #room{opacity:.35;pointer-events:none}
 #shelf{row-gap:30px!important}
 #shelf .book::after{content:'';position:absolute;left:-10px;right:-10px;bottom:-15px;height:10px;border-radius:2px;background:var(--shelfB,#C49A6C);box-shadow:inset 0 2px 0 var(--shelfH,#DDB88E),0 7px 9px -5px rgba(60,40,20,.35);pointer-events:none}
@@ -239,12 +239,15 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 @keyframes fglow{50%{box-shadow:0 0 0 4px #ffd27a,0 0 22px 6px #ffd27a88}}
 #frameTip{position:fixed;z-index:30;max-width:230px;background:#fff;color:#3a2a1c;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.45;box-shadow:0 8px 24px rgba(60,40,20,.22);cursor:pointer}
 #frameTip::before{content:'';position:absolute;left:-7px;top:16px;border:7px solid transparent;border-left:0;border-right-color:#fff}
-#bkTip{margin-top:auto!important;background:rgba(255,255,255,.7)!important;box-shadow:none!important;border:1px solid rgba(120,100,80,.15);font-size:12px!important;color:#6b5f55!important}
+#bkTip{margin:12px 2px 0!important;padding:9px 10px!important;background:rgba(255,255,255,.7)!important;box-shadow:none!important;border:1px solid rgba(120,100,80,.15);font-size:12px!important;color:#6b5f55!important}
 #bkTip b{font-size:12.5px!important;color:#4a3f36!important}
 #bkTip summary{cursor:pointer;color:#8a7d70;font-size:12px;margin:-2px 0 6px}#bkTip p{display:flex;gap:6px;align-items:flex-start}#bkTip p svg{flex:none;width:14px;height:14px;margin-top:2px;stroke:#8a7d70;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #bkTip.due{box-shadow:none!important}#bkTip.due small{color:#6b5f55!important;font-weight:500!important}
-#bkTip button{background:#7a5a3e!important;position:relative}#bkTip.due button::after{content:'';position:absolute;right:10px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;background:#f5b14a}
+#bkTip button{background:#7a5a3e!important;position:relative;padding:7px!important;font-size:12.5px!important}#bkTip.due button::after{content:'';position:absolute;right:10px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;background:#f5b14a}
 .cov.ph .covBand{display:none}.cov.ph .covName,.cov.ph .covDate,.cov.ph .covLine{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.book small.mt{margin-top:1px;font-size:11.5px;opacity:.85}
+.dcGuide{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:6px 0 4px}.dcGuide div{display:flex;gap:8px;align-items:center;font-size:12.5px;line-height:1.35;color:#5b5047}.dcGuide canvas{flex:none;background:#f6efe6;border-radius:8px}.dcGuide b{display:block;color:#3a2a1c;font-size:13px}
+@media(max-width:600px){.dcGuide{grid-template-columns:1fr}}
 .covPhRow{display:flex;gap:8px;margin:10px 0 2px}.covPhRow button{border:1.5px solid #e6dfd5;background:#fff;border-radius:10px;padding:8px 12px;min-height:40px}
 .dcPhoto{display:flex;gap:14px;align-items:center}.dcPhoto>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dcPhoto .xHint{width:100%;margin:2px 0 0}
 .dcShelf,.dcProps{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
@@ -1068,7 +1071,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.75';
+const APP_VER = '10.76';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1228,7 +1231,7 @@ function bkTip(){
   const home = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   const last = days < 0 ? T('마지막 백업: 아직 없음') : days === 0 ? T('마지막 백업: 오늘') : TT`마지막 백업: ${days}일 전`;
   const el = document.createElement('div'); el.id = 'bkTip'; el.className = due ? 'due' : '';
-  el.innerHTML = `<b>${T('아이패드에서 쓸 때')}</b><details${home ? '' : ' open'}><summary>${T('안내 보기')}</summary>
+  el.innerHTML = `<b>${T('아이패드에서 쓸 때')}</b><details><summary>${T('안내 보기')}</summary>
     ${home ? '' : `<p class="hm"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8v6M9 11h6"/></svg><span><u>${T('홈 화면에 추가해서 쓰세요')}</u><br>${T('Safari 공유 버튼 → ‘홈 화면에 추가’를 누르면 앱처럼 쓸 수 있어요.')}</span></p>`}
     <p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>${T('홈 화면 아이콘을 지우면 노트도 같이 지워져요.')}</span></p>
     <p><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span>${T('새 버전은 앱을 완전히 닫았다가 다시 열어야 적용돼요. (화면 아래에서 위로 쓸어 올려 앱 창을 위로 밀어 닫기)')}</span></p>
@@ -1261,7 +1264,7 @@ function renderLib(){
     return TT`<div class="book ${libSel && libSel.has(n.id) ? 'on' : ''}" data-id="${n.id}" role="button" tabindex="0">${libSel ? '<i class="ck"></i>' : ''}
       ${n.cover ? coverHtml(n) : `<span class="pv ${t?'':'blank'}">${t?`<img src="${t}" alt="">`:''}</span>`}
       <b>${esc(n.name)}</b>
-      <small>${inTrash ? TT`${Math.max(1, TRASH_DAYS - Math.floor((Date.now() - n.trashed) / 864e5))}일 뒤 완전히 삭제` : TT`${d.getMonth()+1}월 ${d.getDate()}일 · ${n.pages.length}쪽${fold && curFolder==='all' ? ' · '+esc(fold.name) : ''}`}</small>
+      <small>${inTrash ? TT`${Math.max(1, TRASH_DAYS - Math.floor((Date.now() - n.trashed) / 864e5))}일 뒤 완전히 삭제` : TT`${d.getMonth()+1}월 ${d.getDate()}일 · ${n.pages.length}쪽${fold && curFolder==='all' ? ' · '+esc(fold.name) : ''}`}</small>${!inTrash && n.made ? `<small class="mt">${esc(madeTime(n))}</small>` : ''}
       ${inTrash ? '' : `<button class="star ${n.fav ? 'on' : ''}" data-id="${n.id}" aria-label="${n.fav ? T('즐겨찾기 빼기') : T('즐겨찾기')}"><svg viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z" fill="${n.fav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>`}
       <button class="more" data-id="${n.id}" aria-label="노트 메뉴">⋯</button></div>`;
   }).join('');
@@ -1355,10 +1358,16 @@ $('folderMenuBtn').onclick = e => {
   ]);
 };
 
+function noteSeqOf(base, nm){ if(nm === base) return 1; const m = nm.startsWith(base + ' ') && /^\d+$/.test(nm.slice(base.length + 1)) ? +nm.slice(base.length + 1) : 0; return m; }
+function noteNextName(base){ let mx = 0; lib.notes.forEach(n => { mx = Math.max(mx, noteSeqOf(base, n.name)); }); try{ const v = JSON.parse(localStorage.getItem('mn2-seq') || 'null'); if(v && v.b === base) mx = Math.max(mx, v.n || 0); }catch(_){} return mx ? `${base} ${mx + 1}` : base; }
+function noteSeqSave(base, nm){ const k = noteSeqOf(base, nm); if(!k) return; try{ const v = JSON.parse(localStorage.getItem('mn2-seq') || 'null'); localStorage.setItem('mn2-seq', JSON.stringify({b: base, n: Math.max(k, v && v.b === base ? v.n || 0 : 0)})); }catch(_){} }
+function madeTime(n){ if(!n.made) return ''; const d = new Date(n.made); if(LANG === 'ko'){ const h = d.getHours(); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; } try{ return d.toLocaleTimeString(navigator.language || 'en', {hour: 'numeric', minute: '2-digit'}); }catch(_){ return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; } }
 $('newNote').onclick = async () => {
   const d = new Date();
-  const name = await dialog({title:T('새 노트'), input:TT`${d.getMonth()+1}월 ${d.getDate()}일 수업`, ok:T('만들기')});
+  const base = TT`${d.getMonth()+1}월 ${d.getDate()}일 수업`;   // 10.76: 이름 없이 만들면 2, 3, 4… 번호 (지워도 다음 번호로)
+  const name = await dialog({title:T('새 노트'), input:noteNextName(base), ok:T('만들기')});
   if(!name) return;
+  noteSeqSave(base, name);
   const pid = uid6();
   const n = {id:uid6(), name, folder: (curFolder==='all' || curFolder===TRASH) ? '' : curFolder, color: COVERS[lib.notes.length % COVERS.length], updated: Date.now(), made: Date.now(), pages:[pid]};
   lib.notes.push(n);
@@ -9252,6 +9261,14 @@ if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {   /* 10.75 */
   '옅은 나무': 'Light oak', '진한 원목': 'Walnut', '핑크': 'Pink', '민트': 'Mint', '연보라': 'Lavender', '진보라': 'Purple', '안내 보기': 'Show tips', '꾸미기': 'Decorate', '꾸미기 고르기': 'Choose decorations', '시험 범위': 'Test range', '중요': 'Important', '다시 보기': 'Review', '외우기': 'Memorize', '틀림 주의': 'Watch out', '분홍': 'Pink', '하늘': 'Sky', '연두': 'Lime', '노랑': 'Yellow'});
   Object.assign(I18N_ALL.en.tpl, {'이번에 보는 달만 ({})': 'Only the month shown ({})', '간식을 줬어요 · 오늘 고양이 {}/3 · 강아지 {}/3': 'Treats given · today cats {}/3 · puppies {}/3', '테이프 · {}': 'Tape · {}'});
   Object.assign(I18N_ALL.en.html, {'꾸미기': 'Decorate'}); }
+
+/* 10.76 같이 노는 법 */
+if(I18N_ALL.en) Object.assign(I18N_ALL.en.lit, {"같이 노는 법": "How to play", "머리 쓰다듬기": "Pat the head", "머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.": "Rub the head gently. Cats run to their hideaway if you overdo it.", "엉덩이 톡톡": "Tap the bottom", "고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.": "Cats lift their bottom, puppies spin around.", "배 문지르기": "Belly rub", "누워 있는 강아지 배를 문지르면 발라당 뒤집어요.": "Rub a lying puppy's belly and it rolls over.", "공 던지기": "Throw the ball", "빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.": "Drag the red ball and flick it; the puppy fetches it.", "간식 주기": "Give treats", "간식 통을 누르면 간식을 줘요. 하루 3번까지예요.": "Tap the treat jar to give treats. Up to 3 times a day.", "숨숨집": "Hideaway", "숨은 고양이는 숨숨집을 누르면 나와요.": "Tap the hideaway and a hiding cat comes out.", "가만히 있을 때": "When left alone", "몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.": "They move on their own every few minutes and fall asleep after a while. Tap to wake them.", "반겨 주기": "Welcome back", "12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.": "Open after 12 hours and they scratch the post and run around happily."});
+if(I18N_ALL.ja) Object.assign(I18N_ALL.ja.lit, {"같이 노는 법": "遊び方", "머리 쓰다듬기": "頭をなでる", "머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.": "頭をやさしくなでます。猫はなですぎると隠れ家に逃げます。", "엉덩이 톡톡": "おしりトントン", "고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.": "猫はおしりを上げ、犬はくるっと回ります。", "배 문지르기": "おなかをなでる", "누워 있는 강아지 배를 문지르면 발라당 뒤집어요.": "寝ている犬のおなかをなでると、ころんとひっくり返ります。", "공 던지기": "ボール投げ", "빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.": "赤いボールをドラッグしてさっと離すと、犬が取ってきます。", "간식 주기": "おやつをあげる", "간식 통을 누르면 간식을 줘요. 하루 3번까지예요.": "おやつ入れを押すとおやつをあげます。1日3回まで。", "숨숨집": "隠れ家", "숨은 고양이는 숨숨집을 누르면 나와요.": "隠れた猫は隠れ家を押すと出てきます。", "가만히 있을 때": "放っておくと", "몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.": "数分ごとに自分で動き、長く放っておくと眠ります。押すと起きます。", "반겨 주기": "お出迎え", "12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.": "12時間ぶりに開くと、爪とぎをして、うれしそうに行ったり来たりします。"});
+if(I18N_ALL.de) Object.assign(I18N_ALL.de.lit, {"같이 노는 법": "So spielst du", "머리 쓰다듬기": "Kopf streicheln", "머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.": "Streichle sanft über den Kopf. Katzen flüchten ins Versteck, wenn es zu viel wird.", "엉덩이 톡톡": "Po antippen", "고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.": "Katzen heben den Po, Hunde drehen sich im Kreis.", "배 문지르기": "Bauch kraulen", "누워 있는 강아지 배를 문지르면 발라당 뒤집어요.": "Kraul den Bauch eines liegenden Hundes und er rollt sich auf den Rücken.", "공 던지기": "Ball werfen", "빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.": "Zieh den roten Ball und lass ihn schwungvoll los, der Hund holt ihn.", "간식 주기": "Leckerli geben", "간식 통을 누르면 간식을 줘요. 하루 3번까지예요.": "Tippe auf das Leckerli-Glas. Bis zu 3-mal am Tag.", "숨숨집": "Versteck", "숨은 고양이는 숨숨집을 누르면 나와요.": "Tippe aufs Versteck, dann kommt die Katze heraus.", "가만히 있을 때": "Wenn du nichts tust", "몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.": "Sie bewegen sich alle paar Minuten von selbst und schlafen irgendwann ein. Antippen weckt sie.", "반겨 주기": "Begrüßung", "12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.": "Nach 12 Stunden kratzen sie am Kratzbaum und laufen vor Freude hin und her."});
+if(I18N_ALL.fr) Object.assign(I18N_ALL.fr.lit, {"같이 노는 법": "Comment jouer", "머리 쓰다듬기": "Caresser la tête", "머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.": "Caressez doucement la tête. Le chat file dans sa cachette si vous insistez trop.", "엉덩이 톡톡": "Tapoter le derrière", "고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.": "Le chat lève son derrière, le chiot tourne sur lui-même.", "배 문지르기": "Gratter le ventre", "누워 있는 강아지 배를 문지르면 발라당 뒤집어요.": "Grattez le ventre d'un chiot allongé : il se met sur le dos.", "공 던지기": "Lancer la balle", "빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.": "Faites glisser la balle rouge et lâchez-la d'un coup : le chiot la rapporte.", "간식 주기": "Donner une friandise", "간식 통을 누르면 간식을 줘요. 하루 3번까지예요.": "Touchez le pot à friandises. Jusqu'à 3 fois par jour.", "숨숨집": "Cachette", "숨은 고양이는 숨숨집을 누르면 나와요.": "Touchez la cachette pour faire sortir le chat.", "가만히 있을 때": "Quand on les laisse", "몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.": "Ils bougent seuls toutes les quelques minutes et finissent par s'endormir. Touchez pour les réveiller.", "반겨 주기": "Accueil", "12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.": "Après 12 heures, ils se font les griffes et vont et viennent tout contents."});
+if(I18N_ALL.es) Object.assign(I18N_ALL.es.lit, {"같이 노는 법": "Cómo jugar", "머리 쓰다듬기": "Acariciar la cabeza", "머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.": "Frota la cabeza suavemente. Los gatos huyen a su escondite si te pasas.", "엉덩이 톡톡": "Toquecitos en el trasero", "고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.": "Los gatos levantan el trasero y los perritos dan vueltas.", "배 문지르기": "Rascar la barriga", "누워 있는 강아지 배를 문지르면 발라당 뒤집어요.": "Frota la barriga de un perrito tumbado y se pone panza arriba.", "공 던지기": "Lanzar la pelota", "빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.": "Arrastra la pelota roja y suéltala de golpe: el perrito la trae.", "간식 주기": "Dar premios", "간식 통을 누르면 간식을 줘요. 하루 3번까지예요.": "Toca el bote de premios. Hasta 3 veces al día.", "숨숨집": "Escondite", "숨은 고양이는 숨숨집을 누르면 나와요.": "Toca el escondite y el gato escondido sale.", "가만히 있을 때": "Cuando los dejas", "몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.": "Se mueven solos cada pocos minutos y acaban durmiéndose. Tócalos para despertarlos.", "반겨 주기": "Bienvenida", "12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.": "Tras 12 horas, arañan el rascador y corren de un lado a otro de alegría."});
+if(I18N_ALL.tw) Object.assign(I18N_ALL.tw.lit, {"같이 노는 법": "怎麼玩", "머리 쓰다듬기": "摸摸頭", "머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.": "輕輕摸頭。摸太多次貓會躲進貓窩。", "엉덩이 톡톡": "拍拍屁股", "고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.": "貓會翹起屁股，狗狗會轉圈圈。", "배 문지르기": "摸肚子", "누워 있는 강아지 배를 문지르면 발라당 뒤집어요.": "摸躺著的狗狗肚子，牠會翻過來。", "공 던지기": "丟球", "빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.": "拖動紅球再用力放開，狗狗會撿回來。", "간식 주기": "給點心", "간식 통을 누르면 간식을 줘요. 하루 3번까지예요.": "點點心罐就會給點心。一天最多3次。", "숨숨집": "貓窩", "숨은 고양이는 숨숨집을 누르면 나와요.": "點貓窩，躲著的貓就會出來。", "가만히 있을 때": "放著不管時", "몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.": "每隔幾分鐘會自己動，放久了會睡著。點一下就醒。", "반겨 주기": "歡迎回來", "12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.": "隔了12小時再打開，貓會抓貓抓板，開心地跑來跑去。"});
 /* =====================  10.75 다이어리 꾸미기: 스티커 · 마스킹 테이프 · 표지 사진 · 무늬 속지  ===================== */
 const STK_TXT = {exam: ['시험 범위', '#f9a8c0', '#9d2950'], imp: ['중요', '#fca5a5', '#991b1b'], rev: ['다시 보기', '#93c5fd', '#1e3a8a'], mem: ['외우기', '#c4b5fd', '#4c1d95'], warn: ['틀림 주의', '#fde68a', '#92400e']};
 function stkPath(ctx, k, R){ ctx.beginPath();
@@ -9434,27 +9451,45 @@ function drawHouse(hx, hy){ const X = RX; X.fillStyle = lg2(hx - 26, 0, hx + 26,
 function drawPeek(a, hx, hy){ const X = RX, C = CAT_C[a.coat] || CAT_C.cheese; X.fillStyle = C.b; X.beginPath(); X.ellipse(hx, hy - 9, 9, 7.5, 0, 0, 7); X.fill(); X.beginPath(); X.moveTo(hx - 8, hy - 12); X.lineTo(hx - 6, hy - 19); X.lineTo(hx - 2, hy - 15); X.moveTo(hx + 8, hy - 12); X.lineTo(hx + 6, hy - 19); X.lineTo(hx + 2, hy - 15); X.fill(); X.strokeStyle = light(C.b) ? '#5a4636' : '#d8d2c8'; X.lineWidth = 1.3; [-3.5, 3.5].forEach(x => { X.beginPath(); X.arc(hx + x, hy - 10, 2, .15*Math.PI, .85*Math.PI); X.stroke(); }); X.fillStyle = '#E98A9B'; X.beginPath(); X.arc(hx, hy - 7, 1, 0, 7); X.fill(); }
 
 /* ── 방 (책장 아래 바닥) ── */
-const R = {cv: null, W: 0, H: 130, FL: 116, CT: 76, cx0: 0, cx1: 0, hx: 0, jar: 0, cush: 0, post: 44, pets: [], ball: {x: 0, y: 0, vx: 0, vy: 0, held: null}, hearts: [], drag: null, tPtr: 0, last: 0, nextAct: 0, openAt: Date.now(), slept: false, bubble: null};
-function roomLayout(){ const cv = R.cv, sw = $('shelfWrap'); if(sw){ const ok = sw.offsetWidth >= 320; cv.style.display = ok ? 'block' : 'none'; $('lib').classList.toggle('hasRoom', ok); cv.style.left = sw.offsetLeft + 'px'; cv.style.width = sw.offsetWidth + 'px'; if(!ok) return; } const w = cv.clientWidth || 600, h = cv.clientHeight || 130, d = devicePixelRatio || 1; cv.width = Math.round(w*d); cv.height = Math.round(h*d); R.W = w; R.H = h; R.FL = h - 14; R.CT = R.FL - 40;
-  const cw = Math.min(400, w*0.56); R.cx1 = w - 14; R.cx0 = R.cx1 - cw; R.hx = R.cx1 - 34; R.jar = R.cx0 + 18; R.cush = Math.max(R.post + 90, R.cx0 - 62); R.k = h < 120 ? .82 : w > 700 ? 1.1 : .95;
-  R.pets.forEach(a => { a.k = R.k; a.x = Math.min(a.x, w - 20); });
-  if(!R.ball.x || R.ball.x > w) R.ball = {x: Math.min(w*0.32, R.cush - 50), y: R.FL - 6, vx: 0, vy: 0, held: null}; }
+const R = {cv: null, W: 0, H: 130, FL: 116, CT: 76, x0: 0, cx0: 0, cx1: 0, hX: 0, hY: 0, jar: 0, cush: 0, tx: 44, tower: false, lv: [], pets: [], ball: {x: 0, y: 0, vx: 0, vy: 0, held: null}, hearts: [], drag: null, tPtr: 0, last: 0, nextAct: 0, openAt: Date.now(), slept: false, bubble: null};
+/* 10.76: 방은 책장 아래 바닥 + 왼쪽 액자 밑의 높은 캣타워. 캔버스는 손가락을 막지 않고(pointer-events:none) 동물·공·간식 통을 누를 때만 가로챔 */
+function roomLayout(){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBody'); if(!cv || !sw || !lb) return;
+  const ok = sw.offsetWidth >= 320; cv.style.display = ok ? 'block' : 'none'; $('lib').classList.toggle('hasRoom', ok); if(!ok) return;
+  const lr = lb.getBoundingClientRect(), side = sw.offsetLeft, strip = innerWidth <= 600 ? 104 : 130, fr = $('libFrame');
+  let top = lr.height - strip, tower = false;
+  if(fr && side > 120 && fr.offsetParent){ const t = fr.getBoundingClientRect().bottom - lr.top + 6; if(lr.height - t > strip + 16){ top = t; tower = true; } }
+  const sig = [lr.width, lr.height, Math.round(top), tower, side].join(); if(sig === R.sig) return; R.sig = sig;
+  cv.style.top = top + 'px'; cv.style.height = (lr.height - top) + 'px'; cv.style.left = '0px'; cv.style.width = lr.width + 'px';
+  const w = lr.width, h = lr.height - top, d = devicePixelRatio || 1; cv.width = Math.round(w*d); cv.height = Math.round(h*d);
+  R.W = w; R.H = h; R.FL = h - 14; R.CT = R.FL - 40; R.x0 = side; R.tower = tower;
+  const cw = Math.min(400, (w - side)*0.56); R.cx1 = w - 14; R.cx0 = R.cx1 - cw; R.jar = R.cx0 + 18; R.k = strip < 120 ? .82 : w - side > 700 ? 1.1 : .95;
+  R.tx = tower ? Math.round(side/2) : side + 44; R.cush = Math.max(side + 150, R.cx0 - 62);
+  R.lv = []; if(tower){ const topY = 36, bot = R.FL - 56, n = Math.max(2, Math.min(5, Math.round((bot - topY)/70) + 1)), st = (bot - topY)/(n - 1); for(let k = 1; k <= n; k++){ const y = Math.round(bot - (k - 1)*st); R.lv.push({x: k === n ? R.tx : R.tx + (k % 2 ? 30 : -30), y}); } R.hX = R.tx; R.hY = R.lv[R.lv.length - 1].y; }
+  else { R.hX = R.cx1 - 34; R.hY = R.CT; }
+  R.pets.forEach(a => { a.k = R.k; if(a.lv === 'f' || a.lv == null){ a.y = R.FL; a.lv = 'f'; } else if(a.lv === 'c'){ a.y = R.CT; a.x = Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, a.x)); } else if(typeof a.lv === 'number'){ if(!tower){ a.lv = 'f'; a.y = R.FL; } else { const L = R.lv[Math.min(a.lv, R.lv.length) - 1]; a.lv = Math.min(a.lv, R.lv.length); a.x = L.x; a.y = L.y; } } a.x = Math.max(12, Math.min(w - 12, a.x)); pclr(a); });
+  if(!R.ball.x || R.ball.x > w || R.ball.x < side) R.ball = {x: Math.min(side + (w - side)*0.32, R.cush - 50), y: R.FL - 6, vx: 0, vy: 0, held: null}; else R.ball.y = Math.min(R.ball.y, R.FL - 6); }
 function roomPets(){ const old = R.pets; R.pets = [];
-  room.cats.slice(0, 2).forEach((coat, i) => { const o = old.find(a => a.kind === 'c' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'c', i, coat, x: i ? R.cx0 + 70 : R.post + 40, y: i ? R.CT : R.FL, pose: 'sit', flip: i ? -1 : 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); });
-  room.dogs.slice(0, 2).forEach((coat, i) => { const o = old.find(a => a.kind === 'd' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'd', i, coat, x: R.cush - i*46, y: R.FL, pose: 'lie', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); }); }
+  room.cats.slice(0, 2).forEach((coat, i) => { const o = old.find(a => a.kind === 'c' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'c', i, coat, x: i ? R.cx0 + 70 : R.tx + 40, y: i ? R.CT : R.FL, lv: i ? 'c' : 'f', pose: 'sit', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); });
+  room.dogs.slice(0, 2).forEach((coat, i) => { const o = old.find(a => a.kind === 'd' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'd', i, coat, x: R.cush - i*46, y: R.FL, lv: 'f', pose: 'lie', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); }); }
 const cats = () => R.pets.filter(a => a.kind === 'c'), dogs = () => R.pets.filter(a => a.kind === 'd');
-const pgo = (a, x, y) => a.q.push({m: 1, x, y}), ppo = (a, p, d, f) => a.q.push({p, d: d || 1.6, f}), pclr = a => { a.q = []; a.hop = null; a.st = 0; };
-const onShelf = a => a.y < R.FL - 10;
-function toFloor(a){ if(a.pose === 'house'){ a.x = R.hx; a.y = R.CT; } if(onShelf(a)) pgo(a, a.x < R.cx0 + 10 ? R.cx0 - 10 : a.x - 30*(a.x > R.W/2 ? 1 : -1), R.FL); }
-function toShelf(a, x){ if(!onShelf(a)) pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); else pgo(a, x, R.CT); }
+const pgo = (a, x, y) => a.q.push({m: 1, x, y}), ppo = (a, p, d, f) => a.q.push({p, d: d || 1.6, f}), pclr = a => { a.q = []; a.hop = null; a.st = 0; }, plv = (a, v) => a.q.push({lv: v});
+/* 어디 있는지(a.lv): 'f' 바닥 · 'c' 장식장 위 · 숫자 = 캣타워 몇 층 · 'h' 숨숨집 안. 계획은 큐에 쌓으면서 마지막 위치를 따라감 */
+function qlv(a){ for(let i = a.q.length - 1; i >= 0; i--) if(a.q[i].lv != null) return a.q[i].lv; return a.pose === 'house' ? 'h' : a.lv; }
+function outHouse(a){ if(qlv(a) !== 'h') return; if(R.tower){ const n = R.lv.length; if(a.pose === 'house' && !a.q.length){ a.x = R.hX; a.y = R.hY; } plv(a, n); } else { if(a.pose === 'house' && !a.q.length){ a.x = R.hX; a.y = R.hY; } plv(a, 'c'); } }
+function toFloor(a){ outHouse(a); const v = qlv(a); if(typeof v === 'number'){ for(let k = v - 1; k >= 1; k--) pgo(a, R.lv[k - 1].x, R.lv[k - 1].y); pgo(a, R.tx + 30, R.FL); plv(a, 'f'); } else if(v === 'c'){ pgo(a, R.cx0 - 14, R.FL); plv(a, 'f'); } }
+function toShelf(a, x){ const v = (outHouse(a), qlv(a)); if(v !== 'c'){ toFloor(a); pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); plv(a, 'c'); } else pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); }
+function toTower(a, k){ if(!R.tower){ toShelf(a, R.hX - 40); return; } outHouse(a); let v = qlv(a); if(typeof v !== 'number'){ toFloor(a); pgo(a, R.tx + 30, R.FL); v = 0; }
+  if(k > v) for(let j = v + 1; j <= k; j++) pgo(a, R.lv[j - 1].x, R.lv[j - 1].y); else for(let j = v - 1; j >= k; j--) pgo(a, R.lv[j - 1].x, R.lv[j - 1].y); plv(a, k); }
+function goHouse(a, sec){ if(R.tower) toTower(a, R.lv.length); else toShelf(a, R.hX); plv(a, 'h'); ppo(a, 'house', sec || 30); }
 function pstep(a, dt){
-  if(!a.q.length){ if(!a.ball && !['house', 'sleep'].includes(a.pose)) a.pose = a.kind === 'c' ? 'sit' : (a.pose === 'bow' ? 'bow' : 'lie'); return; }
+  if(!a.q.length){ if(!a.ball && !['house', 'sleep'].includes(a.pose)) a.pose = a.kind === 'c' ? 'sit' : (a.pose === 'bow' ? 'bow' : 'lie'); if(a.pose === 'house' && a.lv !== 'h'){ a.pose = 'sit'; } return; }
   const s = a.q[0];
-  if(s.chase){ a.pose = 'run'; const b = R.ball; if(b.held && b.held !== a){ a.q.shift(); return; } const dx = b.x - (a.x - 20*a.flip*a.k); if(Math.abs(dx) > 4){ a.flip = dx < 0 ? -1 : 1; a.x += Math.sign(dx)*Math.min(Math.abs(dx), 170*dt); }
+  if(s.lv != null){ a.lv = s.lv; a.q.shift(); return; }
+  if(s.chase){ a.pose = 'run'; const b = R.ball; if(b.held && b.held !== a){ a.q.shift(); return; } const dx = b.x - (a.x - 20*a.flip*a.k); if(Math.abs(dx) > 4){ a.flip = dx < 0 ? 1 : -1; a.x += Math.sign(dx)*Math.min(Math.abs(dx), 170*dt); }
     if(!b.held && Math.abs(dx) < 12 && b.y > R.FL - 16 && Math.abs(b.vx) < 150){ a.ball = true; b.held = a; a.q.shift(); } if((s.tt = (s.tt || 0) + dt) > 9) a.q.shift(); return; }
   if(s.m){ if(!a.hop) a.hop = {x0: a.x, y0: a.y, t: 0, d: Math.max(.35, Math.hypot(s.x - a.x, s.y - a.y)/(a.kind === 'd' ? 140 : 95))};
-    const h = a.hop; h.t += dt; const u = Math.min(1, h.t/h.d); a.x = h.x0 + (s.x - h.x0)*u; const lift = Math.abs(h.y0 - s.y) > 4 ? Math.sin(Math.PI*u)*30 : 0; a.y = h.y0 + (s.y - h.y0)*u - lift;
-    if(Math.abs(s.x - h.x0) > 1) a.flip = s.x < h.x0 ? -1 : 1; a.pose = a.kind === 'c' ? 'walk' : 'run'; if(u >= 1){ a.hop = null; a.q.shift(); } }
+    const h = a.hop; h.t += dt; const u = Math.min(1, h.t/h.d), up = h.y0 - s.y; a.x = h.x0 + (s.x - h.x0)*u; const lift = Math.abs(up) > 4 ? Math.sin(Math.PI*u)*(up > 0 ? 22 + up*0.25 : 18) : 0; a.y = h.y0 + (s.y - h.y0)*u - lift;
+    if(Math.abs(s.x - h.x0) > 1) a.flip = s.x < h.x0 ? 1 : -1; a.pose = a.kind === 'c' ? 'walk' : 'run'; if(u >= 1){ a.hop = null; a.q.shift(); } }
   else { a.pose = s.p; a.st += dt; if(s.f){ const f = s.f; s.f = null; f(); } if(a.st >= s.d){ a.st = 0; a.q.shift(); } } }
 function rheart(x, y){ R.hearts.push({x, y, t: 0}); }
 function roomMsg(t){ toast(t, 2200); }
@@ -9462,29 +9497,37 @@ function roomMsg(t){ toast(t, 2200); }
 function roomIdle(){ const now = Date.now(); if(now < R.nextAct) return; R.nextAct = now + (60 + Math.random()*100)*1000;
   const longStay = now - R.openAt > 6*60*1000;
   const cs = cats().filter(a => !a.q.length), ds = dogs().filter(a => !a.q.length);
-  if(longStay && !R.slept){ R.slept = true; cs.forEach((a, i) => { pclr(a); if(i === 0){ toShelf(a, R.hx); ppo(a, 'house', 1e9); } else { toFloor(a); pgo(a, R.post + 30, R.FL); ppo(a, 'sleep', 1e9); } }); ds.forEach(a => { pclr(a); pgo(a, R.cush - a.i*46, R.FL); ppo(a, 'sleep', 1e9); }); return; }
-  if(cs.length >= 2 && Math.random() < .22){ catPlay(); return; }
+  if(longStay && !R.slept){ R.slept = true; cs.forEach((a, i) => { pclr(a); if(i === 0) goHouse(a, 1e9); else { if(R.tower) toTower(a, Math.max(1, R.lv.length - 1)); else { toFloor(a); pgo(a, R.tx + 30, R.FL); } ppo(a, 'sleep', 1e9); } }); ds.forEach(a => { pclr(a); pgo(a, R.cush - a.i*46, R.FL); ppo(a, 'sleep', 1e9); }); return; }
+  if(cs.length >= 2 && Math.random() < .2){ catPlay(); return; }
   if(cs.length){ const a = cs[Math.floor(Math.random()*cs.length)], r = Math.random();
-    if(a.pose === 'house'){ a.x = R.hx; a.y = R.CT; pgo(a, R.hx - 50, R.CT); }
-    else if(r < .18){ toFloor(a); pgo(a, R.post + 16, R.FL); ppo(a, 'scratch', 2.4, () => { a.flip = -1; }); ppo(a, 'sit', .6); }
-    else if(r < .32) toShelf(a, R.cx0 + 40 + Math.random()*(R.cx1 - R.cx0 - 120));
-    else if(r < .42){ toShelf(a, R.hx); ppo(a, 'house', 40 + Math.random()*40); pgo(a, R.hx - 50, R.CT); }
-    else if(r < .55){ toFloor(a); pgo(a, 40 + Math.random()*(R.cx0 - 80), R.FL); }
+    if(a.pose === 'house') outHouse(a), R.tower ? toTower(a, Math.max(1, R.lv.length - 1)) : pgo(a, R.hX - 50, R.CT);
+    else if(r < .16){ toFloor(a); pgo(a, R.tx + 18, R.FL); ppo(a, 'scratch', 2.4, () => { a.flip = 1; }); ppo(a, 'sit', .6); }
+    else if(r < .4 && R.tower){ toTower(a, 1 + Math.floor(Math.random()*R.lv.length)); if(Math.random() < .5) ppo(a, 'sit', 20); }
+    else if(r < .5) goHouse(a, 40 + Math.random()*40);
+    else if(r < .62) toShelf(a, R.cx0 + 40 + Math.random()*(R.cx1 - R.cx0 - 120));
+    else if(r < .74){ toFloor(a); pgo(a, R.x0 + 30 + Math.random()*Math.max(40, R.cx0 - R.x0 - 80), R.FL); }
     else ppo(a, ['groom', 'stretch', 'neck', 'groom'][Math.floor(Math.random()*4)], 2.4); }
   if(ds.length && Math.random() < .5){ const a = ds[Math.floor(Math.random()*ds.length)], r = Math.random();
-    if(r < .3){ ppo(a, 'sit', 3); } else if(r < .55){ pgo(a, 60 + Math.random()*(R.cx0 - 120), R.FL); pgo(a, R.cush - a.i*46, R.FL); } else if(r < .7) ppo(a, 'spin', 1.2); } }
-function catPlay(){ const [a, b] = cats(); if(!a || !b) return; [a, b].forEach(pclr); toFloor(a); toFloor(b); const mx = Math.min(R.cx0 - 60, R.W*0.4); pgo(a, mx + 22, R.FL); pgo(b, mx - 22, R.FL);
-  a.q.push({p: 'punch', d: 1.4, f(){ a.flip = -1; }}); b.q.push({p: 'sit', d: .7, f(){ b.flip = 1; }}); b.q.push({p: 'punch', d: 1.4}); a.q.push({p: 'play', d: 1.4}); b.q.push({p: 'play', d: 1.2}); a.q.push({p: 'groom', d: 1.8}); b.q.push({p: 'groom', d: 1.8}); }
-function roomGreet(){ const cs = cats(), ds = dogs(); cs.forEach((a, i) => { pclr(a); toFloor(a); pgo(a, R.post + 16 + i*26, R.FL); a.q.push({p: 'scratch', d: 1.8, f(){ a.flip = -1; }}); pgo(a, R.W*0.36 + i*44, R.FL); ppo(a, 'petme', 4, () => { a.flip = 1; }); });
-  ds.forEach((a, i) => { pclr(a); const L = R.post + 80, Rr = R.cx0 - 30; [Rr, L, Rr, L, (L + Rr)/2 + i*40].forEach(x => pgo(a, x, R.FL)); ppo(a, 'wiggle', 2.4); }); }
+    if(r < .3) ppo(a, 'sit', 3); else if(r < .55){ pgo(a, R.x0 + 60 + Math.random()*Math.max(40, R.cx0 - R.x0 - 120), R.FL); pgo(a, R.cush - a.i*46, R.FL); } else if(r < .7) ppo(a, 'spin', 1.2); } }
+function catPlay(){ const [a, b] = cats(); if(!a || !b) return; [a, b].forEach(pclr); toFloor(a); toFloor(b); const mx = Math.max(R.x0 + 60, Math.min(R.cx0 - 60, R.x0 + (R.W - R.x0)*0.3)); pgo(a, mx + 22, R.FL); pgo(b, mx - 22, R.FL);
+  a.q.push({p: 'punch', d: 1.4, f(){ a.flip = 1; }}); b.q.push({p: 'sit', d: .7, f(){ b.flip = -1; }}); b.q.push({p: 'punch', d: 1.4}); a.q.push({p: 'play', d: 1.4}); b.q.push({p: 'play', d: 1.2}); a.q.push({p: 'groom', d: 1.8}); b.q.push({p: 'groom', d: 1.8}); }
+function roomGreet(){ const cs = cats(), ds = dogs(); cs.forEach((a, i) => { pclr(a); toFloor(a); pgo(a, R.tx + 18 + i*26, R.FL); a.q.push({p: 'scratch', d: 1.8, f(){ a.flip = 1; }}); pgo(a, R.x0 + (R.W - R.x0)*0.3 + i*44, R.FL); ppo(a, 'petme', 4, () => { a.flip = 1; }); });
+  ds.forEach((a, i) => { pclr(a); const L = R.x0 + 80, Rr = R.cx0 - 30; [Rr, L, Rr, L, (L + Rr)/2 + i*40].forEach(x => pgo(a, x, R.FL)); ppo(a, 'wiggle', 2.4); }); }
 function treatGive(){ let tr = {}; try{ tr = JSON.parse(localStorage.getItem('mn2-treat')) || {}; }catch(_){} const today = dayKey(); if(tr.d !== today) tr = {d: today, c: 0, g: 0};
   const cs = cats(), ds = dogs(); if(!cs.length && !ds.length) return; let any = false;
-  if(cs.length){ if(tr.c >= 3) cs.forEach(a => { pclr(a); a.flip *= -1; ppo(a, 'sit', 1); }); else { tr.c++; any = true; cs.forEach((a, i) => { pclr(a); toShelf(a, R.jar + 36 + i*34); ppo(a, 'eat', 2.6, () => { a.flip = -1; }); ppo(a, 'groom', 1.6); }); } }
+  if(cs.length){ if(tr.c >= 3) cs.forEach(a => { pclr(a); a.flip *= -1; ppo(a, 'sit', 1); }); else { tr.c++; any = true; cs.forEach((a, i) => { pclr(a); toShelf(a, R.jar + 36 + i*34); ppo(a, 'eat', 2.6, () => { a.flip = 1; }); ppo(a, 'groom', 1.6); }); } }
   if(ds.length){ if(tr.g >= 3) ds.forEach(a => { pclr(a); ppo(a, 'sit', .8); ppo(a, 'lie', .2); }); else { tr.g++; any = true; ds.forEach(a => { pclr(a); ppo(a, 'sit', .8); ppo(a, 'eat', 2.6); }); } }
   try{ localStorage.setItem('mn2-treat', JSON.stringify(tr)); }catch(_){}
   roomMsg(any ? TT`간식을 줬어요 · 오늘 고양이 ${Math.min(3, tr.c)}/3 · 강아지 ${Math.min(3, tr.g)}/3` : T('오늘 간식은 다 먹었어요 · 내일 또 줘요')); }
-function fetchBall(){ dogs().forEach((d, i) => { pclr(d); d.ball = false; d.q.push({p: 'sit', d: .2 + i*.25}); d.q.push({chase: 1}); d.q.push({p: 'run', d: .01, f(){ if(!d.ball) d.q.length = 1; }}); pgo(d, R.W*0.36 - i*30, R.FL);
+function fetchBall(){ dogs().forEach((d, i) => { pclr(d); d.ball = false; d.q.push({p: 'sit', d: .2 + i*.25}); d.q.push({chase: 1}); d.q.push({p: 'run', d: .01, f(){ if(!d.ball) d.q.length = 1; }}); pgo(d, R.x0 + (R.W - R.x0)*0.36 - i*30, R.FL);
   d.q.push({p: 'bow', d: 3, f(){ if(d.ball){ d.ball = false; R.ball.held = null; R.ball.x = d.x - 24*d.flip*d.k; R.ball.y = R.FL - 6; R.ball.vx = R.ball.vy = 0; } d.flip = 1; }}); }); }
+function drawTower(){ const X = RX, tx = R.tx, FL = R.FL, top = R.hY;
+  X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(tx, FL + 1, 44, 4, 0, 0, 7); X.fill();
+  X.fillStyle = '#E4CC9C'; X.fillRect(tx - 8, top, 16, FL - top); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = top + 4; y < FL - 6; y += 3.5){ X.beginPath(); X.moveTo(tx - 8, y); X.lineTo(tx + 8, y + 1.5); X.stroke(); }
+  R.lv.forEach((L, i) => { if(i === R.lv.length - 1) return; const px = L.x, y = L.y; X.fillStyle = '#E4CC9C'; X.fillRect(Math.min(px, tx) - 2, y + 4, Math.abs(px - tx) + 4, 6); X.fillStyle = '#8E603C'; rr2(px - 30, y, 60, 9, 4); X.fill(); X.fillStyle = '#C79A6B'; rr2(px - 28, y - 3, 56, 6, 3); X.fill(); });
+  const L1 = R.lv[0]; if(L1){ const sw = Math.sin(RT*1.6)*5, ax = L1.x + (L1.x > tx ? 22 : -22); X.strokeStyle = '#8a7d70'; X.lineWidth = 1; X.beginPath(); X.moveTo(ax, L1.y + 9); X.lineTo(ax + sw, L1.y + 36); X.stroke(); X.fillStyle = '#F29BB0'; X.beginPath(); X.arc(ax + sw, L1.y + 40, 5, 0, 7); X.fill(); X.fillStyle = 'rgba(255,255,255,.6)'; X.beginPath(); X.arc(ax + sw - 1.5, L1.y + 38.5, 1.6, 0, 7); X.fill(); }
+  X.fillStyle = '#7A5233'; rr2(tx - 34, top - 2, 68, 8, 3); X.fill();
+  X.fillStyle = '#8E603C'; rr2(tx - 40, FL - 8, 80, 8, 3); X.fill(); }
 function roomDraw(){ const X = RX = R.cv.getContext('2d'), d = R.cv.width/R.W; X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, R.W, R.H);
   const c = SHELF_C[room.shelf] || SHELF_C.oak, FL = R.FL;
   X.fillStyle = lg2(0, FL, 0, R.H, '#C99A6B', '#A77A4E'); X.fillRect(0, FL, R.W, R.H - FL); X.strokeStyle = 'rgba(90,60,35,.18)'; X.lineWidth = 1; for(let x = 40; x < R.W; x += 90){ X.beginPath(); X.moveTo(x, FL); X.lineTo(x - 6, R.H); X.stroke(); }
@@ -9493,51 +9536,59 @@ function roomDraw(){ const X = RX = R.cv.getContext('2d'), d = R.cv.width/R.W; X
   X.fillStyle = lg2(0, CT, 0, FL, shd(c[0], -.05), shd(c[0], -.2)); rr2(cx0, CT + 6, cw, FL - CT - 8, 3); X.fill(); X.fillStyle = shd(c[0], -.28); X.fillRect(cx0 + 6, FL - 3, 5, 3); X.fillRect(R.cx1 - 11, FL - 3, 5, 3);
   X.strokeStyle = shd(c[0], -.3); X.lineWidth = 1; X.beginPath(); X.moveTo(cx0 + cw/2, CT + 10); X.lineTo(cx0 + cw/2, FL - 6); X.stroke(); X.fillStyle = shd(c[1], -.1); X.beginPath(); X.arc(cx0 + cw/2 - 7, CT + 22, 1.8, 0, 7); X.arc(cx0 + cw/2 + 7, CT + 22, 1.8, 0, 7); X.fill();
   X.fillStyle = c[0]; rr2(cx0 - 4, CT, cw + 8, 7, 2); X.fill(); X.fillStyle = c[1]; X.fillRect(cx0 - 2, CT, cw + 4, 2);
-  const post = R.post; X.fillStyle = '#7A5233'; rr2(post - 22, FL - 80, 44, 7, 2); X.fill(); X.fillStyle = '#E4CC9C'; X.fillRect(post - 8, FL - 73, 16, 67); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = FL - 70; y < FL - 8; y += 3.5){ X.beginPath(); X.moveTo(post - 8, y); X.lineTo(post + 8, y + 1.5); X.stroke(); } X.fillStyle = '#8E603C'; rr2(post - 24, FL - 8, 48, 8, 2); X.fill();
-  if(dogs().length){ X.fillStyle = '#C7A3AA'; X.beginPath(); X.ellipse(R.cush - (dogs().length > 1 ? 22 : 0), FL - 3, 40 + (dogs().length > 1 ? 24 : 0), 9, 0, 0, 7); X.fill(); X.fillStyle = '#E9CDD2'; X.beginPath(); X.ellipse(R.cush - (dogs().length > 1 ? 22 : 0), FL - 6, 32 + (dogs().length > 1 ? 24 : 0), 6, 0, 0, 7); X.fill(); }
+  if(R.tower) drawTower(); else { const post = R.tx; X.fillStyle = '#7A5233'; rr2(post - 22, FL - 80, 44, 7, 2); X.fill(); X.fillStyle = '#E4CC9C'; X.fillRect(post - 8, FL - 73, 16, 67); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = FL - 70; y < FL - 8; y += 3.5){ X.beginPath(); X.moveTo(post - 8, y); X.lineTo(post + 8, y + 1.5); X.stroke(); } X.fillStyle = '#8E603C'; rr2(post - 24, FL - 8, 48, 8, 2); X.fill(); }
+  if(dogs().length){ const two = dogs().length > 1; X.fillStyle = '#C7A3AA'; X.beginPath(); X.ellipse(R.cush - (two ? 22 : 0), FL - 3, 40 + (two ? 24 : 0), 9, 0, 0, 7); X.fill(); X.fillStyle = '#E9CDD2'; X.beginPath(); X.ellipse(R.cush - (two ? 22 : 0), FL - 6, 32 + (two ? 24 : 0), 6, 0, 0, 7); X.fill(); }
   drawJar(R.jar, CT);
-  const slots = room.props.filter(k => PROP_W[k]), x1 = (cats().length ? R.hx - 40 : R.cx1 - 14), xs = R.jar + 30; let x = xs; const gap = slots.length ? Math.max(6, (x1 - xs - slots.reduce((s, k) => s + PROP_W[k], 0))/(slots.length + 1)) : 0;
+  const houseOnShelf = cats().length && !R.tower, slots = room.props.filter(k => PROP_W[k]), x1 = (houseOnShelf ? R.hX - 40 : R.cx1 - 14), xs = R.jar + 30; let x = xs; const gap = slots.length ? Math.max(6, (x1 - xs - slots.reduce((s, k) => s + PROP_W[k], 0))/(slots.length + 1)) : 0;
   slots.forEach(k => { x += gap; if(x + PROP_W[k] <= x1 + 6) drawProp(k, x + PROP_W[k]/2, CT); x += PROP_W[k]; });
-  if(cats().length){ drawHouse(R.hx, CT); cats().forEach(a => { if(a.pose === 'house') drawPeek(a, R.hx, CT); }); }
-  R.pets.slice().sort((a, b) => b.y - a.y < 0 ? 1 : -1).forEach(a => a.kind === 'c' ? drawCat(a) : drawDog(a));
+  if(cats().length || R.tower){ drawHouse(R.hX, R.hY); cats().forEach(a => { if(a.pose === 'house') drawPeek(a, R.hX, R.hY); }); }
+  R.pets.slice().sort((a, b) => a.y - b.y).forEach(a => a.kind === 'c' ? drawCat(a) : drawDog(a));
   const b = R.ball; if(dogs().length && (!b.held || b.held === 'hand')){ X.fillStyle = 'rgba(0,0,0,.15)'; X.beginPath(); X.ellipse(b.x, FL, 6*Math.max(.3, 1 - (FL - b.y)/150), 1.8, 0, 0, 7); X.fill(); X.fillStyle = '#E0503F'; X.beginPath(); X.arc(b.x, b.y, 6.5, 0, 7); X.fill(); X.strokeStyle = '#fff'; X.lineWidth = 1.3; X.beginPath(); X.arc(b.x, b.y, 6.5, -.6, .9); X.stroke(); X.fillStyle = 'rgba(255,255,255,.5)'; X.beginPath(); X.arc(b.x - 2, b.y - 2.5, 1.6, 0, 7); X.fill(); }
   R.hearts.forEach(h => { X.globalAlpha = Math.max(0, 1 - h.t/1.2); X.fillStyle = '#e0607a'; X.font = '16px sans-serif'; X.textAlign = 'center'; X.fillText('♥', h.x, h.y - h.t*26); }); X.globalAlpha = 1; }
-function roomTick(ts){ requestAnimationFrame(roomTick); if(!R.cv) return;
+function roomTick(ts){ requestAnimationFrame(roomTick); if(!R.cv || R.cv.style.display === 'none') return;
   const libOn = !$('lib').classList.contains('hidden') && !document.hidden, busy = Date.now() - busyT < 1200 && Date.now() - R.tPtr > 1200;
   if(!libOn) return; if(!R.last){ R.last = ts; roomDraw(); return; } const dt0 = (ts - R.last)/1000; if(dt0 < (room.still || busy ? 1 : 1/30)) return; R.last = ts; const dt = Math.min(.05, dt0);
   if(!room.still && !busy){ RT += dt; R.pets.forEach(a => { pstep(a, dt); a.blink = (RT*0.37 + a.i) % 4 < .12; }); roomIdle();
-    const b = R.ball; if(!b.held){ b.vy += 520*dt; b.x += b.vx*dt; b.y += b.vy*dt; if(b.y > R.FL - 6){ b.y = R.FL - 6; b.vy *= -.4; b.vx *= Math.pow(.25, dt); } if(b.x < 8 || b.x > R.W - 8){ b.vx *= -.6; b.x = Math.max(8, Math.min(R.W - 8, b.x)); } if(b.y < 8){ b.y = 8; b.vy *= -.5; } }
+    const b = R.ball; if(!b.held){ b.vy += 520*dt; b.x += b.vx*dt; b.y += b.vy*dt; if(b.y > R.FL - 6){ b.y = R.FL - 6; b.vy *= -.4; b.vx *= Math.pow(.25, dt); } if(b.x < R.x0 + 8 || b.x > R.W - 8){ b.vx *= -.6; b.x = Math.max(R.x0 + 8, Math.min(R.W - 8, b.x)); } if(b.y < R.H - 150){ b.y = R.H - 150; b.vy *= -.5; } }
     R.hearts.forEach(h => h.t += dt); R.hearts = R.hearts.filter(h => h.t < 1.2); }
   roomDraw(); }
 function roomPt(e){ const r = R.cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+/* 누른 곳에 동물·공·간식 통·숨숨집이 있으면 할 일을 돌려줌 (없으면 null → 책장은 평소처럼) */
+function roomHit(p, e){ if(!R.cv || R.cv.style.display === 'none' || $('lib').classList.contains('hidden')) return null; if(p.x < 0 || p.y < 0 || p.x > R.W || p.y > R.H) return null; const b = R.ball, k = R.k;
+  if(dogs().length && !b.held && Math.hypot(p.x - b.x, p.y - b.y) < 26) return () => { R.drag = [{x: p.x, y: p.y, t: performance.now()}]; b.held = 'hand'; b.vx = b.vy = 0; dogs().forEach(d => { pclr(d); ppo(d, 'sit', 60); }); };
+  if(Math.abs(p.x - R.jar) < 16 && Math.abs(p.y - (R.CT - 12)) < 18) return treatGive;
+  for(const a of cats()){ if(a.pose === 'house' && Math.abs(p.x - R.hX) < 26 && p.y > R.hY - 36 && p.y < R.hY + 4) return () => { pclr(a); a.x = R.hX; a.y = R.hY; outHouse(a); R.tower ? toTower(a, Math.max(1, R.lv.length - 1)) : pgo(a, R.hX - 50, R.CT); };
+    if(a.pose === 'house') continue; const hy = a.y - 48*k, hx = a.x;
+    if(Math.hypot(p.x - hx, p.y - hy) < 18) return () => { a.pet++; rheart(hx, hy - 14); clearTimeout(a.petT); a.petT = setTimeout(() => { a.pet = 0; }, 20000);
+      if(a.pet > 5){ a.pet = 0; pclr(a); goHouse(a, 25); } else if(a.pet > 3){ pclr(a); ppo(a, 'annoyed', 1.6); } else { pclr(a); ppo(a, 'happy', 1.6); } };
+    if(Math.abs(p.x - (a.x + 11*a.flip*k)) < 14 && Math.abs(p.y - (a.y - 12*k)) < 16) return () => { pclr(a); ppo(a, 'butt', 1.8); rheart(a.x, a.y - 30); }; }
+  for(const d of dogs()){ const lie = ['lie', 'sleep'].includes(d.pose), hx = d.x - (lie ? 20 : 0)*d.flip*k, hy = d.y - (lie ? 23 : 50)*k;
+    if(Math.hypot(p.x - hx, p.y - hy) < 18) return () => { pclr(d); d.pet++; rheart(hx, hy - 14); if(d.pet > 3){ d.pet = 0; ppo(d, 'belly', 2.8); ppo(d, 'lie', .2); } else ppo(d, 'wiggle', 1.6); };
+    if(Math.hypot(p.x - (d.x + 12*d.flip*k), p.y - (d.y - 12*k)) < 18) return () => { pclr(d); if(lie && Math.abs(p.x - d.x) < 10){ ppo(d, 'belly', 2.8); ppo(d, 'lie', .2); } else ppo(d, 'spin', 1.4); rheart(d.x, d.y - 30); }; }
+  if(Math.abs(p.x - R.hX) < 26 && p.y > R.hY - 36 && p.y < R.hY + 4 && cats().length) return () => { const a = cats().find(c => c.pose !== 'house') || cats()[0]; pclr(a); goHouse(a, 20); };
+  return null; }
 function roomInit(){ if(R.cv) return; const cv = document.createElement('canvas'); cv.id = 'room'; $('libBody').appendChild(cv); R.cv = cv; $('lib').classList.add('hasRoom');
   roomLayout(); roomPets(); addEventListener('resize', () => { if(R.cv) roomLayout(); });
-  $('lib').addEventListener('pointermove', e => { if(!R.cv) return; rptr = roomPt(e); }, {passive: true});
-  cv.addEventListener('pointerdown', e => { const p = roomPt(e); R.tPtr = Date.now(); rptr = p; const b = R.ball, k = R.k;
-    if(dogs().length && !b.held && Math.hypot(p.x - b.x, p.y - b.y) < 26){ R.drag = [{x: p.x, y: p.y, t: performance.now()}]; b.held = 'hand'; b.vx = b.vy = 0; dogs().forEach(d => { pclr(d); ppo(d, 'sit', 60); }); try{ cv.setPointerCapture(e.pointerId); }catch(_){} return; }
-    if(Math.abs(p.x - R.jar) < 16 && Math.abs(p.y - (R.CT - 12)) < 18){ treatGive(); return; }
-    for(const a of cats()){ if(a.pose === 'house' && Math.abs(p.x - R.hx) < 26 && p.y > R.CT - 36 && p.y < R.CT + 4){ pclr(a); a.x = R.hx; a.y = R.CT; pgo(a, R.hx - 50, R.CT); return; }
-      const hy = a.y - 48*k, hx = a.x; if(a.pose !== 'house' && Math.hypot(p.x - hx, p.y - hy) < 18){ a.pet++; rheart(hx, hy - 14); clearTimeout(a.petT); a.petT = setTimeout(() => { a.pet = 0; }, 20000);
-        if(a.pet > 5){ a.pet = 0; pclr(a); toShelf(a, R.hx); ppo(a, 'house', 25); pgo(a, R.hx - 50, R.CT); }
-        else if(a.pet > 3){ pclr(a); ppo(a, 'annoyed', 1.6); } else { pclr(a); ppo(a, 'happy', 1.6); } return; }
-      if(a.pose !== 'house' && Math.abs(p.x - (a.x + 11*a.flip*k)) < 14 && Math.abs(p.y - (a.y - 12*k)) < 16){ pclr(a); ppo(a, 'butt', 1.8); rheart(a.x, a.y - 30); return; } }
-    for(const d of dogs()){ const lie = ['lie', 'sleep'].includes(d.pose), hx = d.x - (lie ? 20 : 0)*d.flip*k, hy = d.y - (lie ? 23 : 50)*k;
-      if(Math.hypot(p.x - hx, p.y - hy) < 18){ pclr(d); d.pet++; rheart(hx, hy - 14); if(d.pet > 3){ d.pet = 0; ppo(d, 'belly', 2.8); ppo(d, 'lie', .2); } else ppo(d, 'wiggle', 1.6); return; }
-      if(Math.hypot(p.x - (d.x + 12*d.flip*k), p.y - (d.y - 12*k)) < 18){ pclr(d); if(lie && Math.abs(p.x - d.x) < 10){ ppo(d, 'belly', 2.8); ppo(d, 'lie', .2); } else ppo(d, 'spin', 1.4); rheart(d.x, d.y - 30); return; } } });
-  cv.addEventListener('pointermove', e => { if(!R.drag) return; const p = roomPt(e), b = R.ball; b.x = Math.max(8, Math.min(R.W - 8, p.x)); b.y = Math.max(8, Math.min(R.FL - 6, p.y)); R.drag.push({x: b.x, y: b.y, t: performance.now()}); if(R.drag.length > 8) R.drag.shift(); R.tPtr = Date.now(); });
+  const lib0 = $('lib');
+  lib0.addEventListener('pointermove', e => { if(!R.cv) return; rptr = roomPt(e); }, {passive: true});
+  lib0.addEventListener('pointerdown', e => { const p = roomPt(e), f = roomHit(p, e); if(!f) return; e.stopPropagation(); e.preventDefault(); R.tPtr = Date.now(); rptr = p; f(); }, true);
+  lib0.addEventListener('touchstart', e => { const t = e.touches[0]; if(t && roomHit(roomPt(t))) e.preventDefault(); }, {capture: true, passive: false});
+  addEventListener('pointermove', e => { if(!R.drag) return; const p = roomPt(e), b = R.ball; b.x = Math.max(R.x0 + 8, Math.min(R.W - 8, p.x)); b.y = Math.max(R.H - 150, Math.min(R.FL - 6, p.y)); R.drag.push({x: b.x, y: b.y, t: performance.now()}); if(R.drag.length > 8) R.drag.shift(); R.tPtr = Date.now(); });
   const up = () => { if(!R.drag) return; const now = performance.now(), D = R.drag, a = D.find(q => now - q.t < 90) || D[0], z = D[D.length - 1], dt = Math.max(.016, (z.t - a.t)/1000), b = R.ball; b.held = null; b.vx = Math.max(-1100, Math.min(1100, (z.x - a.x)/dt)); b.vy = Math.max(-700, Math.min(500, (z.y - a.y)/dt)); R.drag = null;
     if(Math.hypot(b.vx, b.vy) < 60){ dogs().forEach(pclr); return; } fetchBall(); };
-  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  $('folders').addEventListener('scroll', () => roomLayout(), {passive: true}); $('folders').addEventListener('toggle', () => setTimeout(roomLayout, 30), true);
+  try{ new ResizeObserver(() => roomLayout()).observe($('folders')); }catch(_){}
   requestAnimationFrame(roomTick); }
-function roomOpened(){ R.openAt = Date.now(); R.slept = false; R.pets.forEach(a => { if(a.pose === 'sleep' || (a.q[0] && a.q[0].d === 1e9)){ pclr(a); } });
+function roomOpened(){ R.openAt = Date.now(); R.slept = false; R.pets.forEach(a => { if(a.pose === 'sleep' || (a.q[0] && a.q[0].d === 1e9)){ pclr(a); if(a.pose === 'sleep') a.pose = a.kind === 'c' ? 'sit' : 'lie'; } });
   let g = 0; try{ g = +localStorage.getItem('mn2-greet') || 0; }catch(_){} if(Date.now() - g > 12*3600*1000 && R.pets.length && !room.still){ try{ localStorage.setItem('mn2-greet', String(Date.now())); }catch(_){} setTimeout(roomGreet, 600); }
   R.nextAct = Date.now() + 40000; }
 
 /* ── 액자 (책장 왼쪽) ── */
 function libFrameRender(){ const el = $('libFrame'); if(!el) return; el.querySelector('.fp').innerHTML = frameSrc ? `<img src="${frameSrc}" alt="">` : `<span class="ph"><svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#cfe4f3"/><circle cx="92" cy="20" r="9" fill="#fff3c4"/><path d="M0 80L34 40L56 62L78 34L120 80Z" fill="#9cc79a"/></svg><em>${T('사진 넣기')}</em></span>`; }
 function libFrameAdd(){ if(window.innerWidth <= 600) return; const f = $('folders'); if(!f || $('libFrame')) return; const b = document.createElement('button'); b.id = 'libFrame'; b.setAttribute('aria-label', T('책장 꾸미기'));
-  b.innerHTML = '<span class="fw"><span class="fp"></span></span>'; const tip = $('bkTip'); tip ? f.insertBefore(b, tip) : f.appendChild(b); b.onclick = () => { frameHint(true); decorOpen(); }; libFrameRender(); }
-{ const rl = renderLib; renderLib = function(){ const r = rl.apply(this, arguments); try{ roomInit(); roomLayout(); libFrameAdd(); frameHintMaybe(); }catch(e){ console.error(e); } return r; }; }
+  b.innerHTML = '<span class="fw"><span class="fp"></span></span>'; f.appendChild(b); b.onclick = () => { frameHint(true); decorOpen(); }; libFrameRender(); }
+{ const rl = renderLib; renderLib = function(){ const r = rl.apply(this, arguments); try{ roomInit(); libFrameAdd(); R.sig = ''; roomLayout(); frameHintMaybe(); }catch(e){ console.error(e); } return r; }; }
 { const ex = backupExtras; backupExtras = async function(){ const o = await ex(); try{ o.room = room; const f = await kv.get('mn2-frame'); if(f) o.frame = f; }catch(_){} return o; }; }
 { const rx = restoreExtras; restoreExtras = async function(e2, a, b){ await rx(e2, a, b); try{ if(e2 && e2.frame){ await kv.set('mn2-frame', e2.frame); frameSrc = e2.frame; libFrameRender(); } if(e2 && e2.room){ room = Object.assign(room, e2.room); roomSave(); shelfApply(); roomPets(); } }catch(_){} }; }
 /* 액자 알림 말풍선: 한 번도 안 눌렀으면 일주일마다, 눌렀지만 안 바꿨으면 보름마다, 최대 4번 */
@@ -9551,6 +9602,17 @@ function frameHintMaybe(){ if(R.bubble || !$('libFrame') || $('lib').classList.c
 
 /* ── 책장 꾸미기 창 ── */
 function miniCv(w, h, draw){ const c = document.createElement('canvas'), d = 2; c.width = w*d; c.height = h*d; c.style.width = w + 'px'; c.style.height = h + 'px'; const keep = RX; RX = c.getContext('2d'); RX.setTransform(d, 0, 0, d, 0, 0); try{ draw(); }catch(_){} RX = keep; return c; }
+const DC_GUIDE = [['pet', '머리 쓰다듬기', '머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.'], ['butt', '엉덩이 톡톡', '고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.'], ['belly', '배 문지르기', '누워 있는 강아지 배를 문지르면 발라당 뒤집어요.'], ['ball', '공 던지기', '빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.'],
+  ['treat', '간식 주기', '간식 통을 누르면 간식을 줘요. 하루 3번까지예요.'], ['house', '숨숨집', '숨은 고양이는 숨숨집을 누르면 나와요.'], ['sleep', '가만히 있을 때', '몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.'], ['greet', '반겨 주기', '12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.']];
+function guideIcon(k){ const cat = {x: 22, y: 42, flip: 1, k: .62, coat: (room.cats[0] || 'cheese'), i: 0}, dog = {x: 24, y: 40, flip: 1, k: .62, coat: (room.dogs[0] || 'golden'), i: 0};
+  if(k === 'pet'){ cat.pose = 'happy'; drawCat(cat); RX.fillStyle = '#e0607a'; RX.font = '11px sans-serif'; RX.fillText('♥', 30, 10); }
+  else if(k === 'butt'){ cat.pose = 'butt'; cat.x = 26; drawCat(cat); }
+  else if(k === 'belly'){ dog.pose = 'belly'; dog.x = 26; drawDog(dog); }
+  else if(k === 'ball'){ dog.pose = 'bow'; dog.ball = true; dog.x = 26; drawDog(dog); }
+  else if(k === 'treat'){ drawJar(22, 40); }
+  else if(k === 'house'){ drawHouse(22, 38); drawPeek(cat, 22, 38); }
+  else if(k === 'sleep'){ cat.pose = 'sleep'; drawCat(cat); RX.fillStyle = '#8a7d70'; RX.font = '10px sans-serif'; RX.fillText('z', 32, 12); RX.fillText('z', 37, 7); }
+  else { cat.pose = 'petme'; drawCat(cat); } }
 function decorOpen(){ const coatBtns = (map, cur, kind, i) => Object.keys(map).map(k => `<button class="dcCoat ${cur === k ? 'on' : ''}" data-kind="${kind}" data-i="${i}" data-coat="${k}" title="${esc(T(map[k].n))}"><i style="background:${map[k].b};${light(map[k].b) ? 'box-shadow:inset 0 0 0 1px #d6d0c6' : ''}"></i><small>${esc(T(map[k].n))}</small></button>`).join('');
   const petRows = (kind, map, arr, max) => { let h = `<div class="dcCnt" data-kind="${kind}">${[0, 1, 2].slice(0, max + 1).map(n => `<button data-n="${n}" class="${arr.length === n ? 'on' : ''}" aria-label="${n}"></button>`).join('')}</div>`; arr.forEach((c, i) => { h += `<div class="dcCoats">${arr.length > 1 ? `<b>${i + 1}</b>` : ''}${coatBtns(map, c, kind, i)}</div>`; }); return h; };
   xOpen(`<h3>${T('책장 꾸미기')}</h3>
@@ -9560,9 +9622,10 @@ function decorOpen(){ const coatBtns = (map, cur, kind, i) => Object.keys(map).m
     <h5>${T('고양이')}</h5>${petRows('c', CAT_C, room.cats, 2)}
     <h5>${T('강아지')}</h5>${petRows('d', DOG_C, room.dogs, 2)}
     <label class="scOpt"><input type="checkbox" id="dcStill" ${room.still ? 'checked' : ''}> ${T('움직이기 끄기 (가만히 있는 그림으로)')}</label>
-    <p class="xHint">${T('간식 통을 누르면 간식을 줘요 · 빨간 공을 끌어서 던지면 강아지가 물어 와요')}</p>
+    <h5>${T('같이 노는 법')}</h5><div class="dcGuide">${DC_GUIDE.map(([k, t, d]) => `<div><span data-gd="${k}"></span><span><b>${esc(T(t))}</b>${esc(T(d))}</span></div>`).join('')}</div>
     <div class="xBtns"><button id="dcClose" class="pri">${T('닫기')}</button></div>`, true);
   document.querySelectorAll('#xCard [data-ic]').forEach(s => s.appendChild(miniCv(44, 46, () => drawProp(s.dataset.ic, 22, 44))));
+  document.querySelectorAll('#xCard [data-gd]').forEach(s => s.appendChild(miniCv(44, 44, () => guideIcon(s.dataset.gd))));
   document.querySelectorAll('.dcCnt button').forEach(b => { const kind = b.closest('.dcCnt').dataset.kind, n = +b.dataset.n; b.appendChild(miniCv(n ? 30 + (n - 1)*22 : 30, 34, () => { if(!n){ RX.strokeStyle = '#b9b2a6'; RX.lineWidth = 2; RX.beginPath(); RX.arc(15, 17, 9, 0, 7); RX.moveTo(9, 23); RX.lineTo(21, 11); RX.stroke(); return; }
     for(let i = 0; i < n; i++){ const coat = (kind === 'c' ? room.cats : room.dogs)[i] || (kind === 'c' ? ['cheese', 'mack'] : ['golden', 'cream'])[i], a = {x: 15 + i*22, y: 33, flip: 1, k: .5, pose: kind === 'c' ? 'sit' : 'sit', coat, i}; kind === 'c' ? drawCat(a) : drawDog(a); } })); });
   const changed = () => { roomSave(); frameHint(false, true); roomPets(); };
