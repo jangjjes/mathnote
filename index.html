@@ -265,6 +265,14 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 #zoomChip{position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:9;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;box-shadow:0 4px 12px #0002;color:#334155}
 .sw.shp{background:transparent!important;border-color:transparent!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center;overflow:visible}.sw.shp svg{width:110%;height:110%;overflow:visible;filter:drop-shadow(0 0 .6px #94a3b8)}.sw.shp.on svg{width:88%;height:88%}.sw.shp.on{background:var(--accSoft)!important;box-shadow:0 0 0 2px var(--acc)!important}
 .pgEdge{position:fixed;z-index:8;width:28px;height:56px;border-radius:14px;border:1px solid #cbd5e180;background:#ffffffb3;color:#64748b;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 3px;box-shadow:0 2px 8px #0000001a;opacity:.65;touch-action:manipulation}.pgEdge:active{opacity:1;background:#fff}.pgEdge.dim{opacity:.2}
+#posGrid{display:flex!important;gap:4px;overflow-x:auto;grid-template-columns:none!important;padding:2px}#posGrid button{flex:1 1 0;min-width:34px;min-height:36px!important;padding:3px!important;color:#94a3b8;display:flex;align-items:center;justify-content:center}#posGrid button svg{width:100%;max-width:40px;height:auto}#posGrid button.on{color:var(--acc)}
+#ordTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;margin:0 0 14px;touch-action:none;user-select:none;-webkit-user-select:none}
+.oTile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px 7px;border-radius:14px;background:#f6f6f8;cursor:grab;position:relative;transition:box-shadow .15s,opacity .15s;touch-action:none}
+.oTile .oIc{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#334155}.oTile .oIc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.oTile small{font-size:11.5px;color:#475569;text-align:center;line-height:1.2}
+.oTile.off{opacity:.38}.oTile.off::after{content:'';position:absolute;left:12px;right:12px;top:22px;height:2px;background:#ef4444;transform:rotate(-20deg);border-radius:2px}
+.oTile.fix small::after{content:' 🔒';font-size:9px}.oTile.lift{z-index:5;box-shadow:0 10px 24px #0003;background:#fff;opacity:1;cursor:grabbing;transition:none}
+#ordTiles.dragging .oTile:not(.lift){transition:transform .12s}
+.oDots{display:flex;gap:3px;align-items:center}.oDots i{width:8px;height:8px;border-radius:50%;display:block}.oDots.sz i{background:#1e293b}.oDots.sz i:nth-child(1){width:4px;height:4px}.oDots.sz i:nth-child(2){width:6px;height:6px}.oDots.sz i:nth-child(3){width:9px;height:9px}
 .covPhRow{display:flex;gap:8px;margin:10px 0 2px}.covPhRow button{border:1.5px solid #e6dfd5;background:#fff;border-radius:10px;padding:8px 12px;min-height:40px}
 .dcPhoto{display:flex;gap:14px;align-items:center}.dcPhoto>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dcPhoto .xHint{width:100%;margin:2px 0 0}
 .dcShelf,.dcProps{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
@@ -938,8 +946,8 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <h5>S펜</h5><button id="barrelBtn" class="wide">S펜 버튼으로 지우기</button></div>
 <div id="orderBox" class="hidden"><div id="orderCard"><h3>툴바 조정</h3>
   <h4>툴바 위치</h4><div id="posGrid"></div><p>손잡이(⠿)를 잡고 끌어도 옮길 수 있어요.</p>
-  <h4>순서 · 넣고 빼기</h4><p>스위치로 툴바에 넣고 빼고, 화살표로 순서를 바꿔요.</p>
-  <ol id="orderList"></ol><div class="obtns"><button id="orderReset">처음 순서로</button><button id="orderDone" class="pri">완료</button></div></div></div>
+  <h4>순서 · 넣고 빼기</h4><p id="ordHint">꾹 눌러서 끌면 순서가 바뀌어요 · 톡 누르면 넣기/빼기</p>
+  <div id="ordTiles"></div><ol id="orderList" class="hidden"></ol><div class="obtns"><button id="orderReset">처음 순서로</button><button id="orderDone" class="pri">완료</button></div></div></div>
 <div id="cpick" class="fly hidden"><h5 id="cpTitle">색 바꾸기</h5><div id="cpGrid"></div><label class="wide" id="cpCustomL">직접 고르기 <input type="color" id="cpCustom"></label></div>
 <div id="varPick" class="fly hidden"><h5 id="vpTitle">개형 고르기</h5><div id="vpGrid"></div></div>
 <div id="dockSpots" class="hidden"></div>
@@ -1089,7 +1097,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.90';
+const APP_VER = '10.91';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -5073,29 +5081,39 @@ function applyOrder(){
   gOrder.forEach(g => { const el = tb.querySelector(`[data-g="${g}"]`); el.classList.toggle('goff', gOff.includes(g)); tb.appendChild(el); });
   tb.appendChild(tb.querySelector('[data-g="more"]'));
 }
-function renderOrder(moved){
-  renderPos();
-  $('orderList').style.gridTemplateRows = `repeat(${Math.ceil(gOrder.length/2)},auto)`; $('orderList').innerHTML = gOrder.map((g,i) => TT`<li class="${g===moved?'moved':''} ${gOff.includes(g)?'off':''}"><span>${G_NAMES[g]}</span><button class="tgl ${gOff.includes(g)?'':'on'}" data-t="${g}" ${g==='pen'?'disabled':''} aria-label="${G_NAMES[g]} ${gOff.includes(g)?T('넣기'):T('빼기')}"></button><button data-m="${i}" data-d="-1" ${i===0?'disabled':''} aria-label="앞으로">↑</button><button data-m="${i}" data-d="1" ${i===gOrder.length-1?'disabled':''} aria-label="뒤로">↓</button></li>`).join('');
-  $('orderList').querySelectorAll('.tgl').forEach(b => b.onclick = () => {
-    const g = b.dataset.t; gOff = gOff.includes(g) ? gOff.filter(x => x !== g) : gOff.concat(g);
-    saveOrder();
-    applyOrder(); renderOrder(); layout();
-  });
-  $('orderList').querySelectorAll('button[data-m]').forEach(b => b.onclick = () => {
-    const i = +b.dataset.m, j = i + (+b.dataset.d); [gOrder[i], gOrder[j]] = [gOrder[j], gOrder[i]];
-    saveOrder();
-    applyOrder(); renderOrder(gOrder[j]); layout();
-  });
+/* 10.91: 툴바 순서 — 실제 버튼 그림으로 미리 보고, 꾹 눌러 끌어서 바꾸기 · 톡 누르면 넣기/빼기 */
+function ordIcon(g){ const el = $('tb').querySelector(`[data-g="${g}"]`); if(g === 'colors') return `<span class="oDots">${slots.slice(0, 3).map(c => `<i style="background:${c}"></i>`).join('')}</span>`;
+  if(g === 'sizes') return '<span class="oDots sz"><i></i><i></i><i></i></span>'; const sv = el && (el.querySelector('button:not(.hidden) svg') || el.querySelector('svg')); return sv ? sv.outerHTML.replace(/ id="[^"]*"/g, '') : `<b>${(G_NAMES[g] || g).slice(0, 1)}</b>`; }
+function renderOrder(){
+  renderPos(); const box = $('ordTiles');
+  box.innerHTML = gOrder.map(g => `<div class="oTile ${gOff.includes(g) ? 'off' : ''} ${g === 'pen' ? 'fix' : ''}" data-g="${g}"><span class="oIc">${ordIcon(g)}</span><small>${G_NAMES[g]}</small></div>`).join('');
+  box.querySelectorAll('.oTile').forEach(t => {
+    let hold = null, drag = false, sx = 0, sy = 0;
+    t.addEventListener('pointerdown', e => { e.preventDefault(); sx = e.clientX; sy = e.clientY; drag = false; try{ t.setPointerCapture(e.pointerId); }catch(_){}
+      hold = setTimeout(() => { drag = true; t.classList.add('lift'); box.classList.add('dragging'); if(navigator.vibrate) try{ navigator.vibrate(15); }catch(_){} }, 320); });
+    t.addEventListener('pointermove', e => { if(!drag){ if(Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clearTimeout(hold); return; }
+      t.style.transform = `translate(${e.clientX - sx}px, ${e.clientY - sy}px) scale(1.08)`;
+      t.style.visibility = 'hidden'; const under = document.elementFromPoint(e.clientX, e.clientY); t.style.visibility = '';
+      const o = under && under.closest && under.closest('.oTile'); if(o && o !== t && o.parentNode === box){ const r0 = t.getBoundingClientRect(), list = [...box.children], a = list.indexOf(t), b = list.indexOf(o);
+        box.insertBefore(t, a < b ? o.nextSibling : o); const r1 = t.getBoundingClientRect(); sx += r1.left - r0.left; sy += r1.top - r0.top; t.style.transform = `translate(${e.clientX - sx}px, ${e.clientY - sy}px) scale(1.08)`; } });
+    const end = () => { clearTimeout(hold); if(drag){ drag = false; t.classList.remove('lift'); t.style.transform = ''; box.classList.remove('dragging');
+        gOrder = [...box.children].map(x => x.dataset.g); saveOrder(); applyOrder(); layout(); return; }
+      const g = t.dataset.g; if(g === 'pen') return; gOff = gOff.includes(g) ? gOff.filter(x => x !== g) : gOff.concat(g); saveOrder(); applyOrder(); layout(); t.classList.toggle('off', gOff.includes(g)); };
+    t.addEventListener('pointerup', end); t.addEventListener('pointercancel', () => { clearTimeout(hold); if(drag){ drag = false; t.classList.remove('lift'); t.style.transform = ''; box.classList.remove('dragging'); gOrder = [...box.children].map(x => x.dataset.g); saveOrder(); applyOrder(); layout(); } });
+    t.addEventListener('contextmenu', e => e.preventDefault()); });
 }
-const POS = [['left','s',T('왼쪽 위')],['bottom','s',T('아래 왼쪽')],['right','s',T('오른쪽 위')],['left','c',T('왼쪽 가운데')],['bottom','c',T('아래 가운데')],['right','c',T('오른쪽 가운데')],['left','e',T('왼쪽 아래')],['bottom','e',T('아래 오른쪽')],['right','e',T('오른쪽 아래')]];
+/* 10.91: 툴바 위치 — 화면 그림 9개를 한 줄로 */
+const POS = [['left','s',T('왼쪽 위')],['left','c',T('왼쪽 가운데')],['left','e',T('왼쪽 아래')],['bottom','s',T('아래 왼쪽')],['bottom','c',T('아래 가운데')],['bottom','e',T('아래 오른쪽')],['right','s',T('오른쪽 위')],['right','c',T('오른쪽 가운데')],['right','e',T('오른쪽 아래')]];
+function posIcon(d, a){ const o = {s: 0, c: 1, e: 2}[a], bar = d === 'bottom' ? `<rect x="${4 + o*8}" y="21" width="12" height="3.4" rx="1.7"/>` : `<rect x="${d === 'left' ? 3 : 29.6}" y="${4 + o*5.5}" width="3.4" height="10" rx="1.7"/>`;
+  return `<svg viewBox="0 0 36 28" aria-hidden="true"><rect x="1" y="1" width="34" height="26" rx="4" fill="#fff" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"/><g fill="currentColor">${bar}</g></svg>`; }
 function renderPos(){
   const d = $('ed').dataset.dock, al = $('ed').dataset.al || 'c';
-  $('posGrid').innerHTML = POS.map(([pd, pa, n]) => `<button data-pd="${pd}" data-pa="${pa}" class="${pd===d && pa===al ? 'on' : ''}">${n}</button>`).join('');
+  $('posGrid').innerHTML = POS.map(([pd, pa, n]) => `<button data-pd="${pd}" data-pa="${pa}" class="${pd===d && pa===al ? 'on' : ''}" title="${n}" aria-label="${n}">${posIcon(pd, pa)}</button>`).join('');
   $('posGrid').querySelectorAll('button').forEach(b => b.onclick = () => { setDock(b.dataset.pd, b.dataset.pa); renderPos(); });
 }
 $('orderBtn').onclick = () => { closeFlys(); renderOrder(); $('orderBox').classList.remove('hidden'); };
 $('orderDone').onclick = () => $('orderBox').classList.add('hidden');
-$('orderReset').onclick = () => { gOrder = G_DEFAULT.slice(); gOff = []; try{ ['mn2-order','mn2-hide','mn2-order2','mn2-hide2'].forEach(k => localStorage.removeItem(k)); }catch(_){} applyOrder(); renderOrder(); layout(); };
+$('orderReset').onclick = async () => { if(!await dialog({title: T('툴바를 처음 순서로 되돌릴까요?'), text: T('지금 순서와 넣고 뺀 설정이 처음으로 돌아가요.'), ok: T('처음 순서로'), danger: true})) return; gOrder = G_DEFAULT.slice(); gOff = []; try{ ['mn2-order','mn2-hide','mn2-order2','mn2-hide2'].forEach(k => localStorage.removeItem(k)); }catch(_){} applyOrder(); renderOrder(); layout(); };
 $('orderBox').addEventListener('pointerdown', e => { if(e.target === $('orderBox')) $('orderBox').classList.add('hidden'); });
 applyOrder();
 try{ const d = localStorage.getItem('mn2-dock'); if(d) $('ed').dataset.dock = d; $('ed').dataset.al = localStorage.getItem('mn2-dockal') || 'c'; }catch(_){}
@@ -9338,6 +9356,7 @@ if(I18N_ALL.tw) Object.assign(I18N_ALL.tw.lit, {"같이 노는 법": "怎麼玩"
 /* 10.86 확대·축소 */ (()=>{ const m={"원래 크기로": {"en": "Reset size", "ja": "元のサイズ", "de": "Originalgröße", "fr": "Taille d’origine", "es": "Tamaño original", "tw": "原始大小"}, "두 손가락을 벌리면 확대, 모으면 축소돼요": {"en": "Spread two fingers to zoom in, pinch to zoom out", "ja": "2本指で広げると拡大、つまむと縮小します", "de": "Mit zwei Fingern spreizen zum Vergrößern, zusammenziehen zum Verkleinern", "fr": "Écartez deux doigts pour zoomer, pincez pour dézoomer", "es": "Separa dos dedos para ampliar y júntalos para reducir", "tw": "兩指張開放大，捏合縮小"}, "두 손가락을 벌리거나 모아서 확대·축소, 확대 중에는 두 손가락으로 밀어서 이동해요. 페이지 넘기기는 원래 크기에서 돼요. S펜으로 쓰는 동안 닿는 손바닥은 무시해요.": {"en": "Spread or pinch two fingers to zoom; while zoomed, drag with two fingers to move. Page turning works at normal size. Palm touches while writing with the S Pen are ignored.", "ja": "2本指で広げたりつまんだりして拡大・縮小、拡大中は2本指でドラッグして移動します。ページめくりは元のサイズでできます。Sペンで書いている間の手のひらは無視します。", "de": "Mit zwei Fingern spreizen oder zusammenziehen zum Zoomen; vergrößert mit zwei Fingern verschieben. Blättern geht in Originalgröße. Handballen beim Schreiben mit dem S Pen werden ignoriert.", "fr": "Écartez ou pincez deux doigts pour zoomer ; zoomé, glissez à deux doigts pour vous déplacer. Le changement de page fonctionne à taille normale. La paume est ignorée quand vous écrivez au S Pen.", "es": "Separa o junta dos dedos para hacer zoom; con zoom, arrastra con dos dedos para moverte. Pasar página funciona a tamaño normal. Se ignora la palma al escribir con el S Pen.", "tw": "兩指張開或捏合即可縮放，放大時用兩指拖曳移動。原始大小時才能翻頁。用S Pen書寫時會忽略手掌觸碰。"}, "화면 확대·축소는 꺼져 있어요. S펜으로 쓰는 동안 닿는 손바닥은 무시해요.": {"en": "Zoom is off. Palm touches while writing with the S Pen are ignored.", "ja": "拡大・縮小はオフです。Sペンで書いている間の手のひらは無視します。", "de": "Zoom ist aus. Handballen beim Schreiben mit dem S Pen werden ignoriert.", "fr": "Le zoom est désactivé. La paume est ignorée quand vous écrivez au S Pen.", "es": "El zoom está desactivado. Se ignora la palma al escribir con el S Pen.", "tw": "縮放已關閉。用S Pen書寫時會忽略手掌觸碰。"}, "두 손가락으로 확대·축소": {"en": "Two-finger zoom", "ja": "2本指で拡大・縮小", "de": "Mit zwei Fingern zoomen", "fr": "Zoom à deux doigts", "es": "Zoom con dos dedos", "tw": "兩指縮放"}, "끄기": {"en": "Off", "ja": "オフ", "de": "Aus", "fr": "Désactivé", "es": "Desactivado", "tw": "關閉"}, "켜기": {"en": "On", "ja": "オン", "de": "An", "fr": "Activé", "es": "Activado", "tw": "開啟"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
 /* 10.88 */ (()=>{ const m={"공유 · 인쇄하기": {"en": "Share · Print", "ja": "共有・印刷", "de": "Teilen · Drucken", "fr": "Partager · Imprimer", "es": "Compartir · Imprimir", "tw": "分享・列印"}, "카카오톡·메일로 보내거나, 목록에서 '인쇄'를 골라 프린트해요": {"en": "Send via KakaoTalk or mail, or choose 'Print' from the list", "ja": "カカオトーク・メールで送るか、一覧から「印刷」を選んで印刷します", "de": "Per KakaoTalk oder Mail senden oder in der Liste „Drucken“ wählen", "fr": "Envoyez par KakaoTalk ou e-mail, ou choisissez « Imprimer » dans la liste", "es": "Envía por KakaoTalk o correo, o elige «Imprimir» en la lista", "tw": "用KakaoTalk・郵件傳送，或在清單中選擇「列印」"},"공유 · 인쇄 · PDF 내보내기": {"en": "Share · Print · Export PDF", "ja": "共有・印刷・PDF書き出し", "de": "Teilen · Drucken · PDF exportieren", "fr": "Partager · Imprimer · Exporter en PDF", "es": "Compartir · Imprimir · Exportar PDF", "tw": "分享・列印・匯出PDF"}, "인쇄하기": {"en": "Print", "ja": "印刷", "de": "Drucken", "fr": "Imprimer", "es": "Imprimir", "tw": "列印"}, "공유 창이 열리면 '인쇄'를 골라요": {"en": "Choose 'Print' in the share sheet", "ja": "共有画面で「印刷」を選びます", "de": "Im Teilen-Menü „Drucken“ wählen", "fr": "Choisissez « Imprimer » dans le partage", "es": "Elige «Imprimir» en el menú de compartir", "tw": "在分享畫面選擇「列印」"}, "프린터로 인쇄해요": {"en": "Print to a printer", "ja": "プリンターで印刷します", "de": "Auf einem Drucker drucken", "fr": "Imprimer sur une imprimante", "es": "Imprimir en una impresora", "tw": "用印表機列印"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
 /* 10.90 */ (()=>{ const m={"세 손가락으로 페이지 넘기기": {"en": "Turn pages with three fingers", "ja": "3本指でページをめくる", "de": "Mit drei Fingern blättern", "fr": "Tourner les pages à trois doigts", "es": "Pasar página con tres dedos", "tw": "三指翻頁"}, "두 손가락 = 확대·축소 (확대한 화면은 두 손가락으로 밀어서 움직여요) · 세 손가락 밀기 = 페이지 넘기기. S펜으로 쓰는 동안 닿는 손바닥은 무시해요.": {"en": "Two fingers = zoom (drag with two fingers to move while zoomed) · three-finger swipe = turn page. Palm touches while writing with the S Pen are ignored.", "ja": "2本指＝拡大・縮小（拡大中は2本指で移動）・3本指スワイプ＝ページめくり。Sペンで書いている間の手のひらは無視します。", "de": "Zwei Finger = Zoom (vergrößert mit zwei Fingern verschieben) · Wischen mit drei Fingern = Blättern. Handballen beim Schreiben mit dem S Pen werden ignoriert.", "fr": "Deux doigts = zoom (glissez à deux doigts pour vous déplacer) · balayage à trois doigts = changer de page. La paume est ignorée quand vous écrivez au S Pen.", "es": "Dos dedos = zoom (arrastra con dos dedos para moverte) · deslizar con tres dedos = pasar página. Se ignora la palma al escribir con el S Pen.", "tw": "兩指＝縮放（放大時用兩指拖曳移動）· 三指滑動＝翻頁。用S Pen書寫時會忽略手掌觸碰。"}, "화면 확대·축소를 안 써요 · 세 손가락 밀기 = 페이지 넘기기. S펜으로 쓰는 동안 닿는 손바닥은 무시해요.": {"en": "Zoom is off · three-finger swipe = turn page. Palm touches while writing with the S Pen are ignored.", "ja": "拡大・縮小は使いません・3本指スワイプ＝ページめくり。Sペンで書いている間の手のひらは無視します。", "de": "Zoom aus · Wischen mit drei Fingern = Blättern. Handballen beim Schreiben mit dem S Pen werden ignoriert.", "fr": "Zoom désactivé · balayage à trois doigts = changer de page. La paume est ignorée quand vous écrivez au S Pen.", "es": "Zoom desactivado · deslizar con tres dedos = pasar página. Se ignora la palma al escribir con el S Pen.", "tw": "不使用縮放 · 三指滑動＝翻頁。用S Pen書寫時會忽略手掌觸碰。"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
+/* 10.91 */ (()=>{ const m={"꾹 눌러서 끌면 순서가 바뀌어요 · 톡 누르면 넣기/빼기": {"en": "Press and hold, then drag to reorder · tap to show/hide", "ja": "長押ししてドラッグで並べ替え・タップで表示/非表示", "de": "Gedrückt halten und ziehen zum Sortieren · tippen zum Ein-/Ausblenden", "fr": "Appui long puis glisser pour réordonner · toucher pour afficher/masquer", "es": "Mantén pulsado y arrastra para reordenar · toca para mostrar/ocultar", "tw": "長按拖曳即可調整順序 · 點一下顯示/隱藏"}, "툴바를 처음 순서로 되돌릴까요?": {"en": "Reset the toolbar to the default order?", "ja": "ツールバーを最初の順番に戻しますか？", "de": "Werkzeugleiste auf die Standardreihenfolge zurücksetzen?", "fr": "Rétablir l’ordre par défaut de la barre d’outils ?", "es": "¿Restablecer la barra de herramientas al orden original?", "tw": "要將工具列恢復為預設順序嗎？"}, "지금 순서와 넣고 뺀 설정이 처음으로 돌아가요.": {"en": "Your current order and shown/hidden buttons will be reset.", "ja": "今の順番と表示/非表示の設定が最初に戻ります。", "de": "Ihre aktuelle Reihenfolge und ein-/ausgeblendete Schaltflächen werden zurückgesetzt.", "fr": "L’ordre actuel et les boutons affichés/masqués seront réinitialisés.", "es": "Se restablecerán el orden actual y los botones mostrados/ocultos.", "tw": "目前的順序和顯示/隱藏設定會恢復為預設。"}, "되돌리기": {"en": "Reset", "ja": "戻す", "de": "Zurücksetzen", "fr": "Rétablir", "es": "Restablecer", "tw": "恢復"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ if(!I18N_ALL[l].lit[k] || k !== '되돌리기') I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
 /* =====================  10.75 다이어리 꾸미기: 스티커 · 마스킹 테이프 · 표지 사진 · 무늬 속지  ===================== */
 const STK_TXT = {exam: ['시험 범위', '#f9a8c0', '#9d2950'], imp: ['중요', '#fca5a5', '#991b1b'], rev: ['다시 보기', '#93c5fd', '#1e3a8a'], mem: ['외우기', '#c4b5fd', '#4c1d95'], warn: ['틀림 주의', '#fde68a', '#92400e']};
 function stkPath(ctx, k, R){ ctx.beginPath();
