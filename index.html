@@ -1132,7 +1132,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.14';
+const APP_VER = '11.15';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -9992,7 +9992,7 @@ function roomLayout(force){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBod
     let sd = 1; ys.forEach((y, q) => { const side = q === bi ? -1 : sd; R.lv.push({x: TX + side*36*k, y, side, bridge: q === bi}); sd = -side; });
     R.kb = bi + 1; R.lv.push({x: TX + 56*k, y: hamY, bub: true, side: 1}); R.lv.push({x: TX - 36*k, y: punchY, side: -1, punch: true}); R.lv.push({x: TX, y: obsY, side: 0, obs: true});
     R.hX = SX; R.hY = hY; R.obsY = obsY; R.brA = SX + 40*k; R.brB = TX - 36*k - 34*k;
-    const tp = (R.fb != null && R.fb < hY - 60) ? R.fb : hY - 120*k; R.pom = Object.assign(R.pom, {x: SX - 41*k, y: Math.max(tp + 14, hY - 26*k), top: tp, base: hY, lv: 'h', frameHang: 1, arm: 0});   /* 액자 밑 방울 — 숨숨집 앞에서 펀치 */
+    const tp = (R.fb != null && R.fb < hY - 60) ? R.fb : hY - 120*k; R.pom = Object.assign(R.pom, {x: SX + 2*k, y: Math.max(tp + 10, hY - 46*k), top: tp, base: hY, lv: 'h', frameHang: 1, arm: 0});   /* 11.15: 높은 타워처럼 — 숨숨집 옆 빈 자리에 앉아 머리 위 방울을 침 */   /* 액자 밑 방울 — 숨숨집 앞에서 펀치 */
     const old = R.poms || [], o2 = old[1] || {amp: 0, ph: 0, taps: []}; R.poms = [R.pom, Object.assign(o2, {x: TX - 58*k, top: obsY + 10, y: punchY - 46*k, base: punchY, lv: R.lv.length - 1, obs: 1, arm: 0, col: '#F29BB0', frameHang: 0})]; }   /* 전망대 밑 방울 — 아래 칸에서 펀치, 해먹에서 구경 */
   else { R.hX = R.cx1 - 34; R.hY = R.CT; }
   R.pets.forEach(a => { a.k = R.k; pclr(a); a.lean = 0; if(a.lv === 'r'){ if(R.dh){ a.x = R.dh.x; a.y = R.FL - 81; } else { a.lv = 'f'; a.y = R.FL; } return; } if(a.lv === 'n' && R.rows[a.row] && (a.kind === 'c' ? tower : R.dh)){ a.y = rowY(a.row) + (a.dy || 0); return; } if(a.kind === 'd'){ a.lv = 'f'; a.y = R.FL; if(a.pose === 'dhouse' && !R.dh) a.pose = 'lie'; a.x = Math.max(12, Math.min(w - 12, a.x)); return; } if(a.lv === 'n' || String(a.lv)[0] === 'a' || a.lv === 'h' || typeof a.lv === 'number'){ if(tower){ const T = R.lv[R.lv.length - 1]; a.lv = R.lv.length; a.x = T.x; a.y = T.y; } else { a.lv = 'f'; a.y = R.FL; } } else if(a.lv === 'c'){ a.y = R.CT; a.x = Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, a.x)); } else { a.lv = 'f'; a.y = R.FL; } a.x = Math.max(12, Math.min(w - 12, a.x)); if(a.pose === 'house') a.pose = 'sit'; });
@@ -10402,7 +10402,8 @@ function roomOpened(){ R.openAt = Date.now(); R.slept = false; R.pets.forEach(a 
 /* 빈 선반 (채워 가는 느낌): 화면을 채울 만큼 빈 칸을 깔고, 첫 빈 칸은 '새 노트' */
 function shelfFill(){ const sh = $('shelf'), sw = $('shelfWrap'); if(!sh || !sw) return; sh.querySelectorAll('.book.ph').forEach(x => x.remove());
   if(curFolder === TRASH || libQuery.trim() || innerWidth <= 600) return;
-  const cards = sh.querySelectorAll('.book'), cols = Math.max(1, getComputedStyle(sh).gridTemplateColumns.split(' ').filter(Boolean).length), n = cards.length;
+  const gtc = getComputedStyle(sh).gridTemplateColumns; if(!sh.offsetParent || !gtc || gtc === 'none'){ clearTimeout(shelfFill.t); shelfFill.t = setTimeout(shelfFill, 250); return; }   /* 11.15: 책장이 가려진 동안(노트에서 돌아올 때)은 칸 수를 못 재니, 보일 때 다시 채움 → 맨 아랫줄 선반이 끝까지 */
+  const cards = sh.querySelectorAll('.book'), cols = Math.max(1, gtc.split(' ').filter(Boolean).length), n = cards.length;
   const probe = document.createElement('div'); probe.className = 'book ph'; probe.innerHTML = '<span class="pv"></span><b>&nbsp;</b><small>&nbsp;</small><small class="mt">&nbsp;</small>'; sh.appendChild(probe); const h = probe.getBoundingClientRect().height + 30; probe.remove();
   const avail = sw.clientHeight - 170, rows = Math.max(Math.ceil(n/cols), Math.ceil(avail/Math.max(60, h))), add = Math.max(cols - (n % cols || cols), rows*cols - n);
   for(let i = 0; i < add; i++){ const d = document.createElement('div'); d.className = 'book ph' + (i === 0 ? ' first' : ''); d.setAttribute('aria-hidden', 'true'); d.innerHTML = `<span class="pv">${i === 0 ? '<i>+</i>' : ''}</span><b>&nbsp;</b><small>&nbsp;</small><small class="mt">&nbsp;</small>`; if(i === 0) d.onclick = e => { e.stopPropagation(); $('newNote').click(); }; sh.appendChild(d); }
