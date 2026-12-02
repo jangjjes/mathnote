@@ -1132,7 +1132,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.19';
+const APP_VER = '11.20';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -10020,7 +10020,7 @@ function walkTo(a, j){ outHouse(a); let v = qlv(a); if(v === 'n' && j === 0){ ro
   if(j === 0 && a._tx != null && typeof v === 'number' && v > 0 && R.lv[v - 1]){ const L = R.lv[v - 1], tx = a._tx; let b = null, bd = 1e9; R.rows.forEach((_, i) => { if(!rowOk(i)) return; const y = rowY(i); if(y == null || y < L.y - 10 || y > L.y + 160) return; if(y - L.y < bd){ bd = y - L.y; b = i; } });   /* 11.07: 간식·낚싯대 — 캣타워를 다 내려가지 않고 옆 선반이나 바닥으로 바로 폴짝 */
     if(b != null && R.FL - L.y > 200){ pgo(a, R.rows[b].x0 + 20, rowY(b), b, 0); plv(a, 'n', b); rowsToFloor(a, tx); return; }
     if(R.FL - L.y <= 260){ const dir = tx > L.x ? 1 : -1; a._tx = null; pgo(a, Math.max(16, Math.min(R.W - 16, L.x + dir*80*a.k)), R.FL); plv(a, 'f'); return; } } if(v === 'r'){ pgo(a, R.dh ? R.dh.x - 56 : a.x - 40, R.FL); plv(a, 'f'); v = 'f'; } if(v === 'c'){ pgo(a, R.cx0 - 14, R.FL); plv(a, 'f'); v = 'f'; }
-  if(v === 'n'){ const r = qrow(a), e = entryRow(R.lv.length ? R.lv[R.lv.length - 1].y : R.FL); if(e != null && e !== r) rowHops(a, r, e, false); const er = e ?? r; if(R.rows[er]) pgo(a, R.rows[er].x0 + 16, rowY(er), er, 0); const k = tNear(rowY(er) ?? a.y); pgo(a, R.lv[k - 1].x, R.lv[k - 1].y + (R.lv[k - 1].bub ? 9 : 0)); plv(a, k); v = k; }
+  if(v === 'n'){ const r = qrow(a), e = entryRow(typeof j === 'number' && j > 0 && R.lv[j - 1] ? R.lv[j - 1].y : R.lv.length ? R.lv[R.lv.length - 1].y : R.FL);   /* 11.20: 가려는 층 높이에 가장 가까운 선반에서 캣타워로 (꼭대기 방울 쪽으로 돌아가지 않게) */ if(e != null && e !== r) rowHops(a, r, e, false); const er = e ?? r; if(R.rows[er]) pgo(a, R.rows[er].x0 + 16, rowY(er), er, 0); const k = tNear(rowY(er) ?? a.y); pgo(a, R.lv[k - 1].x, R.lv[k - 1].y + (R.lv[k - 1].bub ? 9 : 0)); plv(a, k); v = k; }
   let i = idxOf(v); if(!R.tower){ if(j > 0){ toShelf(a, R.hX - 40); } return; }
   if(a.kind === 'c' && i === 0 && j > 1 && j < nT() && Math.random() < (a.poleUp ?? .4)){ pgo(a, R.tx, R.FL); a.q.push({cl: Math.max(R.lv[j - 1].y - 14, (R.fb || 0) + 52*a.k)}); const N = nodeAt(j); pgo(a, N.x, N.y); plv(a, N.lv); return; }
   if(a.kind === 'c' && j === 0 && i > 1 && Math.random() < (a.poleUp ?? .4)){ const N = nodeAt(i); pgo(a, R.tx, N.y + 4); a.q.push({cl: R.FL}); plv(a, 'f'); pgo(a, R.tx + 40, R.FL); return; }
@@ -10058,8 +10058,10 @@ function frameEsc(a, s0, hop){ if(a.kind !== 'c' || !R.tower || !R.fb || !R.kb |
 function toShelf(a, x){ const v = (outHouse(a), qlv(a)); if(v !== 'c'){ if(v !== 'f') walkTo(a, 0); pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); plv(a, 'c'); } else pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); }
 function toTower(a, k){ if(!R.tower){ toShelf(a, R.hX - 40); return; } walkTo(a, k); }
 /* 11.14: 숨숨집(짧은 캣타워) 가는 길 — 바닥에서는 기둥을 타고, 아니면 높은 캣타워에서 출렁다리를 건너서 */
-function toHouseTop(a){ if(!R.tower || !R.kb){ toShelf(a, R.hX); plv(a, 'h'); return; } if(qlv(a) === 'h') return; const k = a.k;
-  if(qlv(a) === 'f' && Math.random() < .6){ const fx = R.sx + 24*k, cx = qx(a); a.q.push({m: 1, x: fx, y: R.FL, wp: Math.abs(cx - fx) > 140 ? 'run' : undefined}); a.q.push({cl: R.hY + 6, px: R.sx}); a.q.push({m: 1, x: R.sx + 12*k, y: R.hY, j: 1}); plv(a, 'h'); return; }
+function toHouseTop(a, fast){ if(!R.tower || !R.kb){ toShelf(a, R.hX); plv(a, 'h'); return; } if(qlv(a) === 'h') return; const k = a.k;
+  { const v = (outHouse(a), qlv(a)), cy = v === 'f' ? R.FL : v === 'n' ? (rowY(qrow(a)) ?? a.y) : typeof v === 'number' && R.lv[v - 1] ? R.lv[v - 1].y : a.y;   /* 11.20: 숨숨집보다 낮은 곳에 있으면 높은 캣타워 꼭대기로 돌지 않고 바닥으로 내려와 기둥 타고 바로 */
+    if(v !== 'f' && v !== 'h' && cy > R.hY - 40){ a._tx = R.sx + 24*k; walkTo(a, 0); a._tx = null; const fx = R.sx + 24*k; a.q.push({m: 1, x: fx, y: R.FL, wp: 'run'}); a.q.push({cl: R.hY + 6, px: R.sx}); a.q.push({m: 1, x: R.sx + 12*k, y: R.hY, j: 1}); plv(a, 'h'); return; } }
+  if(qlv(a) === 'f' && (fast || Math.random() < .6)){ const fx = R.sx + 24*k, cx = qx(a); a.q.push({m: 1, x: fx, y: R.FL, wp: Math.abs(cx - fx) > 140 ? 'run' : undefined}); a.q.push({cl: R.hY + 6, px: R.sx}); a.q.push({m: 1, x: R.sx + 12*k, y: R.hY, j: 1}); plv(a, 'h'); return; }
   walkTo(a, R.kb); const L = R.lv[R.kb - 1]; pgo(a, R.brB - 4, brY(R.brB - 4)); pgo(a, (R.brA + R.brB)/2, brY((R.brA + R.brB)/2)); pgo(a, R.sx + 16*k, R.hY); plv(a, 'h'); }
 function goHouse(a, sec){ toHouseTop(a); pgo(a, R.hX, R.hY); plv(a, 'h'); ppo(a, 'house', sec || 30); }
 /* 책장 선반: 빈 칸(자리 표시) > 카드 사이 틈 > 줄 끝 */
@@ -10231,7 +10233,7 @@ function fetchBall(){ R.ball.landed = false; dogs().forEach((d, i) => { keepMove
 /* 캣타워 방울: 건드리면 흔들리고, 가까운 고양이가 사냥 자세 → 앞발로 툭툭 (너무 자주 건드리면 쳐다보기만) */
 function pomHit(P0){ const P = P0 && P0.top ? P0 : R.pom, now = Date.now(); P.amp = 1; P.taps = P.taps.filter(t => now - t < 30000).concat(now); const bored = P.taps.length > 8;
   const cs = cats().slice(); if(!cs.length) return; const cost = a => Math.hypot(a.x - P.x, a.y - P.y) + (a.pose === 'house' ? 400 : 0) + (a.lv === 'n' ? 250 : 0); cs.sort((a, b) => cost(a) - cost(b));   /* 10.97: 선반·집에 있던 고양이도 내려와서 반응 */ const a = cs[0];
-  pclr(a); if(P.lv === 'h') toHouseTop(a); else if(P.lv) walkTo(a, P.lv); else toFloor(a); const by = P.base ?? R.FL, sx = P.seat ?? P.x + 41*a.k, fl = P.sflip || 1; if(bored){ pgo(a, P.lv ? sx : sx + 30, by); ppo(a, 'sit', 3, () => { a.flip = fl; }); return; }
+  pclr(a); if(P.lv === 'h') toHouseTop(a, 1); else if(P.lv) walkTo(a, P.lv); else toFloor(a); const by = P.base ?? R.FL, sx = P.seat ?? P.x + 41*a.k, fl = P.sflip || 1; if(bored){ pgo(a, P.lv ? sx : sx + 30, by); ppo(a, 'sit', 3, () => { a.flip = fl; }); return; }
   if(P.seat != null) a.q.push({m: 1, x: sx, y: by, j: 1}); else pgo(a, sx, by); ppo(a, P.lv ? 'sit' : 'hunt', P.lv ? .4 : 1, () => { a.flip = fl; a.x = sx; }); ppo(a, Math.random() < .6 ? 'punch' : 'grab', 2.4, () => { a.flip = fl; a.x = sx; }); ppo(a, 'face', 1.4); ppo(a, 'sit', .4);
   if(P.frameHang && R.kb){ a.q.push({m: 1, x: R.sx - 10*a.k, y: R.hY, j: 1}); hangFrame(a); }   /* 11.16: 방울 놀이 뒤 바로 액자 타고 오르기 */
   else if(P.obs){ walkTo(a, nT()); ppo(a, 'sit', 1.6); toNoteShelf(a); ppo(a, 'sit', 4); }   /* 전망대에 올라갔다가 책장으로 */
