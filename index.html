@@ -262,7 +262,7 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 .bgBig{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;max-height:56vh;overflow:auto;margin:12px 0;padding:3px}
 .bgBig button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px;position:relative}.bgBig button.on{box-shadow:0 0 0 2.5px var(--acc);border-color:transparent}
 .bgBig .mybg img{width:100%;height:84px;object-fit:cover;border-radius:6px}.bgBig [data-mydel]{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#0008;color:#fff;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}.bgBig .mybgAdd b{font-size:30px;color:var(--acc);line-height:84px}
-#wrap.zm{overflow:auto!important}.oriRow{display:flex;gap:10px;align-items:flex-end;margin:2px 0 8px}.oriRow button{flex:1 1 0!important;width:auto!important;background:none;border:0;padding:6px 0;display:flex;justify-content:center;align-items:flex-end;min-height:62px;border-radius:12px}.oriRow button.on{background:rgba(242,107,33,.12)}.oriBox{display:flex;align-items:center;justify-content:center;border:2.5px solid #9aa0a6;border-radius:7px;font-size:13px;font-weight:700;color:#5f6368}.oriBox.l{width:62px;height:42px}.oriBox.p{width:42px;height:58px}.oriRow button.on .oriBox{border-color:#F26B21;color:#F26B21}#wrap.hscr{overflow-x:auto;scrollbar-width:thin}
+#wrap.zm{overflow:auto!important}.oriRow{grid-column:1/-1;width:100%;display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.oriRow button{width:100%!important;height:48px!important;min-height:48px!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-size:15px}.oriRow button b{font-weight:600;white-space:nowrap}.oriRow button.on{background:rgba(242,107,33,.12)!important;color:#F26B21}.oriBox{display:inline-block;border:2px solid #9aa0a6;border-radius:4px;flex:none}.oriBox.l{width:26px;height:17px}.oriBox.p{width:17px;height:26px}.oriRow button.on .oriBox{border-color:#F26B21}#wrap.hscr{overflow-x:auto;scrollbar-width:thin}
 #zoomChip{position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:9;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;box-shadow:0 4px 12px #0002;color:#334155}
 .sw.shp{background:transparent!important;border-color:transparent!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center;overflow:visible}.sw.shp svg{width:110%;height:110%;overflow:visible;filter:drop-shadow(0 0 .6px #94a3b8)}.sw.shp.on svg{width:88%;height:88%}.sw.shp.on{background:var(--accSoft)!important;box-shadow:0 0 0 2px var(--acc)!important}
 .pgEdge{position:fixed;z-index:8;width:28px;height:56px;border-radius:14px;border:1px solid #cbd5e180;background:#ffffffb3;color:#64748b;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 3px;box-shadow:0 2px 8px #0000001a;opacity:.65;touch-action:manipulation}.pgEdge:active{opacity:1;background:#fff}.pgEdge.dim{opacity:.2}
@@ -957,7 +957,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 <div id="xBox" class="hidden"><div id="xCard"></div></div>
 <div id="tmBox" class="hidden"><div class="tmHead"><b>타이머</b><button id="tmClose" aria-label="닫기">✕</button></div><div id="tmT">3:00</div><div class="tmBarW"><i id="tmBar"></i></div><div class="tmRow"><button data-m="1">1분</button><button data-m="3">3분</button><button data-m="5">5분</button><button data-m="10">10분</button></div><div class="tmRow"><button data-d="-1">−1</button><button id="tmGo">▶</button><button id="tmReset">↺</button><button data-d="1">+1</button></div></div>
 <input type="file" id="scanFile" accept="image/*" capture="environment" class="hidden">
-<div id="flyMore" class="fly hidden"><h5>화면 방향</h5><div id="segOri" class="oriRow"><button data-o="land"><span class="oriBox l">가로</span></button><button data-o="port"><span class="oriBox p">세로</span></button></div><button id="setBtn" class="wide" style="display:none">설정</button><button id="pdfBtn" class="wide" style="display:none">PDF로 내보내기</button><button id="printBtn" class="wide">공유 · 인쇄 · PDF 내보내기</button><button id="recListBtn" class="wide">녹음 다시 보기</button><h5>이 페이지 배경</h5>
+<div id="flyMore" class="fly hidden"><h5>화면 방향</h5><div id="segOri" class="oriRow"><button data-o="land"><span class="oriBox l"></span><b>가로</b></button><button data-o="port"><span class="oriBox p"></span><b>세로</b></button></div><button id="setBtn" class="wide" style="display:none">설정</button><button id="pdfBtn" class="wide" style="display:none">PDF로 내보내기</button><button id="printBtn" class="wide">공유 · 인쇄 · PDF 내보내기</button><button id="recListBtn" class="wide">녹음 다시 보기</button><h5>이 페이지 배경</h5>
   <div id="bgPanel" class="bgPanel"></div>
   <h5>격자 크기</h5>
   <div class="gridRow"><button id="gridMinus" aria-label="격자 작게">−</button><span id="gridVal">8mm</span><button id="gridPlus" aria-label="격자 크게">+</button></div>
@@ -1128,7 +1128,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.03';
+const APP_VER = '11.05';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -10450,6 +10450,9 @@ function subOpen(){ let bx = $('subBox'); if(bx) bx.remove(); bx = document.crea
 { const lm = $('libMore').onclick; $('libMore').onclick = e => { lm(e); const m = $('menu'), b = document.createElement('button'); b.textContent = T('이용권'); b.onclick = ev => { ev.stopPropagation(); m.classList.add('hidden'); subOpen(); }; m.appendChild(b); }; }
 
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if(!p) navigator.storage.persist().catch(() => {}); }).catch(() => {}); }catch(_){}   /* 10.93: 기기가 저장 공간을 비울 때 노트를 지우지 않게 */
+/* 11.05: 갤럭시 홈 화면 위젯 버튼 — 'new' 새 노트, 'lib' 책장 열기 (안드로이드 쪽에서 불러 줌) */
+window.mnWidgetDo = a => { try{ if(!$('lib') || !lib) return false; const inNote = !$('ed').classList.contains('hidden'); const go = () => { if(a === 'new') setTimeout(() => $('fab').click(), 120); };
+  if(inNote) Promise.resolve(closeNote()).then(go, go); else go(); return true; }catch(_){ return false; } };
 start();
 }
 </script>
