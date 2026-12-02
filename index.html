@@ -473,7 +473,7 @@ html:not([lang=ko]) #flyShapes button{white-space:normal;font-size:13px;line-hei
   body>*:not(#printArea){display:none!important}
   #printArea{display:block!important}
   /* 노트 한 쪽 = 종이 한 장: 종이 안에 다 들어가게 줄여서 가운데에 */
-  #printArea .pp{height:279mm;width:100%;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid}
+  #printArea .pp{height:279mm;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid}
   #printArea .pp:last-child{break-after:auto;page-break-after:auto}
   #printArea img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 }
@@ -1132,7 +1132,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.32';
+const APP_VER = '11.33';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -5421,6 +5421,7 @@ async function webPrint(){ await pagesReady();
   closeFlys(); toast(T('인쇄할 페이지를 준비하는 중…'), 10000);
   await loadImgs(pages);
   let box = $('printArea'); if(!box){ box = document.createElement('div'); box.id = 'printArea'; document.body.appendChild(box); }
+  { let st = $('prtPage'); if(!st){ st = document.createElement('style'); st.id = 'prtPage'; document.head.appendChild(st); } st.textContent = oriMode === 'land' ? '@media print{@page{size:A4 landscape;margin:8mm}#printArea .pp{height:192mm!important}}' : ''; }   /* 11.33: 가로 모드 노트는 가로 종이로, 가운데에 */
   box.innerHTML = pages.map(pg => `<div class="pp"><img src="${printCanvas(pg).toDataURL('image/jpeg', 0.92)}" alt=""></div>`).join('');
   await Promise.all([...box.querySelectorAll('img')].map(im => im.decode ? im.decode().catch(()=>{}) : null));
   toast(T('인쇄 창을 여는 중…'), 1500);
@@ -6692,7 +6693,7 @@ function pageImageCanvas(pg, k){
   let maxY = 300;
   pg.strokes.forEach(st => st.p.forEach(p => { if(p[1] > maxY) maxY = p[1]; }));
   pg.shapes.forEach(sh => { if(sh.y+sh.h > maxY) maxY = sh.y+sh.h; });
-  const baseH = LH > 900 ? LH : 1500, H = Math.round(Math.max(baseH, maxY + 60));
+  const land = oriMode === 'land', baseH = land ? (layout.pl || LH) : (LH > 900 ? LH : 1500), H = Math.round(land ? Math.max(baseH, maxY > baseH + 24 ? maxY + 40 : 0) : Math.max(baseH, maxY + 60));   /* 11.33: 가로 모드는 가로 페이지 그대로 (세로로 길게 늘이지 않음) */
   const c = document.createElement('canvas'); c.width = LW*k; c.height = H*k;
   drawPageInto(c, pg, k, LW, H);
   return c;
