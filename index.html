@@ -1132,7 +1132,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.15';
+const APP_VER = '11.16';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -2607,10 +2607,11 @@ function q4Of(sh){ return sh.q4 || ((sh.v || 0) % VARIANTS.quartic.length === 0 
 function q4Handles(){
   if(!selSet || selSet.strokes.length || selSet.shapes.length !== 1) return null;
   const sh = selSet.shapes[0]; if(sh.t !== 'quartic' || sh.inv || !axOn(sh)) return null; const q = q4Of(sh); if(!q) return null;
-  return q.map(x => { const [u, v] = curvePtX(sh, x); return shapeToWorld(sh, u, -v); });
+  return q.map((x, i) => { const [u, v] = curvePtX(sh, x), W = shapeToWorld(sh, u, -v); return i === 1 ? [W[0] + Q4_DX/scale, W[1] - 10/scale, W] : W; });   /* 11.16: 가운데(대칭) 손잡이는 이동 손잡이와 안 겹치게 살짝 옆으로 */
 }
+const Q4_DX = 26;
 function q4Drag(d, x, y){
-  const sh = d.sh, [u] = worldToShape(sh, x, y), o = sh.off || [0, 0], kk = sh.k || 1, wx = sh.wx || 1;
+  if(d.i === 1) x -= Q4_DX/scale; const sh = d.sh, [u] = worldToShape(sh, x, y), o = sh.off || [0, 0], kk = sh.k || 1, wx = sh.wx || 1;
   let X = (((sh.cfx ? -1 : 1)*u/kk) - o[0]) / wx; X = Math.max(-0.97, Math.min(0.97, X));
   const q = q4Of(sh).slice(), i = d.i, G = 0.07; q[i] = X;
   if(i === 0) q[0] = Math.min(q[0], q[1]); if(i === 2) q[2] = Math.max(q[2], q[1]); if(i === 1) q[1] = Math.max(q[0], Math.min(q[2], q[1]));
@@ -3411,7 +3412,7 @@ function renderInk(){
       c.stroke(); c.restore(); });
     (figHandles() || []).forEach(h => { const q = h.W; c.save(); c.fillStyle = h.c || '#f97316'; c.strokeStyle = '#fff'; c.lineWidth = 2/scale; c.beginPath(); c.arc(q[0], q[1], 7.5/scale, 0, 7); c.fill(); c.stroke(); c.restore();
       if(drag && drag.k === 'fig' && drag.id === h.id && figLbl) figPill(c, figLbl, q); });
-    (q4Handles() || []).forEach((q, i) => { c.save(); c.fillStyle = '#7c3aed'; c.strokeStyle = '#fff'; c.lineWidth = 2/scale; c.beginPath(); c.arc(q[0], q[1], 7/scale, 0, 7); c.fill(); c.stroke();
+    (q4Handles() || []).forEach((q, i) => { if(q[2]){ c.save(); c.strokeStyle = 'rgba(124,58,237,.55)'; c.lineWidth = 1.4/scale; c.setLineDash([3/scale, 3/scale]); c.beginPath(); c.moveTo(q[2][0], q[2][1]); c.lineTo(q[0], q[1]); c.stroke(); c.restore(); } c.save(); c.fillStyle = '#7c3aed'; c.strokeStyle = '#fff'; c.lineWidth = 2/scale; c.beginPath(); c.arc(q[0], q[1], 7/scale, 0, 7); c.fill(); c.stroke();
       c.strokeStyle = '#fff'; c.lineWidth = 1.5/scale; const k = 3.4/scale; c.beginPath(); c.moveTo(q[0]-k, q[1]); c.lineTo(q[0]+k, q[1]); c.stroke(); c.restore(); });   // 보라 손잡이: 좌우로 끌기
     if(drag && drag.k === 'q4'){ const sh = drag.sh, q = sh.q4 || Q4_0, m = (q[0] + q[2])/2, lbl = Math.abs(q[1] - m) < 1e-6 ? T('대칭') : (q[1] === q[0] || q[1] === q[2]) ? T('한쪽 평평') : null;
       if(lbl){ const at = q4Handles()[drag.i], fs = 15/scale; c.save(); c.font = `700 ${fs}px sans-serif`; const tw = c.measureText(lbl).width + 18/scale, th = 26/scale, tx = at[0] - tw/2, ty = at[1] - th - 14/scale;
@@ -9652,7 +9653,7 @@ const RIGX = (() => {
       o.f.nf = up > .05 ? d(paw[0], paw[1]) : g(-11); o.f.ff = g(-8.5); return o; }
     if(p === 'grab'){   // 10.95: 뒷발로 일어서서 두 앞발을 번쩍 (장난감 잡기)
       const up = ramp(st, 0, .4)*(1 - ramp(st, pd - .45, pd)), w = Math.sin(st*9);
-      if(up > .5 && Math.abs(w) > .95 && RT - (a._hitT || 0) > .25 && R.tower){ const P = (R.poms || [R.pom]).find(P => Math.abs(a.x - 22*a.k - P.x) < 30 && Math.abs(a.y - (P.base ?? R.FL)) < 6); if(P){ a._hitT = RT; P.amp = Math.min(1, Math.max(P.amp, .4) + .2); } }
+      if(up > .5 && Math.abs(w) > .95 && RT - (a._hitT || 0) > .25 && R.tower){ const P = (R.poms || [R.pom]).find(P => Math.abs(a.x - 22*a.k*a.flip - P.x) < 30 && Math.abs(a.y - (P.base ?? R.FL)) < 6); if(P){ a._hitT = RT; P.amp = Math.min(1, Math.max(P.amp, .4) + .2); } }
       const o = SIT({hx: -8, hy: -11 - 2*up, ha: -.4*up, tb: .35 + .4*up, tbend: -.25, sway: .3, sf: 5, spread: up > .5 ? 1 : 0}); o.S = [lerp(-10, -6, up), lerp(-24, -44, up)]; o.H = [lerp(9, 4, up), lerp(-12.5, -19, up)];
       o.f.nf = up > .05 ? d(lerp(-11, -15 + w*2, up), lerp(0, -64 - w*3, up)) : g(-11); o.f.ff = up > .05 ? d(lerp(-8.5, -11 - w*2, up), lerp(0, -62 + w*3, up)) : g(-8.5); o.f.nh = g(lerp(-1, 1, up)); o.f.fh = g(lerp(1.5, 4, up)); return o; }
     if(p === 'knead'){ const k = Math.sin(t*5.5); return B([-13, -17 + .8*Math.abs(k)], [13, -23], {nf: d(-15 - 1.5*Math.max(0, k), -3.5*Math.max(0, k)), ff: d(-12 - 1.5*Math.max(0, -k), -3.5*Math.max(0, -k)), nh: g(14), fh: g(16.5)}, {mode: 'closed', purr: 1, hx: -9, hy: -9 + .6*k, ha: -.08 + .04*k, tb: -1.55, tbend: .02, hook: -.5, sway: .08, sf: 2, spread: k > .6 ? 1 : 0, blanket: 1}); }
@@ -9987,12 +9988,12 @@ function roomLayout(force){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBod
   { const tw = 80*R.k, x0 = tower ? R.sx + 36 : side + 120 + nc*58 + 120; R.tri = room.cats.length && (!tower || x0 + tw < R.tx - 64) ? {x0, w: tw, h: 28*R.k} : null; }   /* 삼각 스크래쳐는 캣타워 왼쪽 */   /* 10.98: 삼각 스크래쳐 (바닥) */
   R.lv = []; R.ac = []; R.st = [];
   /* 11.07: 강아지 벽 계단은 없앰 */   /* 10.95: 아래에 몰리지 않고 높이 전체에 고르게 */
-  if(tower){ const k = R.k, TX = R.tx, SX = R.sx, hY = Math.round(Math.min(R.FL - 150, fb + 56)), obsY = Math.round(Math.max(64, 44 + 30*k)), punchY = Math.round(obsY + 118*k), hamY = Math.round(punchY + 96*k);
+  if(tower){ const k = R.k, TX = R.tx, SX = R.sx, hY = Math.round(Math.min(R.FL - 110*k, Math.max(fb + 92*k, R.FL - 150*k))), obsY = Math.round(Math.max(64, 44 + 30*k)), punchY = Math.round(obsY + 118*k), hamY = Math.round(punchY + 96*k);
     const ys = []; for(let y = R.FL - 92; y > hamY + 70; y -= 100*k) ys.push(Math.round(y)); let bi = 0, bd = 1e9; ys.forEach((y, q) => { const d = Math.abs(y - hY); if(d < bd){ bd = d; bi = q; } }); if(ys.length) ys[bi] = hY; else { ys.push(hY); bi = 0; } for(let q = ys.length - 1; q >= 0; q--){ if(q !== bi && Math.abs(ys[q] - hY) < 64*k){ ys.splice(q, 1); if(q < bi) bi--; } }
     let sd = 1; ys.forEach((y, q) => { const side = q === bi ? -1 : sd; R.lv.push({x: TX + side*36*k, y, side, bridge: q === bi}); sd = -side; });
     R.kb = bi + 1; R.lv.push({x: TX + 56*k, y: hamY, bub: true, side: 1}); R.lv.push({x: TX - 36*k, y: punchY, side: -1, punch: true}); R.lv.push({x: TX, y: obsY, side: 0, obs: true});
     R.hX = SX; R.hY = hY; R.obsY = obsY; R.brA = SX + 40*k; R.brB = TX - 36*k - 34*k;
-    const tp = (R.fb != null && R.fb < hY - 60) ? R.fb : hY - 120*k; R.pom = Object.assign(R.pom, {x: SX + 2*k, y: Math.max(tp + 10, hY - 46*k), top: tp, base: hY, lv: 'h', frameHang: 1, arm: 0});   /* 11.15: 높은 타워처럼 — 숨숨집 옆 빈 자리에 앉아 머리 위 방울을 침 */   /* 액자 밑 방울 — 숨숨집 앞에서 펀치 */
+    const tp = (R.fb != null && R.fb < hY - 60) ? R.fb : hY - 120*k; R.pom = Object.assign(R.pom, {x: SX - 44*k, y: Math.max(tp + 40, hY - 16*k), top: tp, base: hY + 27, lv: 'h', frameHang: 1, arm: 0, seat: SX - 76*k, sflip: -1});   /* 11.16: 숨숨집 왼쪽에 길게 — 왼쪽 해먹에 앉아 침 */   /* 11.15: 높은 타워처럼 — 숨숨집 옆 빈 자리에 앉아 머리 위 방울을 침 */   /* 액자 밑 방울 — 숨숨집 앞에서 펀치 */
     const old = R.poms || [], o2 = old[1] || {amp: 0, ph: 0, taps: []}; R.poms = [R.pom, Object.assign(o2, {x: TX - 58*k, top: obsY + 10, y: punchY - 46*k, base: punchY, lv: R.lv.length - 1, obs: 1, arm: 0, col: '#F29BB0', frameHang: 0})]; }   /* 전망대 밑 방울 — 아래 칸에서 펀치, 해먹에서 구경 */
   else { R.hX = R.cx1 - 34; R.hY = R.CT; }
   R.pets.forEach(a => { a.k = R.k; pclr(a); a.lean = 0; if(a.lv === 'r'){ if(R.dh){ a.x = R.dh.x; a.y = R.FL - 81; } else { a.lv = 'f'; a.y = R.FL; } return; } if(a.lv === 'n' && R.rows[a.row] && (a.kind === 'c' ? tower : R.dh)){ a.y = rowY(a.row) + (a.dy || 0); return; } if(a.kind === 'd'){ a.lv = 'f'; a.y = R.FL; if(a.pose === 'dhouse' && !R.dh) a.pose = 'lie'; a.x = Math.max(12, Math.min(w - 12, a.x)); return; } if(a.lv === 'n' || String(a.lv)[0] === 'a' || a.lv === 'h' || typeof a.lv === 'number'){ if(tower){ const T = R.lv[R.lv.length - 1]; a.lv = R.lv.length; a.x = T.x; a.y = T.y; } else { a.lv = 'f'; a.y = R.FL; } } else if(a.lv === 'c'){ a.y = R.CT; a.x = Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, a.x)); } else { a.lv = 'f'; a.y = R.FL; } a.x = Math.max(12, Math.min(w - 12, a.x)); if(a.pose === 'house') a.pose = 'sit'; });
@@ -10220,8 +10221,10 @@ function fetchBall(){ R.ball.landed = false; dogs().forEach((d, i) => { keepMove
 /* 캣타워 방울: 건드리면 흔들리고, 가까운 고양이가 사냥 자세 → 앞발로 툭툭 (너무 자주 건드리면 쳐다보기만) */
 function pomHit(P0){ const P = P0 && P0.top ? P0 : R.pom, now = Date.now(); P.amp = 1; P.taps = P.taps.filter(t => now - t < 30000).concat(now); const bored = P.taps.length > 8;
   const cs = cats().slice(); if(!cs.length) return; const cost = a => Math.hypot(a.x - P.x, a.y - P.y) + (a.pose === 'house' ? 400 : 0) + (a.lv === 'n' ? 250 : 0); cs.sort((a, b) => cost(a) - cost(b));   /* 10.97: 선반·집에 있던 고양이도 내려와서 반응 */ const a = cs[0];
-  pclr(a); if(P.lv === 'h') toHouseTop(a); else if(P.lv) walkTo(a, P.lv); else toFloor(a); const by = P.base ?? R.FL, sx = P.x + 41*a.k; if(bored){ pgo(a, P.lv ? sx : sx + 30, by); ppo(a, 'sit', 3, () => { a.flip = 1; }); return; }
-  pgo(a, sx, by); ppo(a, P.lv ? 'sit' : 'hunt', P.lv ? .4 : 1, () => { a.flip = 1; a.x = sx; }); ppo(a, Math.random() < .6 ? 'punch' : 'grab', 2.4, () => { a.flip = 1; a.x = sx; }); ppo(a, 'face', 1.4); ppo(a, 'sit', .4);
+  pclr(a); if(P.lv === 'h') toHouseTop(a); else if(P.lv) walkTo(a, P.lv); else toFloor(a); const by = P.base ?? R.FL, sx = P.seat ?? P.x + 41*a.k, fl = P.sflip || 1; if(bored){ pgo(a, P.lv ? sx : sx + 30, by); ppo(a, 'sit', 3, () => { a.flip = fl; }); return; }
+  if(P.seat != null) a.q.push({m: 1, x: sx, y: by, j: 1}); else pgo(a, sx, by); ppo(a, P.lv ? 'sit' : 'hunt', P.lv ? .4 : 1, () => { a.flip = fl; a.x = sx; }); ppo(a, Math.random() < .6 ? 'punch' : 'grab', 2.4, () => { a.flip = fl; a.x = sx; }); ppo(a, 'face', 1.4); ppo(a, 'sit', .4);
+  if(P.frameHang && R.kb){ a.q.push({m: 1, x: R.sx - 10*a.k, y: R.hY, j: 1}); hangFrame(a); }   /* 11.16: 방울 놀이 뒤 바로 액자 타고 오르기 */
+  else if(P.obs){ walkTo(a, nT()); ppo(a, 'sit', 1.6); toNoteShelf(a); ppo(a, 'sit', 4); }   /* 전망대에 올라갔다가 책장으로 */
   if(cs[1] && !P.lv){ const b = cs[1]; pclr(b); toFloor(b); pgo(b, sx + 78*a.k, R.FL); ppo(b, 'watch', 6, () => { b.flip = 1; }); ppo(b, 'sit', .5); }
   else if(cs[1] && P.frameHang && R.kb){ const b = cs[1]; pclr(b); b.watchP = P; walkTo(b, R.kb); const mx = (R.brA + R.brB)/2 + 10*b.k; pgo(b, R.brB - 4, brY(R.brB - 4)); pgo(b, mx, brY(mx)); ppo(b, 'watch', 7, () => { b.flip = 1; }); ppo(b, 'sit', .5); }   /* 11.14: 브릿지에서 구경 */
   else if(cs[1] && P.obs){ const b = cs[1]; pclr(b); b.watchP = P; const hi = R.lv.findIndex(q => q.bub); walkTo(b, hi + 1); ppo(b, 'watch', 7, () => { b.flip = 1; }); ppo(b, 'sit', .5); } }   /* 해먹에서 구경 */
@@ -10405,7 +10408,7 @@ function shelfFill(){ const sh = $('shelf'), sw = $('shelfWrap'); if(!sh || !sw)
   const gtc = getComputedStyle(sh).gridTemplateColumns; if(!sh.offsetParent || !gtc || gtc === 'none'){ clearTimeout(shelfFill.t); shelfFill.t = setTimeout(shelfFill, 250); return; }   /* 11.15: 책장이 가려진 동안(노트에서 돌아올 때)은 칸 수를 못 재니, 보일 때 다시 채움 → 맨 아랫줄 선반이 끝까지 */
   const cards = sh.querySelectorAll('.book'), cols = Math.max(1, gtc.split(' ').filter(Boolean).length), n = cards.length;
   const probe = document.createElement('div'); probe.className = 'book ph'; probe.innerHTML = '<span class="pv"></span><b>&nbsp;</b><small>&nbsp;</small><small class="mt">&nbsp;</small>'; sh.appendChild(probe); const h = probe.getBoundingClientRect().height + 30; probe.remove();
-  const avail = sw.clientHeight - 170, rows = Math.max(Math.ceil(n/cols), Math.ceil(avail/Math.max(60, h))), add = Math.max(cols - (n % cols || cols), rows*cols - n);
+  const avail = sw.clientHeight - 170, rows = Math.max(Math.ceil(n/cols) + 1, Math.ceil(avail/Math.max(60, h))), add = Math.max(cols - (n % cols || cols), rows*cols - n);
   for(let i = 0; i < add; i++){ const d = document.createElement('div'); d.className = 'book ph' + (i === 0 ? ' first' : ''); d.setAttribute('aria-hidden', 'true'); d.innerHTML = `<span class="pv">${i === 0 ? '<i>+</i>' : ''}</span><b>&nbsp;</b><small>&nbsp;</small><small class="mt">&nbsp;</small>`; if(i === 0) d.onclick = e => { e.stopPropagation(); $('newNote').click(); }; sh.appendChild(d); }
   if(!n && add) $('empty').classList.add('hidden'); }
 /* 아이패드 웹앱 안내는 위쪽 '백업' 버튼으로 */
