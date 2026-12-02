@@ -1132,7 +1132,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.18';
+const APP_VER = '11.19';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -9996,7 +9996,7 @@ function roomLayout(force){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBod
     const tp = (R.fb != null && R.fb < hY - 60) ? R.fb : hY - 120*k; R.pom = Object.assign(R.pom, {x: SX - 43*k, y: Math.max(tp + 30, hY + 27 - 46*k), top: tp, base: hY + 27, lv: 'h', frameHang: 1, arm: 0, seat: SX - 84*k, sflip: -1});   /* 11.17: 높은 타워와 같은 거리·높이 (앉은 자리에서 41 옆, 46 위) */   /* 11.16: 숨숨집 왼쪽에 길게 — 왼쪽 해먹에 앉아 침 */   /* 11.15: 높은 타워처럼 — 숨숨집 옆 빈 자리에 앉아 머리 위 방울을 침 */   /* 액자 밑 방울 — 숨숨집 앞에서 펀치 */
     const old = R.poms || [], o2 = old[1] || {amp: 0, ph: 0, taps: []}; R.poms = [R.pom, Object.assign(o2, {x: TX - 58*k, top: obsY + 10, y: punchY - 46*k, base: punchY, lv: R.lv.length - 1, obs: 1, arm: 0, col: '#F29BB0', frameHang: 0})]; }   /* 전망대 밑 방울 — 아래 칸에서 펀치, 해먹에서 구경 */
   else { R.hX = R.cx1 - 34; R.hY = R.CT; }
-  R.pets.forEach(a => { a.k = R.k; pclr(a); a.lean = 0; if(a.lv === 'r'){ if(R.dh){ a.x = R.dh.x; a.y = R.FL - 81; } else { a.lv = 'f'; a.y = R.FL; } return; } if(a.lv === 'n' && R.rows[a.row] && (a.kind === 'c' ? tower : R.dh)){ a.y = rowY(a.row) + (a.dy || 0); return; } if(a.kind === 'd'){ a.lv = 'f'; a.y = R.FL; if(a.pose === 'dhouse' && !R.dh) a.pose = 'lie'; a.x = Math.max(12, Math.min(w - 12, a.x)); return; } if(a.lv === 'n' || String(a.lv)[0] === 'a' || a.lv === 'h' || typeof a.lv === 'number'){ if(tower){ const T = R.lv[R.lv.length - 1]; a.lv = R.lv.length; a.x = T.x; a.y = T.y; } else { a.lv = 'f'; a.y = R.FL; } } else if(a.lv === 'c'){ a.y = R.CT; a.x = Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, a.x)); } else { a.lv = 'f'; a.y = R.FL; } a.x = Math.max(12, Math.min(w - 12, a.x)); if(a.pose === 'house') a.pose = 'sit'; });
+  R.pets.forEach(a => { a.k = R.k; pclr(a, 1); a.lean = 0; if(a.lv === 'r'){ if(R.dh){ a.x = R.dh.x; a.y = R.FL - 81; } else { a.lv = 'f'; a.y = R.FL; } return; } if(a.lv === 'n' && R.rows[a.row] && (a.kind === 'c' ? tower : R.dh)){ a.y = rowY(a.row) + (a.dy || 0); return; } if(a.kind === 'd'){ a.lv = 'f'; a.y = R.FL; if(a.pose === 'dhouse' && !R.dh) a.pose = 'lie'; a.x = Math.max(12, Math.min(w - 12, a.x)); return; } if(a.lv === 'n' || String(a.lv)[0] === 'a' || a.lv === 'h' || typeof a.lv === 'number'){ if(tower){ const T = R.lv[R.lv.length - 1]; a.lv = R.lv.length; a.x = T.x; a.y = T.y; } else { a.lv = 'f'; a.y = R.FL; } } else if(a.lv === 'c'){ a.y = R.CT; a.x = Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, a.x)); } else { a.lv = 'f'; a.y = R.FL; } a.x = Math.max(12, Math.min(w - 12, a.x)); if(a.pose === 'house') a.pose = 'sit'; });
   R.basket = room.dogs.length ? {x: R.dh ? R.dh.x - 64 : Math.min(R.W - 40, R.cush + 66), y: R.FL} : null;   /* 10.99: 강아지 집 앞 공 바구니 */
   if(R.ball.inB == null){ R.ball.inB = !!R.basket; R.ball.col = '#3D7BE0'; }
   if(!R.ball.x || R.ball.x > w || R.ball.x < side) Object.assign(R.ball, {x: Math.min(side + (w - side)*0.34, R.cush - 50), y: R.FL - 6, vx: 0, vy: 0, held: null}); else R.ball.y = Math.min(R.ball.y, R.FL - 6); }
@@ -10005,7 +10005,7 @@ function roomPets(){ const old = R.pets; R.pets = [];
   room.dogs.slice(0, 2).forEach((coat, i) => { const o = old.find(a => a.kind === 'd' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'd', i, coat, x: R.cush - i*46, y: R.FL, lv: 'f', pose: 'lie', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); });
   R.sig = ''; roomLayout(); }
 const cats = () => R.pets.filter(a => a.kind === 'c'), dogs = () => R.pets.filter(a => a.kind === 'd');
-const pgo = (a, x, y, row, dy) => a.q.push({m: 1, x, y, row, dy: dy || 0}), ppo = (a, p, d, f) => a.q.push({p, d: d || 1.6, f}), pclr = a => { a.q = []; a.hop = null; a.st = 0; }, plv = (a, v, row) => a.q.push({lv: v, row});
+const pgo = (a, x, y, row, dy) => a.q.push({m: 1, x, y, row, dy: dy || 0}), ppo = (a, p, d, f) => a.q.push({p, d: d || 1.6, f}), pclr = (a, raw) => { const hop = a.hop, s0 = a.q[0]; a.q = []; a.hop = null; a.st = 0; if(!raw) frameEsc(a, hop && s0 && s0.m ? s0 : null, hop); }, plv = (a, v, row) => a.q.push({lv: v, row});
 /* 길: 바닥 F(0) – 캣타워 1..n – 투명 선반 a0..a(m-1) – 책장 선반 N. 숨숨집 h는 캣타워 꼭대기, 장식장 c는 바닥에 붙어 있음 */
 function qlv(a){ if(typeof a.lv === 'string' && a.lv[0] === 's' && !R.st.length && !a.q.length){ a.lv = 'f'; a.y = R.FL; } for(let i = a.q.length - 1; i >= 0; i--) if(a.q[i].lv != null) return a.q[i].lv; return a.pose === 'house' ? 'h' : a.lv; }
 const nT = () => R.lv.length, idxOf = v => v === 'f' ? 0 : typeof v === 'number' ? v : String(v)[0] === 'a' ? nT() + 1 + +String(v).slice(1) : v === 'n' ? nT() + R.ac.length + 1 : 0;
@@ -10045,6 +10045,16 @@ function hangFrame(a){ if(!R.tower || !R.fb || !R.kb) return false; toHouseTop(a
   a.q.push({m: 1, x: fx0 + 30 + Math.random()*w*.5, y: ft, top: 1}); ppo(a, Math.random() < .5 ? 'sit' : 'stretch', 1 + Math.random()); a.q.push({m: 1, x: fx0 + 30 + w*(.5 + Math.random()*.5), y: ft, top: 1}); ppo(a, 'sit', .6);
   let best = 1, bd = 1e9; R.lv.forEach((L, q) => { if(L.bub) return; const d = Math.abs(L.y - ft) + (L.y < ft - 150 ? 999 : 0); if(d < bd){ bd = d; best = q + 1; } }); const N = nodeAt(best);
   a.q.push({m: 1, x: fx1 - 18*k, y: ft, top: 1}); a.q.push({m: 1, x: N.x, y: N.y, j: 1, top: 1}); plv(a, best); ppo(a, 'sit', 4); return true; }
+/* 11.19: 액자에 매달리거나 액자 위에 있을 때 다른 일(방울·간식·놀이)이 생기면 — 순간이동하지 않고 자연스럽게 내려옴
+   아래 매달림 → 숨숨집·브릿지로 뚝 / 옆면 매달림 → 높은 캣타워로 점프 / 액자 위 → 높은 캣타워로 뛰어가 기둥에 매달렸다 올라섬 */
+function frameEsc(a, s0, hop){ if(a.kind !== 'c' || !R.tower || !R.fb || !R.kb || a.lv !== 'h') return; const k = a.k, fx0 = R.fx0 != null ? R.fx0 : (R.fx1 || R.x0) - 160, fx1 = R.fx1 || R.x0, ft = R.ft != null ? R.ft : R.fb - 160, hy = R.fb + 62*k;
+  const x = s0 ? s0.x : a.x, y = s0 ? s0.y : a.y, top = y <= ft + 6 && x >= fx0 - 12 && x <= fx1 + 4, side = !top && Math.abs(x - (fx1 - 2*k)) < 4 && y < R.fb + 30*k, hang = !top && !side && Math.abs(y - hy) < 8 && x >= fx0 - 12 && x <= fx1 + 4;
+  if(!top && !side && !hang) return; if(s0){ a.q.push(s0); a.hop = hop; }
+  let best = 1, bd = 1e9; R.lv.forEach((L, q) => { if(L.bub) return; const d = Math.abs(L.y - (top ? ft : y)) + (L.y < (top ? ft : y) - 150 ? 999 : 0); if(d < bd){ bd = d; best = q + 1; } }); const N = nodeAt(best);
+  if(hang){ const bx = Math.max(R.brA + 10, Math.min(R.brB - 10, x)); if(x > R.sx + 30*k && R.brB > R.brA + 30){ a.q.push({m: 1, x: bx, y: brY(bx), j: 1, top: 1}); ppo(a, 'crouch', .25); const L = R.lv[R.kb - 1]; pgo(a, L.x, L.y); plv(a, R.kb); }
+    else { a.q.push({m: 1, x: R.sx + 12*k, y: R.hY, j: 1, top: 1}); ppo(a, 'crouch', .25); plv(a, 'h'); } return; }
+  if(side){ a.q.push({m: 1, x: N.x, y: N.y, j: 1, top: 1}); ppo(a, 'crouch', .2); plv(a, best); return; }
+  a.q.push({m: 1, x: fx1 - 18*k, y: ft, top: 1, wp: 'run'}); const px = R.tx, cy = N.y + 26*k; a.q.push({m: 1, x: px - 15*k, y: cy, j: 1, top: 1}); a.q.push({cl: N.y + 4*k, px}); a.q.push({m: 1, x: N.x, y: N.y, j: 1, top: 1}); plv(a, best); }
 function toShelf(a, x){ const v = (outHouse(a), qlv(a)); if(v !== 'c'){ if(v !== 'f') walkTo(a, 0); pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); plv(a, 'c'); } else pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); }
 function toTower(a, k){ if(!R.tower){ toShelf(a, R.hX - 40); return; } walkTo(a, k); }
 /* 11.14: 숨숨집(짧은 캣타워) 가는 길 — 바닥에서는 기둥을 타고, 아니면 높은 캣타워에서 출렁다리를 건너서 */
