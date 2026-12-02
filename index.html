@@ -252,6 +252,7 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 .dcGuide{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:6px 0 4px}.dcGuide div{display:flex;gap:8px;align-items:center;font-size:12.5px;line-height:1.35;color:#5b5047}.dcGuide canvas{flex:none;background:#f6efe6;border-radius:8px}.dcGuide b{display:block;color:#3a2a1c;font-size:13px}
 @media(max-width:600px){.dcGuide{grid-template-columns:1fr}}
 #libFrame .fw .fp{aspect-ratio:16/9}
+#lib.hasTower:not(.plain) #shelf{padding-left:120px}@media(min-width:1000px){#lib.hasTower:not(.plain) #shelf{padding-left:150px}}   /* 11.14: 책장 왼쪽 한 줄 = 높은 캣타워 자리 */
 @media(min-width:1000px){#lib.hasRoom:not(.plain) #libBody{grid-template-columns:420px minmax(0,1fr)}}   /* 11.12: 액자 16:9 — 높이는 그대로, 가로를 넓힘 (책장 카드는 안 가림) */
 #lib.ballDrag,#lib.ballDrag *{touch-action:none!important}
 .book.ph{background:transparent!important;box-shadow:none!important;outline:1.5px dashed rgba(150,120,90,.2);outline-offset:-2px;pointer-events:none}
@@ -1131,7 +1132,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.13';
+const APP_VER = '11.14';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -9672,7 +9673,7 @@ const RIGX = (() => {
     if(p === 'yawn'){ const m = Math.sin(Math.PI*cl(st/pd, 0, 1)); return SIT({mouth: m, mode: m > .3 ? 'closed' : 'open', hy: -11 - 2*m, ha: -.3*m}); }
     if(p === 'wiggle' || p === 'startle' || p === 'spin'){ const o = c ? SIT() : STAND({mode: 'happy', tongue: 1, tb: -1.6, tbend: .1, sway: .9, sf: 16, tk: 170}); if(p === 'wiggle'){ o.wig = 1; } if(p === 'startle'){ o.jump = Math.abs(Math.sin(st*10))*7; o.mode = 'open'; } if(p === 'spin'){ o.spin = 1; } return o; }
     if(p === 'watchB'){ const b = R.ball; let ha = 0; if(!b.inB){ const lx = (b.x - a.x)/(a.flip*a.k), ly = (b.y - a.y)/a.k; ha = Math.max(-.5, Math.min(.95, Math.atan2(-(ly + 30), Math.abs(-20 - lx) + 4))); } const o = c ? SIT({side: 1, ha}) : STAND({side: 1, ha, hx: -9.5, hy: -10.5, tb: -1.5, tbend: .1, sway: .8, sf: 13, tk: 160, mode: 'open'}); return o; }   /* 공을 고개로 쫓기 */
-    if(p === 'watch'){ let ha = 0; if(R.tower){ const P = R.pom; if(P && P.bx != null){ const lx = (P.bx - a.x)/(a.flip*a.k), ly = (P.by - a.y)/a.k; ha = Math.max(-.4, Math.min(.95, Math.atan2(-(ly + 35), Math.abs(-19 - lx) + 4))); } } return SIT({side: 1, ha, tb: .35, sway: .3, sf: 6}); }   /* 구경: 옆모습으로 방울 쳐다보기 */
+    if(p === 'watch'){ let ha = 0; if(R.tower){ const P = a.watchP || R.pom; if(P && P.bx != null){ const lx = (P.bx - a.x)/(a.flip*a.k), ly = (P.by - a.y)/a.k; ha = Math.max(-.4, Math.min(.95, Math.atan2(-(ly + 35), Math.abs(-19 - lx) + 4))); } } return SIT({side: 1, ha, tb: .35, sway: .3, sf: 6}); }   /* 구경: 옆모습으로 방울 쳐다보기 */
     if(p === 'happy') return SIT({mode: 'happy', sway: .25, sf: 3});
     if(p === 'petme') return SIT({ha: -.3, hy: -12, mode: 'open', sway: .3, sf: 3});
     if(p === 'annoyed') return SIT({sway: .5, sf: 8, tk: 120});
@@ -9980,20 +9981,19 @@ function roomLayout(force){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBod
   const w = lr.width, h = lr.height, d = Math.min(2, devicePixelRatio || 1, Math.sqrt(3.2e6/Math.max(1, lr.width*lr.height)));   /* 10.95: 해상도 높은 태블릿에서도 가볍게 */ cv.width = Math.round(w*d); cv.height = Math.round(h*d);
   R.W = w; R.H = h; R.fb = tower ? fb : 0; R.FL = h - 14; R.CT = R.FL - 40; R.x0 = side; R.tower = tower;
   R.dh = room.dogs.length && tower ? {x: w - 58} : null; const cw = Math.min(400, (w - side)*0.5) - (R.dh ? 60 : 0); R.cx1 = w - 14 - (R.dh ? 170 : 0); R.cx0 = R.cx1 - cw; R.jar = R.cx0 + 18; R.jarX = 26; R.wandX = 66; R.k = strip < 120 ? .82 : w - side > 700 ? 1.1 : .95;
-  R.tx = tower ? Math.round(Math.max(side*0.4, side - 58*(strip < 120 ? .82 : w - side > 700 ? 1.1 : .95))) : side + 44;   /* 11.13: 캣타워를 오른쪽 책장 옆에 붙임 */
-  const nc = Math.max(1, room.cats.length); R.sc = []; for(let i = 0; i < Math.min(2, room.cats.length); i++) R.sc.push({x: tower ? Math.round(side + 30 + i*48) : side + 120 + i*58});
+  const tcol = innerWidth >= 1000 ? 150 : 120; R.tx = tower ? Math.round(side + tcol/2 + 2) : side + 44; R.sx = tower ? Math.round(((R.fx0 ?? 14) + (R.fx1 ?? side - 10))/2) : null;   /* 11.14: 높은 캣타워(책장 왼쪽 줄) · 짧은 캣타워(액자 가운데 아래) */   /* 11.13: 캣타워를 오른쪽 책장 옆에 붙임 */
+  const nc = Math.max(1, room.cats.length); R.sc = []; for(let i = 0; i < Math.min(2, room.cats.length); i++) R.sc.push({x: tower ? Math.round(side + tcol + 24 + i*48) : side + 120 + i*58});
   R.cush = Math.max(tower ? side + 180 : side + 120 + nc*58 + 70, R.cx0 - 62);
-  { const tw = 80*R.k, x0 = tower ? R.tx - 50 - tw : side + 120 + nc*58 + 120; R.tri = room.cats.length && x0 > (tower ? 96 : 0) ? {x0, w: tw, h: 28*R.k} : null; }   /* 삼각 스크래쳐는 캣타워 왼쪽 */   /* 10.98: 삼각 스크래쳐 (바닥) */
+  { const tw = 80*R.k, x0 = tower ? R.sx + 36 : side + 120 + nc*58 + 120; R.tri = room.cats.length && (!tower || x0 + tw < R.tx - 64) ? {x0, w: tw, h: 28*R.k} : null; }   /* 삼각 스크래쳐는 캣타워 왼쪽 */   /* 10.98: 삼각 스크래쳐 (바닥) */
   R.lv = []; R.ac = []; R.st = [];
   /* 11.07: 강아지 벽 계단은 없앰 */   /* 10.95: 아래에 몰리지 않고 높이 전체에 고르게 */
-  if(tower){ const bot = R.FL - 78, topY = Math.min(bot - 70, fb + 56), n = Math.max(3, Math.min(5, Math.round((bot - topY)/52) + 1)), gap = (bot - topY)/(n - 1);
-    for(let k = 1; k <= n; k++){ const y = Math.round(bot - (k - 1)*gap), bub = k < n && k % 2 === 0; R.lv.push({x: k === n ? R.tx : R.tx + (bub ? 44 : -30), y, bub}); }
-    R.hX = R.tx; R.hY = R.lv[n - 1].y;
-    { const tp = (R.fb != null && R.fb < R.hY - 80) ? R.fb : R.hY - 120*R.k; R.pom = Object.assign(R.pom, {x: R.hX - 41*R.k, y: Math.max(tp + 14, R.hY - 26*R.k), top: tp, base: R.hY, lv: n, frameHang: 1}); }   /* 11.11: 방울을 액자 밑에 달아 숨숨집 앞에서 놀기 */
-    /* 10.98: 캣타워 층마다 작은 팔걸이에 방울을 더 달아 둠 (최대 3개) — 그 층에 앉아서 침 */
-    const old = R.poms || [], cols = ['#9CC9F2', '#F7D26B', '#A8DDB5']; R.poms = [R.pom]; let ci = 0;
-    for(let i = 1; i < R.lv.length - 1 && R.poms.length < 1; i++){   /* 11.00: 방울은 맨 아래 하나만 */ const L = R.lv[i], base = L.y + (L.bub ? 9 : 0), side = L.x < R.tx ? -1 : 1, px = L.x - 18*side*0 - 16;
-      const o = old[R.poms.length] || {amp: 0, ph: 0, taps: []}; R.poms.push(Object.assign(o, {x: px - 6, top: base - 62*R.k, y: base - 38*R.k, base, lv: i + 1, arm: 1, col: cols[ci++ % 3]})); } }
+  if(tower){ const k = R.k, TX = R.tx, SX = R.sx, hY = Math.round(Math.min(R.FL - 150, fb + 56)), obsY = Math.round(Math.max(64, 44 + 30*k)), punchY = Math.round(obsY + 118*k), hamY = Math.round(punchY + 96*k);
+    const ys = []; for(let y = R.FL - 92; y > hamY + 70; y -= 100*k) ys.push(Math.round(y)); let bi = 0, bd = 1e9; ys.forEach((y, q) => { const d = Math.abs(y - hY); if(d < bd){ bd = d; bi = q; } }); if(ys.length) ys[bi] = hY; else { ys.push(hY); bi = 0; } for(let q = ys.length - 1; q >= 0; q--){ if(q !== bi && Math.abs(ys[q] - hY) < 64*k){ ys.splice(q, 1); if(q < bi) bi--; } }
+    let sd = 1; ys.forEach((y, q) => { const side = q === bi ? -1 : sd; R.lv.push({x: TX + side*36*k, y, side, bridge: q === bi}); sd = -side; });
+    R.kb = bi + 1; R.lv.push({x: TX + 56*k, y: hamY, bub: true, side: 1}); R.lv.push({x: TX - 36*k, y: punchY, side: -1, punch: true}); R.lv.push({x: TX, y: obsY, side: 0, obs: true});
+    R.hX = SX; R.hY = hY; R.obsY = obsY; R.brA = SX + 40*k; R.brB = TX - 36*k - 34*k;
+    const tp = (R.fb != null && R.fb < hY - 60) ? R.fb : hY - 120*k; R.pom = Object.assign(R.pom, {x: SX - 41*k, y: Math.max(tp + 14, hY - 26*k), top: tp, base: hY, lv: 'h', frameHang: 1, arm: 0});   /* 액자 밑 방울 — 숨숨집 앞에서 펀치 */
+    const old = R.poms || [], o2 = old[1] || {amp: 0, ph: 0, taps: []}; R.poms = [R.pom, Object.assign(o2, {x: TX - 58*k, top: obsY + 10, y: punchY - 46*k, base: punchY, lv: R.lv.length - 1, obs: 1, arm: 0, col: '#F29BB0', frameHang: 0})]; }   /* 전망대 밑 방울 — 아래 칸에서 펀치, 해먹에서 구경 */
   else { R.hX = R.cx1 - 34; R.hY = R.CT; }
   R.pets.forEach(a => { a.k = R.k; pclr(a); a.lean = 0; if(a.lv === 'r'){ if(R.dh){ a.x = R.dh.x; a.y = R.FL - 81; } else { a.lv = 'f'; a.y = R.FL; } return; } if(a.lv === 'n' && R.rows[a.row] && (a.kind === 'c' ? tower : R.dh)){ a.y = rowY(a.row) + (a.dy || 0); return; } if(a.kind === 'd'){ a.lv = 'f'; a.y = R.FL; if(a.pose === 'dhouse' && !R.dh) a.pose = 'lie'; a.x = Math.max(12, Math.min(w - 12, a.x)); return; } if(a.lv === 'n' || String(a.lv)[0] === 'a' || a.lv === 'h' || typeof a.lv === 'number'){ if(tower){ const T = R.lv[R.lv.length - 1]; a.lv = R.lv.length; a.x = T.x; a.y = T.y; } else { a.lv = 'f'; a.y = R.FL; } } else if(a.lv === 'c'){ a.y = R.CT; a.x = Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, a.x)); } else { a.lv = 'f'; a.y = R.FL; } a.x = Math.max(12, Math.min(w - 12, a.x)); if(a.pose === 'house') a.pose = 'sit'; });
   R.basket = room.dogs.length ? {x: R.dh ? R.dh.x - 64 : Math.min(R.W - 40, R.cush + 66), y: R.FL} : null;   /* 10.99: 강아지 집 앞 공 바구니 */
@@ -10009,7 +10009,7 @@ const pgo = (a, x, y, row, dy) => a.q.push({m: 1, x, y, row, dy: dy || 0}), ppo 
 function qlv(a){ if(typeof a.lv === 'string' && a.lv[0] === 's' && !R.st.length && !a.q.length){ a.lv = 'f'; a.y = R.FL; } for(let i = a.q.length - 1; i >= 0; i--) if(a.q[i].lv != null) return a.q[i].lv; return a.pose === 'house' ? 'h' : a.lv; }
 const nT = () => R.lv.length, idxOf = v => v === 'f' ? 0 : typeof v === 'number' ? v : String(v)[0] === 'a' ? nT() + 1 + +String(v).slice(1) : v === 'n' ? nT() + R.ac.length + 1 : 0;
 const nodeAt = i => i === 0 ? {x: R.tx + 30, y: R.FL, lv: 'f'} : i <= nT() ? {x: R.lv[i - 1].x, y: R.lv[i - 1].y + (R.lv[i - 1].bub ? 9 : 0), lv: i} : {x: R.ac[i - nT() - 1].x, y: R.ac[i - nT() - 1].y, lv: 'a' + (i - nT() - 1)};
-function outHouse(a){ if(qlv(a) !== 'h') return; if(a.pose === 'house' && !a.q.length){ a.x = R.hX; a.y = R.hY; } plv(a, R.tower ? nT() : 'c'); }
+function outHouse(a){ if(qlv(a) !== 'h') return; if(a.pose === 'house' && !a.q.length){ a.x = R.hX; a.y = R.hY; } if(!R.tower || !R.kb){ plv(a, 'c'); return; } const L = R.lv[R.kb - 1]; pgo(a, R.sx + 30*a.k, R.hY); pgo(a, (R.brA + R.brB)/2, brY((R.brA + R.brB)/2)); pgo(a, L.x, L.y); plv(a, R.kb); }
 /* 11.01: 책장 줄에서 바닥으로는 줄을 사선으로 폴짝폴짝 내려와 바로 바닥으로 (캣타워로 돌아가지 않음) */
 function hopRows(a, r, b, tx){ const s = b > r ? 1 : -1; for(let i = r + s; s > 0 ? i <= b : i >= b; i += s){ const rr = R.rows[i], x0 = qx(a), d = tx - x0, st = Math.sign(d || 1)*Math.max(40*a.k, Math.min(Math.abs(d), 75*a.k)); const x = rr ? Math.max(rr.x0 + 16, Math.min(rr.x1 - 16, x0 + st)) : x0 + st; pgo(a, x, rowY(i), i, 0); plv(a, 'n', i); } }   /* 목표 쪽으로 최단 사선 */
 function rowsToFloor(a, tx){ if(tx == null) tx = a._tx; a._tx = null; const r = qrow(a); let b = r, by = -1; R.rows.forEach((_, i) => { if(!rowOk(i)) return; const y = rowY(i); if(y != null && y < R.FL - 30 && y > by){ by = y; b = i; } });
@@ -10034,16 +10034,23 @@ function toFloor(a){ walkTo(a, 0); }
 /* 10.99: 강아지 집 지붕에 올라가 앉기 */
 function toRoof(a, sec){ if(!R.dh) return false; toFloor(a); pgo(a, R.dh.x - 58, R.FL); pgo(a, R.dh.x, R.FL - 81); plv(a, 'r'); ppo(a, Math.random() < .5 ? 'purr' : 'sit', sec || 15 + Math.random()*15, () => { a.flip = Math.random() < .5 ? 1 : -1; }); return true; }
 /* 10.99: 캣타워 꼭대기에서 액자 아래 틀에 매달렸다가 내려옴 */
-function hangFrame(a){ if(!R.tower || !R.fb) return false; walkTo(a, nT()); const T0 = R.lv[nT() - 1], fx0 = R.fx0 != null ? R.fx0 : (R.fx1 || R.x0) - 160, fx1 = R.fx1 || R.x0, hx = (fx0 + fx1)/2, hy = R.fb + 62*a.k; a.q.push({m: 1, x: hx, y: hy, j: 1}); ppo(a, 'hangB', .8 + Math.random()*.5);   /* 10.99: 액자 가운데에 매달려 좌우로 조금씩 옮겨 가다가 오른쪽 끝으로 */
-  a.q.push({fh: hx - 18*a.k}); ppo(a, 'hangB', .4); a.q.push({fh: hx + 10*a.k}); ppo(a, 'hangB', .3); a.q.push({fh: fx1 - 16*a.k}); ppo(a, 'hangB', .4);
-  /* 10.99: 액자 오른쪽 틀을 타고 기어올랐다 내려왔다 하다가 선반으로 폴짝 */
-  const ft = R.ft != null ? R.ft : R.fb - 160, yb = R.fb + 22*a.k, yt = ft + 44*a.k, ym = (yb + yt)/2; let e = null, ed = 1e9; R.rows.forEach((r, i) => { if(!rowOk(i)) return; const y = rowY(i); if(y == null || y > yt - 6 || y < yt - 150*a.k) return; if(yt - y < ed){ ed = yt - y; e = i; } }); if(e == null && R.rows.length) e = entryRow(ym);   /* 액자 위쪽 선반으로 */
-  if(e == null || !R.rows[e] || yb - yt < 30){ a.q.push({m: 1, x: T0.x, y: T0.y, j: 1}); plv(a, nT()); ppo(a, 'sit', 2); return true; }
-  a.q.push({fh: R.fx1 - 2*a.k}); a.q.push({fc: ym - Math.random()*(ym - yt)*.5}); ppo(a, 'cling', .4); a.q.push({fc: ym + Math.random()*(yb - ym)*.7}); ppo(a, 'clingD', .3); a.q.push({fc: yt}); ppo(a, 'cling', .5 + Math.random()*.4);
-  a.q.push({m: 1, x: R.rows[e].x0 + 22, y: rowY(e), row: e, dy: 0, j: 1}); plv(a, 'n', e); const x = rowSpot(e, R.rows[e].x0 + 16); if(x != null) pgo(a, x, rowY(e), e, 0); ppo(a, 'sit', 3); return true; }
+function hangFrame(a){ if(!R.tower || !R.fb || !R.kb) return false; toHouseTop(a); const k = a.k, fx0 = R.fx0 != null ? R.fx0 : (R.fx1 || R.x0) - 160, fx1 = R.fx1 || R.x0, hx = (fx0 + fx1)/2, hy = R.fb + 62*k;   /* 숨숨집에서 액자 밑으로 뛰어 매달림 */
+  a.q.push({m: 1, x: hx, y: hy, j: 1}); ppo(a, 'hangB', .8 + Math.random()*.5);
+  a.q.push({fh: hx - 18*k}); ppo(a, 'hangB', .4); a.q.push({fh: hx + 10*k}); ppo(a, 'hangB', .3); a.q.push({fh: fx1 - 16*k}); ppo(a, 'hangB', .4);
+  const ft = R.ft != null ? R.ft : R.fb - 160, yb = R.fb + 22*k, yt = ft + 30*k, ym = (yb + yt)/2;
+  a.q.push({fh: fx1 - 2*k}); a.q.push({fc: ym}); ppo(a, 'cling', .3); a.q.push({fc: ym + (yb - ym)*.5}); ppo(a, 'clingD', .25); a.q.push({fc: yt}); ppo(a, 'cling', .3);
+  /* 11.14: 액자 위로 올라가서 위 테두리를 걸어 다니다가 높은 캣타워로 폴짝 */
+  a.q.push({m: 1, x: fx1 - 22*k, y: ft, j: 1, top: 1}); ppo(a, 'sit', .6); const w = fx1 - fx0 - 60;
+  a.q.push({m: 1, x: fx0 + 30 + Math.random()*w*.5, y: ft, top: 1}); ppo(a, Math.random() < .5 ? 'sit' : 'stretch', 1 + Math.random()); a.q.push({m: 1, x: fx0 + 30 + w*(.5 + Math.random()*.5), y: ft, top: 1}); ppo(a, 'sit', .6);
+  let best = 1, bd = 1e9; R.lv.forEach((L, q) => { if(L.bub) return; const d = Math.abs(L.y - ft) + (L.y < ft - 150 ? 999 : 0); if(d < bd){ bd = d; best = q + 1; } }); const N = nodeAt(best);
+  a.q.push({m: 1, x: fx1 - 18*k, y: ft, top: 1}); a.q.push({m: 1, x: N.x, y: N.y, j: 1, top: 1}); plv(a, best); ppo(a, 'sit', 4); return true; }
 function toShelf(a, x){ const v = (outHouse(a), qlv(a)); if(v !== 'c'){ if(v !== 'f') walkTo(a, 0); pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); plv(a, 'c'); } else pgo(a, Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, x)), R.CT); }
 function toTower(a, k){ if(!R.tower){ toShelf(a, R.hX - 40); return; } walkTo(a, k); }
-function goHouse(a, sec){ if(R.tower) walkTo(a, nT()); else toShelf(a, R.hX); plv(a, 'h'); ppo(a, 'house', sec || 30); }
+/* 11.14: 숨숨집(짧은 캣타워) 가는 길 — 바닥에서는 기둥을 타고, 아니면 높은 캣타워에서 출렁다리를 건너서 */
+function toHouseTop(a){ if(!R.tower || !R.kb){ toShelf(a, R.hX); plv(a, 'h'); return; } if(qlv(a) === 'h') return; const k = a.k;
+  if(qlv(a) === 'f' && Math.random() < .6){ const fx = R.sx + 24*k, cx = qx(a); a.q.push({m: 1, x: fx, y: R.FL, wp: Math.abs(cx - fx) > 140 ? 'run' : undefined}); a.q.push({cl: R.hY + 6, px: R.sx}); a.q.push({m: 1, x: R.sx + 12*k, y: R.hY, j: 1}); plv(a, 'h'); return; }
+  walkTo(a, R.kb); const L = R.lv[R.kb - 1]; pgo(a, R.brB - 4, brY(R.brB - 4)); pgo(a, (R.brA + R.brB)/2, brY((R.brA + R.brB)/2)); pgo(a, R.sx + 16*k, R.hY); plv(a, 'h'); }
+function goHouse(a, sec){ toHouseTop(a); pgo(a, R.hX, R.hY); plv(a, 'h'); ppo(a, 'house', sec || 30); }
 /* 책장 선반: 빈 칸(자리 표시) > 카드 사이 틈 > 줄 끝 */
 function rowSpot(i, avoidX){ const r = R.rows[i]; if(!r) return null; const c = r.cards, cand = [];
   c.forEach(q => { if(q.ph) cand.push((q.x0 + q.x1)/2); }); for(let j = 0; j + 1 < c.length; j++){ if(!c[j].ph && !c[j + 1].ph) cand.push((c[j].x1 + c[j + 1].x0)/2); }
@@ -10065,7 +10072,7 @@ function stepNear(y){ let best = 0, bd = 1e9; R.st.forEach((S, k) => { const d =
 /* 11.07: 강아지 계단 없앰 — 고양이처럼 책장 선반을 사선으로 오르내림 */
 function dFloor(a){ let v = qlv(a); if(a.pose === 'dhouse' && !a.q.length){ a.pose = 'sit'; a.x = R.dh ? R.dh.x - 50 : a.x; }
   if(v === 'f') return; if(v === 'n'){ rowsToFloor(a, a._tx != null ? a._tx : qx(a)); return; } a._tx = null; pgo(a, a.x, R.FL); plv(a, 'f'); }
-function lowRow(){ let b = null, by = -1; R.rows.forEach((_, i) => { if(!rowOk(i)) return; const y = rowY(i); if(y != null && y < R.FL - 30 && y > R.FL - 200 && y > by){ by = y; b = i; } }); return b; }
+function lowRow(){ let b = null, by = -1; R.rows.forEach((_, i) => { if(!rowOk(i)) return; const y = rowY(i); if(y != null && y < R.FL - 30 && y > R.FL - 320 && y > by){ by = y; b = i; } }); return b; }   /* 11.14: 맨 아래 선반이 조금 높아도 강아지가 뛰어오름 */
 function dRow(a){ if(!R.tower) return false; const v = qlv(a), ok = R.rows.map((_, i) => i).filter(rowOk); if(!ok.length) return false; const i = ok[Math.floor(Math.random()*ok.length)];
   if(v === 'n'){ rowHops(a, qrow(a), i); if(qrow(a) === i){ const x = rowSpot(i, a.x); if(x != null){ pgo(a, x, rowY(i), i, 0); } } return true; }
   const b = lowRow(); if(b == null) return false; dFloor(a); const rb = R.rows[b], x0 = qx(a), bx = Math.max(rb.x0 + 16, Math.min(rb.x1 - 16, x0 + (x0 < (rb.x0 + rb.x1)/2 ? 1 : -1)*60*a.k));
@@ -10085,9 +10092,9 @@ function pstep(a, dt){
   if(s.fh != null){ const dx = s.fh - a.x, mv = Math.min(Math.abs(dx), 38*dt); a.pose = 'hangB'; a.flip = 1; a.clW = (a.clW || 0) + mv/60; if(Math.abs(dx) < 1.5){ a.x = s.fh; a.q.shift(); } else a.x += Math.sign(dx)*mv; return; }
   if(s.fc != null){ const dy = s.fc - a.y, mv = Math.min(Math.abs(dy), (dy < 0 ? 72 : 100)*dt); s.cp = (s.cp || 0) + mv/95; a.clW = s.cp; a.x = R.fx1 - 2*a.k; a.flip = 1; a.pose = dy < 0 ? 'cling' : 'clingD'; if(Math.abs(dy) < 2){ a.y = s.fc; a.q.shift(); } else a.y += Math.sign(dy)*mv; return; }
   if(s.cl != null){ const dy = s.cl - a.y, mv = Math.min(Math.abs(dy), (dy < 0 ? 66 : 90)*dt); s.cp = (s.cp || 0) + mv/95;   /* 10.99: 기둥을 끼고 왼쪽·오른쪽을 번갈아 매달려 오르내림 (가운데 지날 땐 뒷모습) */
-    const off = 15*a.k*Math.max(-1, Math.min(1, 1.7*Math.sin(2*Math.PI*s.cp))); a.x = R.tx + off; a.clW = s.cp;
+    const px = s.px ?? R.tx, off = 15*a.k*Math.max(-1, Math.min(1, 1.7*Math.sin(2*Math.PI*s.cp))); a.x = px + off; a.clW = s.cp;
     if(Math.abs(off) < 6*a.k){ a.pose = 'climbB'; a.flip = 1; } else { a.pose = dy < 0 ? 'cling' : 'clingD'; a.flip = off > 0 ? 1 : -1; }
-    if(Math.abs(dy) < 2){ a.y = s.cl; a.x = R.tx; a.q.shift(); } else a.y += Math.sign(dy)*mv; return; }
+    if(Math.abs(dy) < 2){ a.y = s.cl; a.x = px; a.q.shift(); } else a.y += Math.sign(dy)*mv; return; }
   if(s.wand){ const W = R.wand, cs = cats(), me = cs.indexOf(a), k = a.k; if(!W || !W.on){ a.q.shift(); if(a.wj){ a.y = a.wj.by; a.wj = null; } ppo(a, 'sit', 1.2); return; }   /* 10.99: 낚싯대 — 아래로 따라오고, 멈추면 웅크려 꼬리 살랑 → 번갈아 점프 */
     if(a.wj){ const J = a.wj; J.t += dt; const u = Math.min(1, J.t/J.d); a.y = J.by - J.h*Math.sin(Math.PI*u); a.x = J.x0 + (J.x1 - J.x0)*u; a.pose = u < .55 ? 'grabJ' : 'leapD';
       if(!J.hit && u > .45 && Math.hypot(W.fx - a.x, W.fy - (a.y - 38*k)) < 34*k){ J.hit = 1; W.vx += (W.fx > J.x0 ? 1 : -1)*160; W.vy += 260; }
@@ -10116,7 +10123,7 @@ function pstep(a, dt){
     if(!b.held && Math.abs(dx) < 12 && b.y > R.FL - 16 && Math.abs(b.vx) < 150){ a.ball = true; b.held = a; a.q.shift(); } if((s.tt = (s.tt || 0) + dt) > 9) a.q.shift(); return; }
   if(s.sync){ a.syncAt = s.sync; const o = s.with; s.t = (s.t || 0) + dt; if(!o || !R.pets.includes(o) || o.syncAt === s.sync || s.t > 7){ a.q.shift(); return; } if(o.q[0] && o.q[0].sync === s.sync){ a.q.shift(); return; } if(s.w) a.pose = s.w; return; }   /* 11.10: 둘이 같이 시작하도록 서로 기다리기 */
   if(s.m){ const ty = (s.row != null ? (rowY(s.row) ?? s.y) : s.y) + (s.row != null ? s.dy : 0); if(!a.hop) a.hop = {j: !!(s.j || a.q[1] && a.q[1].lv != null && Math.hypot(s.x - a.x, ty - a.y) > 24), x0: a.x, y0: a.y, t: 0, d: Math.max(.35, Math.hypot(s.x - a.x, ty - a.y)/(s.wp === 'sniff' ? 30 : s.wp === 'run' ? 300 : a.kind === 'd' ? 215 : 146))*(Math.abs(a.y - ty) > 18 || (a.q[1] && a.q[1].lv != null && Math.hypot(s.x - a.x, ty - a.y) > 24) ? .7 : 1)}; if(s.j) a.hop.d = .34; else if(a.hop.j || Math.abs(a.y - ty) > 18) a.hop.d = Math.max(.5, a.hop.d);
-    const h = a.hop; h.t += dt; const u = Math.min(1, h.t/h.d), up = h.y0 - ty, big = Math.abs(up) > 18 || h.j, v = big ? Math.max(0, Math.min(1, (u - .07)/.86)) : u; a.x = h.x0 + (s.x - h.x0)*v; const lift = Math.abs(up) > 4 || h.j ? Math.sin(Math.PI*v)*(up > 4 ? 22 + up*0.25 : up < -4 ? 18 : 16) : 0; a.y = h.y0 + (ty - h.y0)*v - lift; if(R.fb && a.x < R.x0 + 20) a.y = Math.max(a.y, R.fb + 50*a.k);   /* 10.96: 액자 안으로 안 들어가게 */
+    const h = a.hop; h.t += dt; const u = Math.min(1, h.t/h.d), up = h.y0 - ty, big = Math.abs(up) > 18 || h.j, v = big ? Math.max(0, Math.min(1, (u - .07)/.86)) : u; a.x = h.x0 + (s.x - h.x0)*v; const lift = Math.abs(up) > 4 || h.j ? Math.sin(Math.PI*v)*(up > 4 ? 22 + up*0.25 : up < -4 ? 18 : 16) : 0; a.y = h.y0 + (ty - h.y0)*v - lift; if(R.fb && a.x < R.x0 + 20 && !s.top) a.y = Math.max(a.y, R.fb + 50*a.k);   /* 10.96: 액자 안으로 안 들어가게 */
     if(Math.abs(s.x - h.x0) > 1) a.flip = s.x < h.x0 ? 1 : -1; a.lean = 0;
     if(big){ const air = u >= .07 && u <= .93; if(a.kind === 'c') a.pose = air ? (up > 4 ? (v < .55 ? 'leapU' : 'reach') : up < -4 ? 'leapD' : (v < .5 ? 'leapU' : 'leapD')) : 'crouch'; else { a.pose = air ? 'run' : 'bow'; if(air) a.lean = (up > 0 ? .5 : -.45)*Math.sin(Math.PI*Math.min(1, v*1.2)); } }
     else a.pose = s.wp || (a.kind === 'c' ? 'walk' : 'run'); if(u >= 1){ a.hop = null; a.lean = 0; a.dy = s.row != null ? s.dy : 0; a.q.shift(); while(a.q[0] && a.q[0].lv != null){ const L = a.q.shift(); a.lv = L.lv; if(L.row != null) a.row = L.row; a._planY = null; } } }   /* 10.96: 착지하자마자 층·줄을 바꿔서 한 장면 동안 옛 줄로 튀는 일(순간이동) 없게 */
@@ -10213,13 +10220,11 @@ function fetchBall(){ R.ball.landed = false; dogs().forEach((d, i) => { keepMove
 /* 캣타워 방울: 건드리면 흔들리고, 가까운 고양이가 사냥 자세 → 앞발로 툭툭 (너무 자주 건드리면 쳐다보기만) */
 function pomHit(P0){ const P = P0 && P0.top ? P0 : R.pom, now = Date.now(); P.amp = 1; P.taps = P.taps.filter(t => now - t < 30000).concat(now); const bored = P.taps.length > 8;
   const cs = cats().slice(); if(!cs.length) return; const cost = a => Math.hypot(a.x - P.x, a.y - P.y) + (a.pose === 'house' ? 400 : 0) + (a.lv === 'n' ? 250 : 0); cs.sort((a, b) => cost(a) - cost(b));   /* 10.97: 선반·집에 있던 고양이도 내려와서 반응 */ const a = cs[0];
-  pclr(a); if(P.lv) walkTo(a, P.lv); else toFloor(a); const by = P.base ?? R.FL, sx = P.x + 41*a.k; if(bored){ pgo(a, P.lv ? sx : sx + 30, by); ppo(a, 'sit', 3, () => { a.flip = 1; }); return; }
+  pclr(a); if(P.lv === 'h') toHouseTop(a); else if(P.lv) walkTo(a, P.lv); else toFloor(a); const by = P.base ?? R.FL, sx = P.x + 41*a.k; if(bored){ pgo(a, P.lv ? sx : sx + 30, by); ppo(a, 'sit', 3, () => { a.flip = 1; }); return; }
   pgo(a, sx, by); ppo(a, P.lv ? 'sit' : 'hunt', P.lv ? .4 : 1, () => { a.flip = 1; a.x = sx; }); ppo(a, Math.random() < .6 ? 'punch' : 'grab', 2.4, () => { a.flip = 1; a.x = sx; }); ppo(a, 'face', 1.4); ppo(a, 'sit', .4);
   if(cs[1] && !P.lv){ const b = cs[1]; pclr(b); toFloor(b); pgo(b, sx + 78*a.k, R.FL); ppo(b, 'watch', 6, () => { b.flip = 1; }); ppo(b, 'sit', .5); }
-  else if(cs[1] && P.frameHang){ const b = cs[1]; pclr(b); const e = R.tower ? lowRow() : null;   /* 한 마리는 책장 가까운 곳이나 캣타워 아래에서 구경 */
-    if(R.tower && R.lv.length >= 2){ const j = R.lv.length - 1; walkTo(b, j); ppo(b, 'watch', 7, () => { b.flip = R.lv[j - 1].x > P.x ? 1 : -1; }); }   /* 11.11: 캣타워 한 칸 아래에서 구경 */
-    else { if(e != null){ const rr = R.rows[e], x = rr.x0 + 26; toFloor(b); pgo(b, x + 50*b.k, R.FL); pgo(b, x, rowY(e), e, 0); plv(b, 'n', e); ppo(b, 'watch', 7, () => { b.flip = 1; }); } else { toFloor(b); pgo(b, R.tx + 60*b.k, R.FL); ppo(b, 'watch', 7, () => { b.flip = 1; }); } }
-    ppo(b, 'sit', .5); } }
+  else if(cs[1] && P.frameHang && R.kb){ const b = cs[1]; pclr(b); b.watchP = P; walkTo(b, R.kb); const mx = (R.brA + R.brB)/2 + 10*b.k; pgo(b, R.brB - 4, brY(R.brB - 4)); pgo(b, mx, brY(mx)); ppo(b, 'watch', 7, () => { b.flip = 1; }); ppo(b, 'sit', .5); }   /* 11.14: 브릿지에서 구경 */
+  else if(cs[1] && P.obs){ const b = cs[1]; pclr(b); b.watchP = P; const hi = R.lv.findIndex(q => q.bub); walkTo(b, hi + 1); ppo(b, 'watch', 7, () => { b.flip = 1; }); ppo(b, 'sit', .5); } }   /* 해먹에서 구경 */
 const bubbles = () => R.rows.map((_, i) => i).filter(i => i >= 2 && rowY(i) != null && rowY(i) > swTop() + 30 && rowY(i) < R.FL - 40).map(rowY);
 /* 창문형 투명 해먹: 원목 테두리 + 투명 반구 + 양옆 흡착판 (f=1: 고양이 앞쪽 유리) */
 function drawBubble(x, y, f){ const X = RX, rx = 27, ry = 20;
@@ -10235,13 +10240,26 @@ function drawWallScratch(S, i){ if(R.tower){ const X = RX, FL = R.FL, top = FL -
 function drawPom(){ (R.poms || [R.pom]).forEach(drawPom1); }
 function drawPom1(P){ const X = RX; if(P.frameHang && R.fb != null){ P.top = Math.min(R.fb - 2, P.y - 16); } if(P.arm){ X.fillStyle = '#8E603C'; rr2(Math.min(P.x, R.tx) - 3, P.top - 3, Math.abs(P.x - R.tx) + 6, 4, 2); X.fill(); }
   if(P.top){ const ang = P.amp*Math.sin(P.ph)*0.9, len = P.y - P.top, bx = P.x + Math.sin(ang)*len, by = P.top + Math.cos(ang)*len; X.strokeStyle = '#8a7d70'; X.lineWidth = 1; X.beginPath(); X.moveTo(P.x, P.top); X.lineTo(bx, by); X.stroke(); X.fillStyle = P.col || '#F29BB0'; X.beginPath(); X.arc(bx, by + 4, 6, 0, 7); X.fill(); X.fillStyle = 'rgba(255,255,255,.6)'; X.beginPath(); X.arc(bx - 1.8, by + 2.3, 1.8, 0, 7); X.fill(); P.bx = bx; P.by = by + 4; } }
-function drawTower(){ const X = RX, tx = R.tx, FL = R.FL, top = R.hY;
-  X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(tx, FL + 1, 44, 4, 0, 0, 7); X.fill();
-  X.fillStyle = '#E4CC9C'; X.fillRect(tx - 8, top, 16, FL - top); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = top + 4; y < FL - 6; y += 3.5){ X.beginPath(); X.moveTo(tx - 8, y); X.lineTo(tx + 8, y + 1.5); X.stroke(); }
-  R.lv.forEach((L, i) => { if(i === R.lv.length - 1) return; const px = L.x, y = L.y; if(L.bub){ X.fillStyle = '#C9A070'; X.fillRect(tx, y - 1, px - tx - 30, 5); return; } X.fillStyle = '#E4CC9C'; X.fillRect(Math.min(px, tx) - 2, y + 4, Math.abs(px - tx) + 4, 6); X.fillStyle = '#8E603C'; rr2(px - 30, y, 60, 9, 4); X.fill(); X.fillStyle = '#C79A6B'; rr2(px - 28, y - 3, 56, 6, 3); X.fill(); });
-
-  X.fillStyle = '#7A5233'; rr2(tx - 46, top - 2, 92, 9, 3); X.fill();
-  X.fillStyle = '#8E603C'; rr2(tx - 40, FL - 8, 80, 8, 3); X.fill(); }
+function drawTower(){ const X = RX, tx = R.tx, sx = R.sx, FL = R.FL, k = R.k, hY = R.hY, top = R.obsY;   /* 11.14: 높은 캣타워 + 전망대, 짧은 캣타워(기둥만) + 출렁다리 */
+  const wood = (x, y, w, h) => { X.fillStyle = '#8E603C'; rr2(x, y, w, h, 3); X.fill(); X.fillStyle = '#C79A6B'; rr2(x + 2, y - 3, w - 4, 6, 3); X.fill(); };
+  const pole = (x, y0, y1, w) => { X.fillStyle = '#E4CC9C'; X.fillRect(x - w/2, y0, w, y1 - y0); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = y0 + 4; y < y1 - 4; y += 3.5){ X.beginPath(); X.moveTo(x - w/2, y); X.lineTo(x + w/2, y + 1.5); X.stroke(); } };
+  X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(tx, FL + 1, 54, 4.5, 0, 0, 7); X.ellipse(sx, FL + 1, 38, 4, 0, 0, 7); X.fill();
+  pole(sx, hY, FL - 6, 16); X.fillStyle = '#8E603C'; rr2(sx - 34, FL - 8, 68, 8, 3); X.fill(); X.fillStyle = '#7A5233'; rr2(sx - 46, hY - 2, 92, 9, 3); X.fill();
+  X.fillStyle = '#8E603C'; rr2(sx - 52*k, hY + 22, 44*k, 5, 2); X.fill();   /* 숨숨집 왼쪽 해먹 받침 */
+  pole(tx, top, FL - 6, 18); X.fillStyle = '#8E603C'; rr2(tx - 48, FL - 9, 96, 9, 3); X.fill();
+  R.lv.forEach(L => { if(L.obs || L.bub) return; const w = (L.bridge ? 80 : 66)*k, x0 = L.side < 0 ? tx + 8 - w : tx - 8; wood(x0, L.y, w, 9); });
+  { const L = R.lv.find(q => q.bub); if(L){ X.fillStyle = '#C9A070'; X.fillRect(tx, L.y - 1, L.x - tx - 26, 5); } }
+  /* 전망대: 둥근 바닥 + 난간 + 지붕 */
+  const ow = 66*k; wood(tx - ow, top, ow*2, 10); X.fillStyle = '#E9CDD2'; X.beginPath(); X.ellipse(tx, top - 2, 38*k, 5.5, 0, 0, 7); X.fill();
+  X.strokeStyle = '#8E603C'; X.lineWidth = 2; X.beginPath(); X.moveTo(tx - ow + 4, top - 24*k); X.lineTo(tx + ow - 4, top - 24*k); X.stroke(); X.lineWidth = 1.5; for(let x = -ow + 6; x <= ow - 6; x += 13*k){ X.beginPath(); X.moveTo(tx + x, top - 2); X.lineTo(tx + x, top - 24*k); X.stroke(); }
+  X.fillStyle = '#8E603C'; X.fillRect(tx - ow + 2, top - 46*k, 4, 44*k); X.fillRect(tx + ow - 6, top - 46*k, 4, 44*k);
+  X.fillStyle = '#D9B98C'; X.beginPath(); X.moveTo(tx - ow - 8, top - 44*k); X.quadraticCurveTo(tx, top - 96*k, tx + ow + 8, top - 44*k); X.closePath(); X.fill(); X.fillStyle = '#C79A63'; rr2(tx - ow - 10, top - 48*k, ow*2 + 20, 6, 3); X.fill();
+  /* 출렁다리 */
+  const ax = R.brA, bx = R.brB, yb = hY + 3, n = Math.max(6, Math.round((bx - ax)/16));
+  X.strokeStyle = '#7A5636'; X.lineWidth = 2; X.beginPath(); X.moveTo(ax, yb - 20); X.quadraticCurveTo((ax + bx)/2, yb - 6, bx, yb - 20); X.stroke();
+  for(let i = 0; i <= n; i++){ const u = i/n, x = ax + (bx - ax)*u, y = yb + Math.sin(Math.PI*u)*9; X.strokeStyle = 'rgba(122,86,54,.6)'; X.lineWidth = 1; X.beginPath(); X.moveTo(x, y - 2); X.lineTo(x, yb - 20 + Math.sin(Math.PI*u)*7); X.stroke(); X.fillStyle = i % 2 ? '#A9784C' : '#B88759'; rr2(x - 6, y - 3, 12, 6, 2); X.fill(); }
+  X.strokeStyle = '#7A5636'; X.lineWidth = 1.6; X.beginPath(); X.moveTo(ax, yb); X.quadraticCurveTo((ax + bx)/2, yb + 18, bx, yb); X.stroke(); }
+const brY = x => { const u = Math.max(0, Math.min(1, (x - R.brA)/Math.max(1, R.brB - R.brA))); return R.hY + 3 + Math.sin(Math.PI*u)*9 - 3; };
 function drawTriScratch(){ const X = RX, T = R.tri, FL = R.FL, x0 = T.x0, x1 = x0 + T.w, h = T.h;
   X.fillStyle = 'rgba(0,0,0,.1)'; X.beginPath(); X.ellipse((x0 + x1)/2, FL + 1, T.w/2 + 4, 3.5, 0, 0, 7); X.fill();
   X.fillStyle = '#C8955E'; X.beginPath(); X.moveTo(x0, FL); X.lineTo(x0, FL - h); X.lineTo(x1, FL); X.closePath(); X.fill();
@@ -10290,7 +10308,7 @@ function roomStatic(X){
   X.fillStyle = lg2(0, CT, 0, FL, shd(c[0], -.05), shd(c[0], -.2)); rr2(cx0, CT + 6, cw, FL - CT - 8, 3); X.fill(); X.fillStyle = shd(c[0], -.28); X.fillRect(cx0 + 6, FL - 3, 5, 3); X.fillRect(R.cx1 - 11, FL - 3, 5, 3);
   X.strokeStyle = shd(c[0], -.3); X.lineWidth = 1; X.beginPath(); X.moveTo(cx0 + cw/2, CT + 10); X.lineTo(cx0 + cw/2, FL - 6); X.stroke(); X.fillStyle = shd(c[1], -.1); X.beginPath(); X.arc(cx0 + cw/2 - 7, CT + 22, 1.8, 0, 7); X.arc(cx0 + cw/2 + 7, CT + 22, 1.8, 0, 7); X.fill();
   X.fillStyle = c[0]; rr2(cx0 - 4, CT, cw + 8, 7, 2); X.fill(); X.fillStyle = c[1]; X.fillRect(cx0 - 2, CT, cw + 4, 2);
-  if(R.tower){ drawTower(); R.lv.forEach(L => { if(L.bub) drawBubble(L.x, L.y, 0); }); } else { const post = R.tx; X.fillStyle = '#7A5233'; rr2(post - 22, FL - 80, 44, 7, 2); X.fill(); X.fillStyle = '#E4CC9C'; X.fillRect(post - 8, FL - 73, 16, 67); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = FL - 70; y < FL - 8; y += 3.5){ X.beginPath(); X.moveTo(post - 8, y); X.lineTo(post + 8, y + 1.5); X.stroke(); } X.fillStyle = '#8E603C'; rr2(post - 24, FL - 8, 48, 8, 2); X.fill(); }
+  if(R.tower){ drawTower(); R.lv.forEach(L => { if(L.bub) drawBubble(L.x, L.y, 0); }); drawBubble(R.sx - 62*R.k, R.hY + 18, 0); } else { const post = R.tx; X.fillStyle = '#7A5233'; rr2(post - 22, FL - 80, 44, 7, 2); X.fill(); X.fillStyle = '#E4CC9C'; X.fillRect(post - 8, FL - 73, 16, 67); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = FL - 70; y < FL - 8; y += 3.5){ X.beginPath(); X.moveTo(post - 8, y); X.lineTo(post + 8, y + 1.5); X.stroke(); } X.fillStyle = '#8E603C'; rr2(post - 24, FL - 8, 48, 8, 2); X.fill(); }
   if(dogs().length){ const two = dogs().length > 1; X.fillStyle = '#C7A3AA'; X.beginPath(); X.ellipse(R.cush - (two ? 22 : 0), FL - 3, 40 + (two ? 24 : 0), 9, 0, 0, 7); X.fill(); X.fillStyle = '#E9CDD2'; X.beginPath(); X.ellipse(R.cush - (two ? 22 : 0), FL - 6, 32 + (two ? 24 : 0), 6, 0, 0, 7); X.fill(); }
   drawJar2(); if(room.cats.length) drawWandBox();
   if(R.dh){ R.st.forEach(drawStep); drawDogHouse(); }
