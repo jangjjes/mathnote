@@ -830,8 +830,6 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 #top.tf3 .topBook svg{width:12px;height:12px}
 #top.tf3 #noteName{font-size:14px!important;min-width:56px}
 #top.tf3 #pageInfo{padding:2px 6px}
-/* 10.93: 화면 밖 노트 카드는 그리지 않음 (노트가 많을 때 가볍게) */
-#shelf .book{content-visibility:auto;contain-intrinsic-size:auto 200px}
 #subBox{position:fixed;inset:0;z-index:40;background:rgba(20,20,24,.35);display:flex;align-items:center;justify-content:center;padding:16px}
 #subBox .subCard{background:#fff;border-radius:22px;width:min(460px,100%);padding:20px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.22)}
 #subBox h3{margin:0 0 4px;font-size:20px}#subBox .subFree{margin:0 0 12px;color:#636366;font-size:14px}
@@ -1129,7 +1127,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '10.93';
+const APP_VER = '10.95';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1149,7 +1147,7 @@ function dialog({title, text='', input=null, options=null, ok=T('확인'), dange
     if(options){ sel.innerHTML = options.map(o=>`<option value="${o.v}">${esc(o.t)}</option>`).join(''); sel.value = options.find(o=>o.sel)?.v ?? options[0].v; }
     $('mOk').textContent = ok; $('mOk').className = danger ? 'danger' : 'pri';
     $('modal').classList.remove('hidden');
-    if(input!==null) setTimeout(()=>{ inp.focus(); inp.select(); }, 50);
+    if(input!==null){ try{ inp.focus(); inp.select(); }catch(_){} setTimeout(()=>{ inp.focus(); inp.select(); }, 50); }
     const done = v => { $('modal').classList.add('hidden'); $('mOk').onclick=$('mCancel').onclick=inp.onkeydown=null; res(v); };
     $('mOk').onclick = () => done(input!==null ? inp.value.trim() : options ? sel.value : true);
     $('mCancel').onclick = () => done(null);
@@ -9554,22 +9552,22 @@ const RIGX = (() => {
   const STAND = o => B([-13, -22], [13, -22], {nf: g(-14), ff: g(-11.5), nh: g(14), fh: g(16.5)}, o);
   const SIT = o => B([-10, -24], [9, -12.5], {nf: g(-11), ff: g(-8.5), nh: g(-1), fh: g(1.5)}, Object.assign({hy: -11, tb: .35, tbend: -.3, sway: .1, sf: 1.4}, o || {}));
   const LIE = o => B([-13, -10], [13, -10], {nf: g(-27), ff: g(-24), nh: g(1), fh: g(4)}, Object.assign({hy: -8, tb: -.2, tbend: .12, sway: .15, sf: 1.2}, o || {}));
-  const gf = (ph, duty, s, lift, off) => { const p = ((ph + off) % 1 + 1) % 1; if(p < duty){ const u = p/duty; return [lerp(-s/2, s/2, u), 0]; } const u = (p - duty)/(1 - duty); return [lerp(s/2, -s/2, sm(u)), -lift*Math.sin(Math.PI*u)]; };
+  const gf = (ph, duty, s, lift, off) => { const p = ((ph + off) % 1 + 1) % 1; if(p < duty){ const u = p/duty; return [lerp(-s/2, s/2, u), 0]; } const u = (p - duty)/(1 - duty); return [lerp(s/2, -s/2, sm(u)), -lift*Math.sin(Math.PI*u), Math.sin(Math.PI*Math.min(1, u*1.3))]; };
   /* 자세 → 목표 (왼쪽을 보는 기준, 발 밑이 y=0) */
   function target(a){ const p = a.pose, c = a.kind === 'c', t = RT, st = a.st || 0, pd = Math.max(.3, a.pdur || 2), rg = a.rg;
     const moving = !!a.hop && (rg.v > 8 || (a.q[0] && a.q[0].m)), air = a.hop && Math.abs(a.hop.y0 - (a.y)) > 3 && ['leapU', 'leapD', 'reach'].includes(p);
-    if(c && (p === 'leapU' || p === 'reach') || !c && a.hop && a.lean > .05) return B([-11, -30], [12, -19], {nf: r(p === 'reach' ? -9 : -8, p === 'reach' ? -2 : 6), ff: r(p === 'reach' ? -7 : -6, p === 'reach' ? 0 : 8), nh: r(11, 11), fh: r(13, 10)}, {hx: -10, hy: -8, ha: -.1, tb: -.5, tbend: .08, arch: -2});
-    if(c && p === 'leapD' || !c && a.hop && a.lean < -.05) return B([-12, -18], [12, -27], {nf: r(-7, 13), ff: r(-5, 13), nh: r(2, 8), fh: r(4, 8)}, {hx: -10, hy: -9, ha: .15, tb: -.4, tbend: .1});
+    if(c && (p === 'leapU' || p === 'reach') || !c && a.hop && a.lean > .05) return B([-11, -30], [12, -19], {nf: r(p === 'reach' ? -21 : -22, p === 'reach' ? -7 : 3), ff: r(p === 'reach' ? -19 : -20, p === 'reach' ? -4 : 6), nh: r(13, 12), fh: r(15, 11)}, {hx: -10, hy: -8, ha: -.1, tb: -.5, tbend: .08, arch: -2});
+    if(c && p === 'leapD' || !c && a.hop && a.lean < -.05) return B([-12, -18], [12, -27], {nf: r(-15, 16), ff: r(-12, 17), nh: r(2, 8), fh: r(4, 8)}, {hx: -10, hy: -9, ha: .15, tb: -.4, tbend: .1});
     if(p === 'crouch') return B([-13, -15], [13, -14.5], {nf: g(-15), ff: g(-12.5), nh: g(13.5), fh: g(16)}, {hx: -11, hy: -6, ha: -.12, wig: 1, tb: -1.3, sway: .35, sf: 9, arch: 2});
     if(p === 'walk' || p === 'run' || p === 'sniff' || (moving && !['punch', 'brawl'].includes(p))){
-      const v = rg.v, fast = v > (c ? 150 : 170), sn = p === 'sniff', cyc = cl(v*(c ? .3 : .26), 18, fast ? 52 : 40), duty = fast ? .42 : c ? .62 : .5, s = cyc*duty, lift = fast ? 5 : 3.4;
-      const off = c ? (fast ? {nh: 0, fh: .12, nf: .5, ff: .62} : {nh: 0, nf: .25, fh: .5, ff: .75}) : (fast ? {nh: 0, fh: .12, nf: .5, ff: .62} : {nh: 0, ff: 0, fh: .5, nf: .5});
+      const v = rg.v, fast = v > (c ? 150 : 170), sn = p === 'sniff', cyc = c && !fast ? 37 : cl(v*.26, 18, fast ? 52 : 40), duty = fast ? .42 : c ? .56 : .5, s = cyc*duty, lift = fast ? 5 : 3.4;
+      const off = c ? (fast ? {nh: 0, fh: .12, nf: .5, ff: .62} : {nh: 0, nf: .75, fh: .5, ff: .25}) : (fast ? {nh: 0, fh: .12, nf: .5, ff: .62} : {nh: 0, ff: 0, fh: .5, nf: .5});
       const ph = rg.d/cyc, bobS = (fast ? 1.6 : .7)*Math.cos(4*Math.PI*(ph + off.nf)), bobH = (fast ? 1.6 : .7)*Math.cos(4*Math.PI*(ph + off.nh));
-      const f = {}; const nb = {nf: -1, ff: 1.5, nh: 1, fh: 3.5}; for(const k in off){ const q = gf(ph, duty, s, lift, off[k]); f[k] = d(q[0] + (k[1] === 'f' ? -13 : 13) + nb[k], q[1]); }
-      return B([-13, -22 + bobS], [13, -22 + bobH], f, {walk: 1, hx: sn ? -12 : -9, hy: sn ? -2 + Math.abs(Math.sin(t*7))*1.2 : -9.5 + .5*Math.sin(4*Math.PI*ph - 1), ha: sn ? .25 : .05, tb: c ? (fast ? -.6 : -1.9) : -1.5, tbend: c ? .2 : .12, sway: c ? .18 : .7, sf: c ? 2.4 : 14, tk: c ? 70 : 160, tongue: !c && fast ? 1 : 0, mode: !c && fast ? 'happy' : 'open'}); }
+      const f = {}; const nb = {nf: -1, ff: 1.5, nh: 1, fh: 3.5}; for(const k in off){ const q = gf(ph, duty, s, lift, off[k]); f[k] = d(q[0] + (k[1] === 'f' ? -13 : 13) + nb[k], q[1]); f[k][3] = q[2] || 0; }
+      const by = c && !fast ? -21 : -22; return B([-13, by + bobS], [13, by + bobH], f, {walk: 1, hx: sn ? -12 : -9, hy: sn ? -2 + Math.abs(Math.sin(t*7))*1.2 : (c ? -8.5 : -9.5) + .5*Math.sin(4*Math.PI*ph - 1), ha: sn ? .25 : .05, tb: c ? (fast ? -.6 : -1.62) : -1.5, tbend: c ? (fast ? .2 : 0) : .12, hook: c && !fast ? -.5 : 0, sway: c ? .18 : .7, sf: c ? 2.4 : 14, tk: c ? 70 : 160, tongue: !c && fast ? 1 : 0, mode: !c && fast ? 'happy' : 'open'}); }
     if(p === 'stretch' || p === 'loaf') return LIE({mode: p === 'loaf' || Math.sin(t*.4 + a.i) > .3 ? 'closed' : 'open', hy: p === 'loaf' ? -8 - .8*Math.sin(t*1.5) : -8});
     if(p === 'sleep' || (!c && p === 'lie')){ const sl = p === 'sleep', br = Math.sin(t*1.6)*.6; return B([-13, -10 + br*.4], [13, -10 + br*.3], {nf: g(-24), ff: g(-21), nh: g(1), fh: g(4)}, {hx: sl ? -7 : -9, hy: sl ? -4 : -8, ha: sl ? .35 : 0, mode: sl ? 'closed' : 'open', tb: c && sl ? .3 : -.2, tbend: c && sl ? .32 : .12, sway: sl ? .03 : (c ? .15 : .5), sf: c ? 1.2 : (sl ? 1 : 6), tk: c ? 70 : 140}); }
-    if(p === 'hunt' || p === 'butt'){ const w = p === 'butt' || st > .3; return B([-13, -13], [13, -15], {nf: g(-16), ff: g(-13.5), nh: g(13), fh: g(15.5)}, {wig: w ? 1 : 0, hx: -11, hy: -5, ha: -.1, tb: -.5, tbend: .05, sway: .4, sf: 11, arch: 3}); }
+    if(p === 'hunt' || p === 'butt'){ const w = p === 'butt' || st > .3; return B([-13, -11], [13, -25], {nf: g(-16), ff: g(-13.5), nh: g(13), fh: g(15.5)}, {wig: w ? 1 : 0, hx: -11, hy: -3, ha: -.05, tb: -1.55, tbend: 0, hook: .5, sway: .45, sf: 10, arch: 3}); }
     if(p === 'play' || p === 'belly'){ const bat = Math.sin(t*(c ? 6 : 9)); return B([-13, -10], [13, -10], {nf: r(-6 + bat*2.5, 6 - bat*1.5), ff: r(-3 - bat*2, 5 + bat*1.2), nh: r(-2, 8), fh: r(1, 7)}, {inv: -1, belly: 1, hx: -11, hy: -2, ha: -1.05 + .1*Math.sin(t*3.2), mode: c ? 'happy' : 'happy', tongue: c ? 0 : 1, tb: c ? -.6 : -1.4, tbend: .1, sway: c ? .3 : .8, sf: c ? 2.2 : 14, tk: c ? 70 : 160}); }
     if(p === 'bow'){ return B([-11.5, -12], [14.5, -25], {nf: g(-19), ff: g(-16), nh: g(14), fh: g(16.5)}, {hx: -11, hy: -6, ha: -.1 + Math.sin(t*14)*.05, mode: 'happy', tongue: 1, tb: -1.7, tbend: .1, sway: .9, sf: 16, tk: 170, arch: -3}); }
     if(p === 'scratch'){ const w = Math.sin(t*16); return B([-4, -38], [7, -13], {nf: d(-12, -52 + w*5), ff: d(-10, -48 - w*5), nh: g(4), fh: g(6.5)}, {hx: -7, hy: -12, ha: -.1, mode: 'closed', tb: .4, tbend: -.25, sway: .15}); }
@@ -9586,14 +9584,29 @@ const RIGX = (() => {
       const e = ramp(st, 0, .45)*(1 - ramp(st, pd - .45, pd)), burst = st > .45 && ((st - .45) % 1.15) < .8, vib = burst ? Math.sin(t*70) : 0;
       const o = SIT({hx: -9 + 3*e, hy: -11 + 2.5*e + vib*.5*e, ha: -.42*e, mode: e > .5 ? 'closed' : 'open', mouth: burst ? .25 : 0, hlTop: e > .15, hl: [9.6 + 3.2*e, 9.6 + 3.2*e]});
       o.S = [-10 + 2*e, -24 + 1.5*e]; o.H = [9 - e, -12.5 + e]; o.f.nh = e > .05 ? d(lerp(-1, -11 + vib*1.6, e), lerp(0, -30 + vib*2.2, e)) : g(-1); return o; }
-    if(p === 'punch'){   // 엉덩이 붙이고 상체를 세워, 한쪽 앞발을 머리 위로 들었다가 위에서 아래로 내려치기
-      const up = ramp(st, 0, .35)*(1 - ramp(st, pd - .3, pd)), cyc = ((st - .35)/.75) % 1; let paw = [-18, -30];
-      if(st > .35 && st < pd - .3){ if(cyc < .45){ const e = sm(cyc/.45); paw = [lerp(-18, -4, e), lerp(-30, -54, e)]; } else if(cyc < .62){ const e = (cyc - .45)/.17; paw = [lerp(-4, -23, e), lerp(-54, -46, e) - 7*Math.sin(Math.PI*e)];
-          if(e > .75 && RT - (a._hitT || 0) > .3){ a._hitT = RT; if(R.tower && a.kind === 'c' && Math.abs(a.x - 22*a.k - R.pom.x) < 12 && Math.abs(a.y - R.FL) < 4){ R.pom.amp = Math.min(1, Math.max(R.pom.amp, .5) + .25); R.pom.ph = Math.PI*.5; } } }
-        else { const e = sm((cyc - .62)/.38); paw = [lerp(-23, -18, e), lerp(-46, -30, e)]; } }
-      else paw = [lerp(-11, -18, up), lerp(0, -30, up)];
-      const o = SIT({hx: -8, hy: -12 - 1*up, ha: -.15*up, tb: .35, sway: up > .5 ? .4 : .1, sf: 7}); o.S = [lerp(-10, -3, up), lerp(-24, -36, up)]; o.H = [lerp(9, 8, up), -12.5 + .5*up];
+    if(p === 'punch'){   // 10.95: 꼿꼿이 앉아 팔을 거의 편 채 어깨를 축으로 크게 — 앞으로 들어 머리 위까지 → 잠깐 겨누고 → 휙(발가락 쫙) → 내려놓기
+      const up = ramp(st, 0, .3)*(1 - ramp(st, pd - .3, pd)), S0 = [lerp(-10, -6, up), lerp(-24, -29, up)], H0 = [9, -12.5 + .5*up], th = Math.atan2(H0[1] - S0[1], H0[0] - S0[0]), J = [S0[0] + Math.cos(th) - 5*Math.sin(th), S0[1] + Math.sin(th) + 5*Math.cos(th)];
+      let ang = 2.3, rad = 17.6, spread = 0;
+      if(st > .3 && st < pd - .3){ const cyc = ((st - .3)/.72) % 1;
+        if(cyc < .34){ const e = sm(cyc/.34); ang = lerp(2.3, 4.4, e); rad = lerp(17.6, 18.9, e); }
+        else if(cyc < .42){ ang = 4.4; rad = 18.9; }
+        else if(cyc < .5){ const e = (cyc - .42)/.08; ang = lerp(4.4, 3.0, e*e); rad = 19; spread = 1;
+          if(e > .7 && RT - (a._hitT || 0) > .3){ a._hitT = RT; if(R.tower && a.kind === 'c' && Math.abs(a.x - 22*a.k - R.pom.x) < 14 && Math.abs(a.y - R.FL) < 4){ R.pom.amp = Math.min(1, Math.max(R.pom.amp, .5) + .25); R.pom.ph = Math.PI*.5; } } }
+        else { const e = sm((cyc - .5)/.5); ang = lerp(3.0, 2.3, e); rad = lerp(19, 17.6, e); spread = e < .35 ? 1 : 0; } }
+      let paw = [J[0] + Math.cos(ang)*rad, J[1] + Math.sin(ang)*rad]; if(up < 1 && (st < .3 || st > pd - .3)) paw = [lerp(-11, paw[0], up), lerp(0, paw[1], up)];
+      const o = SIT({hx: -9 + up, hy: -11 - 2*up, ha: -.15*up, tb: .35, sway: up > .5 ? .35 : .1, sf: 8, spread}); o.S = S0; o.H = H0;
       o.f.nf = up > .05 ? d(paw[0], paw[1]) : g(-11); o.f.ff = g(-8.5); return o; }
+    if(p === 'grab'){   // 10.95: 뒷발로 일어서서 두 앞발을 번쩍 (장난감 잡기)
+      const up = ramp(st, 0, .4)*(1 - ramp(st, pd - .45, pd)), w = Math.sin(st*9);
+      if(up > .5 && Math.abs(w) > .95 && RT - (a._hitT || 0) > .25 && R.tower && Math.abs(a.x - 22*a.k - R.pom.x) < 30){ a._hitT = RT; R.pom.amp = Math.min(1, Math.max(R.pom.amp, .4) + .2); }
+      const o = SIT({hx: -8, hy: -11 - 2*up, ha: -.4*up, tb: .35 + .4*up, tbend: -.25, sway: .3, sf: 5, spread: up > .5 ? 1 : 0}); o.S = [lerp(-10, -6, up), lerp(-24, -44, up)]; o.H = [lerp(9, 4, up), lerp(-12.5, -19, up)];
+      o.f.nf = up > .05 ? d(lerp(-11, -15 + w*2, up), lerp(0, -64 - w*3, up)) : g(-11); o.f.ff = up > .05 ? d(lerp(-8.5, -11 - w*2, up), lerp(0, -62 + w*3, up)) : g(-8.5); o.f.nh = g(lerp(-1, 1, up)); o.f.fh = g(lerp(1.5, 4, up)); return o; }
+    if(p === 'knead'){ const k = Math.sin(t*5.5); return B([-13, -17 + .8*Math.abs(k)], [13, -23], {nf: d(-15 - 1.5*Math.max(0, k), -3.5*Math.max(0, k)), ff: d(-12 - 1.5*Math.max(0, -k), -3.5*Math.max(0, -k)), nh: g(14), fh: g(16.5)}, {mode: 'closed', purr: 1, hx: -9, hy: -9 + .6*k, ha: -.08 + .04*k, tb: -1.55, tbend: .02, hook: -.5, sway: .08, sf: 2, spread: k > .6 ? 1 : 0, blanket: 1}); }
+    if(p === 'purr'){ const b = Math.sin(t*1.6)*.5; return B([-13, -10 + b*.4], [13, -10 + b*.3], {nf: g(-13), ff: g(-10), nh: g(2), fh: g(5)}, {tuck: 1, purr: 1, mode: 'closed', hx: -8, hy: -7 + Math.sin(t*30)*.12, ha: .05, tb: .2, tbend: .3, sway: .03, sf: 1}); }
+    if(p === 'tilt'){ const r = st < .3 ? 0 : st < 1.2 ? .36 : st < 1.5 ? 0 : st < 2.3 ? -.3 : 0, o = c ? SIT({ha: r, q: Math.abs(r) > .2}) : STAND({ha: r, q: Math.abs(r) > .2, tb: -1.6, tbend: .1, sway: .6, sf: 10, tk: 150, tongue: 1}); return o; }
+    if(p === 'nose'){ const o = c ? STAND({hx: -12.5, hy: -9, tb: -1.62, tbend: 0, hook: -.5}) : STAND({hx: -13, hy: -8, mode: 'happy', tongue: 1, tb: -1.6, tbend: .1, sway: .9, sf: 16, tk: 170}); return o; }
+    if(p === 'rub'){ const k = Math.sin(st*3.2); return STAND({lean: 1, hx: -11, hy: -7 + k*2, ha: .3*k, mode: 'closed', tb: -1.62, tbend: 0, hook: -.5, sway: .12, sf: 2.5}); }
+    if(p === 'hop'){ const o = STAND({mode: 'happy', tongue: 1, tb: -1.6, tbend: .1, sway: .9, sf: 16, tk: 170}); o.jump = Math.max(0, Math.sin(st*9))*6; return o; }
     if(p === 'bigstretch'){   // 앞발을 두 번에 나눠 쭉 → 엉덩이 번쩍·부르르 → 하품 → 뒷다리 쭉
       const k = pd/6.4, T = st/k, A = ramp(T, .3, 1.3)*(1 - ramp(T, 3.0, 3.8)), Bk = ramp(T, 3.9, 4.6)*(1 - ramp(T, 5.5, 6.1)), sh = T > 1.4 && T < 2.9 ? Math.sin(t*55)*.35 : 0;
       const reach = T < .3 ? 0 : T < .7 ? .5*ramp(T, .3, .7) : T < 1.1 ? .5 + .5*ramp(T, .7, 1.1) : T < 3.0 ? 1 : 1 - ramp(T, 3.0, 3.8), mo = ramp(T, 2.9, 3.3)*(1 - ramp(T, 3.8, 4.1));
@@ -9629,7 +9642,7 @@ const RIGX = (() => {
       [['S', S0, 0], ['H', H0, wg]].forEach(([K, P, o]) => { const s = rg[K]; s.vx += (320*(P[0] + o - s.x) - 34*s.vx)*h; s.vy += (320*(P[1] - jp - s.y) - 34*s.vy)*h; s.x += s.vx*h; s.y += s.vy*h; });
       sp(rg.hx, T.hx, 160, 15, h); sp(rg.hy, T.hy, 160, 15, h); sp(rg.ha, T.ha, 110, 13, h); sp(rg.inv, T.inv, 60, 12, h);
       const th = Math.atan2(rg.H.y - rg.S.y, rg.H.x - rg.S.x); let par = th + T.tb;
-      rg.tail.forEach((s, j) => { const tg = par + T.tbend + T.sway*Math.sin((RT - dtA + i*h)*T.sf - j*.55); sp(s, tg, T.tk, 9, h); par = s.x; });
+      rg.tail.forEach((s, j) => { const tg = par + T.tbend + (T.hook && j >= 4 ? T.hook : 0) + T.sway*Math.sin((RT - dtA + i*h)*T.sf - j*.55); sp(s, tg, T.tk, 9, h); par = s.x; });
       for(const k in T.f){ const q = T.f[k], F = rg.F[k], front = k[1] === 'f', P = front ? rg.S : rg.H, co = Math.cos(th), si = Math.sin(th);
         let tx = q[0], ty = q[1]; if(q[2] === 'r'){ const jx = P.x + co*1 - si*5, jy = P.y + si*1 + co*5; tx = jx + q[0]; ty = jy + q[1]; }
         if(q[2] === 'd' && !T.walk){ F.x = tx; F.y = ty; F.vx = F.vy = 0; continue; }
@@ -9638,13 +9651,14 @@ const RIGX = (() => {
         F.vx += (700*(tx - F.x) - 50*F.vx)*h; F.vy += (700*(ty - F.y) - 50*F.vy)*h; F.x += F.vx*h; F.y += F.vy*h; } }
     rg.hy.v -= accY*.02; return T; }
   /* 그리기 */
-  function limb(X, L, w1, w2, col, paw, ground, ol){ if(ol){ X.strokeStyle = ol; X.lineCap = 'round'; X.lineJoin = 'round'; X.lineWidth = w1 + 1.6; X.beginPath(); X.moveTo(L[0][0], L[0][1]); X.lineTo(L[1][0], L[1][1]); X.lineTo(L[2][0], L[2][1]); X.stroke(); }
+  function limb(X, L, w1, w2, col, paw, ground, ol, curl, spread){ curl = curl || 0; if(ol){ X.strokeStyle = ol; X.lineCap = 'round'; X.lineJoin = 'round'; X.lineWidth = w1 + 1.6; X.beginPath(); X.moveTo(L[0][0], L[0][1]); X.lineTo(L[1][0], L[1][1]); X.lineTo(L[2][0], L[2][1]); X.stroke(); }
     X.strokeStyle = col; X.lineCap = 'round'; X.lineWidth = w1; X.beginPath(); X.moveTo(L[0][0], L[0][1]); X.lineTo(L[1][0], L[1][1]); X.stroke(); X.lineWidth = w2; X.beginPath(); X.moveTo(L[1][0], L[1][1]); X.lineTo(L[2][0], L[2][1]); X.stroke();
-    const an = ground ? 0 : Math.atan2(L[2][1] - L[1][1], L[2][0] - L[1][0]) - Math.PI/2; X.save(); X.translate(L[2][0] - 1.2, L[2][1] - 1.4); X.rotate(an);
-    if(ol){ X.fillStyle = ol; X.beginPath(); X.ellipse(0, 0, 5.2, 3.5, 0, 0, 7); X.fill(); } X.fillStyle = paw; X.beginPath(); X.ellipse(0, 0, 4.4, 2.7, 0, 0, 7); X.fill(); X.restore(); }
+    const an = (ground ? 0 : Math.atan2(L[2][1] - L[1][1], L[2][0] - L[1][0]) - Math.PI/2) - curl*1.3; X.save(); X.translate(L[2][0] - 1.2, L[2][1] - 1.4); X.rotate(an);
+    if(ol){ X.fillStyle = ol; X.beginPath(); X.ellipse(0, 0, 5.2, 3.5, 0, 0, 7); X.fill(); } X.fillStyle = paw; X.beginPath(); X.ellipse(-curl*1.2, 0, 4.4, 2.7, 0, 0, 7); X.fill(); if(spread){ [-3.2, -1, 1.2].forEach((dx, i) => { X.beginPath(); X.arc(dx - 1.5, 2.6 + (i === 1 ? .6 : 0), 1.5, 0, 7); X.fill(); }); } X.restore(); }
   function draw(a, C){ const X = RX, T = update(a), rg = a.rg, c = a.kind === 'c', t = RT;
     X.save(); X.translate(a.x, a.y); X.scale(a.flip*a.k, a.k);
     if(!a.hop || Math.abs(a.y - (a.hop.y0)) < 3){ X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(0, 0, c ? 19 : 22, 3, 0, 0, 7); X.fill(); }
+    if(T.blanket){ X.fillStyle = '#EDE3D6'; X.beginPath(); X.ellipse(-13, 0, 20, 4, 0, Math.PI, 0); X.fill(); }
     if(T.spin){ X.rotate(Math.sin(t*8)*.25); }
     const inv = rg.inv.x; if(Math.abs(inv - 1) > .01){ X.translate(0, -10); X.scale(1, inv); X.translate(0, 10); }
     const S = [rg.S.x, rg.S.y], H = [rg.H.x, rg.H.y], th = Math.atan2(H[1] - S[1], H[0] - S[0]), co = Math.cos(th), si = Math.sin(th);
@@ -9653,7 +9667,7 @@ const RIGX = (() => {
     const legs = {nf: ik(Rr(S, 1, 5), [rg.F.nf.x, rg.F.nf.y], ...FLn), ff: ik(Rr(S, 3.5, 5), [rg.F.ff.x, rg.F.ff.y], ...FLn), nh: ik(Rr(H, 1, 5), [rg.F.nh.x, rg.F.nh.y], ...HL), fh: ik(Rr(H, 3.5, 5), [rg.F.fh.x, rg.F.fh.y], ...HL)};
     const gr = {}; for(const k in legs){ const q = T.f[k], gnd = q[2] !== 'r' && Math.abs(rg.F[k].y) < .6 && inv > 0; gr[k] = gnd; if(q[2] !== 'r' && inv > 0 && legs[k][1][1] > -1.8 && !(T.hlTop && k === 'nh')) legs[k][1][1] = -1.8; }
     const far = shd(C.b, -.2), farL = shd(C.l, -.12), dark = C.b === C.d;
-    limb(X, legs.fh, 7.5, 6, far, farL, gr.fh); limb(X, legs.ff, 7, 5.8, far, farL, gr.ff);
+    limb(X, legs.fh, 7.5, 6, far, farL, gr.fh, null, T.f.fh[3]); limb(X, legs.ff, 7, 5.8, far, farL, gr.ff, null, T.f.ff[3]);
     // 꼬리
     let q = Rr(H, 10, -3); const tw = c ? 6 : 5.5, seg = c ? 4.6 : 4; X.strokeStyle = C.b; X.lineCap = 'round'; X.lineJoin = 'round'; X.lineWidth = tw; X.beginPath(); X.moveTo(q[0], q[1]); const tp = [q];
     rg.tail.forEach(s => { q = [q[0] + Math.cos(s.x)*seg, q[1] + Math.sin(s.x)*seg]; tp.push(q); X.lineTo(q[0], q[1]); }); X.stroke();
@@ -9668,7 +9682,7 @@ const RIGX = (() => {
     else if(c && !dark){ X.strokeStyle = C.d; X.lineWidth = 2; X.lineCap = 'round'; for(let i = 1; i < 4; i++){ const u = 26*i/4; X.beginPath(); X.moveTo(...Rr(S, u, -rS + 1)); X.lineTo(...Rr(S, u + 1.5, -rS + 6.5)); X.stroke(); } }
     // 가까운 뒷다리 (통통한 허벅지)
     X.fillStyle = shd(C.b, -.04); X.beginPath(); X.ellipse(...Rr(H, 1, 2.5), 8.5, 10, th + .25, 0, 7); X.fill();
-    if(!T.hlTop) limb(X, legs.nh, 8, 6.2, C.b, C.l, gr.nh);
+    if(!T.hlTop) limb(X, legs.nh, 8, 6.2, C.b, C.l, gr.nh, null, T.f.nh[3]);
     // 목·머리
     const hc = [S[0] + rg.hx.x, S[1] + rg.hy.x]; X.strokeStyle = C.b; X.lineWidth = 11; X.lineCap = 'round'; X.beginPath(); X.moveTo(...Rr(S, -2, -3)); X.lineTo(hc[0] + 2, hc[1] + 3); X.stroke();
     if(T.treat){ X.save(); X.translate(-31, -3); X.fillStyle = '#F4C6D0'; rr2(-8, -3, 16, 5, 2); X.fill(); X.fillStyle = '#E07A93'; X.fillRect(2, -3, 6, 5); X.restore(); }
@@ -9679,7 +9693,9 @@ const RIGX = (() => {
     if(T.tongue && (c || mode !== 'happy')){ X.fillStyle = '#F28FA0'; X.beginPath(); X.ellipse(0, c ? 9 : 11, 2.4, 3.2, 0, 0, 7); X.fill(); X.strokeStyle = '#d96f82'; X.lineWidth = .6; X.beginPath(); X.moveTo(0, c ? 7.5 : 9.5); X.lineTo(0, c ? 10.5 : 12.5); X.stroke(); }
     X.restore();
     if(T.hlTop) limb(X, legs.nh, 8, 6.2, C.b, C.l, false, shd(C.b, -.3));
-    limb(X, legs.nf, 7.2, 6, C.b, C.l, gr.nf, T.f.nf[2] === 'd' && rg.F.nf.y < -6 ? shd(C.b, -.3) : null);
+    if(!T.tuck) limb(X, legs.nf, 7.2, 6, C.b, C.l, gr.nf, T.f.nf[2] === 'd' && rg.F.nf.y < -6 ? shd(C.b, -.3) : null, T.f.nf[3], T.spread);
+    if(T.purr){ X.strokeStyle = 'rgba(120,100,80,.5)'; X.lineWidth = 1; [0, 1].forEach(i => { const u = (t*3 + i*.5) % 1; X.globalAlpha = 1 - u; X.beginPath(); X.arc(hc[0], hc[1], 16 + u*6, -2.4, -1.6); X.stroke(); X.beginPath(); X.arc(hc[0], hc[1], 16 + u*6, -1.5, -.7); X.stroke(); }); X.globalAlpha = 1; }
+    if(T.q){ X.save(); X.scale(a.flip, 1); X.fillStyle = '#E08A3A'; X.font = 'bold 13px sans-serif'; X.textAlign = 'center'; X.fillText('?', (hc[0] + 12)*a.flip, hc[1] - 18); X.restore(); }
     if(a.ball && !c){ X.fillStyle = '#E0503F'; X.beginPath(); X.arc(hc[0] - 4, hc[1] + 10, 5, 0, 7); X.fill(); }
     X.restore();
     // 누르는 자리 (머리·몸)
@@ -9824,14 +9840,14 @@ function roomLayout(force){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBod
   $('lib').classList.toggle('hasTower', tower);
   const sig = [lr.width, lr.height, Math.round(fb), tower, side, sw.offsetWidth].join(); measureRows(); if(sig === R.sig && !force) return; R.sig = sig;
   cv.style.top = '0px'; cv.style.height = lr.height + 'px'; cv.style.left = '0px'; cv.style.width = lr.width + 'px';
-  const w = lr.width, h = lr.height, d = devicePixelRatio || 1; cv.width = Math.round(w*d); cv.height = Math.round(h*d);
+  const w = lr.width, h = lr.height, d = Math.min(2, devicePixelRatio || 1);   /* 10.95: 해상도 높은 태블릿에서도 가볍게 */ cv.width = Math.round(w*d); cv.height = Math.round(h*d);
   R.W = w; R.H = h; R.FL = h - 14; R.CT = R.FL - 40; R.x0 = side; R.tower = tower;
   R.dh = room.dogs.length && tower ? {x: w - 58} : null; const cw = Math.min(400, (w - side)*0.5) - (R.dh ? 60 : 0); R.cx1 = w - 14 - (R.dh ? 170 : 0); R.cx0 = R.cx1 - cw; R.jar = R.cx0 + 18; R.k = strip < 120 ? .82 : w - side > 700 ? 1.1 : .95;
   R.tx = tower ? Math.round(side*0.4) : side + 44;
   const nc = Math.max(1, room.cats.length); R.sc = []; for(let i = 0; i < Math.min(2, room.cats.length); i++) R.sc.push({x: tower ? Math.round(side + 30 + i*48) : side + 120 + i*58});
   R.cush = Math.max(tower ? side + 180 : side + 120 + nc*58 + 70, R.cx0 - 62);
   R.lv = []; R.ac = []; R.st = [];
-  if(R.dh){ const top = Math.max(swTop() + 110, R.FL - 48 - 6*58); for(let k = 0, y = R.FL - 48; y >= top; k++, y -= 58) R.st.push({x: k % 2 ? w - 58 : w - 138, y}); }
+  if(R.dh){ const top = swTop() + 110, bot = R.FL - 48, n = Math.max(2, Math.min(9, Math.ceil((bot - top)/88) + 1)), gap = (bot - top)/Math.max(1, n - 1); for(let k = 0; k < n; k++) R.st.push({x: k % 2 ? w - 58 : w - 138, y: Math.round(bot - k*gap)}); }   /* 10.95: 아래에 몰리지 않고 높이 전체에 고르게 */
   if(tower){ const bot = R.FL - 78, topY = Math.min(bot - 70, fb + 56), n = Math.max(3, Math.min(5, Math.round((bot - topY)/52) + 1)), gap = (bot - topY)/(n - 1);
     for(let k = 1; k <= n; k++){ const y = Math.round(bot - (k - 1)*gap), bub = k < n && k % 2 === 0; R.lv.push({x: k === n ? R.tx : R.tx + (bub ? 44 : -30), y, bub}); }
     R.hX = R.tx; R.hY = R.lv[n - 1].y;
@@ -9851,7 +9867,7 @@ const nT = () => R.lv.length, idxOf = v => v === 'f' ? 0 : typeof v === 'number'
 const nodeAt = i => i === 0 ? {x: R.tx + 30, y: R.FL, lv: 'f'} : i <= nT() ? {x: R.lv[i - 1].x, y: R.lv[i - 1].y + (R.lv[i - 1].bub ? 9 : 0), lv: i} : {x: R.ac[i - nT() - 1].x, y: R.ac[i - nT() - 1].y, lv: 'a' + (i - nT() - 1)};
 function outHouse(a){ if(qlv(a) !== 'h') return; if(a.pose === 'house' && !a.q.length){ a.x = R.hX; a.y = R.hY; } plv(a, R.tower ? nT() : 'c'); }
 function walkTo(a, j){ outHouse(a); let v = qlv(a); if(v === 'c'){ pgo(a, R.cx0 - 14, R.FL); plv(a, 'f'); v = 'f'; }
-  if(v === 'n'){ const r = qrow(a), e = entryRow(R.lv.length ? R.lv[R.lv.length - 1].y : R.FL); if(e != null && e !== r) rowHops(a, r, e); const k = tNear(rowY(e ?? r) ?? a.y); pgo(a, R.lv[k - 1].x, R.lv[k - 1].y + (R.lv[k - 1].bub ? 9 : 0)); plv(a, k); v = k; }
+  if(v === 'n'){ const r = qrow(a), e = entryRow(R.lv.length ? R.lv[R.lv.length - 1].y : R.FL); if(e != null && e !== r) rowHops(a, r, e, false); const er = e ?? r; if(R.rows[er]) pgo(a, R.rows[er].x0 + 16, rowY(er), er, 0); const k = tNear(rowY(er) ?? a.y); pgo(a, R.lv[k - 1].x, R.lv[k - 1].y + (R.lv[k - 1].bub ? 9 : 0)); plv(a, k); v = k; }
   let i = idxOf(v); if(!R.tower){ if(j > 0){ toShelf(a, R.hX - 40); } return; }
   if(a.kind === 'c' && i === 0 && j > 1 && Math.random() < (a.poleUp ?? .4)){ pgo(a, R.tx + 18, R.FL); a.q.push({cl: R.lv[j - 1].y - 14}); const N = nodeAt(j); pgo(a, N.x, N.y); plv(a, N.lv); return; }
   if(a.kind === 'c' && j === 0 && i > 1 && Math.random() < (a.poleUp ?? .4)){ const N = nodeAt(i); pgo(a, R.tx + 10, N.y + 4); a.q.push({cl: R.FL}); plv(a, 'f'); pgo(a, R.tx + 40, R.FL); return; }
@@ -9867,11 +9883,16 @@ function rowSpot(i, avoidX){ const r = R.rows[i]; if(!r) return null; const c = 
   c.forEach(q => { if(q.ph) cand.push((q.x0 + q.x1)/2); }); for(let j = 0; j + 1 < c.length; j++){ if(!c[j].ph && !c[j + 1].ph) cand.push((c[j].x1 + c[j + 1].x0)/2); }
   if(r.x1 < R.W - 60) cand.push(Math.min(R.W - 30, r.x1 + 30)); if(!cand.length) cand.push(r.x0 + 30);
   const f = cand.filter(x => avoidX == null || Math.abs(x - avoidX) > 40); const L = f.length ? f : cand; return L[Math.floor(Math.random()*L.length)]; }
+/* 10.95: 그 줄에서 x에 가장 가까운 자리 (캣타워 쪽 끝 포함) */
+function rowNear(i, x){ const r = R.rows[i]; if(!r) return null; const c = r.cards, cand = [r.x0 + 16]; c.forEach(q => { if(q.ph) cand.push((q.x0 + q.x1)/2); }); for(let j = 0; j + 1 < c.length; j++) cand.push((c[j].x1 + c[j + 1].x0)/2); if(r.x1 < R.W - 60) cand.push(Math.min(R.W - 30, r.x1 + 30));
+  return cand.reduce((b, v) => Math.abs(v - x) < Math.abs(b - x) ? v : b, cand[0]); }
+const qx = a => { for(let i = a.q.length - 1; i >= 0; i--) if(a.q[i].m) return a.q[i].x; return a.x; };
 const vis = a => a.lv !== 'n' || (a.y > 40 && a.y < R.FL - 50);
 function qrow(a){ for(let i = a.q.length - 1; i >= 0; i--) if(a.q[i].lv === 'n') return a.q[i].row; return a.row; }
 /* 들어가는 줄: 캣타워(계단) 꼭대기에서 뛸 수 있는 보이는 줄 중 가장 가까운 줄 */
 function entryRow(topY){ let best = null, bd = 1e9; R.rows.forEach((_, i) => { if(!rowOk(i)) return; const y = rowY(i); if(y < topY - 170) return; const d = Math.abs(y - topY); if(d < bd){ bd = d; best = i; } }); return best; }
-function rowHops(a, from, to){ let r = from; while(r !== to){ r += to > r ? 1 : -1; const x = rowSpot(r); pgo(a, x == null ? a.x : x, rowY(r), r, 0); plv(a, 'n', r); } }
+function rowHops(a, from, to, end){ let r = from; while(r !== to){ r += to > r ? 1 : -1; const x = rowNear(r, qx(a)); pgo(a, x == null ? a.x : x, rowY(r), r, 0); plv(a, 'n', r); }
+  if(end !== false && from !== to){ const x = rowSpot(to, qx(a)); if(x != null) pgo(a, x, rowY(to), to, 0); } }
 function stepNear(y){ let best = 0, bd = 1e9; R.st.forEach((S, k) => { const d = Math.abs(S.y - y); if(d < bd){ bd = d; best = k; } }); return best; }
 /* 강아지 길: 바닥 – 지그재그 계단 s0..sm – 책장 선반 */
 function dFloor(a){ let v = qlv(a); if(a.pose === 'dhouse' && !a.q.length){ a.pose = 'sit'; a.x = R.dh ? R.dh.x - 50 : a.x; }
@@ -9884,8 +9905,8 @@ function dRow(a){ if(!R.st.length) return false; const v = qlv(a), ok = R.rows.m
   pgo(a, rowSpot(e) ?? R.W - 80, rowY(e), e, 0); plv(a, 'n', e); rowHops(a, e, i); return true; }
 function toNoteShelf(a){ if(!R.tower) return false; const ok = R.rows.map((_, i) => i).filter(rowOk); if(!ok.length) return false; const i = ok[Math.floor(Math.random()*ok.length)];
   if(qlv(a) === 'n'){ const r = qrow(a); rowHops(a, r, i); if(r === i){ const x = rowSpot(i, a.x); if(x != null) pgo(a, x, rowY(i), i, 0); } return true; }
-  const e = entryRow(R.lv[R.lv.length - 1].y); if(e == null) return false; const x = rowSpot(e); if(x == null) return false; const k = tNear(rowY(e));
-  walkTo(a, k); pgo(a, x, rowY(e), e, 0); plv(a, 'n', e); rowHops(a, e, i); return true; }
+  const e = entryRow(R.lv[R.lv.length - 1].y); if(e == null || !R.rows[e]) return false; const k = tNear(rowY(e)), ex = R.rows[e].x0 + 16;
+  walkTo(a, k); pgo(a, ex, rowY(e), e, 0); plv(a, 'n', e); if(i === e){ const x = rowSpot(e, ex); if(x != null) pgo(a, x, rowY(e), e, 0); } else rowHops(a, e, i); return true; }
 function pstep(a, dt){
   if(a.lv === 'n' && !a.hop){ const y = rowY(a.row); if(y != null) a.y = y + (a.dy || 0); }
   if(!a.q.length){ a.lean = 0; if(!a.ball && !['house', 'sleep', 'dhouse'].includes(a.pose)) a.pose = a.kind === 'c' ? 'sit' : (a.pose === 'bow' ? 'bow' : 'lie'); if(a.pose === 'house' && a.lv !== 'h') a.pose = 'sit'; return; }
@@ -9894,10 +9915,10 @@ function pstep(a, dt){
   if(s.cl != null){ const dy = s.cl - a.y; a.x += (R.tx - a.x)*Math.min(1, dt*8); a.flip = 1; a.pose = dy < 0 ? 'climbU' : 'climbD'; if(Math.abs(dy) < 2){ a.y = s.cl; a.q.shift(); } else a.y += Math.sign(dy)*Math.min(Math.abs(dy), (dy < 0 ? 80 : 110)*dt); return; }
   if(s.chase){ a.pose = 'run'; const b = R.ball; if(b.held && b.held !== a){ a.q.shift(); return; } const dx = b.x - (a.x - 20*a.flip*a.k); if(Math.abs(dx) > 4){ a.flip = dx < 0 ? 1 : -1; a.x += Math.sign(dx)*Math.min(Math.abs(dx), 230*dt); }
     if(!b.held && Math.abs(dx) < 12 && b.y > R.FL - 16 && Math.abs(b.vx) < 150){ a.ball = true; b.held = a; a.q.shift(); } if((s.tt = (s.tt || 0) + dt) > 9) a.q.shift(); return; }
-  if(s.m){ const ty = (s.row != null ? (rowY(s.row) ?? s.y) : s.y) + (s.row != null ? s.dy : 0); if(!a.hop) a.hop = {x0: a.x, y0: a.y, t: 0, d: Math.max(.35, Math.hypot(s.x - a.x, ty - a.y)/(s.wp === 'sniff' ? 75 : a.kind === 'd' ? 240 : 162))*(Math.abs(a.y - ty) > 18 ? .94 : 1)};
-    const h = a.hop; h.t += dt; const u = Math.min(1, h.t/h.d), up = h.y0 - ty, big = Math.abs(up) > 18, v = big ? Math.max(0, Math.min(1, (u - .1)/.8)) : u; a.x = h.x0 + (s.x - h.x0)*v; const lift = Math.abs(up) > 4 ? Math.sin(Math.PI*v)*(up > 0 ? 22 + up*0.25 : 18) : 0; a.y = h.y0 + (ty - h.y0)*v - lift;
+  if(s.m){ const ty = (s.row != null ? (rowY(s.row) ?? s.y) : s.y) + (s.row != null ? s.dy : 0); if(!a.hop) a.hop = {j: !!(a.q[1] && a.q[1].lv != null && Math.hypot(s.x - a.x, ty - a.y) > 24), x0: a.x, y0: a.y, t: 0, d: Math.max(.35, Math.hypot(s.x - a.x, ty - a.y)/(s.wp === 'sniff' ? 75 : a.kind === 'd' ? 240 : 162))*(Math.abs(a.y - ty) > 18 || (a.q[1] && a.q[1].lv != null && Math.hypot(s.x - a.x, ty - a.y) > 24) ? .62 : 1)};
+    const h = a.hop; h.t += dt; const u = Math.min(1, h.t/h.d), up = h.y0 - ty, big = Math.abs(up) > 18 || h.j, v = big ? Math.max(0, Math.min(1, (u - .07)/.86)) : u; a.x = h.x0 + (s.x - h.x0)*v; const lift = Math.abs(up) > 4 || h.j ? Math.sin(Math.PI*v)*(up > 4 ? 22 + up*0.25 : up < -4 ? 18 : 16) : 0; a.y = h.y0 + (ty - h.y0)*v - lift;
     if(Math.abs(s.x - h.x0) > 1) a.flip = s.x < h.x0 ? 1 : -1; a.lean = 0;
-    if(big){ const air = u >= .1 && u <= .9; if(a.kind === 'c') a.pose = air ? (up > 0 ? (v < .55 ? 'leapU' : 'reach') : 'leapD') : 'crouch'; else { a.pose = air ? 'run' : 'bow'; if(air) a.lean = (up > 0 ? .5 : -.45)*Math.sin(Math.PI*Math.min(1, v*1.2)); } }
+    if(big){ const air = u >= .07 && u <= .93; if(a.kind === 'c') a.pose = air ? (up > 4 ? (v < .55 ? 'leapU' : 'reach') : up < -4 ? 'leapD' : (v < .5 ? 'leapU' : 'leapD')) : 'crouch'; else { a.pose = air ? 'run' : 'bow'; if(air) a.lean = (up > 0 ? .5 : -.45)*Math.sin(Math.PI*Math.min(1, v*1.2)); } }
     else a.pose = s.wp || (a.kind === 'c' ? 'walk' : 'run'); if(u >= 1){ a.hop = null; a.lean = 0; a.dy = s.row != null ? s.dy : 0; a.q.shift(); } }
   else { if(s.p === 'groom' && a.pose !== 'groom') a.gs = Math.random() < .5 ? 0 : 1; a.pose = s.p; a.pdur = s.d; a.st += dt; if(s.f){ const f = s.f; s.f = null; f(); } if(a.st >= s.d){ a.st = 0; a.q.shift(); } } }
 /* 10.93: 뛰는 중·기둥 타는 중이면 그 동작을 끝내고(내려와서) 반응 */
@@ -9909,8 +9930,18 @@ function scratchOwn(a, d){ toFloor(a); const S = R.sc[a.i] || R.sc[0]; if(S && M
 function roomMicro(){ const now = Date.now(); if(now < (R.nextMicro || 0)) return; R.nextMicro = now + (5 + Math.random()*5)*1000;
   const L = R.pets.filter(a => !a.q.length && !a.hop && vis(a) && !['house', 'dhouse', 'sleep'].includes(a.pose) && !(R.slept)); if(!L.length) return; const a = L[Math.floor(Math.random()*L.length)], r = Math.random();
   if(r < .45){ const f = a.flip; ppo(a, a.kind === 'c' ? 'sit' : a.pose, .7, () => { a.flip = -f; }); ppo(a, a.kind === 'c' ? 'sit' : a.pose, .6, () => { a.flip = f; }); }
-  else if(a.kind === 'd') ppo(a, Math.random() < .3 ? 'yawn' : 'wiggle', 1.3); else { const r2 = Math.random(); if(r2 < .45) ppo(a, 'groom', 5.2); else if(r2 < .6) ppo(a, 'neck', 3.6); else if(r2 < .7 && a.lv !== 'n') ppo(a, 'bigstretch', 6.4); else ppo(a, 'happy', 1.2); } }
-function roomIdle(){ const now = Date.now(); roomMicro(); if(now >= (R.nextDog || 0) && now >= R.nextAct - 15000){ R.nextDog = now + (25 + Math.random()*10)*1000; if(!(now - R.openAt > 10*60*1000)){ const ds0 = dogs().filter(a => !a.q.length && vis(a)); if(ds0.length) dogAct(ds0[Math.floor(Math.random()*ds0.length)]); } }
+  else if(a.kind === 'd'){ const r2 = Math.random(); if(r2 < .3) ppo(a, 'tilt', 2.6); else if(r2 < .5) ppo(a, 'yawn', 1.4); else ppo(a, 'wiggle', 1.3); } else { const r2 = Math.random(); if(r2 < .36) ppo(a, 'groom', 5.2); else if(r2 < .48) ppo(a, 'neck', 3.6); else if(r2 < .56 && a.lv !== 'n') ppo(a, 'bigstretch', 6.4); else if(r2 < .66) ppo(a, 'knead', 4); else if(r2 < .78) ppo(a, 'tilt', 2.6); else ppo(a, 'happy', 1.2); } }
+/* 10.95: 돌아다니다 같은 종류끼리 가까이 있으면 만나서 애정 표현 (고양이는 가끔 투닥) */
+function petMeet(){ const now = Date.now(); if(now < (R.nextMeet || 0)) return; R.nextMeet = now + 2000; if(R.slept) return;
+  for(const kind of ['c', 'd']){ const L = R.pets.filter(a => a.kind === kind && !a.q.length && !a.hop && vis(a) && a.lv === 'f' && !['house', 'dhouse', 'sleep'].includes(a.pose)); if(L.length < 2) continue;
+    const [a, b] = L, dx = Math.abs(a.x - b.x); if(dx > 170 || Math.random() > .5) continue; R.nextMeet = now + (25 + Math.random()*25)*1000;
+    const l = a.x < b.x ? a : b, r = l === a ? b : a, mx = Math.max(R.x0 + 60, Math.min(R.W - 60, (a.x + b.x)/2)), k = R.k, gap = 32*k;
+    [l, r].forEach(pclr); pgo(l, mx - gap, R.FL); pgo(r, mx + gap, R.FL); const fl = () => { l.flip = -1; }, fr = () => { r.flip = 1; };
+    if(kind === 'd'){ [[l, fl], [r, fr]].forEach(([p, f]) => { ppo(p, 'nose', 1.2, f); ppo(p, 'bow', 1.6, f); ppo(p, 'hop', 1.6, f); ppo(p, 'sit', 1, f); }); setTimeout(() => rheart(mx, R.FL - 44*k), 900); setTimeout(() => { rheart(mx - 8, R.FL - 48*k); rheart(mx + 8, R.FL - 52*k); }, 3200); return; }
+    if(Math.random() < .72){ [[l, fl], [r, fr]].forEach(([p, f]) => { ppo(p, 'nose', 1.1, f); ppo(p, 'rub', 2.6, f); ppo(p, 'sit', 1.6, f); }); setTimeout(() => rheart(mx, R.FL - 44*k), 800); setTimeout(() => rheart(mx - 6, R.FL - 48*k), 2000); setTimeout(() => rheart(mx + 6, R.FL - 50*k), 3000); ppo(l, 'groom', 4); }
+    else { ppo(l, 'hunt', .5, fl); ppo(r, 'hunt', .5, fr); ppo(l, 'punch', 1.6, fl); ppo(r, 'sit', .35, fr); ppo(r, 'punch', 1.5, fr); const away = Math.min(R.W - 30, r.x + 170); pgo(r, away, R.FL); ppo(r, 'groom', 3); ppo(l, 'sit', 1.2, fl); ppo(l, 'face', 2); }
+    return; } }
+function roomIdle(){ const now = Date.now(); roomMicro(); petMeet(); if(now >= (R.nextDog || 0) && now >= R.nextAct - 15000){ R.nextDog = now + (25 + Math.random()*10)*1000; if(!(now - R.openAt > 10*60*1000)){ const ds0 = dogs().filter(a => !a.q.length && vis(a)); if(ds0.length) dogAct(ds0[Math.floor(Math.random()*ds0.length)]); } }
   if(now < R.nextAct) return; R.nextAct = now + (25 + Math.random()*10)*1000;
   const longStay = now - R.openAt > 10*60*1000;
   const cs = cats().filter(a => !a.q.length && vis(a)), ds = dogs().filter(a => !a.q.length && vis(a));
@@ -9918,7 +9949,7 @@ function roomIdle(){ const now = Date.now(); roomMicro(); if(now >= (R.nextDog |
   if(cs.length >= 2 && Math.random() < .18){ catPlay(); return; }
   if(cs.length){ const a = cs[Math.floor(Math.random()*cs.length)]; let r = Math.random(); const band = v => v < .58 ? 0 : v < .68 ? 1 : v < .78 ? 2 : v < .85 ? 3 : v < .9 ? 4 : v < .94 ? 5 : 6; if(band(r) === a.lastBand) r = Math.random(); a.lastBand = band(r);
     if(a.pose === 'house'){ outHouse(a); R.tower ? toTower(a, Math.max(1, nT() - 1)) : pgo(a, R.hX - 50, R.CT); }
-    else if(r < .58 && toNoteShelf(a)){ ppo(a, ['sit', 'loaf', 'sit', 'stretch'][Math.floor(Math.random()*4)], 20 + Math.random()*25); }
+    else if(r < .58 && toNoteShelf(a)){ ppo(a, ['sit', 'purr', 'sit', 'stretch'][Math.floor(Math.random()*4)], 20 + Math.random()*25); }
     else if(r < .68){ scratchOwn(a); ppo(a, 'sit', .6); }
     else if(r < .78 && R.tower){ const i = 1 + Math.floor(Math.random()*Math.max(1, nT() - 1)); walkTo(a, i); ppo(a, 'sit', 20); }
     else if(r < .85) goHouse(a, 40 + Math.random()*40);
@@ -9975,7 +10006,7 @@ function fetchBall(){ dogs().forEach((d, i) => { pclr(d); dFloor(d); d.ball = fa
 function pomHit(){ const P = R.pom, now = Date.now(); P.amp = 1; P.taps = P.taps.filter(t => now - t < 30000).concat(now); const bored = P.taps.length > 4;
   const cs = cats().filter(a => a.pose !== 'house' && a.lv !== 'n'); if(!cs.length) return; cs.sort((a, b) => Math.hypot(a.x - P.x, a.y - P.y) - Math.hypot(b.x - P.x, b.y - P.y)); const a = cs[0];
   pclr(a); toFloor(a); const sx = P.x + 22*a.k; if(bored){ pgo(a, sx + 30, R.FL); ppo(a, 'sit', 3, () => { a.flip = 1; }); return; }
-  pgo(a, sx, R.FL); ppo(a, 'hunt', 1, () => { a.flip = 1; a.x = sx; }); ppo(a, 'punch', 2.2, () => { a.flip = 1; a.x = sx; }); ppo(a, 'face', 1.4); ppo(a, 'sit', .4);
+  pgo(a, sx, R.FL); ppo(a, 'hunt', 1, () => { a.flip = 1; a.x = sx; }); ppo(a, Math.random() < .6 ? 'punch' : 'grab', 2.4, () => { a.flip = 1; a.x = sx; }); ppo(a, 'face', 1.4); ppo(a, 'sit', .4);
   if(cs[1]){ const b = cs[1]; pclr(b); toFloor(b); pgo(b, sx + 46, R.FL); ppo(b, 'sit', 4, () => { b.flip = 1; }); } }
 const bubbles = () => R.rows.map((_, i) => i).filter(i => i >= 2 && rowY(i) != null && rowY(i) > swTop() + 30 && rowY(i) < R.FL - 40).map(rowY);
 /* 창문형 투명 해먹: 원목 테두리 + 투명 반구 + 양옆 흡착판 (f=1: 고양이 앞쪽 유리) */
@@ -10031,7 +10062,7 @@ function roomDraw(){ const X = RX = R.cv.getContext('2d'), d = R.cv.width/R.W; X
   R.hearts.forEach(h => { X.globalAlpha = Math.max(0, 1 - h.t/1.2); X.fillStyle = '#e0607a'; X.font = '16px sans-serif'; X.textAlign = 'center'; X.fillText('♥', h.x, h.y - h.t*26); }); X.globalAlpha = 1; }
 function roomTick(ts){ requestAnimationFrame(roomTick); if(!R.cv || R.cv.style.display === 'none') return;
   const libOn = !$('lib').classList.contains('hidden') && !document.hidden, busy = Date.now() - busyT < 1200 && Date.now() - R.tPtr > 1200 && !R.drag, onShelf = R.pets.some(a => a.lv === 'n');
-  if(!libOn) return; if(!R.last){ R.last = ts; roomDraw(); return; } const dt0 = (ts - R.last)/1000, need = room.still ? 1 : busy ? (onShelf ? 1/30 : 1) : roomBusy() ? 1/30 : 1/8; if(dt0 < need) return; R.last = ts; const dt = Math.min(.05, dt0);
+  if(!libOn) return; if(!R.last){ R.last = ts; roomDraw(); return; } const dt0 = (ts - R.last)/1000, need = room.still ? 1 : busy ? (onShelf ? 1/30 : 1) : roomBusy() ? 1/30 : 1/8; if(dt0 < need) return; R.last = ts; const dt = Math.min(.15, dt0);
   if(busy && onShelf) R.pets.forEach(a => { if(a.lv === 'n' && !a.hop){ const y = rowY(a.row); if(y != null) a.y = y + (a.dy || 0); } });
   if(!room.still && !busy){ RT += dt; R.pets.forEach(a => { pstep(a, dt); a.blink = (RT*0.37 + a.i) % 4 < .12; }); roomIdle();
     const P = R.pom; P.ph += dt*5; P.amp *= Math.exp(-0.9*dt);
