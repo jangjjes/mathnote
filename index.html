@@ -1132,7 +1132,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.20';
+const APP_VER = '11.21';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -10035,9 +10035,11 @@ function toFloor(a){ walkTo(a, 0); }
 /* 10.99: 강아지 집 지붕에 올라가 앉기 */
 function toRoof(a, sec){ if(!R.dh) return false; toFloor(a); pgo(a, R.dh.x - 58, R.FL); pgo(a, R.dh.x, R.FL - 81); plv(a, 'r'); ppo(a, Math.random() < .5 ? 'purr' : 'sit', sec || 15 + Math.random()*15, () => { a.flip = Math.random() < .5 ? 1 : -1; }); return true; }
 /* 10.99: 캣타워 꼭대기에서 액자 아래 틀에 매달렸다가 내려옴 */
-function hangFrame(a){ if(!R.tower || !R.fb || !R.kb) return false; toHouseTop(a); const k = a.k, fx0 = R.fx0 != null ? R.fx0 : (R.fx1 || R.x0) - 160, fx1 = R.fx1 || R.x0, hx = (fx0 + fx1)/2, hy = R.fb + 62*k;   /* 숨숨집에서 액자 밑으로 뛰어 매달림 */
+function hangFrame(a, short){ if(!R.tower || !R.fb || !R.kb) return false; toHouseTop(a); const k = a.k, fx0 = R.fx0 != null ? R.fx0 : (R.fx1 || R.x0) - 160, fx1 = R.fx1 || R.x0, hx = (fx0 + fx1)/2, hy = R.fb + 62*k;   /* 숨숨집에서 액자 밑으로 뛰어 매달림 */
   a.q.push({m: 1, x: hx, y: hy, j: 1}); ppo(a, 'hangB', .8 + Math.random()*.5);
   a.q.push({fh: hx - 18*k}); ppo(a, 'hangB', .4); a.q.push({fh: hx + 10*k}); ppo(a, 'hangB', .3); a.q.push({fh: fx1 - 16*k}); ppo(a, 'hangB', .4);
+  if(short){ let b2 = 1, d2 = 1e9; R.lv.forEach((L, q) => { if(L.bub) return; const d = Math.abs(L.y - hy) + (L.y > hy + 40 ? 60 : 0); if(d < d2){ d2 = d; b2 = q + 1; } }); const N2 = nodeAt(b2);   /* 11.21: 액자 밑에 매달려 오른쪽 끝까지 간 뒤 높은 캣타워로 폴짝 */
+    a.q.push({m: 1, x: N2.x, y: N2.y, j: 1, top: 1}); plv(a, b2); ppo(a, 'sit', 2 + Math.random()*2); return true; }
   const ft = R.ft != null ? R.ft : R.fb - 160, yb = R.fb + 22*k, yt = ft + 30*k, ym = (yb + yt)/2;
   a.q.push({fh: fx1 - 2*k}); a.q.push({fc: ym}); ppo(a, 'cling', .3); a.q.push({fc: ym + (yb - ym)*.5}); ppo(a, 'clingD', .25); a.q.push({fc: yt}); ppo(a, 'cling', .3);
   /* 11.14: 액자 위로 올라가서 위 테두리를 걸어 다니다가 높은 캣타워로 폴짝 */
@@ -10173,7 +10175,7 @@ function roomIdle(){ const now = Date.now(); roomMicro(); petMeet(); if(now >= (
     else if(r < .9 && toNoteShelf(a)){ ppo(a, ['sit', 'purr', 'sit', 'stretch'][Math.floor(Math.random()*4)], 6 + Math.random()*8); }
     else if(r < .92){ scratchOwn(a); ppo(a, 'sit', .6); }
     else if(r < .95 && R.tower){ const i = 1 + Math.floor(Math.random()*Math.max(1, nT() - 1)); walkTo(a, i); ppo(a, 'sit', 8); }
-    else if(r < .97){ const q = Math.random(); if(q < .55 && hangFrame(a)) {} else if(q < .75 && toRoof(a)) {} else goHouse(a, 40 + Math.random()*40); }   /* 11.11: 액자 매달리기를 더 자주 */
+    else if(r < .97){ const q = Math.random(); if(q < .55 && hangFrame(a, Math.random() > .3)) {} else if(q < .75 && toRoof(a)) {} else goHouse(a, 40 + Math.random()*40); }   /* 11.11: 액자 매달리기를 더 자주 */
     else if(r < .975) toShelf(a, freeX(a, R.cx0 + 40 + Math.random()*(R.cx1 - R.cx0 - 120)));
     else if(r < .98){ toFloor(a); pgo(a, freeX(a, R.x0 + 30 + Math.random()*Math.max(40, R.cx0 - R.x0 - 80)), R.FL); }
     else if(r < .985){ toFloor(a); const n = 2 + Math.floor(Math.random()*2); for(let i = 0; i < n; i++){ pgo(a, freeX(a, R.x0 + 30 + Math.random()*Math.max(40, R.cx0 - R.x0 - 80)), R.FL); ppo(a, Math.random() < .3 ? 'groom' : 'sit', Math.random() < .3 ? 5.2 : .8 + Math.random()); } }
@@ -10226,16 +10228,23 @@ function roomGreet(){ const cs = cats(), ds = dogs(); cs.forEach((a, i) => { pcl
   ds.forEach((a, i) => { pclr(a); dFloor(a); const L = R.x0 + 80, Rr = R.cx0 - 30; [Rr, L, Rr, L, (L + Rr)/2 + i*40].forEach(x => pgo(a, x, R.FL)); ppo(a, 'wiggle', 2.4); }); }
 function treatGive(){ const cs = cats(), ds = dogs(); if(!cs.length && !ds.length) return; const k = R.k;   /* 10.99: 횟수 제한 없음 · 간식병 앞으로 와서 먹음 */
   cs.forEach((a, i) => { pclr(a); outHouse(a); a._tx = R.jarX; toFloor(a); a._tx = null; pgo(a, R.jarX + (36 + i*34)*k, R.FL); ppo(a, 'eat', 2.6, () => { a.flip = 1; }); ppo(a, 'groom', 2.4); });
-  ds.forEach((a, i) => { if(a.pose === 'dhouse'){ a.pose = 'sit'; a.x = R.dh ? R.dh.x - 50 : a.x; } pclr(a); a._tx = R.jarX; dFloor(a); a._tx = null; pgo(a, R.jarX + (36 + (cs.length + i)*36)*k, R.FL); ppo(a, 'eat', 2.6, () => { a.flip = 1; }); ppo(a, 'wiggle', 1.2); });
+  ds.forEach((a, i) => { if(a.pose === 'dhouse'){ a.pose = 'sit'; a.x = R.dh ? R.dh.x - 50 : a.x; } pclr(a); if(a.ball || R.ball.held === a){ const b = R.ball; a.ball = false; b.held = null; b.inB = false; b.x = a.x - 24*a.flip*a.k; b.y = a.y - 14*a.k; b.vx = b.vy = 0; b.landed = false; }   /* 11.21: 공을 물고 있으면 내려놓고 간식으로 */ a._tx = R.jarX; dFloor(a); a._tx = null; pgo(a, R.jarX + (36 + (cs.length + i)*36)*k, R.FL); ppo(a, 'eat', 2.6, () => { a.flip = 1; }); ppo(a, 'wiggle', 1.2); });
   roomMsg(T('간식을 줬어요')); }
 function fetchBall(){ R.ball.landed = false; dogs().forEach((d, i) => { keepMove(d); d.q.push({wb: 1}); dFloor(d); d.ball = false; d.q.push({p: 'sit', d: .05 + i*.2}); d.q.push({chase: 1}); d.q.push({p: 'run', d: .01, f(){ if(!d.ball) d.q.length = 1; }}); if(R.basket){ pgo(d, R.basket.x + (i ? -1 : 1)*30*R.k, R.FL); d.q.push({p: 'sit', d: .5, f: ballHome(d)}); ppo(d, 'sit', 3); ppo(d, 'wiggle', 1.2); return; } pgo(d, R.x0 + (R.W - R.x0)*0.36 - i*30, R.FL);
   d.q.push({p: 'bow', d: 3, f(){ if(d.ball){ d.ball = false; R.ball.held = null; R.ball.x = d.x - 24*d.flip*d.k; R.ball.y = R.FL - 6; R.ball.vx = R.ball.vy = 0; } d.flip = 1; }}); }); }
 /* 캣타워 방울: 건드리면 흔들리고, 가까운 고양이가 사냥 자세 → 앞발로 툭툭 (너무 자주 건드리면 쳐다보기만) */
+function pomCost(a, P){ const sv = {q: a.q, hop: a.hop, st: a.st, x: a.x, y: a.y, lv: a.lv, row: a.row, pose: a.pose, tx: a._tx}, rnd = Math.random; let t = 0;
+  try{ Math.random = () => .3; a.q = []; a.hop = null; if(sv.hop && sv.q[0] && sv.q[0].m){ a.x = sv.q[0].x; a.y = sv.q[0].y; t += .3; } if(a.pose === 'house') t += .8;
+    if(P.lv === 'h') toHouseTop(a, 1); else if(P.lv) walkTo(a, P.lv); else toFloor(a); a.q.push({m: 1, x: P.seat ?? P.x + 41*a.k, y: P.base ?? R.FL});
+    let x = a.x, y = a.y; a.q.forEach(s => { if(s.m){ const ty = s.row != null ? (rowY(s.row) ?? s.y) : s.y, d = Math.hypot(s.x - x, ty - y); t += (s.j || Math.abs(ty - y) > 18) ? Math.max(.5, d/146*.7) : d/146; x = s.x; y = ty; } else if(s.cl != null){ t += Math.abs(s.cl - y)/70; y = s.cl; if(s.px != null) x = s.px; } else if(s.fh != null){ t += Math.abs(s.fh - x)/38; x = s.fh; } }); }
+  catch(_){ t = 1e3 + Math.hypot(a.x - P.x, a.y - P.y); }
+  finally{ Math.random = rnd; a.q = sv.q; a.hop = sv.hop; a.st = sv.st; a.x = sv.x; a.y = sv.y; a.lv = sv.lv; a.row = sv.row; a.pose = sv.pose; a._tx = sv.tx; }
+  return t; }
 function pomHit(P0){ const P = P0 && P0.top ? P0 : R.pom, now = Date.now(); P.amp = 1; P.taps = P.taps.filter(t => now - t < 30000).concat(now); const bored = P.taps.length > 8;
-  const cs = cats().slice(); if(!cs.length) return; const cost = a => Math.hypot(a.x - P.x, a.y - P.y) + (a.pose === 'house' ? 400 : 0) + (a.lv === 'n' ? 250 : 0); cs.sort((a, b) => cost(a) - cost(b));   /* 10.97: 선반·집에 있던 고양이도 내려와서 반응 */ const a = cs[0];
+  const cs = cats().slice(); if(!cs.length) return; const cm = new Map(cs.map(a => [a, pomCost(a, P)])); cs.sort((a, b) => cm.get(a) - cm.get(b));   /* 11.21: 실제로 가는 길 시간으로 — 먼저 도착하는 고양이가 치고 늦게 오는 고양이가 구경 */   /* 10.97: 선반·집에 있던 고양이도 내려와서 반응 */ const a = cs[0];
   pclr(a); if(P.lv === 'h') toHouseTop(a, 1); else if(P.lv) walkTo(a, P.lv); else toFloor(a); const by = P.base ?? R.FL, sx = P.seat ?? P.x + 41*a.k, fl = P.sflip || 1; if(bored){ pgo(a, P.lv ? sx : sx + 30, by); ppo(a, 'sit', 3, () => { a.flip = fl; }); return; }
   if(P.seat != null) a.q.push({m: 1, x: sx, y: by, j: 1}); else pgo(a, sx, by); ppo(a, P.lv ? 'sit' : 'hunt', P.lv ? .4 : 1, () => { a.flip = fl; a.x = sx; }); ppo(a, Math.random() < .6 ? 'punch' : 'grab', 2.4, () => { a.flip = fl; a.x = sx; }); ppo(a, 'face', 1.4); ppo(a, 'sit', .4);
-  if(P.frameHang && R.kb){ a.q.push({m: 1, x: R.sx - 10*a.k, y: R.hY, j: 1}); hangFrame(a); }   /* 11.16: 방울 놀이 뒤 바로 액자 타고 오르기 */
+  if(P.frameHang && R.kb){ a.q.push({m: 1, x: R.sx - 10*a.k, y: R.hY, j: 1}); hangFrame(a, 1); }   /* 11.21: 방울 놀이 뒤 액자 밑에 매달려 오른쪽으로 → 높은 캣타워 */
   else if(P.obs){ walkTo(a, nT()); ppo(a, 'sit', 1.6); toNoteShelf(a); ppo(a, 'sit', 4); }   /* 전망대에 올라갔다가 책장으로 */
   if(cs[1] && !P.lv){ const b = cs[1]; pclr(b); toFloor(b); pgo(b, sx + 78*a.k, R.FL); ppo(b, 'watch', 6, () => { b.flip = 1; }); ppo(b, 'sit', .5); }
   else if(cs[1] && P.frameHang && R.kb){ const b = cs[1]; pclr(b); b.watchP = P; walkTo(b, R.kb); const mx = (R.brA + R.brB)/2 + 10*b.k; pgo(b, R.brB - 4, brY(R.brB - 4)); pgo(b, mx, brY(mx)); ppo(b, 'watch', 7, () => { b.flip = 1; }); ppo(b, 'sit', .5); }   /* 11.14: 브릿지에서 구경 */
@@ -10254,7 +10263,12 @@ function drawWallScratch(S, i){ if(R.tower){ const X = RX, FL = R.FL, top = FL -
   X.fillStyle = c.b; X.beginPath(); X.arc(S.x, top + 4, 5, 0, 7); X.fill(); X.strokeStyle = '#fff'; X.lineWidth = 1.4; X.stroke(); }
 function drawPom(){ (R.poms || [R.pom]).forEach(drawPom1); }
 function drawPom1(P){ const X = RX; if(P.frameHang && R.fb != null){ P.top = Math.min(R.fb - 2, P.y - 16); } if(P.arm){ X.fillStyle = '#8E603C'; rr2(Math.min(P.x, R.tx) - 3, P.top - 3, Math.abs(P.x - R.tx) + 6, 4, 2); X.fill(); }
-  if(P.top){ const ang = P.amp*Math.sin(P.ph)*0.9, len = P.y - P.top, bx = P.x + Math.sin(ang)*len, by = P.top + Math.cos(ang)*len; X.strokeStyle = '#8a7d70'; X.lineWidth = 1; X.beginPath(); X.moveTo(P.x, P.top); X.lineTo(bx, by); X.stroke(); X.fillStyle = P.col || '#F29BB0'; X.beginPath(); X.arc(bx, by + 4, 6, 0, 7); X.fill(); X.fillStyle = 'rgba(255,255,255,.6)'; X.beginPath(); X.arc(bx - 1.8, by + 2.3, 1.8, 0, 7); X.fill(); P.bx = bx; P.by = by + 4; } }
+  if(P.top){ const ang = P.amp*Math.sin(P.ph)*0.9, len = P.y - P.top, bx = P.x + Math.sin(ang)*len, by = P.top + Math.cos(ang)*len; X.strokeStyle = '#8a7d70'; X.lineWidth = 1; X.beginPath(); X.moveTo(P.x, P.top); X.lineTo(bx, by); X.stroke(); if(P.frameHang){ X.save(); X.translate(bx, by + 5); X.rotate(-ang*.6 + Math.sin(P.ph*1.3)*P.amp*.25);   /* 11.21: 아래 방울은 물고기 장난감 */
+      X.fillStyle = '#F7A24B'; X.beginPath(); X.moveTo(7, 0); X.lineTo(13, -5); X.lineTo(12, 0); X.lineTo(13, 5); X.closePath(); X.fill();
+      X.beginPath(); X.ellipse(-1, 0, 9, 5.2, 0, 0, 7); X.fill(); X.fillStyle = '#FFD9A8'; X.beginPath(); X.ellipse(-1, 2, 7, 2.4, 0, 0, Math.PI); X.fill();
+      X.strokeStyle = 'rgba(200,110,40,.75)'; X.lineWidth = 1; [0, 3.5].forEach(x => { X.beginPath(); X.moveTo(x, -4.6); X.quadraticCurveTo(x + 1.6, 0, x, 4.6); X.stroke(); });
+      X.fillStyle = '#fff'; X.beginPath(); X.arc(-6, -1.2, 1.8, 0, 7); X.fill(); X.fillStyle = '#333'; X.beginPath(); X.arc(-6.3, -1.2, 1, 0, 7); X.fill(); X.restore(); P.bx = bx; P.by = by + 5; return; }
+    X.fillStyle = P.col || '#F29BB0'; X.beginPath(); X.arc(bx, by + 4, 6, 0, 7); X.fill(); X.fillStyle = 'rgba(255,255,255,.6)'; X.beginPath(); X.arc(bx - 1.8, by + 2.3, 1.8, 0, 7); X.fill(); P.bx = bx; P.by = by + 4; } }
 function drawTower(){ const X = RX, tx = R.tx, sx = R.sx, FL = R.FL, k = R.k, hY = R.hY, top = R.obsY;   /* 11.14: 높은 캣타워 + 전망대, 짧은 캣타워(기둥만) + 출렁다리 */
   const wood = (x, y, w, h) => { X.fillStyle = '#8E603C'; rr2(x, y, w, h, 3); X.fill(); X.fillStyle = '#C79A6B'; rr2(x + 2, y - 3, w - 4, 6, 3); X.fill(); };
   const pole = (x, y0, y1, w) => { X.fillStyle = '#E4CC9C'; X.fillRect(x - w/2, y0, w, y1 - y0); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = y0 + 4; y < y1 - 4; y += 3.5){ X.beginPath(); X.moveTo(x - w/2, y); X.lineTo(x + w/2, y + 1.5); X.stroke(); } };
@@ -10300,13 +10314,13 @@ function drawDogHouse(){ const X = RX, x = R.dh.x, FL = R.FL, t = RT;
   X.fillStyle = '#D26F5E'; X.beginPath(); X.arc(x, FL - 55.5, 2.3, 0, 7); [-3.4, -1.1, 1.1, 3.4].forEach((dx, i) => X.arc(x + dx, FL - 59.5 + (i === 0 || i === 3 ? 1.2 : 0), 1, 0, 7)); X.fill(); }
 function drawBasket(){ const X = RX, B = R.basket, x = B.x, FL = R.FL, k = R.k;
   X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(x, FL + 1, 22*k, 3, 0, 0, 7); X.fill();
-  const cols = ['#E0503F', '#3D7BE0'], inside = R.ball.inB ? cols : cols.filter(c => c !== R.ball.col);
+  const cols = ['#E0503F', '#3D7BE0'], inside = R.ball.inB ? ['#E0503F'] : [];   /* 11.21: 공은 하나만 */
   inside.forEach((c, i) => { X.fillStyle = c; X.beginPath(); X.arc(x + (inside.length > 1 ? (i ? 6 : -6) : 0)*k, FL - 17*k, 6.5*k, 0, 7); X.fill(); X.fillStyle = 'rgba(255,255,255,.5)'; X.beginPath(); X.arc(x + (inside.length > 1 ? (i ? 6 : -6) : 0)*k - 2, FL - 19.5*k, 1.6, 0, 7); X.fill(); });
   X.fillStyle = '#C89A5E'; X.beginPath(); X.moveTo(x - 19*k, FL - 16*k); X.lineTo(x + 19*k, FL - 16*k); X.lineTo(x + 15*k, FL); X.lineTo(x - 15*k, FL); X.closePath(); X.fill();
   X.strokeStyle = '#A97A43'; X.lineWidth = 1.2; for(let i = 1; i < 4; i++){ const y = FL - 16*k + i*4*k; X.beginPath(); X.moveTo(x - 19*k + i, y); X.lineTo(x + 19*k - i, y); X.stroke(); } for(let i = -3; i <= 3; i++){ X.beginPath(); X.moveTo(x + i*5*k, FL - 16*k); X.lineTo(x + i*4*k, FL); X.stroke(); }
   X.fillStyle = '#B58650'; X.fillRect(x - 20*k, FL - 18*k, 40*k, 3*k); }
 /* 공 바구니: 눌러서 공 꺼내기 (한 번에 하나만) · 강아지가 물어 와서 넣고 옆에 앉음 */
-function basketTake(p){ const b = R.ball, B = R.basket; if(!b.inB){ roomMsg(T('공은 한 번에 하나만 던질 수 있어요')); return; } b.col = b.col === '#E0503F' ? '#3D7BE0' : '#E0503F'; b.inB = false; b.landed = false;   /* 11.09: 바구니를 누르면 공이 바로 손에 잡힘 — 그대로 끌어서 던지기 */
+function basketTake(p){ const b = R.ball, B = R.basket; if(!b.inB){ roomMsg(T('공은 한 번에 하나만 던질 수 있어요')); return; } b.col = '#E0503F'; b.inB = false; b.landed = false;   /* 11.09: 바구니를 누르면 공이 바로 손에 잡힘 — 그대로 끌어서 던지기 */
   const q = p || {x: B.x, y: R.FL - 30*R.k}; b.x = q.x; b.y = q.y; b.vx = b.vy = 0; b.held = 'hand'; R.drag = [{x: q.x, y: q.y, t: performance.now()}]; R.dragKind = null; scrollLock(true); dogsAttend(); }
 /* 공을 들면 강아지들이 집 쪽으로 다가와 공을 쳐다봄 (선반·계단 위면 그 자리에서) */
 function dogsAttend(){ dogs().forEach((d, i) => { if(d.pose === 'dhouse'){ pclr(d); d.pose = 'sit'; d.zz = false; d.x = R.dh ? R.dh.x - 50 : d.x; d.y = R.FL; d.lv = 'f'; }
@@ -10351,7 +10365,7 @@ function roomTick(ts){ requestAnimationFrame(roomTick); if(!R.cv || R.cv.style.d
   if(!room.still && !busy){ RT += dt; R.pets.forEach(a => { pstep(a, dt); a.blink = (RT*0.37 + a.i) % 4 < .12; }); roomIdle();
     (R.poms || [R.pom]).forEach(P => { P.ph += dt*5; P.amp *= Math.exp(-0.9*dt); }); wandStep(dt);
     const b = R.ball; if(!b.held && !b.inB){ b.vy += 520*dt; b.x += b.vx*dt; b.y += b.vy*dt; if(b.y > R.FL - 6){ b.y = R.FL - 6; b.vy *= -.4; b.vx *= Math.pow(.25, dt); b.landed = true; } if(b.x < R.x0 + 8 || b.x > R.W - 8){ b.vx *= -.6; b.x = Math.max(R.x0 + 8, Math.min(R.W - 8, b.x)); } if(b.y < 24){ b.y = 24; b.vy *= -.5; } }
-    { const b = R.ball; if(!b.held && !b.inB && b.landed && Math.abs(b.vx) + Math.abs(b.vy) < 25 && !R.drag && dogs().length && !dogs().some(d => d.ball || d.q.some(s => s.chase))){ R.bIdle = (R.bIdle || 0) + dt; if(R.bIdle > 2.5){ R.bIdle = 0; fetchBall(); } } else R.bIdle = 0; }   /* 11.01: 바닥에 떨어진 공을 아무도 안 가지러 가면 다시 가지러 감 */
+    { const b = R.ball; if(!b.held && !b.inB && b.landed && Math.abs(b.vx) + Math.abs(b.vy) < 25 && !R.drag && dogs().length && !dogs().some(d => d.ball || d.q.some(s => s.chase || s.p === 'eat' || s.p === 'wiggle'))){ R.bIdle = (R.bIdle || 0) + dt; if(R.bIdle > 2.5){ R.bIdle = 0; fetchBall(); } } else R.bIdle = 0; }   /* 11.01: 바닥에 떨어진 공을 아무도 안 가지러 가면 다시 가지러 감 */
     R.hearts.forEach(h => h.t += dt); R.hearts = R.hearts.filter(h => h.t < 1.2); }
   roomDraw(); }
 function roomPt(e){ const r = R.cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
