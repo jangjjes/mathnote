@@ -223,6 +223,8 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 #shelfWrap{background:var(--wall,#f6efe6)}
 #lib.hasRoom #shelfWrap{padding-bottom:160px}#lib.hasRoom #fab{bottom:150px}
 #libBody{position:relative}
+#lib.plain #shelfWrap{background:none}#lib.plain #room,#lib.plain #roomBg,#lib.plain #libFrame,#lib.plain #frameTip,#lib.plain .book.ph,#lib.plain #shelf .book::after{display:none!important}#lib.plain #shelf{row-gap:16px!important}#lib.plain.hasRoom #shelfWrap{padding-bottom:110px}#lib.plain.hasRoom #fab{bottom:28px;right:28px}
+.dcMode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.dcMode button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px!important;min-height:96px;border-radius:14px}.dcMode button.on{background:rgba(242,107,33,.12)!important;color:#F26B21;box-shadow:inset 0 0 0 2px #F26B21}.dcMode i{display:block;width:92px;height:56px;border-radius:8px;box-shadow:inset 0 0 0 1px #d8d2c8;position:relative;overflow:hidden}.dcMode i b{position:absolute;width:20px;height:14px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px #cfc8bc}
 #room,#roomBg{position:absolute;left:0;bottom:0;height:130px;width:100%;z-index:3;pointer-events:none;display:block}
 #lib.selecting #roomBg{opacity:.35}
 #lib.selecting #room{opacity:.35;pointer-events:none}
@@ -1128,7 +1130,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.05';
+const APP_VER = '11.06';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -9523,7 +9525,7 @@ try{ const v = JSON.parse(localStorage.getItem('mn2-room')); if(v && typeof v ==
 room.props = (room.props || []).filter(k => k !== 'cactus' && k !== 'candle'); if(!room.props.length) room.props = ['doll', 'dino', 'lamp', 'clock'];
 const roomSave = () => { try{ localStorage.setItem('mn2-room', JSON.stringify(room)); }catch(_){} };
 let frameSrc = null; kv.get('mn2-frame').then(v => { if(v){ frameSrc = v; libFrameRender(); } }).catch(() => {});
-function shelfApply(){ const c = SHELF_C[room.shelf] || SHELF_C.oak, r = document.documentElement.style; r.setProperty('--shelfB', c[0]); r.setProperty('--shelfH', c[1]); r.setProperty('--wall', c[2]); }
+function shelfApply(){ try{ $('lib').classList.toggle('plain', !!room.plain); }catch(_){} const c = SHELF_C[room.shelf] || SHELF_C.oak, r = document.documentElement.style; r.setProperty('--shelfB', c[0]); r.setProperty('--shelfH', c[1]); r.setProperty('--wall', c[2]); }
 shelfApply();
 
 /* ── 그림 (캔버스) ── */
@@ -10282,7 +10284,7 @@ function roomDraw(){ const cv = R.cv, X0 = cv.getContext('2d'), d = cv.width/R.W
   if(R.tower) R.lv.forEach(L => { if(L.bub) drawBubble(L.x, L.y, 1); });
   drawWand(); const b = R.ball; if(R.basket) drawBasket(); if(dogs().length && !b.inB && (!b.held || b.held === 'hand')){ X.fillStyle = 'rgba(0,0,0,.15)'; X.beginPath(); X.ellipse(b.x, FL, 6*Math.max(.3, 1 - (FL - b.y)/150), 1.8, 0, 0, 7); X.fill(); X.fillStyle = b.col || '#E0503F'; X.beginPath(); X.arc(b.x, b.y, 6.5, 0, 7); X.fill(); X.strokeStyle = '#fff'; X.lineWidth = 1.3; X.beginPath(); X.arc(b.x, b.y, 6.5, -.6, .9); X.stroke(); X.fillStyle = 'rgba(255,255,255,.5)'; X.beginPath(); X.arc(b.x - 2, b.y - 2.5, 1.6, 0, 7); X.fill(); }
   R.hearts.forEach(h => { X.globalAlpha = Math.max(0, 1 - h.t/1.2); X.fillStyle = '#e0607a'; X.font = '16px sans-serif'; X.textAlign = 'center'; X.fillText('♥', h.x, h.y - h.t*26); }); X.globalAlpha = 1; }
-function roomTick(ts){ requestAnimationFrame(roomTick); if(!R.cv || R.cv.style.display === 'none') return;
+function roomTick(ts){ requestAnimationFrame(roomTick); if(!R.cv || R.cv.style.display === 'none' || room.plain) return;
   const libOn = !$('lib').classList.contains('hidden') && !document.hidden, busy = Date.now() - busyT < 1200 && Date.now() - R.tPtr > 1200 && !R.drag, onShelf = R.pets.some(a => a.lv === 'n');
   if(!libOn) return; if(!R.last){ R.last = ts; roomDraw(); return; } const dt0 = (ts - R.last)/1000, need = room.still ? 1 : busy ? (onShelf ? 1/30 : 1) : roomBusy() ? 1/30 : 1/8; if(dt0 < need) return; R.last = ts; const dt = Math.min(.15, dt0);
   if(busy && onShelf) R.pets.forEach(a => { if(a.lv === 'n' && !a.hop){ const y = rowY(a.row); if(y != null) a.y = y + (a.dy || 0); } });
@@ -10376,7 +10378,7 @@ function libFrameAdd(){ if(window.innerWidth <= 600) return; const f = $('folder
 /* 액자 알림 말풍선: 한 번도 안 눌렀으면 일주일마다, 눌렀지만 안 바꿨으면 보름마다, 최대 4번 */
 function frameHintState(){ let s = {}; try{ s = JSON.parse(localStorage.getItem('mn2-fhint')) || {}; }catch(_){} return Object.assign({n: 0, last: 0, tap: 0, used: 0}, s); }
 function frameHint(tapped, used){ const s = frameHintState(); if(tapped) s.tap = 1; if(used) s.used = 1; try{ localStorage.setItem('mn2-fhint', JSON.stringify(s)); }catch(_){} if(R.bubble){ R.bubble.remove(); R.bubble = null; } $('libFrame') && $('libFrame').classList.remove('glow'); }
-function frameHintMaybe(){ if(R.bubble || !$('libFrame') || $('lib').classList.contains('hidden')) return; const s = frameHintState(); if(s.used || s.n >= 4) return; const gap = s.tap ? 15 : 7;
+function frameHintMaybe(){ if(room.plain || R.bubble || !$('libFrame') || $('lib').classList.contains('hidden')) return; const s = frameHintState(); if(s.used || s.n >= 4) return; const gap = s.tap ? 15 : 7;
   if(s.n && Date.now() - s.last < gap*864e5) return; s.n++; s.last = Date.now(); try{ localStorage.setItem('mn2-fhint', JSON.stringify(s)); }catch(_){}
   const f = $('libFrame'), r = f.getBoundingClientRect(), bb = document.createElement('div'); bb.id = 'frameTip'; bb.innerHTML = s.tap ? T('사진이나 책장 색을 바꿔 보세요') : T('액자를 눌러서 사진을 바꿔 보세요 · 책장 색과 고양이·강아지도 여기서 꾸며요');
   bb.style.left = (r.right + 10) + 'px'; bb.style.top = (r.top + r.height/2 - 22) + 'px'; $('lib').appendChild(bb); R.bubble = bb; f.classList.add('glow');
@@ -10397,7 +10399,10 @@ function guideIcon(k){ const cat = {x: 22, y: 42, flip: 1, k: .62, coat: (room.c
   else { cat.pose = 'petme'; drawCat(cat); } }
 function decorOpen(){ const coatBtns = (map, cur, kind, i) => Object.keys(map).map(k => `<button class="dcCoat ${cur === k ? 'on' : ''}" data-kind="${kind}" data-i="${i}" data-coat="${k}" title="${esc(T(map[k].n))}"><i style="background:${map[k].b};${light(map[k].b) ? 'box-shadow:inset 0 0 0 1px #d6d0c6' : ''}"></i><small>${esc(T(map[k].n))}</small></button>`).join('');
   const petRows = (kind, map, arr, max) => { let h = `<div class="dcCnt" data-kind="${kind}">${[0, 1, 2].slice(0, max + 1).map(n => `<button data-n="${n}" class="${arr.length === n ? 'on' : ''}" aria-label="${n}"></button>`).join('')}</div>`; arr.forEach((c, i) => { h += `<div class="dcCoats">${arr.length > 1 ? `<b>${i + 1}</b>` : ''}${coatBtns(map, c, kind, i)}</div>`; }); return h; };
+  const thumb = (pl) => pl ? `<i style="background:#f2f2f7"><b style="left:10px;top:10px"></b><b style="left:36px;top:10px"></b><b style="left:62px;top:10px"></b><b style="left:10px;top:32px"></b></i>` : `<i style="background:${(SHELF_C[room.shelf] || SHELF_C.oak)[2]}"><b style="left:10px;top:8px"></b><b style="left:36px;top:8px"></b><b style="left:62px;top:8px"></b><s style="position:absolute;left:4px;right:4px;top:25px;height:4px;background:${(SHELF_C[room.shelf] || SHELF_C.oak)[0]}"></s><s style="position:absolute;left:8px;bottom:4px;width:12px;height:10px;border-radius:6px 6px 2px 2px;background:#E8A54B"></s></i>`;
   xOpen(`<h3>${T('책장 꾸미기')}</h3>
+    <h5>${T('책장 모양')}</h5><div class="dcMode"><button data-md="room" class="${room.plain ? '' : 'on'}">${thumb(0)}<span>${T('꾸민 책장')}</span></button><button data-md="plain" class="${room.plain ? 'on' : ''}">${thumb(1)}<span>${T('기본 화면 (꾸미기 없음)')}</span></button></div>
+    ${room.plain ? `<p class="xHint">${T('기본 화면에서는 선반·소품·액자·고양이·강아지가 보이지 않아요. 꾸며 둔 것은 그대로 남아 있어요.')}</p><div class="xBtns"><button id="dcClose" class="pri">${T('닫기')}</button></div>` : `
     <h5>${T('액자 사진')}</h5><div class="dcPhoto"><span class="fw sm"><span class="fp">${frameSrc ? `<img src="${frameSrc}" alt="">` : ''}</span></span><div><button id="dcPh" class="pri">${frameSrc ? T('사진 바꾸기') : T('사진 넣기')}</button>${frameSrc ? `<button id="dcPhX">${T('사진 빼기')}</button>` : ''}<p class="xHint">${T('사진은 이 기기에만 저장돼요')}</p></div></div>
     <h5>${T('책장 색')}</h5><div class="dcShelf">${Object.keys(SHELF_C).map(k => `<button data-sh="${k}" class="${room.shelf === k ? 'on' : ''}"><i style="background:${SHELF_C[k][2]}"><s style="background:${SHELF_C[k][0]};box-shadow:inset 0 2px 0 ${SHELF_C[k][1]}"></s><s style="background:${SHELF_C[k][0]};box-shadow:inset 0 2px 0 ${SHELF_C[k][1]}"></s></i><small>${esc(T(SHELF_C[k][3]))}</small></button>`).join('')}</div>
     <h5>${T('소품')}</h5><div class="dcProps">${PROPS.map(([k, n]) => `<button data-pr="${k}" class="${room.props.includes(k) ? 'on' : ''}"><span data-ic="${k}"></span><small>${esc(T(n))}</small></button>`).join('')}</div>
@@ -10405,7 +10410,9 @@ function decorOpen(){ const coatBtns = (map, cur, kind, i) => Object.keys(map).m
     <h5>${T('강아지')}</h5>${petRows('d', DOG_C, room.dogs, 2)}
     <label class="scOpt"><input type="checkbox" id="dcStill" ${room.still ? 'checked' : ''}> ${T('움직이기 끄기 (가만히 있는 그림으로)')}</label>
     <h5>${T('같이 노는 법')}</h5><div class="dcGuide">${DC_GUIDE.map(([k, t, d]) => `<div><span data-gd="${k}"></span><span><b>${esc(T(t))}</b>${esc(T(d))}</span></div>`).join('')}</div>
-    <div class="xBtns"><button id="dcClose" class="pri">${T('닫기')}</button></div>`, true);
+    <div class="xBtns"><button id="dcClose" class="pri">${T('닫기')}</button></div>`}`, true);
+  document.querySelectorAll('.dcMode button').forEach(b => b.onclick = () => { const pl = b.dataset.md === 'plain'; if(!!room.plain === pl) return; room.plain = pl; roomSave(); shelfApply(); frameHint(false, true); try{ renderLib(); }catch(_){} if(!pl){ try{ roomLayout(true); roomPets(); }catch(_){} } decorOpen(); });
+  if(room.plain){ $('dcClose').onclick = xClose; return; }
   document.querySelectorAll('#xCard [data-ic]').forEach(s => s.appendChild(miniCv(44, 46, () => drawProp(s.dataset.ic, 22, 44))));
   document.querySelectorAll('#xCard [data-gd]').forEach(s => s.appendChild(miniCv(44, 44, () => guideIcon(s.dataset.gd))));
   document.querySelectorAll('.dcCnt button').forEach(b => { const kind = b.closest('.dcCnt').dataset.kind, n = +b.dataset.n; b.appendChild(miniCv(n ? 30 + (n - 1)*22 : 30, 34, () => { if(!n){ RX.strokeStyle = '#b9b2a6'; RX.lineWidth = 2; RX.beginPath(); RX.arc(15, 17, 9, 0, 7); RX.moveTo(9, 23); RX.lineTo(21, 11); RX.stroke(); return; }
@@ -10426,6 +10433,7 @@ function decorOpen(){ const coatBtns = (map, cur, kind, i) => Object.keys(map).m
 roomOpened();
 
 setTimeout(() => { if(!$('loading').classList.contains('hidden')){ $('loading').textContent = T('불러오는 데 시간이 걸리고 있어요…'); } }, 10000);
+(()=>{ const m = {"책장 모양": {"en": "Bookshelf style", "ja": "本棚のスタイル", "de": "Regal-Stil", "fr": "Style de la bibliothèque", "es": "Estilo de estantería", "tw": "書櫃樣式"}, "꾸민 책장": {"en": "Decorated shelf", "ja": "飾った本棚", "de": "Dekoriertes Regal", "fr": "Bibliothèque décorée", "es": "Estantería decorada", "tw": "裝飾書櫃"}, "기본 화면 (꾸미기 없음)": {"en": "Plain (no decoration)", "ja": "シンプル（飾りなし）", "de": "Schlicht (ohne Deko)", "fr": "Simple (sans décoration)", "es": "Sencilla (sin decoración)", "tw": "簡潔（無裝飾）"}, "기본 화면에서는 선반·소품·액자·고양이·강아지가 보이지 않아요. 꾸며 둔 것은 그대로 남아 있어요.": {"en": "The plain style hides shelves, props, the frame and the pets. Your decorations are kept.", "ja": "シンプルでは棚・小物・額縁・ねこ・いぬが表示されません。飾りはそのまま残ります。", "de": "Im schlichten Stil sind Regalbretter, Deko, Bilderrahmen und Tiere ausgeblendet. Deine Deko bleibt erhalten.", "fr": "Le style simple masque étagères, objets, cadre et animaux. Vos décorations sont conservées.", "es": "El estilo sencillo oculta estantes, objetos, el marco y las mascotas. Tus decoraciones se conservan.", "tw": "簡潔樣式會隱藏層板、小物、相框和貓狗，已裝飾的內容會保留。"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
 (()=>{ const m = {"로봇 피규어": {"en": "Robot figure", "ja": "ロボットフィギュア", "de": "Roboterfigur", "fr": "Figurine robot", "es": "Figura de robot", "tw": "機器人公仔"}, "공룡 피규어": {"en": "Dinosaur figure", "ja": "恐竜フィギュア", "de": "Dino-Figur", "fr": "Figurine dinosaure", "es": "Figura de dinosaurio", "tw": "恐龍公仔"}, "곰 인형": {"en": "Teddy bear", "ja": "くまのぬいぐるみ", "de": "Teddybär", "fr": "Ours en peluche", "es": "Osito de peluche", "tw": "小熊玩偶"}, "토끼 인형": {"en": "Bunny plush", "ja": "うさぎのぬいぐるみ", "de": "Plüschhase", "fr": "Lapin en peluche", "es": "Conejo de peluche", "tw": "兔子玩偶"}, "오리 인형": {"en": "Duck plush", "ja": "アヒルのぬいぐるみ", "de": "Plüschente", "fr": "Canard en peluche", "es": "Pato de peluche", "tw": "鴨子玩偶"}, "간식을 줬어요": {"en": "Treats served!", "ja": "おやつをあげました", "de": "Leckerli verteilt!", "fr": "Friandises données !", "es": "¡Premios repartidos!", "tw": "給了點心"}, "공은 한 번에 하나만 던질 수 있어요": {"en": "You can throw only one ball at a time", "ja": "ボールは一度に一つだけ投げられます", "de": "Du kannst nur einen Ball auf einmal werfen", "fr": "Une seule balle à la fois", "es": "Solo puedes lanzar una pelota a la vez", "tw": "一次只能丟一顆球"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
 /* =====  10.93 이용권 안내 (스토어 연결 전이라 결제 버튼은 잠겨 있음)  ===== */
 (()=>{ const m = {
