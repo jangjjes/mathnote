@@ -952,7 +952,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <h5>공간도형 · 공간좌표</h5><button data-ch="coord">공간좌표</button><button data-ch="solid3">공간도형</button>
   <h5>수업 도구</h5><button data-ch="tapeP">가리개</button><button data-ch="memoP">메모지</button><button data-ch="decoP">꾸미기</button><button id="lsTimer">타이머</button><button data-eqo="mh">수식 도장</button>
   </div>
-  <div id="lsEL" class="hidden"><h5>입체</h5><button data-s="stack">쌓기나무</button><h5>수업 도구</h5><button data-eqo="el" class="wide">수식 도장 (초등)</button></div>
+  <div id="lsEL" class="hidden"><h5>입체</h5><button data-ch="stk22">쌓기나무 (바닥 2×2)</button><button data-ch="stk23">쌓기나무 (바닥 2×3)</button><button data-ch="stk33">쌓기나무 (바닥 3×3)</button><h5>수업 도구</h5><button data-eqo="el" class="wide">수식 도장 (초등)</button></div>
   <p class="hint lsTip">그림을 꾹 누르면 ★ 즐겨찾기 (맨 위에 모여요)</p></div>
 <input type="file" id="imgFile" accept="image/*" class="hidden"><input type="file" id="pdfFile" accept="application/pdf" class="hidden"><input type="file" id="bookFile" class="hidden"><input type="file" id="ansFile" class="hidden"><input type="file" id="anyFile" accept="image/*,application/pdf,.pdf" class="hidden">
 <input type="file" id="myBgFile" accept="image/*,application/pdf,.pdf" class="hidden">
@@ -1132,7 +1132,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.25';
+const APP_VER = '11.31';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1733,7 +1733,8 @@ function setSave(t){ const el = $('saveState'); if(el.textContent !== t) el.text
 //       ② 앱이 뒤로 갈 때(홈 버튼 등) 바로 저장 + 이 기기에 비상 사본
 //       ③ 노트를 닫을 때 저장
 let lastEditAt = 0;
-function touch(){ lastEditAt = Date.now(); if(!note) return; dirty.add(P().id); setSave(''); clearTimeout(saveT); saveT = setTimeout(flush, 3000); }
+function pageFit(){ if(oriMode !== 'land' || !layout.pl || $('ed').classList.contains('hidden')) return; const m = notesMaxY(), want = m > layout.pl + 24 ? m + 40 : layout.pl; if(Math.abs(want - LH) > 1){ const W = $('wrap'), st = W.scrollTop; layout(); W.scrollTop = Math.min(st, Math.max(0, W.scrollHeight - W.clientHeight)); renderAll(); } }   /* 11.26: 도형을 옮기거나 지우면 바로 페이지 길이 다시 맞춤 */
+function touch(){ lastEditAt = Date.now(); clearTimeout(pageFit.t); pageFit.t = setTimeout(pageFit, 120); if(!note) return; dirty.add(P().id); setSave(''); clearTimeout(saveT); saveT = setTimeout(flush, 3000); }
 // 비상 사본: 저장이 끝나기 전에 앱이 꺼져도 다음에 열 때 되살림 (바로 끝나는 방식이라 꺼지기 전에 확실히 남음)
 function rescueSave(){
   if(!note || !dirty.size) return;
@@ -1787,7 +1788,7 @@ document.addEventListener('visibilitychange', () => { if(document.visibilityStat
 window.addEventListener('pagehide', goingAway);
 document.addEventListener('pause', goingAway);   // 앱: 홈 버튼·다른 앱으로 갈 때 안드로이드가 보내는 신호
 
-function notesMaxY(){ let m = 0; try{ (pages || []).forEach(pg => { if(!pg) return; (Array.isArray(pg.strokes) ? pg.strokes : []).forEach(st => { if(st && Array.isArray(st.p)) st.p.forEach(q => { if(q && q[1] > m) m = q[1] + (st.w || 0); }); }); (Array.isArray(pg.shapes) ? pg.shapes : []).forEach(sh => { if(sh && isFinite(sh.y)) m = Math.max(m, sh.y + Math.abs(sh.h || 0)); }); }); }catch(_){} return isFinite(m) ? Math.min(m, 20000) : 0; }
+function notesMaxY(){ let m = 0; try{ [pages && pages[cur]].forEach(pg => {   /* 11.26: 지금 보는 페이지만 (다른 페이지 때문에 모든 페이지에 스크롤 생기던 것) */ if(!pg) return; (Array.isArray(pg.strokes) ? pg.strokes : []).forEach(st => { if(st && Array.isArray(st.p)) st.p.forEach(q => { if(q && q[1] > m) m = q[1] + (st.w || 0); }); }); (Array.isArray(pg.shapes) ? pg.shapes : []).forEach(sh => { if(sh && isFinite(sh.y)) m = Math.max(m, sh.y + Math.abs(sh.h || 0)); }); }); }catch(_){} return isFinite(m) ? Math.min(m, 20000) : 0; }
 function layout(){
   if($('ed').classList.contains('hidden')) return;
   const tb = $('tb'), dock = $('ed').dataset.dock, W = $('wrap').style;
@@ -1798,7 +1799,7 @@ function layout(){
   /* 10.68: 페이지는 세로 화면 기준으로 고정 — 가로로 돌리면 같은 페이지를 폭에 맞추고 위아래 스크롤 */
   let wF = w; if(oriMode === 'land'){ let wl = 0; try{ wl = +localStorage.getItem('mn2-wL') || 0; }catch(_){} if(w > h){ try{ localStorage.setItem('mn2-wL', String(Math.round(w))); }catch(_){} } else { if(!wl) wl = Math.max(screen.width, screen.height) - 60; wF = Math.max(w, wl); } }   /* 11.02: 가로 모드인데 세로로 들면 페이지 크기는 그대로 두고 좌우 스크롤 */
   const s0 = wF / LW; if(!zoomOn) Z = 1; scale = s0*Z; dpr = Z > 1 ? Math.min(dpr, Math.max(1, dpr*1.4/Z)) : dpr; let ph = 0; try{ ph = +localStorage.getItem('mn2-pageH') || 0; }catch(_){}
-  if(oriMode === 'land'){ let pl = 0; try{ pl = +localStorage.getItem('mn2-pageHL') || 0; }catch(_){} if(w > h){ pl = h / s0; try{ localStorage.setItem('mn2-pageHL', String(Math.round(pl))); }catch(_){} } else if(!pl){ const L = Math.max(screen.width, screen.height), S = Math.min(screen.width, screen.height); pl = LW*Math.min(.85, Math.max(.5, (S - 110)/Math.max(300, L))); } LH = Math.max(pl, notesMaxY() + 40); }   /* 11.01: 세로로 쓰던 노트는 내용 끝까지 스크롤 */   /* 가로 모드: 페이지가 가로 화면에 꼭 맞음 */
+  if(oriMode === 'land'){ let pl = 0; try{ pl = +localStorage.getItem('mn2-pageHL') || 0; }catch(_){} if(w > h){ pl = h / s0; try{ localStorage.setItem('mn2-pageHL', String(Math.round(pl))); }catch(_){} } else if(!pl){ const L = Math.max(screen.width, screen.height), S = Math.min(screen.width, screen.height); pl = LW*Math.min(.85, Math.max(.5, (S - 110)/Math.max(300, L))); } layout.pl = pl; { const m = notesMaxY(); LH = m > pl + 24 ? m + 40 : pl; } }   /* 11.26: 살짝 넘친 정도로는 스크롤 안 생기게 */   /* 11.01: 세로로 쓰던 노트는 내용 끝까지 스크롤 */   /* 가로 모드: 페이지가 가로 화면에 꼭 맞음 */
   else { if(h >= w){ ph = h / s0; try{ localStorage.setItem('mn2-pageH', String(Math.round(ph))); }catch(_){} }
   else if(!ph){ const L = Math.max(screen.width, screen.height), S = Math.min(screen.width, screen.height); ph = LW*Math.max(1.2, (L - 60)/Math.max(200, S - 80)); }
   LH = Math.max(h / s0, ph); }
@@ -5060,6 +5061,9 @@ const FP = {
   pythP: {title: '피타고라스 고르기', items: () => (VARIANTS.pyth.order || VARIANTS.pyth.map((_, k) => k)).map(k => [VARIANTS.pyth[k].n, null, null, null, variantSvg('pyth', k), () => { closeFlys(); insertShape('pyth', k); }]).concat([   /* 10.61: 원래 피타고라스 그림도 한눈에 */ ['① S₁ + S₂ = S₃', 'pythProp', {k: 1}], ['② 히포크라테스의 초승달', 'pythProp', {k: 2}], ['③ DE² + BC² = BE² + CD²', 'pythProp', {k: 3}], ['④ 대각선이 수직인 사각형', 'pythProp', {k: 4}]])},
   normal: {title: '정규분포 고르기', items: [['정규분포 (X축)', 'norm', {ax: 'X'}], ['정규분포 (Z축)', 'norm', {ax: 'Z'}], ['추정 95%', 'norm', {est: 95}], ['추정 99%', 'norm', {est: 99}], ['확률밀도함수', 'pdfp']]},
   prob: {title: '확률 고르기', items: [['확률 벤다이어그램', 'pvenn'], ['최단경로 (평면)', 'grid2'], ['최단경로 (입체)', 'grid3'], ['파스칼의 삼각형', 'pascal'], ['조합 공식 정리', 'combF'], ['벌집 모양 · 경우의 수', 'hexPath', {m: 'cnt'}], ['벌집 모양 · 확률', 'hexPath', {m: 'prob'}]]},
+  stk22: {title: '쌓기나무 (바닥 2×2) 고르기', items: () => STK.s22.map((H, i) => [TT`모양 ${i + 1}`, 'stack', {H, g: 's22'}])},
+  stk23: {title: '쌓기나무 (바닥 2×3) 고르기', items: () => STK.s23.map((H, i) => [TT`모양 ${i + 1}`, 'stack', {H, g: 's23'}])},
+  stk33: {title: '쌓기나무 (바닥 3×3) 고르기', items: () => STK.s33.map((H, i) => [TT`모양 ${i + 1}`, 'stack', {H, g: 's33'}])},
   oddEven: {title: '기함수·우함수 정적분 고르기', items: [['기함수 정적분', 'oddEven'], ['우함수 정적분', 'oddEven', {even: 1}]]},
   cubR: {title: '삼차함수 비율 고르기', items: [['접선과 다시 만나는 점', 'cubR', null, {mode: 'tan'}], ['극값을 지나는 수평선', 'cubR', null, {mode: 'ext'}]]},
   memoP: {title: '메모지 고르기', items: [['사각', 'memo', {sh: 'sq'}], ['말풍선', 'memo', {sh: 'bubble'}], ['테이프 붙인 메모', 'memo', {sh: 'tape'}], ['하트', 'memo', {sh: 'heart'}]]},   /* 10.74 */
@@ -6578,7 +6582,7 @@ function evictImgs(){ clearTimeout(imgEvT); imgEvT = setTimeout(() => { if(!note
   if(clip) (clip.shapes || []).forEach(s => { if(s.src) keep.add(s.src); });
   for(const src in imgCache){ if(!keep.has(src)){ const im = imgCache[src]; if(im && im.complete){ delete imgCache[src]; try{ im.src = ''; }catch(_){} } } } }, 800); }
 function go(i, dir){
-  hidePasteBub(); cur = Math.max(0, Math.min(pages.length-1, i)); sel = null; selSet = null; renderAll(); evictImgs();
+  hidePasteBub(); cur = Math.max(0, Math.min(pages.length-1, i)); sel = null; selSet = null; renderAll(); evictImgs(); pageFit();
   if(dir && $('wrap').animate) $('wrap').animate([{transform:`translateX(${dir*60}px)`, opacity:.25},{transform:'none', opacity:1}], {duration:200, easing:'ease-out'});
 }
 function newPageAfter(){
@@ -6923,7 +6927,8 @@ function figU(ctx, s){
     circ(x, y, r, o){ ctx.save(); st(o); if(!(o && o.nos)){ const Q = []; for(let i = 0; i <= 36; i++) Q.push([x + r*Math.cos(i/36*2*Math.PI), y + r*Math.sin(i/36*2*Math.PI)]); rec(Q); } ctx.beginPath(); ctx.arc(x*k, y*k, Math.abs(r)*k, 0, 7); if(o && o.f){ ctx.fillStyle = o.f; ctx.globalAlpha = o.fa == null ? 0.25 : o.fa; ctx.fill(); ctx.globalAlpha = 1; } if(!(o && o.nos)) ctx.stroke(); ctx.restore(); },
     ell(x, y, rx, ry, a0, a1, o){ ctx.save(); st(o); if(!(o && o.nos)){ const b0 = a0 == null ? 0 : a0, b1 = a1 == null ? 2*Math.PI : a1, Q = []; for(let i = 0; i <= 30; i++){ const t = b0 + (b1 - b0)*i/30; Q.push([x + rx*Math.cos(t), y + ry*Math.sin(t)]); } rec(Q); } ctx.beginPath(); ctx.ellipse(x*k, y*k, Math.max(1e-3, Math.abs(rx))*k, Math.max(1e-3, Math.abs(ry))*k, 0, a0 == null ? 0 : a0, a1 == null ? 2*Math.PI : a1); if(o && o.f){ ctx.fillStyle = o.f; ctx.globalAlpha = o.fa == null ? 0.25 : o.fa; ctx.fill(); ctx.globalAlpha = 1; } if(!(o && o.nos)) ctx.stroke(); ctx.restore(); },
     dot(x, y, r, c){ if(U.all) U.all.push({d: [x, y, (r || 3.6)*fs/k]}); ctx.save(); ctx.fillStyle = c || base; ctx.beginPath(); ctx.arc(x*k, y*k, (r || 3.6)*fs, 0, 7); ctx.fill(); ctx.restore(); },
-    eq(tex, x, y, o){ o = o || {}; const ti = 't' + (U.tn++); ctx.save(); ctx.translate(x*k, y*k); if(s.fx || s.fy) ctx.scale(s.fx ? -1 : 1, s.fy ? -1 : 1); ctx.fillStyle = ctx.strokeStyle = (s.cc && s.cc[ti]) || o.c || base;
+    eq(tex, x, y, o){ o = o || {}; const ti = 't' + (U.tn++); if(s.t !== 'eq') EQF = FIG_MF; try{ U.eq0(tex, x, y, o, ti); } finally { EQF = EQF0; } },   /* 11.27: 그림 속 식도 둥근 글씨체 */
+    eq0(tex, x, y, o, ti){ ctx.save(); ctx.translate(x*k, y*k); if(s.fx || s.fy) ctx.scale(s.fx ? -1 : 1, s.fy ? -1 : 1); ctx.fillStyle = ctx.strokeStyle = (s.cc && s.cc[ti]) || o.c || base;
       const L = eqLayout(ctx, eqParse(tex), (o.s || 17)*fs), al = o.al || 'center', x0 = al === 'center' ? -L.w/2 : al === 'right' ? -L.w : 0, yb = (L.a - L.d)/2;
       if(U.rec) U.rec.push({i: ti, box: [x + x0/k, y + (yb - L.a)/k, x + (x0 + L.w)/k, y + (yb + L.d)/k]});   /* 11.25: 식도 따로 색 바꾸기 */
       if(o.bg){ ctx.save(); ctx.fillStyle = o.bg; ctx.globalAlpha = 0.92; ctx.fillRect(x0 - 5*fs, yb - L.a - 3*fs, L.w + 10*fs, L.a + L.d + 6*fs); ctx.restore(); } L.draw(x0, yb); ctx.restore(); },
@@ -6952,7 +6957,7 @@ function drawFig(ctx, s){ const F = FIG[s.t]; if(!F) return; if(!s.p) s.p = F.in
 // 10.48: 보라 손잡이 — 아래: 좌우로 돌리기, 오른쪽: 앞뒤로 기울이기
 function rotHd(sh){ const F = FIG[sh.t], p = sh.p, A = figA(sh), R = F.pitR || [-1.2, 1.2], out = [{id: '_yaw', x: clamp((p.yaw || 0)/Math.PI, -1, 1)*0.85, y: A - 0.035, c: '#8b5cf6'}];
   if(F.rot === 2){ const t = ((p.pit || 0) - R[0])/(R[1] - R[0]); out.push({id: '_pit', x: 0.965, y: (A - 0.14) - t*(2*A - 0.28), c: '#8b5cf6'}); } return out; }
-const FIG_MF = '"Cambria Math", "STIX Two Math", "Times New Roman", serif', FIG_TF = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Roboto, sans-serif';
+const FIG_MF = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Roboto, sans-serif', FIG_TF = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Roboto, sans-serif';
 function figObs(s){ const F = FIG[s.t]; if(!F) return null; const cv = figObs.cv || (figObs.cv = document.createElement('canvas')), U = figU(cv.getContext('2d'), s); U.all = []; rotOn(F, s); try{ F.draw(U, s, s.p); }catch(_){} FROT = null; return U.all; }
 function figFree(O, x, y, w, h, onlyT){ const hit = (cx, cy) => { const x0 = cx - w/2 - .006, x1 = cx + w/2 + .006, y0 = cy - h/2 - .004, y1 = cy + h/2 + .004;
     for(const q of O){ if(q.b){ if(q.b[0] < x1 && q.b[2] > x0 && q.b[1] < y1 && q.b[3] > y0) return true; continue; } if(onlyT) continue; if(q.d){ const [dx, dy, r] = q.d; if(dx + r > x0 && dx - r < x1 && dy + r > y0 && dy - r < y1) return true; continue; }
@@ -6974,7 +6979,9 @@ function placeFree(s, ext){ ext = ext || 1; const pg = P(), w = s.w*ext, h = s.h
     pg.shapes.forEach(q => { if(q === s || q.t !== 'img' || !q.bk) return; const ql = q.x - q.w, qr = q.x + q.w, qt = q.y - q.h, qb = q.y + q.h;
       if(qr > s.x - w && ql < s.x + w && qb > s.y - h && qt < s.y + h){ if(oriMode === 'land' && qr + 22 + 2*w <= LW - 8){ s.x = qr + 22 + w; s.y = Math.max(qt + h, h + 30); } else s.y = qb + 22 + h; moved = true; } });   /* 가로 모드: 교재 오른쪽에 */
     if(!moved) break; }
-  for(let n = 0; n < 10; n++){ if(pg.shapes.some(q => q !== s && !(q.t === 'img' && q.bk) && !q.host && Math.abs((q.x - q.w) - (s.x - w)) < 36 && Math.abs((q.y - q.h) - (s.y - h)) < 36)){ s.x += 48; s.y += 48; } else break; }   // 왼쪽 위 모서리가 겹치면 비켜서
+  const PB = (oriMode === 'land' && layout.pl) ? layout.pl : LH;   /* 11.26: 새 그림은 페이지 아래로 넘어가지 않게 */
+  for(let n = 0; n < 14; n++){ if(pg.shapes.some(q => q !== s && !(q.t === 'img' && q.bk) && !q.host && Math.abs((q.x - q.w) - (s.x - w)) < 36 && Math.abs((q.y - q.h) - (s.y - h)) < 36)){ if(s.y + h + 48 <= PB - 8) s.y += 48; s.x += 48; } else break; }   // 왼쪽 위 모서리가 겹치면 비켜서
+  if(s.y + h > PB - 8) s.y = Math.max(h + 8, PB - 8 - h); if(s.x + w > LW - 8) s.x = Math.max(w + 8, LW - 8 - w);
 }
 function insertFig(t, opt){
   const F = FIG[t]; if(!F) return; closeFlys(); snap();
@@ -7580,7 +7587,11 @@ FIG.quadArea = {n:'사각형의 넓이 (대각선)', w: 165, a: 0.9, wbg: 1, lws
     U.text(T(p.m === 'obtuse' ? '둔각이 주어진 경우' : '예각이 주어진 경우'), -0.95, -A0 + 0.08, {s: 12, al: 'left', b: 1});
     gF(U, p.m === 'obtuse' ? '□ABCD = ½ □EFGH = ½ab sin(180° − x)' : '□ABCD = ½ □EFGH = ½ab sin x', 0, A0 - 0.16, {s: 14}); gF(U, T('(a, b: 두 대각선의 길이)'), 0, A0 - 0.05, {s: 11, c: '#555555'}); },
   hd(s, p){ return p.v.map((q, i) => ({id: 'v' + i, x: q[0], y: q[1], c: '#f97316'})); },
-  drag(s, id, x, y, p){ const A = figA(s); p.v[+id.slice(1)] = [clamp(x, -0.55, 0.55), clamp(y, -A + 0.38, A - 0.5)]; const [a, b, c, d] = p.v, X = gX(a, vsub(c, a), b, vsub(d, b)); if(X) figLbl = 'x = ' + Math.round(gAngDeg(X, c, d)) + '°'; },
+  drag(s, id, x, y, p){ const A = figA(s), i = +id.slice(1), old = p.v[i]; p.v[i] = [clamp(x, -0.55, 0.55), clamp(y, -A + 0.38, A - 0.5)];   /* 11.27: 볼록한 사각형만 → 꼭짓점이 늘 EFGH 위에, EFGH는 그림 안에 */
+    { const [a0, b0, c0, d0] = p.v, cr = (P, Q, R) => (Q[0]-P[0])*(R[1]-P[1]) - (Q[1]-P[1])*(R[0]-P[0]), sg = [cr(a0, b0, c0), cr(b0, c0, d0), cr(c0, d0, a0), cr(d0, a0, b0)], cvx = sg.every(v => v > 1e-4) || sg.every(v => v < -1e-4);
+      const u = vsub(c0, a0), v = vsub(d0, b0), Q = [gX(a0, v, d0, u), gX(a0, v, b0, u), gX(c0, v, b0, u), gX(c0, v, d0, u)], inside = Q.every(q => q && Math.abs(q[0]) < 0.97 && q[1] > -A + 0.16 && q[1] < A - 0.3);
+      if(!cvx || !inside){ p.v[i] = old; return; } }
+    const [a, b, c, d] = p.v, X = gX(a, vsub(c, a), b, vsub(d, b)); if(X) figLbl = 'x = ' + Math.round(gAngDeg(X, c, d)) + '°'; },
   opt(s, p){ return [['acute', '예각이 주어진 경우'], ['obtuse', '둔각이 주어진 경우']].map(([k, n]) => ({t: (p.m === k ? '✓ ' : '') + T(n), f: () => { p.m = k; }})); }
 };
 FIG.parArea = {n:'평행선과 삼각형의 넓이', w: 165, a: 0.66, wbg: 1, lws: 1, big: 1.35, tip: '점 A, D(주황)를 직선 l 위에서 움직여도 넓이는 같아요',
@@ -7841,33 +7852,52 @@ FIG.projShape = {n:'정사영 (도형)', w: 180, a: 0.8, rot: 2, rc: [0.4, 0.2, 
     S.L([0, Y0 - 0.15, 0], [0, Y1 + 0.15, 0], {w: 1.8});
     S.poly(G, {z: 1, f: FIGC[0], fa: 0.22, w: 1.6, c: FIGC[0], d: 1}); S.poly(F, {z: 1, f: FIGC[1], fa: 0.2, w: 2.2, c: FIGC[1]});
     [0, Math.floor(F.length/4), Math.floor(F.length/2), Math.floor(3*F.length/4)].filter((v, i, a) => a.indexOf(v) === i && F[v]).forEach(i => S.L(F[i], G[i], {d: 2, w: 1, a: 0.7}));
-    const my = Y1 - 0.18; /* 10.53: θ는 뒤쪽(맞닿은 선의 반대쪽 끝)에 */ S.arc([0, my, 0], [1, 0, 0], [0, 0, 1], th, 0.28, {c: FIGC[3], w: 1.6, rm: 1}); S.text('θ', [0.4*Math.cos(th/2), my, 0.4*Math.sin(th/2)], {m: 1, s: 15, c: FIGC[3]});
-    U.text("S′ = S cos θ", 0.97, -figA(s) + 0.08, {m: 1, s: 15, al: 'right', c: FIGC[0], b: 1}); },
+    const my = Y1 - 0.18; /* 10.53: θ는 뒤쪽(맞닿은 선의 반대쪽 끝)에 */ S.L([0, my, 0], [0.5, my, 0], {c: FIGC[3], w: 1.4}); S.L([0, my, 0], v3.mul([Math.cos(th), 0, Math.sin(th)], 0.5).map((v, i) => i === 1 ? my : v), {c: FIGC[3], w: 1.4});   /* 11.27: 이면각 — 교선에 수직인 두 반직선과 그 사이 각 */
+    S.arc([0, my, 0], [1, 0, 0], [0, 0, 1], th, 0.24, {c: FIGC[3], w: 1.6, rm: 1}); S.text('θ', [0.36*Math.cos(th/2), my, 0.36*Math.sin(th/2)], {m: 1, s: 15, c: FIGC[3]});
+    U.text("S′ = S cos θ", 0.97, -figA(s) + 0.08, {s: 14, al: 'right', c: FIGC[0]}); },
   hd(s, p){ const q = P3(v3.add(v3.mul([Math.cos(p.th*D2R), 0, Math.sin(p.th*D2R)], 1.6), [0, 0.15, 0]), this.o()); return [{id: 'th', x: q[0], y: q[1], c: '#f97316'}]; },
   drag(s, id, x, y, p){ const o = this.o(); p.th = Math.round(snapTo(near1(v => P3(v3.add(v3.mul([Math.cos(v*D2R), 0, Math.sin(v*D2R)], 1.6), [0, 0.15, 0]), o), 5, 90, 1, x, y), [30, 45, 60, 90], 2.5)); figLbl = 'θ = ' + p.th + '°'; },
   opt(s, p){ return [[0, '원'], [1, '삼각형'], [2, '사각형']].map(([k, n]) => ({t: (p.k === k ? '✓ ' : '') + T(n), f: () => { p.k = k; }})); }
 };
 // 10.48: 쌓기나무 (초등) — 돌려서 위·앞·옆 모양 보기
+/* 11.27: 바닥 모양(2×2 · 2×3 · 3×3)별 쌓기나무 — 줄 순서: 뒤 → 앞, 칸 순서: 왼쪽 → 오른쪽, 숫자 = 쌓은 개수 */
+const STK = {s22: [[[2, 1], [1, 1]], [[2, 2], [1, 1]], [[3, 1], [2, 1]], [[1, 2], [2, 3]], [[2, 1], [1, 0]], [[3, 2], [2, 1]]],
+  s23: [[[3, 2, 1], [2, 1, 0]], [[1, 2, 1], [1, 1, 1]], [[2, 1, 2], [1, 1, 1]], [[3, 1, 1], [2, 1, 0]], [[1, 1, 2], [2, 1, 1]], [[2, 2, 1], [1, 0, 1]]],
+  s33: [[[2, 1, 1], [1, 1, 0], [1, 0, 0]], [[1, 2, 1], [2, 3, 2], [1, 2, 1]], [[3, 2, 1], [2, 1, 1], [1, 1, 0]], [[1, 1, 1], [1, 2, 1], [1, 1, 1]], [[2, 0, 2], [1, 1, 1], [2, 0, 2]], [[3, 1, 0], [2, 2, 1], [1, 1, 1]]]};
+const STK_C = {front: '#a5d8ff', right: '#b2f2bb', left: '#d0bfff', back: '#ffc078', top: '#ffec99', bot: '#e9ecef'};
 const STACKS = [[[2, 1, 1], [1, 1, 0], [1, 0, 0]], [[3, 2, 1], [2, 1, 0]], [[1, 2, 1], [2, 3, 2], [1, 2, 1]], [[2, 2], [1, 1], [1, 0]]];
-FIG.stack = {n:'쌓기나무', w: 170, a: 0.9, rot: 2, rc: false, pitR: [0, Math.PI/2], tip: '아래 보라 점: 돌리기 · 오른쪽 보라 점: 위에서 ↔ 앞에서 · 설정 ▾에서 위·앞·옆 보기, 모양 바꾸기',
-  init: () => ({k: 0, yaw: -0.6, pit: 0.55}),
-  draw(U, s, p){ const H = STACKS[p.k || 0] || STACKS[0], ny = H.length, nx = H[0].length, nz = Math.max(...H.flat()), A = figA(s);
+FIG.stack = {n:'쌓기나무', w: 190, a: 1.05, fit: p => p && p.views === 0 ? 0.9 : 1.05, rot: 2, rc: false, pitR: [0, Math.PI/2], tip: '아래 보라 점: 돌리기 · 오른쪽 보라 점: 위에서 ↔ 앞에서 · 설정 ▾에서 다섯 방향 모습 보이기, 다른 모양',
+  init: o => ({k: 0, H: o && o.H ? o.H.map(r => r.slice()) : null, g: o && o.g, views: o && o.H ? 1 : 0, yaw: -0.6, pit: 0.55}),
+  draw(U, s, p){ const H = p.H || STACKS[p.k || 0] || STACKS[0], ny = H.length, nx = H[0].length, nz = Math.max(...H.flat()), A = figA(s), vw = p.views !== 0 && !!p.H && s.w > 70;   /* 고르기 미리보기에서는 입체만 */
     const yw = p.yaw || 0, pt = clamp(p.pit || 0, 0, Math.PI/2), cw = Math.cos(yw), sw = Math.sin(yw), cp = Math.cos(pt), sp = Math.sin(pt), cx = nx/2, cy = ny/2, cz = nz/2;
-    const Rr = 0.5*Math.hypot(nx, ny, nz), K = Math.min(0.9, 0.9*A)/Rr;
-    const pr = v => { const x = v[0] - cx, y = v[1] - cy, z = v[2] - cz, x1 = x*cw - y*sw, y1 = x*sw + y*cw; return [x1*K, -(z*cp + y1*sp)*K, -y1*cp + z*sp]; };
+    const box = vw ? 2*A - 0.62 : 2*A - 0.1, oy = vw ? -A + 0.05 + box/2 : 0, Rr = 0.5*Math.hypot(nx, ny, nz), K = Math.min(0.9, 0.45*box)/Rr;
+    const pr = v => { const x = v[0] - cx, y = v[1] - cy, z = v[2] - cz, x1 = x*cw - y*sw, y1 = x*sw + y*cw; return [x1*K, oy - (z*cp + y1*sp)*K, -y1*cp + z*sp]; };
     const has = (i, j, k) => j >= 0 && j < ny && i >= 0 && i < nx && k >= 0 && k < (H[ny - 1 - j][i] || 0);
-    const F = [], cols = {z: '#fde68a', y: '#bfdbfe', x: '#bbf7d0'};
+    const F = [], C5 = STK_C, cols = p.H ? C5 : {top: '#fde68a', bot: '#fde68a', front: '#bfdbfe', back: '#bfdbfe', left: '#bbf7d0', right: '#bbf7d0'};   /* 11.31: 다섯 방향 색을 모두 다르게 (다섯 칸과 같은 색) */
     for(let j = 0; j < ny; j++) for(let i = 0; i < nx; i++) for(let k = 0; k < (H[ny - 1 - j][i] || 0); k++){
       const add = (ok, pts, c) => { if(ok){ const P = pts.map(pr); F.push({P, d: P.reduce((a, q) => a + q[2], 0)/4, c}); } };
-      add(!has(i, j, k + 1), [[i, j, k + 1], [i + 1, j, k + 1], [i + 1, j + 1, k + 1], [i, j + 1, k + 1]], cols.z); add(!has(i, j, k - 1), [[i, j, k], [i + 1, j, k], [i + 1, j + 1, k], [i, j + 1, k]], cols.z);
-      add(!has(i, j - 1, k), [[i, j, k], [i + 1, j, k], [i + 1, j, k + 1], [i, j, k + 1]], cols.y); add(!has(i, j + 1, k), [[i, j + 1, k], [i + 1, j + 1, k], [i + 1, j + 1, k + 1], [i, j + 1, k + 1]], cols.y);
-      add(!has(i - 1, j, k), [[i, j, k], [i, j + 1, k], [i, j + 1, k + 1], [i, j, k + 1]], cols.x); add(!has(i + 1, j, k), [[i + 1, j, k], [i + 1, j + 1, k], [i + 1, j + 1, k + 1], [i + 1, j, k + 1]], cols.x); }
+      add(!has(i, j, k + 1), [[i, j, k + 1], [i + 1, j, k + 1], [i + 1, j + 1, k + 1], [i, j + 1, k + 1]], cols.top); add(!has(i, j, k - 1), [[i, j, k], [i + 1, j, k], [i + 1, j + 1, k], [i, j + 1, k]], cols.bot);
+      add(!has(i, j - 1, k), [[i, j, k], [i + 1, j, k], [i + 1, j, k + 1], [i, j, k + 1]], cols.front); add(!has(i, j + 1, k), [[i, j + 1, k], [i + 1, j + 1, k], [i + 1, j + 1, k + 1], [i, j + 1, k + 1]], cols.back);
+      add(!has(i - 1, j, k), [[i, j, k], [i, j + 1, k], [i, j + 1, k + 1], [i, j, k + 1]], cols.left); add(!has(i + 1, j, k), [[i + 1, j, k], [i + 1, j + 1, k], [i + 1, j + 1, k + 1], [i + 1, j, k + 1]], cols.right); }
     F.sort((a, b) => a.d - b.d).forEach(f => U.path(f.P.map(q => [q[0], q[1]]), {z: 1, f: f.c, fa: 1, w: 1.4, c: '#1f2937'}));
     const nm = pt > 1.45 ? T('위에서 본 모양') : (pt < 0.06 && Math.abs(yw) < 0.06) ? T('앞에서 본 모양') : (pt < 0.06 && Math.abs(Math.abs(yw) - Math.PI/2) < 0.06) ? T('옆에서 본 모양') : '';
-    if(nm) U.text(nm, 0, -A + 0.07, {s: 14, b: 1}); },
-  opt(s, p){ const v = (yaw, pit) => () => { p.yaw = yaw; p.pit = pit; };
-    return [{t: T('위에서 보기'), f: v(0, Math.PI/2)}, {t: T('앞에서 보기'), f: v(0, 0)}, {t: T('옆에서 보기'), f: v(-Math.PI/2, 0)}, {t: T('비스듬히 보기'), f: v(-0.6, 0.55)}, {t: T('다른 모양으로 바꾸기'), f: () => { p.k = ((p.k || 0) + 1) % STACKS.length; }}]; }
+    if(nm && !vw) U.text(nm, 0, -A + 0.07, {s: 14});
+    if(vw){ /* 11.27: 바닥면을 뺀 다섯 방향 모습 — 앞 · 오른쪽 · 왼쪽 · 뒤 · 위 */
+      const colMax = H[0].map((_, i) => Math.max(...H.map(r => r[i]))), rowMax = H.map(r => Math.max(...r));
+      const V = [[T('앞'), colMax, STK_C.front], [T('오른쪽'), rowMax.slice().reverse(), STK_C.right], [T('왼쪽'), rowMax.slice(), STK_C.left], [T('뒤'), colMax.slice().reverse(), STK_C.back]];
+      const pw = 1.92/5, by = A - 0.13, mxW = Math.max(nx, ny), mxH = Math.max(nz, ny), u = Math.min((pw - 0.08)/mxW, 0.34/mxH);
+      U.line(-0.96, by - 0.4, 0.96, by - 0.4, {w: 0.8, c: '#cbd5e1', rm: 1});
+      V.forEach(([nm2, hs, c], vi) => { const cxp = -0.96 + pw*(vi + 0.5), x0 = cxp - hs.length*u/2;
+        hs.forEach((h, i) => { for(let k = 0; k < h; k++){ const x = x0 + i*u, y = by - 0.06 - (k + 1)*u; U.path([[x, y], [x + u, y], [x + u, y + u], [x, y + u]], {z: 1, f: c, fa: 1, w: 1.2, c: '#1f2937'}); } });
+        U.text(nm2, cxp, by + 0.02, {s: 12, fix: 1}); });
+      { const cxp = -0.96 + pw*4.5, x0 = cxp - nx*u/2; H.forEach((r, j) => r.forEach((h, i) => { if(!h) return; const x = x0 + i*u, y = by - 0.06 - (ny - j)*u; U.path([[x, y], [x + u, y], [x + u, y + u], [x, y + u]], {z: 1, f: STK_C.top, fa: 1, w: 1.2, c: '#1f2937'}); }));
+        U.text(T('위'), cxp, by + 0.02, {s: 12, fix: 1}); } } },
+  opt(s, p){ const v = (yaw, pit) => () => { p.yaw = yaw; p.pit = pit; }, L = p.H ? (STK[p.g] || Object.values(STK).find(G => G.some(H => JSON.stringify(H) === JSON.stringify(p.H))) || null) : null;
+    const out = [{t: T('위에서 보기'), f: v(0, Math.PI/2)}, {t: T('앞에서 보기'), f: v(0, 0)}, {t: T('옆에서 보기'), f: v(-Math.PI/2, 0)}, {t: T('비스듬히 보기'), f: v(-0.6, 0.55)}];
+    if(p.H) out.push({t: p.views === 0 ? T('다섯 방향 모습 보이기') : T('다섯 방향 모습 숨기기'), f: () => { p.views = p.views === 0 ? 1 : 0; }});
+    out.push({t: T('다른 모양으로 바꾸기'), f: () => { if(L){ const i = L.findIndex(H => JSON.stringify(H) === JSON.stringify(p.H)); p.H = L[(i + 1) % L.length].map(r => r.slice()); } else p.k = ((p.k || 0) + 1) % STACKS.length; }}); return out; }
 };
+
 
 /* ----- 평면도형 ----- */
 const vsub = (a, b) => [a[0]-b[0], a[1]-b[1]], vlen = a => Math.hypot(a[0], a[1]), vdot = (a, b) => a[0]*b[0] + a[1]*b[1];
@@ -8016,7 +8046,7 @@ FIG.simQ = {n:'닮은 두 사각형', w: 190, a: 0.8, tip: '왼쪽 사각형의 
 };
 /* ----- 미적분 ----- */
 function axes2(U, x0, x1, y0, y1, X, Y, lab){ U.arrow(X(x0), Y(0), X(x1), Y(0), {w: 1.5}); U.arrow(X(0), Y(y0), X(0), Y(y1), {w: 1.5});
-  if(lab !== false){ U.text('x', X(x1), Y(0) + 0.06, {m: 1, s: 18}); U.text('y', X(0) + 0.05, Y(y1), {m: 1, s: 18}); U.text('O', X(0) - 0.05, Y(0) + 0.06, {m: 1, s: 15}); } }
+  if(lab !== false){ U.text('x', X(x1), Y(0) + 0.06, {m: 1, s: 14}); U.text('y', X(0) + 0.07, Y(y1) + 0.02, {m: 1, s: 14}); U.text('O', X(0) - 0.05, Y(0) + 0.06, {m: 1, s: 13}); } }
 function curvePts(f, a, b, X, Y, n){ const P = []; n = n || 120; for(let i = 0; i <= n; i++){ const x = a + (b-a)*i/n; P.push([X(x), Y(f(x))]); } return P; }
 FIG.oddEven = {n:'기함수·우함수의 정적분', w: 180, a: 0.76, tip: '주황 점으로 적분 구간 a · 설정 ▾에서 우함수/기함수',
   init: o => ({even: o && o.even ? 1 : 0, a: 1.4}),
@@ -8026,9 +8056,9 @@ FIG.oddEven = {n:'기함수·우함수의 정적분', w: 180, a: 0.76, tip: '주
     if(p.even){ reg(-a, 0, FIGC[0]); reg(0, a, FIGC[0]); U.text('S', X(-a/2), Y(f(a/2)*0.4), {m: 1, s: 15, c: FIGC[0]}); U.text('S', X(a/2), Y(f(a/2)*0.4), {m: 1, s: 15, c: FIGC[0]}); }
     else { [[-a, 0], [0, a]].forEach(([lo, hi]) => { const xs = []; for(let i = 0; i <= 40; i++) xs.push(lo + (hi-lo)*i/40); let cur = lo; for(let i = 1; i <= 40; i++){ if(f(xs[i-1])*f(xs[i]) < 0 || i === 40){ const seg = [cur, xs[i]]; reg(seg[0], seg[1], f((seg[0]+seg[1])/2) > 0 ? FIGC[0] : FIGC[1]); cur = xs[i]; } } }); }
     U.clip(() => U.path(curvePts(f, -2.3, 2.3, X, Y), {w: 2.4})); U.line(X(-a), Y(-1.9), X(-a), Y(1.9), {d: 2, w: 1, a: 0.6}); U.line(X(a), Y(-1.9), X(a), Y(1.9), {d: 2, w: 1, a: 0.6});
-    U.text('−a', X(-a) - 0.03, Y(0) + 0.07, {m: 1, s: 14, bg: '#ffffff'}); U.text('a', X(a) + 0.03, Y(0) + 0.07, {m: 1, s: 14, bg: '#ffffff'});
-    U.eq(p.even ? '\\int_{-a}^{a} f(x)dx = 2\\int_{0}^{a} f(x)dx' : '\\int_{-a}^{a} f(x)dx = 0', 0.97, -A + 0.11, {s: 16, al: 'right', c: FIGC[0], bg: '#fff'});   // 10.25: 수식 도장 글꼴로
-    U.text(p.even ? T('우함수: y축 대칭') : T('기함수: 원점 대칭'), -0.96, -A + 0.1, {s: 11, al: 'left', b: 1, bg: '#fff'}); },
+    U.text('−a', X(-a) - 0.03, Y(0) + 0.07, {m: 1, s: 13, bg: '#ffffff'}); U.text('a', X(a) + 0.03, Y(0) + 0.07, {m: 1, s: 13, bg: '#ffffff'});
+    U.eq(p.even ? '\\int_{-a}^{a} f(x)dx = 2\\int_{0}^{a} f(x)dx' : '\\int_{-a}^{a} f(x)dx = 0', 0.97, -A + 0.09, {s: 11.5, al: 'right', bg: '#fff'});   /* 11.27: 작게, 검정 */   // 10.25: 수식 도장 글꼴로
+    U.text(p.even ? T('우함수: y축 대칭') : T('기함수: 원점 대칭'), -0.96, -A + 0.08, {s: 11, nq: 1, al: 'left', fix: 1}); },
   hd(s, p){ return [{id: 'a', x: p.a*0.4, y: Math.max(0, figA(s) - 0.62), c: '#f97316'}]; },
   drag(s, id, x, y, p){ p.a = clamp(Math.round(x/0.4*20)/20, 0.3, 2.3); },
   opt(s, p){ return [{t: p.even ? T('기함수로 바꾸기') : T('우함수로 바꾸기'), f: () => { p.even = p.even ? 0 : 1; }}]; }
@@ -8044,14 +8074,14 @@ FIG.cubR = {n:'삼차함수의 비율 관계', w: 190, a: 0.68, tip: '주황 점
       U.clip(() => U.line(X(-2.7), Y(g(-2.7)), X(2.7), Y(g(2.7)), {c: FIGC[1], w: 1.8})); U.dot(X(t), Y(f(t)), 4.4, FIGC[1]); U.dot(X(q), Y(f(q)), 4.4, FIGC[1]); U.dot(X(h), Y(kk), 3.6);
       const yb = A - 0.1; [t, q, h].forEach(x => U.line(X(x), Y(f(x)), X(x), yb, {d: 1, w: 1.1, a: 0.7}));
       mark(h, t, yb, '1', FIGC[0]); mark(q, h, yb, '2', FIGC[0]); U.text(T('접점'), X(t) + 0.04, Y(f(t)) - 0.07, {s: 12, c: FIGC[1], al: 'left'}); U.text(T('변곡점'), X(h) + 0.04, Y(kk) - 0.06, {s: 12, al: 'left'});
-      U.text(T('접선이 다시 만나는 점까지 1 : 2'), 0.97, -A + 0.06, {s: 13, b: 1, al: 'right'}); }
+      U.text(T('접선이 다시 만나는 점까지 1 : 2'), -0.97, -A + 0.06, {s: 12, al: 'left', fix: 1}); }   /* 11.27: 왼쪽으로 (그래프와 안 겹치게) */
     else { const m = p.m || 0, r = Math.sqrt(1 + m/3), xs = [-2*r, -r, r, 2*r], L1 = x => f(r) + m*(x - r), L2 = x => f(-r) + m*(x + r);
       U.clip(() => { U.path(curvePts(f, -2.7, 2.7, X, Y, 200), {w: 2.4}); U.line(X(-2.7), Y(m*-2.7), X(2.7), Y(m*2.7), {w: 1.5, a: 0.8}); });
       [L1, L2].forEach((L, i) => U.line(X(xs[0]), Y(L(xs[0])), X(xs[3]), Y(L(xs[3])), {d: 1, w: 1.5, c: FIGC[i]}));
       U.line(X(0), Y(L1(0)), X(0), Y(L2(0)), {d: 1, w: 1.2, c: '#64748b'});   // 10.34: 변곡점을 지나는 점선
       xs.forEach(x => U.line(X(x), Y(L1(x)), X(x), Y(L2(x)), {d: 1, w: 1.2, a: 0.75}));
       xs.forEach(x => { U.dot(X(x), Y(L1(x)), 3.8, FIGC[0]); U.dot(X(x), Y(L2(x)), 3.8, FIGC[1]); }); U.dot(X(0), Y(0), 3.4);
-      U.text(Math.abs(m) < 1e-9 ? T('극값을 지나는 수평선') : T('기울기가 같은 두 접선'), 0.97, -A + 0.06, {s: 13, b: 1, al: 'right'}); } },
+      U.text(Math.abs(m) < 1e-9 ? T('극값을 지나는 수평선') : T('기울기가 같은 두 접선'), -0.97, -A + 0.06, {s: 12, al: 'left', fix: 1}); } },
   hd(s, p){ const {X, Y} = this.sc(s, p), tn = p.mode === 'tan', h = tn ? p.h || 0 : 0, kk = tn ? p.k || 0 : 0, f = x => (x - h)*(x - h)*(x - h) - 3*(x - h) + kk;
     if(p.mode === 'tan') return [{id: 't', x: X(h + p.t), y: Y(f(h + p.t)), c: '#f97316'}, {id: 'c', x: X(h), y: Y(kk), c: '#2563eb'}];
     return [{id: 'm', x: X(2.2), y: Y((p.m || 0)*2.2), c: '#f97316'}]; },
@@ -8286,10 +8316,10 @@ FIG.simCut = {n:'밑면에 평행하게 자른 뿔', w: 190, a: 0.82, tip: '설�
 FIG.riem = {n:'구분구적법 (넓이)', w: 180, a: 0.68, tip: '설정 ▾에서 직사각형 개수와 왼쪽/오른쪽 끝',
   init: () => ({n: 6, side: 'r'}),
   draw(U, s, p){ const A = figA(s), f = x => x*x, X = x => -0.75 + x*1.6, Y = y => A - 0.14 - y*(2*A - 0.4);
-    U.arrow(X(-0.05), Y(0), X(1.12), Y(0), {w: 1.5}); U.arrow(X(0), Y(-0.03), X(0), Y(1.12), {w: 1.5}); U.text('x', X(1.12), Y(0) + 0.06, {m: 1, s: 17}); U.text('y', X(0) + 0.05, Y(1.12), {m: 1, s: 17}); U.text('O', X(0) - 0.05, Y(0) + 0.06, {m: 1, s: 15});
+    U.arrow(X(-0.05), Y(0), X(1.12), Y(0), {w: 1.5}); U.arrow(X(0), Y(-0.03), X(0), Y(1.12), {w: 1.5}); U.text('x', X(1.12), Y(0) + 0.06, {m: 1, s: 14}); U.text('y', X(0) + 0.06, Y(1.12), {m: 1, s: 14}); U.text('O', X(0) - 0.05, Y(0) + 0.06, {m: 1, s: 13});
     const n = p.n; for(let k = 0; k < n; k++){ const a = k/n, b = (k+1)/n, h = f(p.side === 'r' ? b : a); U.path([[X(a), Y(0)], [X(a), Y(h)], [X(b), Y(h)], [X(b), Y(0)]], {z: 1, f: FIGC[0], fa: 0.18, c: FIGC[0], w: 1.2}); }
-    U.path(curvePts(f, 0, 1.05, X, Y), {w: 2.4}); U.line(X(1), Y(0), X(1), Y(1), {d: 2, w: 1}); U.text('1', X(1), Y(0) + 0.06, {s: 14});
-    U.eq(p.side === 'r' ? 'S = \\lim_{n→∞} \\sum_{k=1}^{n} f(\\frac{k}{n}) \\frac{1}{n}' : 'S = \\lim_{n→∞} \\sum_{k=0}^{n-1} f(\\frac{k}{n}) \\frac{1}{n}', -0.6, -A + 0.15, {s: 17, al: 'left', c: FIGC[0]}); U.text('n = ' + n, 0.95, -A + 0.08, {m: 1, s: 15, al: 'right'}); },
+    U.path(curvePts(f, 0, 1.05, X, Y), {w: 2.4}); U.line(X(1), Y(0), X(1), Y(1), {d: 2, w: 1}); U.text('1', X(1), Y(0) + 0.06, {s: 12});
+    U.eq(p.side === 'r' ? 'S = \\lim_{n→∞} \\sum_{k=1}^{n} f(\\frac{k}{n}) \\frac{1}{n}' : 'S = \\lim_{n→∞} \\sum_{k=0}^{n-1} f(\\frac{k}{n}) \\frac{1}{n}', -0.42, -A + 0.15, {s: 13, al: 'left'}); U.text('n = ' + n, 0.95, -A + 0.08, {s: 12, al: 'right'}); },
   opt(s, p){ return [4, 6, 10, 20, 40].map(n => ({t: (p.n === n ? '✓ ' : '') + TT`직사각형 ${n}개`, f: () => { p.n = n; }})).concat([{t: p.side === 'r' ? T('왼쪽 끝 높이로') : T('오른쪽 끝 높이로'), f: () => { p.side = p.side === 'r' ? 'l' : 'r'; }}]); }
 };
 FIG.riemV = {n:'구분구적법 (부피)', w: 150, a: 1.05, tip: '설정 ▾에서 사각뿔·삼각뿔·원뿔·반구, 조각 수',
@@ -8305,7 +8335,7 @@ FIG.riemV = {n:'구분구적법 (부피)', w: 150, a: 1.05, tip: '설정 ▾에�
     else if(k === 'cone'){ U.line(0, top, -0.75, base, {d: 1, w: 1.1}); U.line(0, top, 0.75, base, {d: 1, w: 1.1}); U.ell(0, base, 0.75, 0.75*ry, 0, 2*Math.PI, {d: 1, w: 1.1}); }
     else { const R = 0.75, pts = (k === 'sq' ? [[-R, 0], [R*0.55, -R*0.42], [R, 0.0], [-R*0.55, R*0.42]].map(([x, y]) => [x, y*0.9]) : [[-R, R*0.25], [R, R*0.25], [R*0.15, -R*0.45]]).map(([x, y]) => [x, base + y*0.7]);
       U.path(pts, {z: 1, d: 1, w: 1.1}); pts.forEach(([x, y]) => U.line(0, top, x, y, {d: 1, w: 1.1})); }
-    U.text('n = ' + n, 0.95, -A + 0.06, {m: 1, s: 15, al: 'right'}); U.text({cone: T('원뿔'), sq: T('사각뿔'), tri: T('삼각뿔'), hemi: T('반구')}[k], -0.95, -A + 0.06, {s: 14, b: 1, al: 'left'}); },
+    U.text('n = ' + n, 0.95, -A + 0.06, {s: 12, al: 'right'}); U.text({cone: T('원뿔'), sq: T('사각뿔'), tri: T('삼각뿔'), hemi: T('반구')}[k], -0.95, -A + 0.06, {s: 14, b: 1, al: 'left'}); },
   opt(s, p){ return [['sq', '사각뿔'], ['tri', '삼각뿔'], ['cone', '원뿔'], ['hemi', '반구']].map(([k, nm]) => ({t: (p.kind === k ? '✓ ' : '') + T(nm), f: () => { p.kind = k; }}))
     .concat([4, 6, 10, 16].map(n => ({t: (p.n === n ? '✓ ' : '') + TT`조각 ${n}개`, f: () => { p.n = n; }}))); }
 };
@@ -8322,7 +8352,7 @@ FIG.volX = {n:'입체의 부피 (단면)', w: 190, a: 0.7, tip: '주황 점을 x
     const bc = []; for(let i = 0; i <= 60; i++){ const x = -1 + 2*i/60; bc.push(Q(x, -r(x), 0)); } U.path(bc, {w: 1.6}); const bd = []; for(let i = 0; i <= 60; i++){ const x = -1 + 2*i/60; bd.push(Q(x, r(x), 0)); } U.path(bd, {w: 1.6});
     sec(p.x, {c: FIGC[1], w: 2.4, f: FIGC[1], fa: 0.25}); const o = Q(p.x, 0, 0); U.dot(o[0], o[1], 3.6, FIGC[1]); U.text('x', o[0], o[1] + 0.07, {m: 1, s: 16, c: FIGC[1]});
     const tp = Q(p.x, 0, p.sh === 'circ' ? r(p.x) : p.sh === 'sq' ? 2*r(p.x) : r(p.x)*1.73); U.text('S(x)', tp[0] + 0.05, tp[1] - 0.06, {m: 1, s: 16, c: FIGC[1], al: 'left'});
-    U.eq('V = \\int_{a}^{b} S(x)dx', -0.95, -A + 0.1, {s: 15, al: 'left', c: FIGC[1]}); },   // 10.26: 수식 도장 글꼴
+    U.eq('V = \\int_{a}^{b} S(x)dx', -0.95, -A + 0.1, {s: 13, al: 'left'}); },   // 10.26: 수식 도장 글꼴
   hd(s, p){ const A = figA(s); return [{id: 'x', x: p.x*0.62, y: A*0.25, c: '#f97316'}]; },
   drag(s, id, x, y, p){ p.x = clamp(Math.round(x/0.62*50)/50, -0.96, 0.96); }
 };
@@ -8378,66 +8408,61 @@ FIG.trigArea = {n:'삼각비를 이용한 넓이', w: 165, a: 0.82, wbg: 1, lws:
       gLab(U, 'a', gMid(B, C), gMid(A, C), 0.06, {s: 17, c: FIGC[0]}); gLab(U, 'b', gMid(A, B), gMid(A, C), 0.06, {s: 17, c: FIGC[2]});
       const F = gAdd(B, gUn(vsub(C, B)), ((A[0]-B[0])*(C[0]-B[0]) + (A[1]-B[1])*(C[1]-B[1]))/vlen(vsub(C, B))); U.line(A[0], A[1], F[0], F[1], {d: 1, w: 1.2, c: '#555555'});
       gQuadLab(U, [A, B, C, D], ['A', 'B', 'C', 'D']); U.text(T('평행사변형의 넓이'), -0.95, -A0 + 0.08, {s: 12, al: 'left', b: 1, c: '#ffffff', bg: '#333333'});
-      U.eq('S = ab \\sin θ', 0, A0 - 0.16, {s: 17}); U.text('θ = ' + tgDeg(B, C, A) + '°' + T(' (둔각이면 sin θ = sin(180° − θ))'), 0, A0 - 0.05, {s: 11, c: '#555555'}); return; }
+      U.eq('S = ab \\sin θ', 0, A0 - 0.16, {s: 17}); U.text(T('(둔각이면 sin θ = sin(180° − θ))'), 0, A0 - 0.05, {s: 11, c: '#555555'}); return; }
     U.path([A, B, C], {z: 1, f: '#ffe8a3', fa: 0.7, w: 2.2}); gSec(U, C, A, B, 0.09, '#e03131', 0.8); { const m = gUn(gAdd(gUn(vsub(A, C)), gUn(vsub(B, C)))); U.text('C', C[0] - m[0]*0.07, C[1] - m[1]*0.07, {m: 1, s: 17}); }
     const u = gUn(vsub(B, C)), t = (A[0]-C[0])*u[0] + (A[1]-C[1])*u[1], H = gAdd(C, u, t); U.line(A[0], A[1], H[0], H[1], {d: 1, w: 1.3, c: FIGC[4]});
     if(t > vlen(vsub(B, C)) || t < 0) U.line(t < 0 ? C[0] : B[0], t < 0 ? C[1] : B[1], H[0], H[1], {d: 1, w: 1, c: '#555555'});
     U.right(H[0], H[1], -u[0]*(t < 0 ? -1 : 1), -u[1]*(t < 0 ? -1 : 1), A[0] - H[0], A[1] - H[1], 0.03, {w: 1, c: FIGC[4]}); gLab(U, 'h', gMid(A, H), C, 0.05, {s: 15, c: FIGC[4]});
     gLab(U, 'A', A, gMid(B, C), 0.07); gLab(U, 'B', B, gMid(A, C), 0.07);
     gLab(U, 'a', gMid(B, C), A, 0.06, {s: 17, c: FIGC[0]}); gLab(U, 'b', gMid(A, C), B, 0.06, {s: 17, c: FIGC[2]});
-    U.text(T('삼각형의 넓이'), -0.95, -A0 + 0.08, {s: 12, al: 'left', b: 1, c: '#ffffff', bg: '#333333'}); U.text('C = ' + tgDeg(C, A, B) + '°', 0.95, -A0 + 0.08, {s: 12, al: 'right', c: '#e03131'});
+    U.text(T('삼각형의 넓이'), -0.95, -A0 + 0.08, {s: 12, al: 'left', b: 1, c: '#ffffff', bg: '#333333'});
     U.eq('h = b \\sin C', -0.5, A0 - 0.15, {s: 15, c: FIGC[4]}); U.eq('S = \\frac{1}{2}ah = \\frac{1}{2}ab \\sin C', 0.35, A0 - 0.15, {s: 16}); U.text(T('C가 둔각이면 h = b sin(180° − C) = b sin C'), 0, A0 - 0.04, {s: 11, c: '#555555'}); },
   hd(s, p){ return p.v.map((q, i) => ({id: 'v' + i, x: q[0], y: q[1], c: '#f97316'})); },
   drag(s, id, x, y, p){ const A = figA(s); p.v[+id.slice(1)] = [clamp(x, -0.85, 0.85), clamp(y, -A + 0.25, A - 0.38)]; }
 };
 const hrN = v => (Math.round(v*100)/10).toFixed(1);   // 그림 안 길이 → 보기 좋은 수 (×10)
 FIG.heron = {n:'헤론의 공식', w: 165, a: 0.82, wbg: 1, lws: 1, big: 1.35, tip: '꼭짓점(주황)을 끌면 a, b, c와 넓이가 바뀌어요',
-  init: () => ({v: [[-0.1, -0.33], [-0.62, 0.18], [0.5, 0.18]]}),
+  init: () => ({v: [[-0.1, -0.4], [-0.62, 0.1], [0.5, 0.1]]}),
   draw(U, s, p){ const A0 = figA(s), [A, B, C] = p.v, a = vlen(vsub(C, B)), b = vlen(vsub(A, C)), c = vlen(vsub(B, A)), sm = (a + b + c)/2, S = Math.sqrt(Math.max(0, sm*(sm - a)*(sm - b)*(sm - c)));
     U.path([A, B, C], {z: 1, f: '#d3f9d8', fa: 0.8, w: 2.2}); const G = [(A[0]+B[0]+C[0])/3, (A[1]+B[1]+C[1])/3];
     gLab(U, 'A', A, G, 0.07); gLab(U, 'B', B, G, 0.07); gLab(U, 'C', C, G, 0.07);
     gLab(U, 'a', gMid(B, C), G, 0.06, {s: 17, c: FIGC[0]}); gLab(U, 'b', gMid(C, A), G, 0.06, {s: 17, c: FIGC[2]}); gLab(U, 'c', gMid(A, B), G, 0.06, {s: 17, c: FIGC[1]});
     U.text(T('헤론의 공식'), -0.95, -A0 + 0.08, {s: 12, al: 'left', b: 1, c: '#ffffff', bg: '#333333'}); U.text(T('세 변의 길이로 넓이 구하기'), 0.95, -A0 + 0.08, {s: 11, al: 'right', c: '#555555'});
-    U.eq('s = \\frac{a + b + c}{2}', -0.55, A0 - 0.2, {s: 15}); U.eq('S = \\sqrt{s(s − a)(s − b)(s − c)}', 0.3, A0 - 0.2, {s: 15});
-    U.text(`a = ${hrN(a)},  b = ${hrN(b)},  c = ${hrN(c)}  →  s = ${hrN(sm)},  S = ${(S*100).toFixed(1)}`, 0, A0 - 0.05, {s: 11, c: '#555555'}); },
+    U.eq('p = \\frac{a + b + c}{2}', 0, A0 - 0.26, {s: 14}); U.eq('S = \\sqrt{p(p − a)(p − b)(p − c)}', 0, A0 - 0.09, {s: 14}); },   /* 11.27: 두 줄로 넉넉하게 · 근삿값 뺌 · 둘레의 반은 p */
   hd(s, p){ return p.v.map((q, i) => ({id: 'v' + i, x: q[0], y: q[1], c: '#f97316'})); },
-  drag(s, id, x, y, p){ const A = figA(s); p.v[+id.slice(1)] = [clamp(x, -0.85, 0.85), clamp(y, -A + 0.25, A - 0.4)]; }
+  drag(s, id, x, y, p){ const A = figA(s); p.v[+id.slice(1)] = [clamp(x, -0.85, 0.85), clamp(y, -A + 0.25, A - 0.5)]; }
 };
 FIG.brahma = {n:'브라마굽타의 공식', w: 165, a: 0.86, wbg: 1, lws: 1, big: 1.35, tip: '원 위의 꼭짓점(주황)을 돌려 모양 바꾸기 · d = 0이면 헤론의 공식',
   init: () => ({t: [-1.9, 2.75, 0.6, -0.55]}),
-  O(s){ return [0, -0.06]; }, R(s){ return Math.min(0.42, figA(s) - 0.34); },
+  O(s){ return [0, -0.12]; }, R(s){ return Math.min(0.4, figA(s) - 0.5); },
   draw(U, s, p){ const A0 = figA(s), O = this.O(s), r = this.R(s), P = p.t.map(a => gOnC(O, r, a)), [A, B, C, D] = P, L = [vlen(vsub(B, A)), vlen(vsub(C, B)), vlen(vsub(D, C)), vlen(vsub(A, D))], sm = L.reduce((x, y) => x + y, 0)/2, S = Math.sqrt(Math.max(0, L.reduce((x, l) => x*(sm - l), 1)));
     U.circ(O[0], O[1], r, {w: 1.4, c: '#555555'}); U.path(P, {z: 1, f: '#e5dbff', fa: 0.75, w: 2.2});
     gQuadLab(U, P, ['A', 'B', 'C', 'D']); ['a', 'b', 'c', 'd'].forEach((t, i) => gLab(U, t, gMid(P[i], P[(i + 1)%4]), O, 0.06, {s: 17, c: [FIGC[0], FIGC[2], FIGC[1], FIGC[4]][i]}));
     U.text(T('브라마굽타의 공식'), -0.95, -A0 + 0.08, {s: 12, al: 'left', b: 1, c: '#ffffff', bg: '#333333'}); U.text(T('원에 내접하는 사각형'), 0.95, -A0 + 0.08, {s: 11, al: 'right', c: '#555555'});
-    U.eq('s = \\frac{a + b + c + d}{2}', -0.6, A0 - 0.2, {s: 14}); U.eq('S = \\sqrt{(s − a)(s − b)(s − c)(s − d)}', 0.28, A0 - 0.2, {s: 14});
-    U.text(`a = ${hrN(L[0])},  b = ${hrN(L[1])},  c = ${hrN(L[2])},  d = ${hrN(L[3])}  →  S = ${(S*100).toFixed(1)}`, 0, A0 - 0.05, {s: 11, c: '#555555'}); },
+    U.eq('p = \\frac{a + b + c + d}{2}', 0, A0 - 0.26, {s: 14}); U.eq('S = \\sqrt{(p − a)(p − b)(p − c)(p − d)}', 0, A0 - 0.09, {s: 14}); },   /* 11.27: 두 줄 · 근삿값 뺌 · p */
   hd(s, p){ const O = this.O(s), r = this.R(s); return p.t.map((a, i) => { const q = gOnC(O, r, a); return {id: 't' + i, x: q[0], y: q[1], c: '#f97316'}; }); },
   drag(s, id, x, y, p){ const O = this.O(s), i = +id.slice(1), a = gAngOf(O, [x, y]), T0 = p.t.slice(); T0[i] = a;
     const ord = T0.map(t => ((t - T0[0]) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI)); for(let k = 1; k < 4; k++) if(ord[k] <= ord[k - 1] + 0.12) return; if(2*Math.PI - ord[3] < 0.12) return; p.t = T0; }
 };
-FIG.shoe = {n:'신발끈 공식', w: 175, a: 0.72, wbg: 1, lws: 1, big: 1.35, tip: '꼭짓점(주황)을 끌어 옮기기 (격자점) · 설정 ▾에서 삼각형 ↔ 사각형',
-  init: o => ({k: (o && o.k) || 3, v: (o && o.k) === 4 ? [[1, 1], [5, 1], [6, 4], [2, 5]] : [[1, 1], [5, 2], [2, 5]]}),
-  g(s){ const A = figA(s), u = Math.min(0.15, (2*A - 0.22)/6.7); return {u, ox: -0.92, oy: A - 0.08}; },
-  draw(U, s, p){ const A = figA(s), {u, ox, oy} = this.g(s), M = q => [ox + q[0]*u, oy - q[1]*u], V = p.v, n = V.length;
-    for(let i = 0; i <= 6; i++){ U.line(ox + i*u, oy, ox + i*u, oy - 6.3*u, {w: 0.8, c: '#cbd5e1'}); U.line(ox, oy - i*u, ox + 6.3*u, oy - i*u, {w: 0.8, c: '#cbd5e1'}); }
-    U.arrow(ox - 0.03, oy, ox + 6.6*u, oy, {w: 1.3, hs: 0.5}); U.arrow(ox, oy + 0.03, ox, oy - 6.6*u, {w: 1.3, hs: 0.5}); U.text('O', ox - 0.04, oy + 0.05, {m: 1, s: 13});
-    U.path(V.map(M), {z: 1, f: '#ffe066', fa: 0.6, w: 2}); const cg = M([V.reduce((a, q) => a + q[0], 0)/n, V.reduce((a, q) => a + q[1], 0)/n]);
-    V.forEach((q, i) => { const P = M(q); U.dot(P[0], P[1], 3.5, '#111111'); gLab(U, `P${'₁₂₃₄'[i]}(${q[0]}, ${q[1]})`, P, cg, 0.1, {s: 11, m: 0}); });
-    const tx = 0.18, ty = -A + 0.2, cw = 0.16, rh = Math.min(0.1, (2*A - 0.75)/(n + 1)), X = j => tx + j*cw, Y = i => ty + i*rh;
-    U.text('x', X(0), ty - rh*0.9, {m: 1, s: 14, b: 1}); U.text('y', X(1), ty - rh*0.9, {m: 1, s: 14, b: 1});
-    for(let i = 0; i < n; i++){ U.line(X(0) + 0.03, Y(i) + 0.012, X(1) - 0.03, Y(i + 1) - 0.012, {w: 1.4, c: FIGC[0]}); U.line(X(1) - 0.03, Y(i) + 0.012, X(0) + 0.03, Y(i + 1) - 0.012, {w: 1.4, c: FIGC[1]}); }
-    for(let i = 0; i <= n; i++){ const q = V[i % n]; U.text(String(q[0]), X(0), Y(i), {s: 14, bg: '#ffffff'}); U.text(String(q[1]), X(1), Y(i), {s: 14, bg: '#ffffff'}); }
-    let a1 = 0, a2 = 0; for(let i = 0; i < n; i++){ const P = V[i], Q = V[(i + 1)%n]; a1 += P[0]*Q[1]; a2 += Q[0]*P[1]; }
-    U.text(T('↘ 곱의 합') + ' = ' + a1, X(2) - 0.02, Y(0) + rh*0.3, {s: 12, al: 'left', c: FIGC[0]}); U.text(T('↙ 곱의 합') + ' = ' + a2, X(2) - 0.02, Y(0) + rh*1.3, {s: 12, al: 'left', c: FIGC[1]});
-    U.text(T('신발끈 공식'), 0.12, -A + 0.06, {s: 12, al: 'left', b: 1, c: '#ffffff', bg: '#333333'});
-    const ix = n === 3 ? '₁₂₃' : '₁₂₃₄';
-    const f1 = [...ix].map((c, i) => 'x' + c + 'y' + ix[(i + 1)%n]).join(' + '), f2 = [...ix].map((c, i) => 'x' + ix[(i + 1)%n] + 'y' + c).join(' + ');
-    U.text('S = ½|(' + f1 + ')', 0.12, A - 0.27, {m: 1, s: n === 3 ? 12 : 10, al: 'left'}); U.text('− (' + f2 + ')|', 0.2, A - 0.17, {m: 1, s: n === 3 ? 12 : 10, al: 'left'});
-    U.text('S = ½|' + a1 + ' − ' + a2 + '| = ' + (Math.abs(a1 - a2)/2), 0.12, A - 0.06, {s: 14, b: 1, al: 'left', c: FIGC[4]}); },
+FIG.shoe = {n:'신발끈 공식', w: 175, a: 0.72, wbg: 1, lws: 1, big: 1.35, tip: '꼭짓점(주황)을 끌어 옮기기 (격자점)',
+  init: o => ({k: 3, v: [[1, 1], [5, 2], [2, 5]]}),   /* 11.29: 삼각형만 */
+  g(s){ const A = figA(s), u = Math.min(0.13, (2*A - 0.22)/6.7); return {u, ox: -0.9, oy: A - 0.1}; },
+  /* 11.27: 좌표평면(배경 줄 없음) + 절댓값 안 두 줄 행렬 + 신발끈 형광펜 사선 + 정리한 식 (예시 숫자는 뺌) */
+  draw(U, s, p){ const A = figA(s), {u, ox, oy} = this.g(s), M = q => [ox + q[0]*u, oy - q[1]*u], V = p.v, n = V.length, sub = '₁₂₃₄';
+    U.arrow(ox - 0.03, oy, ox + 6.7*u, oy, {w: 1.3, hs: 0.5}); U.arrow(ox, oy + 0.03, ox, oy - 6.7*u, {w: 1.3, hs: 0.5});
+    for(let i = 1; i <= 6; i++){ U.line(ox + i*u, oy - 0.012, ox + i*u, oy + 0.012, {w: 1, rm: 1}); U.line(ox - 0.012, oy - i*u, ox + 0.012, oy - i*u, {w: 1, rm: 1}); }
+    U.text('x', ox + 6.7*u, oy + 0.05, {m: 1, s: 13}); U.text('y', ox + 0.05, oy - 6.7*u, {m: 1, s: 13}); U.text('O', ox - 0.04, oy + 0.05, {m: 1, s: 12});
+    U.path(V.map(M), {z: 1, f: '#ffe066', fa: 0.55, w: 2}); const cg = M([V.reduce((a, q) => a + q[0], 0)/n, V.reduce((a, q) => a + q[1], 0)/n]);
+    V.forEach((q, i) => { const P = M(q); U.dot(P[0], P[1], 3.5, '#111111'); const d = vsub(P, cg), L = vlen(d) || 1; U.text(`(x${sub[i]}, y${sub[i]})`, P[0] + d[0]/L*0.11, P[1] + d[1]/L*0.08, {s: 12}); });
+    const cols = n + 1, cw = n === 3 ? 0.13 : 0.11, x0 = 0.95 - cols*cw + cw/2, r1 = -A + 0.2, r2 = r1 + 0.13, X = j => x0 + j*cw;
+    for(let i = 0; i < n; i++){ U.line(X(i) + 0.012, r1 + 0.01, X(i + 1) - 0.012, r2 - 0.01, {w: 7, c: '#ffd43b', a: 0.45}); U.line(X(i + 1) - 0.012, r1 + 0.01, X(i) + 0.012, r2 - 0.01, {w: 7, c: '#ffa8c5', a: 0.45}); }   // ↘ 더하기 · ↙ 빼기
+    for(let j = 0; j < cols; j++){ const k = j % n; U.text('x' + sub[k], X(j), r1, {m: 1, s: 15, fix: 1}); U.text('y' + sub[k], X(j), r2, {m: 1, s: 15, fix: 1}); }
+    const bl = X(0) - cw*0.55, br = X(cols - 1) + cw*0.55; U.line(bl, r1 - 0.06, bl, r2 + 0.06, {w: 1.6}); U.line(br, r1 - 0.06, br, r2 + 0.06, {w: 1.6});
+    U.eq('S = \\frac{1}{2}', bl - 0.03, (r1 + r2)/2, {s: 15, al: 'right'});
+    const ix = sub.slice(0, n), f1 = [...ix].map((c, i) => 'x' + c + 'y' + ix[(i + 1)%n]).join(' + '), f2 = [...ix].map((c, i) => 'x' + ix[(i + 1)%n] + 'y' + c).join(' + '), sz = n === 3 ? 12.5 : 11;
+    U.text('S = ½ |(' + f1 + ')', 0.1, A - 0.26, {s: sz, nq: 1, al: 'left', fix: 1}); U.text('− (' + f2 + ')|', 0.22, A - 0.12, {s: sz, nq: 1, al: 'left', fix: 1}); },
   hd(s, p){ const {u, ox, oy} = this.g(s); return p.v.map((q, i) => ({id: 'v' + i, x: ox + q[0]*u, y: oy - q[1]*u, c: '#f97316'})); },
   drag(s, id, x, y, p){ const {u, ox, oy} = this.g(s); p.v[+id.slice(1)] = [clamp(Math.round((x - ox)/u), 0, 6), clamp(Math.round((oy - y)/u), 0, 6)]; },
-  opt(s, p){ return [[3, '삼각형'], [4, '사각형']].map(([k, t]) => ({t: (p.k === k ? '✓ ' : '') + T(t), f: () => { p.k = k; p.v = k === 4 ? [[1, 1], [5, 1], [6, 4], [2, 5]] : [[1, 1], [5, 2], [2, 5]]; }})); }
 };
 if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'조합 공식 정리': 'Combination formulas', '조합의 수': 'Combinations', '순열': 'permutation', '조합 ₙCᵣ의 정의와 성질': 'Definition and properties of ₙCᵣ',
   '벌집 모양 길 (경우의 수 · 확률)': 'Honeycomb paths (counting · probability)', '주황 점을 칸으로 끌어 도착할 곳 고르기 · 설정 ▾에서 경우의 수 ↔ 확률, 모양, 줄 수': 'Drag the orange dot to a cell to pick the end · Settings ▾: count ↔ probability, shape, rows',
@@ -8451,7 +8476,7 @@ if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'조합 공식 정리': 'Combin
   Object.assign(I18N_ALL.en.tpl, {'A에서 출발해 B에 도착할 확률 = {}': 'Probability of reaching B from A = {}', 'A에서 B까지 가는 경우의 수 = {}가지': 'Ways from A to B = {}', '{}줄': '{} rows'}); }
 
 /* ----- 수식 도장: 작은 수식 조판 (\frac{}{} \sqrt{} ^{} _{} \sum \int \lim \vec{} 등) ----- */
-const EQF = '"Cambria Math", "STIX Two Math", "Times New Roman", serif', EQK = '"Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+let EQF = '"Cambria Math", "STIX Two Math", "Times New Roman", serif'; const EQF0 = EQF, EQK = '"Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
 const EQSYM = {pi:'π', theta:'θ', alpha:'α', beta:'β', gamma:'γ', sigma:'σ', mu:'μ', le:'≤', ge:'≥', ne:'≠', pm:'±', mp:'∓', times:'×', div:'÷', cdot:'·', infty:'∞', to:'→', Delta:'Δ', angle:'∠', triangle:'△', perp:'⊥', parallel:'∥', cup:'∪', cap:'∩', circ:'∘', deg:'°', '{':'{', '}':'}', Pi:'Π', ',':' ', ' ':' '};
 const EQFN = {sin:1, cos:1, tan:1, sec:1, log:1, ln:1, lim:1, max:1, min:1};
 function eqParse(src){
@@ -8490,7 +8515,7 @@ function eqNode(ctx, n, sz){
   else if(n.t === 'vec'){ const I = eqLayout(ctx, n.b, sz); B = {w: I.w, a: I.a + sz*0.28, d: I.d, draw(x, y){ I.draw(x, y); ctx.save(); ctx.lineWidth = Math.max(1, sz*0.05); ctx.strokeStyle = ctx.fillStyle; const yy = y - I.a - sz*0.12; ctx.beginPath(); ctx.moveTo(x + sz*0.05, yy); ctx.lineTo(x + I.w, yy); ctx.moveTo(x + I.w - sz*0.16, yy - sz*0.1); ctx.lineTo(x + I.w, yy); ctx.lineTo(x + I.w - sz*0.16, yy + sz*0.1); ctx.stroke(); ctx.restore(); }}; }
   else if(n.t === 'op'){ const big = sz*(n.side ? 1.5 : 1.35); ctx.font = `${big}px ${EQF}`; const ow = ctx.measureText(n.v).width, U2 = n.sup ? eqLayout(ctx, n.sup, sz*0.6) : null, L2 = n.sub ? eqLayout(ctx, n.sub, sz*0.6) : null;
     if(n.side){ const sw = Math.max(U2 ? U2.w : 0, L2 ? L2.w : 0); return {w: ow + sw + sz*0.12, a: big*0.75, d: big*0.3, draw(x, y){ ctx.font = `${big}px ${EQF}`; ctx.fillText(n.v, x, y + big*0.18); if(U2) U2.draw(x + ow + sz*0.02, y - big*0.5); if(L2) L2.draw(x + ow - sz*0.12, y + big*0.32); }}; }
-    const w = Math.max(ow, U2 ? U2.w : 0, L2 ? L2.w : 0) + sz*0.1; return {w, a: big*0.72 + (U2 ? U2.a + U2.d + sz*0.06 : 0), d: big*0.22 + (L2 ? L2.a + L2.d + sz*0.06 : 0), draw(x, y){ ctx.font = `${big}px ${EQF}`; ctx.fillText(n.v, x + (w - ow)/2, y + big*0.2); if(U2) U2.draw(x + (w - U2.w)/2, y - big*0.72 - U2.d - sz*0.02); if(L2) L2.draw(x + (w - L2.w)/2, y + big*0.32 + L2.a); }}; }
+    const w = Math.max(ow, U2 ? U2.w : 0, L2 ? L2.w : 0) + sz*0.1; return {w, a: big*0.8 + (U2 ? U2.a + U2.d + sz*0.08 : 0), d: big*0.3 + (L2 ? L2.a + L2.d + sz*0.08 : 0), draw(x, y){ ctx.font = `${big}px ${EQF}`; ctx.fillText(n.v, x + (w - ow)/2, y + big*0.2); if(U2) U2.draw(x + (w - U2.w)/2, y - big*0.8 - U2.d - sz*0.03); if(L2) L2.draw(x + (w - L2.w)/2, y + big*0.42 + L2.a); }}; }   /* 11.27: Σ 위아래 글자와 안 겹치게 */
   if(!B) B = eqText(ctx, '?', sz);
   if(n.fnl && n.sub){ const L2 = eqLayout(ctx, n.sub, sz*0.6), w = Math.max(B.w, L2.w) + sz*0.12, B0 = B; return {w, a: B0.a, d: B0.d + L2.a + L2.d + sz*0.04, draw(x, y){ B0.draw(x + (w - B0.w)/2, y); L2.draw(x + (w - L2.w)/2, y + B0.d + L2.a); }}; }
   if(n.sup || n.sub){ const S = n.sup ? eqLayout(ctx, n.sup, sz*0.62) : null, Sb = n.sub ? eqLayout(ctx, n.sub, sz*0.62) : null, B0 = B, up = Math.max(sz*0.42, B0.a*0.55), dn = sz*0.22;
