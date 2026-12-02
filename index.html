@@ -1130,7 +1130,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.06';
+const APP_VER = '11.08';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1149,8 +1149,10 @@ function dialog({title, text='', input=null, options=null, ok=T('확인'), dange
     if(input!==null){ inp.value = input; }
     if(options){ sel.innerHTML = options.map(o=>`<option value="${o.v}">${esc(o.t)}</option>`).join(''); sel.value = options.find(o=>o.sel)?.v ?? options[0].v; }
     $('mOk').textContent = ok; $('mOk').className = danger ? 'danger' : 'pri';
+    /* 11.08: 아이패드 — 누른 그 순간에 보이지 않는 입력칸에 먼저 포커스를 줘서 키보드를 띄운 뒤, 이름 칸으로 넘김 (키보드가 그대로 유지됨) */
+    if(input!==null){ let fk = $('kbFake'); if(!fk){ fk = document.createElement('input'); fk.id = 'kbFake'; fk.type = 'text'; fk.setAttribute('aria-hidden', 'true'); fk.tabIndex = -1; fk.style.cssText = 'position:fixed;left:0;top:40%;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;z-index:-1'; document.body.appendChild(fk); } try{ fk.focus({preventScroll: true}); }catch(_){} }
     $('modal').classList.remove('hidden');
-    if(input!==null){ try{ inp.focus(); inp.select(); }catch(_){} setTimeout(()=>{ inp.focus(); inp.select(); }, 50); }
+    if(input!==null){ try{ inp.focus(); inp.select(); }catch(_){} setTimeout(()=>{ inp.focus(); try{ inp.setSelectionRange(0, inp.value.length); }catch(_){ inp.select(); } }, 60); }
     const done = v => { $('modal').classList.add('hidden'); $('mOk').onclick=$('mCancel').onclick=inp.onkeydown=null; res(v); };
     $('mOk').onclick = () => done(input!==null ? inp.value.trim() : options ? sel.value : true);
     $('mCancel').onclick = () => done(null);
@@ -9982,7 +9984,7 @@ function roomLayout(force){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBod
   R.cush = Math.max(tower ? side + 180 : side + 120 + nc*58 + 70, R.cx0 - 62);
   { const tw = 80*R.k, x0 = tower ? Math.min(R.tx + 48, side - tw - 6) : side + 120 + nc*58 + 120; R.tri = room.cats.length && x0 > (tower ? R.tx + 40 : 0) ? {x0, w: tw, h: 28*R.k} : null; }   /* 10.98: 삼각 스크래쳐 (바닥) */
   R.lv = []; R.ac = []; R.st = [];
-  if(R.dh){ const top = swTop() + 110, bot = R.FL - 48, n = Math.max(2, Math.min(9, Math.ceil((bot - top)/88) + 1)), gap = (bot - top)/Math.max(1, n - 1); for(let k = 0; k < n; k++) R.st.push({x: k % 2 ? w - 58 : w - 138, y: Math.round(bot - k*gap)}); }   /* 10.95: 아래에 몰리지 않고 높이 전체에 고르게 */
+  /* 11.07: 강아지 벽 계단은 없앰 */   /* 10.95: 아래에 몰리지 않고 높이 전체에 고르게 */
   if(tower){ const bot = R.FL - 78, topY = Math.min(bot - 70, fb + 56), n = Math.max(3, Math.min(5, Math.round((bot - topY)/52) + 1)), gap = (bot - topY)/(n - 1);
     for(let k = 1; k <= n; k++){ const y = Math.round(bot - (k - 1)*gap), bub = k < n && k % 2 === 0; R.lv.push({x: k === n ? R.tx : R.tx + (bub ? 44 : -30), y, bub}); }
     R.hX = R.tx; R.hY = R.lv[n - 1].y;
@@ -10003,7 +10005,7 @@ function roomPets(){ const old = R.pets; R.pets = [];
 const cats = () => R.pets.filter(a => a.kind === 'c'), dogs = () => R.pets.filter(a => a.kind === 'd');
 const pgo = (a, x, y, row, dy) => a.q.push({m: 1, x, y, row, dy: dy || 0}), ppo = (a, p, d, f) => a.q.push({p, d: d || 1.6, f}), pclr = a => { a.q = []; a.hop = null; a.st = 0; }, plv = (a, v, row) => a.q.push({lv: v, row});
 /* 길: 바닥 F(0) – 캣타워 1..n – 투명 선반 a0..a(m-1) – 책장 선반 N. 숨숨집 h는 캣타워 꼭대기, 장식장 c는 바닥에 붙어 있음 */
-function qlv(a){ for(let i = a.q.length - 1; i >= 0; i--) if(a.q[i].lv != null) return a.q[i].lv; return a.pose === 'house' ? 'h' : a.lv; }
+function qlv(a){ if(typeof a.lv === 'string' && a.lv[0] === 's' && !R.st.length && !a.q.length){ a.lv = 'f'; a.y = R.FL; } for(let i = a.q.length - 1; i >= 0; i--) if(a.q[i].lv != null) return a.q[i].lv; return a.pose === 'house' ? 'h' : a.lv; }
 const nT = () => R.lv.length, idxOf = v => v === 'f' ? 0 : typeof v === 'number' ? v : String(v)[0] === 'a' ? nT() + 1 + +String(v).slice(1) : v === 'n' ? nT() + R.ac.length + 1 : 0;
 const nodeAt = i => i === 0 ? {x: R.tx + 30, y: R.FL, lv: 'f'} : i <= nT() ? {x: R.lv[i - 1].x, y: R.lv[i - 1].y + (R.lv[i - 1].bub ? 9 : 0), lv: i} : {x: R.ac[i - nT() - 1].x, y: R.ac[i - nT() - 1].y, lv: 'a' + (i - nT() - 1)};
 function outHouse(a){ if(qlv(a) !== 'h') return; if(a.pose === 'house' && !a.q.length){ a.x = R.hX; a.y = R.hY; } plv(a, R.tower ? nT() : 'c'); }
@@ -10012,7 +10014,10 @@ function hopRows(a, r, b, tx){ const s = b > r ? 1 : -1; for(let i = r + s; s > 
 function rowsToFloor(a, tx){ if(tx == null) tx = a._tx; a._tx = null; const r = qrow(a); let b = r, by = -1; R.rows.forEach((_, i) => { if(!rowOk(i)) return; const y = rowY(i); if(y != null && y < R.FL - 30 && y > by){ by = y; b = i; } });
   if(b > r){ if(tx == null) rowHops(a, r, b, false); else hopRows(a, r, b, tx); }
   const x0 = qx(a); let dir = tx != null ? (tx > x0 ? 1 : -1) : (x0 > R.W - 120 ? -1 : 1); const jx = Math.max(R.x0 + 20, Math.min(R.W - 20, x0 + dir*70*a.k)); a.q.push({m: 1, x: jx, y: R.FL, j: 1}); plv(a, 'f'); }
-function walkTo(a, j){ outHouse(a); let v = qlv(a); if(v === 'n' && j === 0){ rowsToFloor(a); v = 'f'; } if(v === 'r'){ pgo(a, R.dh ? R.dh.x - 56 : a.x - 40, R.FL); plv(a, 'f'); v = 'f'; } if(v === 'c'){ pgo(a, R.cx0 - 14, R.FL); plv(a, 'f'); v = 'f'; }
+function walkTo(a, j){ outHouse(a); let v = qlv(a); if(v === 'n' && j === 0){ rowsToFloor(a); v = 'f'; }
+  if(j === 0 && a._tx != null && typeof v === 'number' && v > 0 && R.lv[v - 1]){ const L = R.lv[v - 1], tx = a._tx; let b = null, bd = 1e9; R.rows.forEach((_, i) => { if(!rowOk(i)) return; const y = rowY(i); if(y == null || y < L.y - 10 || y > L.y + 160) return; if(y - L.y < bd){ bd = y - L.y; b = i; } });   /* 11.07: 간식·낚싯대 — 캣타워를 다 내려가지 않고 옆 선반이나 바닥으로 바로 폴짝 */
+    if(b != null && R.FL - L.y > 200){ pgo(a, R.rows[b].x0 + 20, rowY(b), b, 0); plv(a, 'n', b); rowsToFloor(a, tx); return; }
+    if(R.FL - L.y <= 260){ const dir = tx > L.x ? 1 : -1; a._tx = null; pgo(a, Math.max(16, Math.min(R.W - 16, L.x + dir*80*a.k)), R.FL); plv(a, 'f'); return; } } if(v === 'r'){ pgo(a, R.dh ? R.dh.x - 56 : a.x - 40, R.FL); plv(a, 'f'); v = 'f'; } if(v === 'c'){ pgo(a, R.cx0 - 14, R.FL); plv(a, 'f'); v = 'f'; }
   if(v === 'n'){ const r = qrow(a), e = entryRow(R.lv.length ? R.lv[R.lv.length - 1].y : R.FL); if(e != null && e !== r) rowHops(a, r, e, false); const er = e ?? r; if(R.rows[er]) pgo(a, R.rows[er].x0 + 16, rowY(er), er, 0); const k = tNear(rowY(er) ?? a.y); pgo(a, R.lv[k - 1].x, R.lv[k - 1].y + (R.lv[k - 1].bub ? 9 : 0)); plv(a, k); v = k; }
   let i = idxOf(v); if(!R.tower){ if(j > 0){ toShelf(a, R.hX - 40); } return; }
   if(a.kind === 'c' && i === 0 && j > 1 && j < nT() && Math.random() < (a.poleUp ?? .4)){ pgo(a, R.tx, R.FL); a.q.push({cl: Math.max(R.lv[j - 1].y - 14, (R.fb || 0) + 52*a.k)}); const N = nodeAt(j); pgo(a, N.x, N.y); plv(a, N.lv); return; }
@@ -10055,14 +10060,15 @@ function rowHops(a, from, to, end){ let r = from; while(r !== to){ r += to > r ?
   if(end !== false && from !== to){ const x = rowSpot(to, qx(a)); if(x != null) pgo(a, x, rowY(to), to, 0); } }
 function stepNear(y){ let best = 0, bd = 1e9; R.st.forEach((S, k) => { const d = Math.abs(S.y - y); if(d < bd){ bd = d; best = k; } }); return best; }
 /* 강아지 길: 바닥 – 지그재그 계단 s0..sm – 책장 선반 */
+/* 11.07: 강아지 계단 없앰 — 고양이처럼 책장 선반을 사선으로 오르내림 */
 function dFloor(a){ let v = qlv(a); if(a.pose === 'dhouse' && !a.q.length){ a.pose = 'sit'; a.x = R.dh ? R.dh.x - 50 : a.x; }
-  if(v === 'f' || !R.st.length){ if(v !== 'f'){ pgo(a, a.x, R.FL); plv(a, 'f'); } return; }
-  if(v === 'n'){ const r = qrow(a), y = rowY(r) ?? a.y, k = stepNear(y), rr = R.rows[r]; if(rr) pgo(a, Math.min(rr.x1 - 12, R.st[k].x - 40), y, r, 0); pgo(a, R.st[k].x, R.st[k].y); plv(a, 's' + k); v = 's' + k; }   /* 10.99: 맨 위로 올라갔다 내려오지 않고 가까운 계단으로 바로 */
-  let k = +String(v).slice(1); while(k > 0){ k--; pgo(a, R.st[k].x, R.st[k].y); plv(a, 's' + k); } pgo(a, R.st[0].x - 46, R.FL); plv(a, 'f'); }
-function dRow(a){ if(!R.st.length) return false; const v = qlv(a), ok = R.rows.map((_, i) => i).filter(rowOk); if(!ok.length) return false; const i = ok[Math.floor(Math.random()*ok.length)];
+  if(v === 'f') return; if(v === 'n'){ rowsToFloor(a, a._tx != null ? a._tx : qx(a)); return; } a._tx = null; pgo(a, a.x, R.FL); plv(a, 'f'); }
+function lowRow(){ let b = null, by = -1; R.rows.forEach((_, i) => { if(!rowOk(i)) return; const y = rowY(i); if(y != null && y < R.FL - 30 && y > R.FL - 200 && y > by){ by = y; b = i; } }); return b; }
+function dRow(a){ if(!R.tower) return false; const v = qlv(a), ok = R.rows.map((_, i) => i).filter(rowOk); if(!ok.length) return false; const i = ok[Math.floor(Math.random()*ok.length)];
   if(v === 'n'){ rowHops(a, qrow(a), i); if(qrow(a) === i){ const x = rowSpot(i, a.x); if(x != null){ pgo(a, x, rowY(i), i, 0); } } return true; }
-  const e = i, k = stepNear(rowY(e)); dFloor(a); pgo(a, R.st[0].x - 46, R.FL); for(let j = 0; j <= k; j++){ pgo(a, R.st[j].x, R.st[j].y); plv(a, 's' + j); }
-  const re = R.rows[e], ex = re ? Math.min(re.x1 - 12, R.st[k].x - 40) : R.W - 80; pgo(a, ex, rowY(e), e, 0); plv(a, 'n', e); const x = rowSpot(e, ex); if(x != null) pgo(a, x, rowY(e), e, 0); return true; }
+  const b = lowRow(); if(b == null) return false; dFloor(a); const rb = R.rows[b], x0 = qx(a), bx = Math.max(rb.x0 + 16, Math.min(rb.x1 - 16, x0 + (x0 < (rb.x0 + rb.x1)/2 ? 1 : -1)*60*a.k));
+  if(Math.abs(bx - x0) < 40*a.k) pgo(a, bx + (bx > (rb.x0 + rb.x1)/2 ? -60 : 60)*a.k, R.FL);
+  pgo(a, bx, rowY(b), b, 0); plv(a, 'n', b); if(i !== b) hopRows(a, b, i, bx); const x = rowSpot(i, qx(a)); if(x != null) pgo(a, x, rowY(i), i, 0); return true; }
 function toNoteShelf(a){ if(!R.tower) return false; const ok = R.rows.map((_, i) => i).filter(rowOk); if(!ok.length) return false; const i = ok[Math.floor(Math.random()*ok.length)];
   if(qlv(a) === 'n'){ const r = qrow(a); rowHops(a, r, i); if(r === i){ const x = rowSpot(i, a.x); if(x != null) pgo(a, x, rowY(i), i, 0); } return true; }
   const e = entryRow(R.lv[R.lv.length - 1].y); if(e == null || !R.rows[e]) return false; const k = tNear(rowY(e)), ex = R.rows[e].x0 + 16;
@@ -10086,7 +10092,7 @@ function pstep(a, dt){
     if(S && my !== S.key){ const tx = Math.max(S.x0, Math.min(S.x1, W.fx + side*50*k)); pclr(a);
       if(S.key === 'f' && my === 'n' + wandRow()){ const jx = Math.max(16, Math.min(R.W - 16, a.x + (tx > a.x ? 1 : -1)*Math.min(80*k, Math.abs(tx - a.x) + 40*k))); a.q.push({m: 1, x: jx, y: R.FL, j: 1}); plv(a, 'f'); }   /* 선반에서 바닥으로 사선 점프 */
       else if(S.key !== 'f' && my === 'f'){ const rr = R.rows[S.row], dir = tx > a.x ? 1 : -1, sx = Math.max(16, Math.min(R.W - 16, tx - dir*70*k)); if(Math.abs(a.x - sx) > 10) pgo(a, sx, R.FL); a.q.push({m: 1, x: Math.max(rr.x0 + 14, Math.min(rr.x1 - 14, tx)), y: rowY(S.row), row: S.row, dy: 0, j: 1}); plv(a, 'n', S.row); }   /* 바닥에서 선반으로 바로 사선 점프 */
-      else if(S.key === 'f'){ a._tx = tx; toFloor(a); pgo(a, tx, R.FL); } else if(!catToRow(a, S.row, tx)){ toFloor(a); pgo(a, tx, R.FL); }
+      else if(S.key === 'f'){ a._tx = tx; toFloor(a); a._tx = null; pgo(a, tx, R.FL); } else if(!catToRow(a, S.row, tx)){ toFloor(a); pgo(a, tx, R.FL); }
       a.q.push({wand: 1, i: s.i}); return; }
     if(my === 'x'){ pclr(a); toFloor(a); a.q.push({wand: 1, i: s.i}); return; }
     const rr = my === 'f' ? null : R.rows[a.row], by = rr ? (rowY(a.row) ?? a.y) : R.FL, x0 = rr ? rr.x0 + 14 : 16, x1 = rr ? rr.x1 - 14 : R.W - 16; a.y = by;
@@ -10183,8 +10189,8 @@ function catPlay(kind){ const [a, b] = cats().filter(vis); if(!a || !b) return; 
 function roomGreet(){ const cs = cats(), ds = dogs(); cs.forEach((a, i) => { pclr(a); scratchOwn(a, 1.8); pgo(a, R.x0 + (R.W - R.x0)*0.3 + i*44, R.FL); ppo(a, 'petme', 4, () => { a.flip = 1; }); });
   ds.forEach((a, i) => { pclr(a); dFloor(a); const L = R.x0 + 80, Rr = R.cx0 - 30; [Rr, L, Rr, L, (L + Rr)/2 + i*40].forEach(x => pgo(a, x, R.FL)); ppo(a, 'wiggle', 2.4); }); }
 function treatGive(){ const cs = cats(), ds = dogs(); if(!cs.length && !ds.length) return; const k = R.k;   /* 10.99: 횟수 제한 없음 · 간식병 앞으로 와서 먹음 */
-  cs.forEach((a, i) => { pclr(a); outHouse(a); a._tx = R.jarX; toFloor(a); pgo(a, R.jarX + (36 + i*34)*k, R.FL); ppo(a, 'eat', 2.6, () => { a.flip = 1; }); ppo(a, 'groom', 2.4); });
-  ds.forEach((a, i) => { if(a.pose === 'dhouse'){ a.pose = 'sit'; a.x = R.dh ? R.dh.x - 50 : a.x; } pclr(a); dFloor(a); pgo(a, R.jarX + (36 + (cs.length + i)*36)*k, R.FL); ppo(a, 'eat', 2.6, () => { a.flip = 1; }); ppo(a, 'wiggle', 1.2); });
+  cs.forEach((a, i) => { pclr(a); outHouse(a); a._tx = R.jarX; toFloor(a); a._tx = null; pgo(a, R.jarX + (36 + i*34)*k, R.FL); ppo(a, 'eat', 2.6, () => { a.flip = 1; }); ppo(a, 'groom', 2.4); });
+  ds.forEach((a, i) => { if(a.pose === 'dhouse'){ a.pose = 'sit'; a.x = R.dh ? R.dh.x - 50 : a.x; } pclr(a); a._tx = R.jarX; dFloor(a); a._tx = null; pgo(a, R.jarX + (36 + (cs.length + i)*36)*k, R.FL); ppo(a, 'eat', 2.6, () => { a.flip = 1; }); ppo(a, 'wiggle', 1.2); });
   roomMsg(T('간식을 줬어요')); }
 function fetchBall(){ R.ball.landed = false; dogs().forEach((d, i) => { keepMove(d); d.q.push({wb: 1}); dFloor(d); d.ball = false; d.q.push({p: 'sit', d: .05 + i*.2}); d.q.push({chase: 1}); d.q.push({p: 'run', d: .01, f(){ if(!d.ball) d.q.length = 1; }}); if(R.basket){ pgo(d, R.basket.x + (i ? -1 : 1)*30*R.k, R.FL); d.q.push({p: 'sit', d: .5, f: ballHome(d)}); ppo(d, 'sit', 3); ppo(d, 'wiggle', 1.2); return; } pgo(d, R.x0 + (R.W - R.x0)*0.36 - i*30, R.FL);
   d.q.push({p: 'bow', d: 3, f(){ if(d.ball){ d.ball = false; R.ball.held = null; R.ball.x = d.x - 24*d.flip*d.k; R.ball.y = R.FL - 6; R.ball.vx = R.ball.vy = 0; } d.flip = 1; }}); }); }
@@ -10387,16 +10393,18 @@ function frameHintMaybe(){ if(room.plain || R.bubble || !$('libFrame') || $('lib
 /* ── 책장 꾸미기 창 ── */
 function miniCv(w, h, draw){ const c = document.createElement('canvas'), d = 2; c.width = w*d; c.height = h*d; c.style.width = w + 'px'; c.style.height = h + 'px'; const keep = RX; RX = c.getContext('2d'); RX.setTransform(d, 0, 0, d, 0, 0); try{ draw(); }catch(_){} RX = keep; return c; }
 const DC_GUIDE = [['pet', '머리 쓰다듬기', '머리를 살살 문질러요. 고양이는 너무 많이 하면 숨숨집으로 도망가요.'], ['butt', '엉덩이 톡톡', '고양이는 엉덩이를 들고, 강아지는 빙글 돌아요.'], ['belly', '배 문지르기', '누워 있는 강아지 배를 문지르면 발라당 뒤집어요.'], ['ball', '공 던지기', '빨간 공을 끌다가 휙 놓으면 강아지가 물어 와요.'],
-  ['treat', '간식 주기', '간식 통을 누르면 간식을 줘요. 하루 3번까지예요.'], ['house', '숨숨집', '숨은 고양이는 숨숨집을 누르면 나와요.'], ['sleep', '가만히 있을 때', '몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.'], ['greet', '반겨 주기', '12시간 만에 열면 스크래쳐를 긁고 반갑다고 왔다 갔다 해요.']];
+  ['treat', '간식 주기', '간식 통을 누르면 간식을 줘요. 몇 번이든 줄 수 있어요.'], ['house', '숨숨집', '숨은 고양이는 숨숨집을 누르면 나와요.'], ['sleep', '가만히 있을 때', '몇 분마다 알아서 움직이고, 오래 두면 잠들어요. 누르면 깨요.'], ['greet', '반겨 주기', '앱을 켜서 책장이 처음 보이면 반갑다고 와서 인사해요.']];
+/* 11.07: 작은 그림용 — 움직임 뼈대가 자리 잡을 때까지 몇 번 미리 그린 뒤 마지막 모습만 남김 (머리 빠짐 방지) */
+function petIcon(a, dog){ const keep = RT, cv = RX.canvas; a.kind = dog ? 'd' : 'c'; a.q = a.q || []; try{ for(let i = 0; i < 36; i++){ RT += .05; RX.save(); RX.setTransform(1, 0, 0, 1, 0, 0); RX.clearRect(0, 0, cv.width, cv.height); RX.restore(); (dog ? drawDog : drawCat)(a); } }catch(_){} RT = keep; }
 function guideIcon(k){ const cat = {x: 22, y: 42, flip: 1, k: .62, coat: (room.cats[0] || 'cheese'), i: 0}, dog = {x: 24, y: 40, flip: 1, k: .62, coat: (room.dogs[0] || 'golden'), i: 0};
-  if(k === 'pet'){ cat.pose = 'happy'; drawCat(cat); RX.fillStyle = '#e0607a'; RX.font = '11px sans-serif'; RX.fillText('♥', 30, 10); }
-  else if(k === 'butt'){ cat.pose = 'butt'; cat.x = 26; drawCat(cat); }
-  else if(k === 'belly'){ dog.pose = 'belly'; dog.x = 26; drawDog(dog); }
-  else if(k === 'ball'){ dog.pose = 'bow'; dog.ball = true; dog.x = 26; drawDog(dog); }
+  if(k === 'pet'){ cat.pose = 'happy'; petIcon(cat, 0); RX.fillStyle = '#e0607a'; RX.font = '11px sans-serif'; RX.fillText('♥', 30, 10); }
+  else if(k === 'butt'){ cat.pose = 'butt'; cat.x = 26; petIcon(cat, 0); }
+  else if(k === 'belly'){ dog.pose = 'belly'; dog.x = 26; petIcon(dog, 1); }
+  else if(k === 'ball'){ dog.pose = 'bow'; dog.ball = true; dog.x = 26; petIcon(dog, 1); }
   else if(k === 'treat'){ drawJar(22, 40); }
   else if(k === 'house'){ drawHouse(22, 38); drawPeek(cat, 22, 38); }
-  else if(k === 'sleep'){ cat.pose = 'sleep'; drawCat(cat); RX.fillStyle = '#8a7d70'; RX.font = '10px sans-serif'; RX.fillText('z', 32, 12); RX.fillText('z', 37, 7); }
-  else { cat.pose = 'petme'; drawCat(cat); } }
+  else if(k === 'sleep'){ cat.pose = 'sleep'; petIcon(cat, 0); RX.fillStyle = '#8a7d70'; RX.font = '10px sans-serif'; RX.fillText('z', 32, 12); RX.fillText('z', 37, 7); }
+  else { cat.pose = 'petme'; petIcon(cat, 0); } }
 function decorOpen(){ const coatBtns = (map, cur, kind, i) => Object.keys(map).map(k => `<button class="dcCoat ${cur === k ? 'on' : ''}" data-kind="${kind}" data-i="${i}" data-coat="${k}" title="${esc(T(map[k].n))}"><i style="background:${map[k].b};${light(map[k].b) ? 'box-shadow:inset 0 0 0 1px #d6d0c6' : ''}"></i><small>${esc(T(map[k].n))}</small></button>`).join('');
   const petRows = (kind, map, arr, max) => { let h = `<div class="dcCnt" data-kind="${kind}">${[0, 1, 2].slice(0, max + 1).map(n => `<button data-n="${n}" class="${arr.length === n ? 'on' : ''}" aria-label="${n}"></button>`).join('')}</div>`; arr.forEach((c, i) => { h += `<div class="dcCoats">${arr.length > 1 ? `<b>${i + 1}</b>` : ''}${coatBtns(map, c, kind, i)}</div>`; }); return h; };
   const thumb = (pl) => pl ? `<i style="background:#f2f2f7"><b style="left:10px;top:10px"></b><b style="left:36px;top:10px"></b><b style="left:62px;top:10px"></b><b style="left:10px;top:32px"></b></i>` : `<i style="background:${(SHELF_C[room.shelf] || SHELF_C.oak)[2]}"><b style="left:10px;top:8px"></b><b style="left:36px;top:8px"></b><b style="left:62px;top:8px"></b><s style="position:absolute;left:4px;right:4px;top:25px;height:4px;background:${(SHELF_C[room.shelf] || SHELF_C.oak)[0]}"></s><s style="position:absolute;left:8px;bottom:4px;width:12px;height:10px;border-radius:6px 6px 2px 2px;background:#E8A54B"></s></i>`;
@@ -10416,7 +10424,7 @@ function decorOpen(){ const coatBtns = (map, cur, kind, i) => Object.keys(map).m
   document.querySelectorAll('#xCard [data-ic]').forEach(s => s.appendChild(miniCv(44, 46, () => drawProp(s.dataset.ic, 22, 44))));
   document.querySelectorAll('#xCard [data-gd]').forEach(s => s.appendChild(miniCv(44, 44, () => guideIcon(s.dataset.gd))));
   document.querySelectorAll('.dcCnt button').forEach(b => { const kind = b.closest('.dcCnt').dataset.kind, n = +b.dataset.n; b.appendChild(miniCv(n ? 30 + (n - 1)*22 : 30, 34, () => { if(!n){ RX.strokeStyle = '#b9b2a6'; RX.lineWidth = 2; RX.beginPath(); RX.arc(15, 17, 9, 0, 7); RX.moveTo(9, 23); RX.lineTo(21, 11); RX.stroke(); return; }
-    for(let i = 0; i < n; i++){ const coat = (kind === 'c' ? room.cats : room.dogs)[i] || (kind === 'c' ? ['cheese', 'mack'] : ['golden', 'cream'])[i], a = {x: 15 + i*22, y: 33, flip: 1, k: .5, pose: kind === 'c' ? 'sit' : 'sit', coat, i}; kind === 'c' ? drawCat(a) : drawDog(a); } })); });
+    for(let i = 0; i < n; i++){ const coat = (kind === 'c' ? room.cats : room.dogs)[i] || (kind === 'c' ? ['cheese', 'mack'] : ['golden', 'cream'])[i], a = {x: 15 + i*22, y: 33, flip: 1, k: .5, pose: 'sit', fs: true, coat, i, kind}; kind === 'c' ? drawCat(a) : drawDog(a); } })); });
   const changed = () => { roomSave(); frameHint(false, true); roomPets(); };
   $('dcPh').onclick = () => $('frameFile').click(); if($('dcPhX')) $('dcPhX').onclick = async () => { await kv.del('mn2-frame'); frameSrc = null; libFrameRender(); changed(); decorOpen(); };
   document.querySelectorAll('.dcShelf button').forEach(b => b.onclick = () => { room.shelf = b.dataset.sh; shelfApply(); changed(); decorOpen(); });
@@ -10433,7 +10441,7 @@ function decorOpen(){ const coatBtns = (map, cur, kind, i) => Object.keys(map).m
 roomOpened();
 
 setTimeout(() => { if(!$('loading').classList.contains('hidden')){ $('loading').textContent = T('불러오는 데 시간이 걸리고 있어요…'); } }, 10000);
-(()=>{ const m = {"책장 모양": {"en": "Bookshelf style", "ja": "本棚のスタイル", "de": "Regal-Stil", "fr": "Style de la bibliothèque", "es": "Estilo de estantería", "tw": "書櫃樣式"}, "꾸민 책장": {"en": "Decorated shelf", "ja": "飾った本棚", "de": "Dekoriertes Regal", "fr": "Bibliothèque décorée", "es": "Estantería decorada", "tw": "裝飾書櫃"}, "기본 화면 (꾸미기 없음)": {"en": "Plain (no decoration)", "ja": "シンプル（飾りなし）", "de": "Schlicht (ohne Deko)", "fr": "Simple (sans décoration)", "es": "Sencilla (sin decoración)", "tw": "簡潔（無裝飾）"}, "기본 화면에서는 선반·소품·액자·고양이·강아지가 보이지 않아요. 꾸며 둔 것은 그대로 남아 있어요.": {"en": "The plain style hides shelves, props, the frame and the pets. Your decorations are kept.", "ja": "シンプルでは棚・小物・額縁・ねこ・いぬが表示されません。飾りはそのまま残ります。", "de": "Im schlichten Stil sind Regalbretter, Deko, Bilderrahmen und Tiere ausgeblendet. Deine Deko bleibt erhalten.", "fr": "Le style simple masque étagères, objets, cadre et animaux. Vos décorations sont conservées.", "es": "El estilo sencillo oculta estantes, objetos, el marco y las mascotas. Tus decoraciones se conservan.", "tw": "簡潔樣式會隱藏層板、小物、相框和貓狗，已裝飾的內容會保留。"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
+(()=>{ const m = {"간식 통을 누르면 간식을 줘요. 몇 번이든 줄 수 있어요.": {"en": "Tap the treat jar to give treats — as many as you like.", "ja": "おやつ瓶をタップするとおやつをあげられます。何回でも大丈夫です。", "de": "Tippe auf das Leckerli-Glas, um Leckerlis zu geben – so oft du willst.", "fr": "Touchez le pot pour donner des friandises, autant que vous voulez.", "es": "Toca el bote para dar premios, tantas veces como quieras.", "tw": "點零食罐就能餵零食，次數不限。"}, "앱을 켜서 책장이 처음 보이면 반갑다고 와서 인사해요.": {"en": "When you open the app, they come over to greet you.", "ja": "アプリを開くと、うれしそうにあいさつに来ます。", "de": "Wenn du die App öffnest, kommen sie zur Begrüßung.", "fr": "Quand vous ouvrez l’app, ils viennent vous saluer.", "es": "Al abrir la app, vienen a saludarte.", "tw": "打開應用程式時，牠們會開心地過來打招呼。"}, "책장 모양": {"en": "Bookshelf style", "ja": "本棚のスタイル", "de": "Regal-Stil", "fr": "Style de la bibliothèque", "es": "Estilo de estantería", "tw": "書櫃樣式"}, "꾸민 책장": {"en": "Decorated shelf", "ja": "飾った本棚", "de": "Dekoriertes Regal", "fr": "Bibliothèque décorée", "es": "Estantería decorada", "tw": "裝飾書櫃"}, "기본 화면 (꾸미기 없음)": {"en": "Plain (no decoration)", "ja": "シンプル（飾りなし）", "de": "Schlicht (ohne Deko)", "fr": "Simple (sans décoration)", "es": "Sencilla (sin decoración)", "tw": "簡潔（無裝飾）"}, "기본 화면에서는 선반·소품·액자·고양이·강아지가 보이지 않아요. 꾸며 둔 것은 그대로 남아 있어요.": {"en": "The plain style hides shelves, props, the frame and the pets. Your decorations are kept.", "ja": "シンプルでは棚・小物・額縁・ねこ・いぬが表示されません。飾りはそのまま残ります。", "de": "Im schlichten Stil sind Regalbretter, Deko, Bilderrahmen und Tiere ausgeblendet. Deine Deko bleibt erhalten.", "fr": "Le style simple masque étagères, objets, cadre et animaux. Vos décorations sont conservées.", "es": "El estilo sencillo oculta estantes, objetos, el marco y las mascotas. Tus decoraciones se conservan.", "tw": "簡潔樣式會隱藏層板、小物、相框和貓狗，已裝飾的內容會保留。"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
 (()=>{ const m = {"로봇 피규어": {"en": "Robot figure", "ja": "ロボットフィギュア", "de": "Roboterfigur", "fr": "Figurine robot", "es": "Figura de robot", "tw": "機器人公仔"}, "공룡 피규어": {"en": "Dinosaur figure", "ja": "恐竜フィギュア", "de": "Dino-Figur", "fr": "Figurine dinosaure", "es": "Figura de dinosaurio", "tw": "恐龍公仔"}, "곰 인형": {"en": "Teddy bear", "ja": "くまのぬいぐるみ", "de": "Teddybär", "fr": "Ours en peluche", "es": "Osito de peluche", "tw": "小熊玩偶"}, "토끼 인형": {"en": "Bunny plush", "ja": "うさぎのぬいぐるみ", "de": "Plüschhase", "fr": "Lapin en peluche", "es": "Conejo de peluche", "tw": "兔子玩偶"}, "오리 인형": {"en": "Duck plush", "ja": "アヒルのぬいぐるみ", "de": "Plüschente", "fr": "Canard en peluche", "es": "Pato de peluche", "tw": "鴨子玩偶"}, "간식을 줬어요": {"en": "Treats served!", "ja": "おやつをあげました", "de": "Leckerli verteilt!", "fr": "Friandises données !", "es": "¡Premios repartidos!", "tw": "給了點心"}, "공은 한 번에 하나만 던질 수 있어요": {"en": "You can throw only one ball at a time", "ja": "ボールは一度に一つだけ投げられます", "de": "Du kannst nur einen Ball auf einmal werfen", "fr": "Une seule balle à la fois", "es": "Solo puedes lanzar una pelota a la vez", "tw": "一次只能丟一顆球"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
 /* =====  10.93 이용권 안내 (스토어 연결 전이라 결제 버튼은 잠겨 있음)  ===== */
 (()=>{ const m = {
