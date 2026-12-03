@@ -109,6 +109,8 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 #vpGrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;min-height:0;border-radius:12px;font-size:12.5px;line-height:1.25;color:#334155;word-break:keep-all;text-align:center}
 #vpGrid button svg{width:100%;height:62px;background:#f8fafc;border-radius:8px}
 #vpGrid.many{grid-template-columns:repeat(3,1fr)}
+#vpGrid .vpH{grid-column:1/-1;font-size:12.5px;font-weight:800;color:#475569;margin:8px 2px 0;padding-bottom:3px;border-bottom:1.5px solid #e2e8f0}
+#vpGrid button small{font-size:10.5px;color:#64748b;line-height:1.25}
 #varPick:has(#vpGrid.many){width:360px}
 #vpGrid.many button svg{height:48px}
 #vpGrid button canvas.fpC{width:100%;height:70px;border-radius:8px;display:block}
@@ -1142,7 +1144,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.39';
+const APP_VER = '11.44';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -5147,16 +5149,16 @@ const FP = {
   stk23: {title: '쌓기나무 (바닥 2×3) 고르기', items: () => STK.s23.map((H, i) => [TT`모양 ${i + 1}`, 'stack', {H, g: 's23'}])},
   stk33: {title: '쌓기나무 (바닥 3×3) 고르기', items: () => STK.s33.map((H, i) => [TT`모양 ${i + 1}`, 'stack', {H, g: 's33'}])},
   oddEven: {title: '기함수·우함수 정적분 고르기', items: [['기함수 정적분', 'oddEven'], ['우함수 정적분', 'oddEven', {even: 1}]]},
-  cubR: {title: '삼차함수 비율 고르기', items: () => CUBR2_T.map(([nm, k]) => [nm, 'cubR2', {k}])},   /* 11.39: x축 대신 움직이는 가로선 */
+  cubR: {title: '삼차·사차함수 비율 고르기', items: () => [['3차함수']].concat(CUBR2_T.slice(0, 3).map(([nm, k]) => [nm, 'cubR2', {k}]), [['4차함수']], CUBR2_T.slice(3).map(([nm, k]) => [nm, 'cubR2', {k}])).map(r => r.length === 1 ? [r[0], null] : r)},   /* 11.39: x축 대신 움직이는 가로선 */
   memoP: {title: '메모지 고르기', items: [['사각', 'memo', {sh: 'sq'}], ['말풍선', 'memo', {sh: 'bubble'}], ['테이프 붙인 메모', 'memo', {sh: 'tape'}], ['하트', 'memo', {sh: 'heart'}]]},   /* 10.74 */
   tapeP: {title: '가리개 고르기', items: [['노랑', '#f4d35e'], ['회색', '#cfd8e3'], ['하늘', '#a5d8ff'], ['분홍', '#ffc9de'], ['연두', '#b2f2bb']].map(([n, c]) => [n, 'tape', {tc: c}, null, null, () => tapeStart(c)])},   /* 10.72: 고르면 가리개 붙이기 모드 (도형처럼 바로 넣지 않음) */
-  fnT: {title: '합성함수 그래프 고르기', items: [['합성함수 (수업 예시: 꺾은선 f, g)', 'compF', {ex: 1}], ['합성함수 h(x) = f(g(x))', 'compF']]},
-  absP: {title: '절댓값 그래프 고르기', items: [['절댓값 그래프 활동지', 'absWS']]},
+  fnT: {title: '합성함수 그래프 고르기', items: () => CMP_EXS.map((E, i) => ['수업 예시 ' + (i + 1) + ': ' + E.nm, 'compF', {ex: i + 1}]).concat([['합성함수 h(x) = f(g(x))', 'compF']])},
+  absP: {title: '절댓값 그래프 고르기', items: [['절댓값 그래프 활동지', 'absWS'], ['절댓값 그래프 활용지 (|x − a|의 합)', 'absSum']]},
   grT: {title: '그래프 이론 고르기', items: [['삼차함수와 직선: 세 교점 x좌표의 합', 'cubSum'], ['거리곱 (이차함수)', 'dprod', {n: 2}], ['거리곱 (삼차함수)', 'dprod', {n: 3}], ['거리곱 (사차함수)', 'dprod', {n: 4}]]},
-  rsep: {title: '근의 분리 고르기', items: () => [['근의 분리 활동지 (①~⑤ / 다음 쪽 ⑥~⑨)', 'rsWS', {pg: 0}, null, undefined, () => { closeFlys(); insertFig('rsWS', {pg: 0}); newPageAfter(); go(cur + 1, 1); insertFig('rsWS', {pg: 1}); go(cur - 1, -1); toast(T('①~⑤는 이 쪽, ⑥~⑨는 다음 쪽에 넣었어요'), 2600); }], ['사차방정식 근의 종류 (활동지)', 'q4ws']]},
-  conP: {title: '이차곡선 고르기', items: [['포물선의 반사와 평행사변형', 'parRefl']]},
+  rsep: {title: '근의 분리 고르기', items: () => [['근의 분리 활동지 (①~⑤ / 다음 쪽 ⑥~⑨)', 'rsWS', {pg: 0}, null, undefined, () => { closeFlys(); insertFig('rsWS', {pg: 0}); newPageAfter(); go(cur + 1, 1); insertFig('rsWS', {pg: 1}); go(cur - 1, -1); toast(T('①~⑤는 이 쪽, ⑥~⑨는 다음 쪽에 넣었어요'), 2600); }], ['복이차방정식의 근의 종류', 'q4ws']]},
+  conP: {title: '이차곡선 고르기', items: () => CON_MENU.map(r => r.length === 1 ? [r[0], null] : r[0] === 'parRefl' ? [LOCUS_NM.parRefl[0], 'parRefl', null, null, undefined, undefined, LOCUS_NM.parRefl[1]] : [LOCUS[r[0]].n, 'locus', {k: r[0], m: r[1] || 0}, null, undefined, undefined, r[2]])},   /* 11.43: 포물선 · 타원 · 쌍곡선 (정의 먼저) */
   riemann: {title: '구분구적법 고르기', items: [['넓이 (오른쪽 끝)', 'riem'], ['넓이 (왼쪽 끝)', 'riem', null, {side: 'l'}], ['부피 · 원뿔', 'riemV', {kind: 'cone'}], ['부피 · 사각뿔', 'riemV', {kind: 'sq'}], ['부피 · 삼각뿔', 'riemV', {kind: 'tri'}], ['부피 · 반구', 'riemV', {kind: 'hemi'}], ].concat(VOLX_T.map(([nm, b, sh]) => [nm, 'volX', null, {b, sh, x: -0.2}]))},   /* 10.66: 단면 모양은 미리보기로 */
-  area: {title: '정적분 넓이 공식 고르기', items: () => Object.keys(AREA_K).map(k => [({q: '이차', c: '삼차', f: '사차'}[k[0]]) + ' · ' + AREA_K[k].n, 'areaF', {kind: k}])},
+  area: {title: '정적분 넓이 공식 고르기', items: () => AREA_MENU.map(k => k.length > 3 ? [k, null] : [AREA_K[k].n, 'areaF', {kind: k}])},   /* 11.43: 이차 · 삼차 · 사차 소제목 */
   coord: {title: '공간좌표 고르기', items: [['공간 좌표축', null, null, null, AX3_SVG, () => { closeFlys(); startShape('axes3', $('tLesson')); }], ['세 좌표평면', 'planes3'], ['구의 방정식', 'sphEq'], ['좌표 공간의 직육면체', 'cubeCoord']]},
   solid3: {title: '공간도형 고르기', items: [['삼수선의 정리', 'threePerp'], ['이면각', 'dihedral'], ['직선과 평면의 수직', 'linePerp'], ['직선과 평면이 이루는 각', 'lineThru'], ['정사영 (선분)', 'projSeg'], ['정사영 (도형)', 'projShape'], ['그림자 정사영', 'shadow'], ['원기둥 사선 단면', 'cylCut'], ['구와 평면', 'sphPlane'], ['평면의 법선벡터', 'nvec']]}
 };
@@ -5169,7 +5171,7 @@ function fpThumb(cv, t, o, set){ const F = FIG[t]; if(!F) return; const dpr = 2,
   x.translate(cw/2, ch/2); try{ drawFig(x, sh); }catch(_){} }
 function openChoice(key, b){ const G = FP[key]; if(!G) return; const items = typeof G.items === 'function' ? G.items() : G.items;
   $('vpTitle').textContent = T(G.title); $('vpGrid').classList.toggle('many', items.length > 6);
-  $('vpGrid').innerHTML = items.map((it, i) => `<button data-fi="${i}">${it[4] || '<canvas class="fpC"></canvas>'}${esc(T(it[0]))}</button>`).join('');
+  $('vpGrid').innerHTML = items.map((it, i) => it[1] == null ? `<div class="vpH">${esc(T(it[0]))}</div>` : `<button data-fi="${i}">${it[4] || '<canvas class="fpC"></canvas>'}${esc(T(it[0]))}${it[6] ? '<small>' + esc(T(it[6])) + '</small>' : ''}</button>`).join('');   /* 11.43: 소제목 줄·짧은 설명 */
   const f = $('varPick'); f.classList.remove('hidden'); placeBesideFly(f, b);
   $('vpGrid').querySelectorAll('button').forEach(bt => { const it = items[+bt.dataset.fi], cv = bt.querySelector('canvas');
     if(cv) fpThumb(cv, it[1], it[2] || undefined, it[3]);
@@ -7082,7 +7084,8 @@ function placeFree(s, ext){ ext = ext || 1; const pg = P(), w = s.w*ext, h = s.h
 function insertFig(t, opt){
   const F = FIG[t]; if(!F) return; closeFlys(); snap();
   const p = F.init(opt), a = F.fit ? F.fit(p) : F.a || 0.75; let w = (F.w || 170)*(F.big || 1)*insK(), h = w*a; const hmax = (LH - 230)/2; if(h > hmax){ w *= hmax/h; h = hmax; }
-  const s = {t, x: 95 + w, y: 135 + h, w, h, w0: w, c: F.c || (color === '#111111' ? '#111111' : color), f:false, lw: 2.5, p}; placeFree(s);
+  if(F.ins){ w = LW/2*F.ins.fw; h = w*a; const hm = (LH - 150)/2; if(h > hm){ w *= hm/h; h = hm; } }   /* 11.42: 활동지·그래프 이론·합성함수는 정해진 크기로 */
+  const s = {t, x: F.ins ? (F.ins.left ? 24 + w : LW/2) : 95 + w, y: F.ins ? 110 + h : 135 + h, w, h, w0: w, c: F.c || (color === '#111111' ? '#111111' : color), f:false, lw: 2.5, p}; if(!F.ins || P().shapes.some(q => Math.abs(q.x - s.x) < s.w && Math.abs(q.y - s.y) < s.h)) placeFree(s);   /* 겹치면 빈 곳으로 */
   P().shapes.push(s); setTool('sel'); autoSel = true; selSet = {strokes:[], shapes:[s], riders:[]}; selBox(); renderBg(); renderInk(); touch();
   if(F.tip) toast(T(F.tip), 2400);
 }
@@ -8473,20 +8476,22 @@ FIG.cubR = {n:'삼차함수의 비율 관계', w: 190, a: 0.68, tip: '주황 점
 // 10.29: 넓이 공식 (이차·삼차·사차함수) — 선생님 손그림 정리본
 const AREA_K = {
   q1: {n: '이차함수와 x축', xr: [-1.75, 1.75], yr: [-1.25, 1.9], ax: 1, f: x => x*x - 1, a: -1, b: 1, eq: 'S = \\frac{|a|}{6}(β − α)^{3}', S: [0, -0.45]},
-  q2: {n: '이차함수와 직선', xr: [-1.55, 1.85], yr: [-0.35, 2.7], f: x => x*x, g: x => 0.5*x + 1.04, a: -0.8, b: 1.3, eq: 'S = \\frac{|a|}{6}(β − α)^{3}', S: [0.22, 0.75], gl: 'y = mx + n'},
+  q2: {n: '이차함수와 직선 사이의 넓이', xr: [-1.55, 1.85], yr: [-0.35, 2.7], f: x => x*x, g: x => 0.5*x + 1.04, a: -0.8, b: 1.3, eq: 'S = \\frac{|a|}{6}(β − α)^{3}', S: [0.22, 0.75], gl: 'y = mx + n'},
   q3: {n: '두 이차함수', xr: [-1.6, 1.6], yr: [-1.35, 1.45], f: x => x*x - 0.9, g: x => -0.9*x*x + 0.81, a: -0.9487, b: 0.9487, eq: 'S = \\frac{|a − a′|}{6}(β − α)^{3}', S: [0, 0]},
   q4: {n: '넓이가 같은 세 부분', xr: [-2.45, 2.45], yr: [-1.3, 3.3], ax: 1, f: x => x*x - 1, a: -1, b: 1, eq: 'S_{1} = S_{2} = S_{3}'},
   q5: {n: '내접 삼각형 (4 : 3)', ab: 1, xr: [-1.45, 1.85], yr: [-0.45, 2.6], f: x => x*x, g: x => 0.4*x + 1.4, a: -1, b: 1.4, eq: '△ = \\frac{3}{4} · \\frac{|a|}{6}(β − α)^{3}'},
   q6: {n: '두 접선 (2 : 1)', ab: 1, xr: [-1.5, 1.9], yr: [-1.6, 2.4], f: x => x*x, a: -1, b: 1.4, eq: 'x = \\frac{α + β}{2}'},
   q7: {n: '직사각형 (2 : 1)', xr: [-1.7, 1.7], yr: [-1.25, 1.2], ax: 1, f: x => x*x - 1, a: -1, b: 1, eq: '넓이 비  2 : 1'},
   c1: {n: '삼차함수와 x축 (접함)', xr: [-1.75, 1.75], yr: [-1.6, 1.0], ax: 1, f: x => 0.55*(x + 1)*(x + 1)*(x - 1.2), a: -1, b: 1.2, eq: 'S = \\frac{|a|}{12}(β − α)^{4}', S: [0.15, -0.45], tp: [-1]},
-  c3: {n: '세 근 사이의 넓이 S₁, S₂', xr: [-1.75, 1.85], yr: [-1.35, 1.25], ax: 1, f: x => 0.75*(x + 1.2)*(x - 0.1)*(x - 1.4), a: -1.2, b: 0.1, g3: 1.4, hh: 0.74,
+  c3: {n: '삼차함수와 직선 사이의 두 넓이', xr: [-1.75, 1.85], yr: [-1.35, 1.25], ax: 1, f: x => 0.75*(x + 1.2)*(x - 0.1)*(x - 1.4), a: -1.2, b: 0.1, g3: 1.4, hh: 0.74,
     eq: 'S_{1} = \\frac{|a|(β − α)^{3}}{6} × (γ − \\frac{α + β}{2})', eq2: 'S_{2} = \\frac{|a|(γ − β)^{3}}{6} × (\\frac{β + γ}{2} − α)'},   // 10.31: 세 근 α, β, γ
-  c2: {n: '삼차함수와 접선', xr: [-1.7, 1.75], yr: [-0.9, 2.4], f: x => 0.5*x + 0.5 + 0.55*(x + 1)*(x - 1.2)*(x - 1.2), g: x => 0.5*x + 0.5, a: -1, b: 1.2, eq: 'S = \\frac{|a|}{12}(β − α)^{4}', S: [0.05, 0.85], tp: [1.2], gl: '접선'},
+  c2: {n: '삼차함수와 직선(접선) 사이의 넓이', xr: [-1.7, 1.75], yr: [-0.9, 2.4], f: x => 0.5*x + 0.5 + 0.55*(x + 1)*(x - 1.2)*(x - 1.2), g: x => 0.5*x + 0.5, a: -1, b: 1.2, eq: 'S = \\frac{|a|}{12}(β − α)^{4}', S: [0.05, 0.85], tp: [1.2], gl: '접선'},
   f1: {n: '사차함수와 x축 (세 겹)', xr: [-1.7, 1.55], yr: [-1.75, 1.3], ax: 1, f: x => 0.55*(x + 1)*(x + 1)*(x + 1)*(x - 1), a: -1, b: 1, eq: 'S = \\frac{|a|}{20}(β − α)^{5}', S: [0.35, -0.5], tp: [-1]},
-  f2: {n: '사차함수와 직선 (세 겹)', xr: [-1.55, 1.7], yr: [-1.0, 2.6], f: x => 0.6*x + 0.6 + 0.55*(x + 1)*(x - 1.1)*(x - 1.1)*(x - 1.1), g: x => 0.6*x + 0.6, a: -1, b: 1.1, eq: 'S = \\frac{|a|}{20}(β − α)^{5}', S: [-0.3, 0.1], tp: [1.1], gl: 'y = mx + n'},
+  f2: {n: '삼중근과 단순근을 갖는 사차함수', xr: [-1.55, 1.7], yr: [-1.0, 2.6], f: x => 0.6*x + 0.6 + 0.55*(x + 1)*(x - 1.1)*(x - 1.1)*(x - 1.1), g: x => 0.6*x + 0.6, a: -1, b: 1.1, eq: 'S = \\frac{|a|}{20}(β − α)^{5}', S: [-0.3, 0.1], tp: [1.1], gl: 'y = mx + n'},
   f3: {n: '사차함수와 x축 (두 번 접함)', xr: [-1.8, 1.8], yr: [-0.5, 1.6], ax: 1, f: x => 0.75*(x + 1)*(x + 1)*(x - 1)*(x - 1), a: -1, b: 1, eq: 'S = \\frac{|a|}{30}(β − α)^{5}', S: [0, 0.3], tp: [-1, 1]},
-  f4: {n: '사차함수와 이중접선', xr: [-1.65, 1.8], yr: [-0.7, 2.4], f: x => 0.5*x + 0.6 + 0.75*(x + 1)*(x + 1)*(x - 1.1)*(x - 1.1), g: x => 0.5*x + 0.6, a: -1, b: 1.1, eq: 'S = \\frac{|a|}{30}(β − α)^{5}', S: [0, 1.0], tp: [-1, 1.1], gl: '접선'}
+  f4: {n: '두 점에서 동시에 접하는 직선과 사차함수', xr: [-1.65, 1.8], yr: [-0.7, 2.4], f: x => 0.5*x + 0.6 + 0.75*(x + 1)*(x + 1)*(x - 1.1)*(x - 1.1), g: x => 0.5*x + 0.6, a: -1, b: 1.1, eq: 'S = \\frac{|a|}{30}(β − α)^{5}', S: [0, 1.0], tp: [-1, 1.1], gl: '접선'},
+  q8: {n: '이차함수와 접선 사이의 넓이', xr: [-1.1, 1.75], yr: [-0.35, 2.3], f: x => x*x, g: x => 0, a: 0, b: 1.35, eq: 'S = \\frac{|a|}{3}(β − α)^{3}', S: [0.95, 0.42], tp: [0], gl: '접선', vl: 1},   /* 11.43 */
+  f5: {n: '축대칭 사차함수의 넓이 (S₁ = S₂)', xr: [-1.45, 1.45], yr: [-0.75, 0.55], ax: 1, f: x => 1.9*x*x*(x*x - 1), a: -1, b: 1, eq: 'S_{1} = S_{2} = \\frac{2|a|}{15} l^{5}'}
 };
 FIG.areaF = {n:'정적분 넓이 공식', w: 200, a: 0.78, fit: p => p && p.kind === 'c3' ? 1.08 : 0.78, tip: '설정 ▾에서 다른 넓이 공식 그림으로 바꿀 수 있어요',
   init: o => ({kind: (o && o.kind && AREA_K[o.kind]) ? o.kind : 'q1'}),
@@ -8507,6 +8512,7 @@ FIG.areaF = {n:'정적분 넓이 공식', w: 200, a: 0.78, fit: p => p && p.kind
       band(a, b, ch, f, G, 0.3); band(a, m, f, T1, FIGC[0], 0.22); band(m, b, f, T2, FIGC[0], 0.22); }
     else if(k === 'q7'){ band(-1, 1, f, x => -1, FIGC[0], 0.2); band(-1, 1, f, g, G, 0.3); }
     else if(k === 'c3'){ band(a, b, f, g, G); band(b, K.g3, f, g, FIGC[0], 0.22); }
+    else if(k === 'f5'){ band(-1, 0, f, g, G); band(0, 1, f, g, FIGC[0], 0.22); }
     else band(a, b, f, g, G);
     // 축·직선
     if(K.ax && !(LM && p.ln)) U.line(X(x0), Y(0), X(x1), Y(0), {w: 1.5});   // 11.39: x축 화살표 표시 없이 가로선
@@ -8531,7 +8537,9 @@ FIG.areaF = {n:'정적분 넓이 공식', w: 200, a: 0.78, fit: p => p && p.kind
       lab('2', -0.5, -0.42, {s: 15, b: 1}); lab('2', 0.5, -0.42, {s: 15, b: 1}); lab('1', -0.86, -0.85, {s: 12, b: 1}); lab('1', 0.86, -0.85, {s: 12, b: 1}); ab(-1, 1); }
     else if(k === 'c3'){ const c = K.g3; lab('S₁', (a + b)/2, f((a + b)/2)*0.45, {s: 15, b: 1}); lab('S₂', (b + c)/2, f((b + c)/2)*0.45, {s: 15, b: 1});
       U.text('α', X(a) - 0.06, Y(0) - 0.07, {m: 1, s: 14}); U.text('β', X(b) + 0.05, Y(0) - 0.07, {m: 1, s: 14}); U.text('γ', X(c) + 0.06, Y(0) + 0.08, {m: 1, s: 14}); }
+    else if(k === 'f5'){ lab('S₁', -0.55, -0.3, {s: 15, b: 1}); lab('S₂', 0.55, -0.3, {s: 15, b: 1}); [[-1, 'α'], [0, 'β'], [1, 'γ']].forEach(([x, t]) => { U.dot(X(x), Y(0), 3.6, '#7c3aed'); U.text(t, X(x), Y(0) - 0.07, {m: 1, s: 14}); }); const yy = Y(-0.68); U.arrow(X(-0.5), yy, X(-1), yy, {c: '#dc2626', w: 1.3, hs: 0.4}); U.arrow(X(-0.5), yy, X(0), yy, {c: '#dc2626', w: 1.3, hs: 0.4}); U.arrow(X(0.5), yy, X(0), yy, {c: '#dc2626', w: 1.3, hs: 0.4}); U.arrow(X(0.5), yy, X(1), yy, {c: '#dc2626', w: 1.3, hs: 0.4}); U.text('l', X(-0.5), yy + 0.04, {m: 1, s: 13, c: '#dc2626'}); U.text('l', X(0.5), yy + 0.04, {m: 1, s: 13, c: '#dc2626'}); U.text('S₁ : S₂ = 1 : 1', 0.96, -A + 0.3, {s: 11, al: 'right', b: 1, c: FIGC[0]}); }
     else { if(K.S) lab('S', K.S[0], K.S[1], {s: 16, b: 1}); ab(a, b); }
+    if(K.vl) U.line(X(b), Y(g(b)), X(b), Y(f(b)), {w: 1.6});
     if(k === 'q1') {}
     if(K.ab) ab(a, b);
     (K.tp || []).forEach(x => { U.circ(X(x), Y(g(x)), 0.04, {w: 1.2, c: '#be185d'}); U.text(T('접한다'), X(x), Y(g(x)) - 0.075, {s: 10, c: '#be185d', bg: '#ffffff'}); });
@@ -8545,9 +8553,10 @@ FIG.areaF = {n:'정적분 넓이 공식', w: 200, a: 0.78, fit: p => p && p.kind
     if(!p.ln) p.ln = AREA_LM[p.kind].slice(); const ym = p.ln[0] + p.ln[1]*xm;
     if(id === 'n'){ const ny = clamp(uy, y0, y1); p.ln = [ny - p.ln[1]*xm, p.ln[1]]; return; }
     if(Math.abs(ux - xm) < 0.2) return; let m = (uy - ym)/(ux - xm); m = Math.abs(m) < 0.06 ? 0 : clamp(Math.round(m*20)/20, -4, 4); p.ln = [ym - m*xm, m]; figLbl = m ? TT`기울기 ${m}` : T('수평'); },
-  opt(s, p){ return Object.keys(AREA_K).map(k => ({t: (p.kind === k ? '✓ ' : '') + ({q: T('이차'), c: T('삼차'), f: T('사차')}[k[0]]) + ' · ' + T(AREA_K[k].n), f: () => { p.kind = k; delete p.ln; }})); }
+  opt(s, p){ return AREA_MENU.filter(k => k.length < 4).map(k => ({t: (p.kind === k ? '✓ ' : '') + ({q: T('이차'), c: T('삼차'), f: T('사차')}[k[0]]) + ' · ' + T(AREA_K[k].n), f: () => { p.kind = k; delete p.ln; }})); }
 };
-const AREA_LM = {q1: [0, 0], q2: [1.04, 0.5]};   // 11.39: 직선을 움직일 수 있는 넓이 그림 [y절편, 기울기]
+const AREA_LM = {q1: [0, 0], q2: [1.04, 0.5]};
+const AREA_MENU = ['이차함수', 'q2', 'q8', 'q3', 'q4', 'q5', 'q6', 'q7', '삼차함수', 'c2', 'c3', '사차함수', 'f4', 'f2', 'f5'];   /* 겹치는 q1·c1·f1·f3은 메뉴에서 뺌 (예전 그림은 그대로 열림) */   // 11.39: 직선을 움직일 수 있는 넓이 그림 [y절편, 기울기]
 // 10.30: 정다면체 (마우스/펜으로 돌려 볼 수 있음)
 const PHI = (1 + Math.sqrt(5))/2;
 const POLYH = (() => { const g = (n) => { const V = [], a = 1/PHI;
@@ -8773,8 +8782,8 @@ function fPlane(U, bx, xr, yr){
   const P = {X, Y, bx,
     axes(o){ o = o || {}; const ya = Math.max(y0, Math.min(y1, Y(0))), xa = Math.max(x0, Math.min(x1, X(0))), c = o.c || '#555555', w = o.w || 1.3;
       if(o.ticks){ for(let i = Math.ceil(xr[0]); i <= Math.floor(xr[1]); i++){ if(!i) continue; U.line(X(i), ya - 0.012, X(i), ya + 0.012, {c, w: 1, rm: 1}); } for(let i = Math.ceil(yr[0]); i <= Math.floor(yr[1]); i++){ if(!i) continue; U.line(xa - 0.012, Y(i), xa + 0.012, Y(i), {c, w: 1, rm: 1}); } }
-      U.arrow(x0, ya, x1 + 0.03, ya, {c, w, hs: 0.6}); U.arrow(xa, y1, xa, y0 - 0.03, {c, w, hs: 0.6});
-      const fs = o.fs || 12; U.text(o.lx || 'x', x1 + 0.02, ya + 0.045, {m: 1, s: fs, c, fix: 1}); U.text(o.ly || 'y', xa + 0.04, y0 - 0.01, {m: 1, s: fs, c, fix: 1}); if(!o.noO && X(0) >= x0 && X(0) <= x1 && Y(0) >= y0 && Y(0) <= y1) U.text('O', xa - 0.03, ya + 0.04, {m: 1, s: fs - 1, c, fix: 1}); },
+      const hs = o.hs || 0.6, ex = o.ex != null ? o.ex : 0.03; U.arrow(x0, ya, x1 + ex, ya, {c, w, hs}); U.arrow(xa, y1, xa, y0 - ex, {c, w, hs});
+      const fs = o.fs || 12, g = fs/12; U.text(o.lx || 'x', x1 + 0.02*g, ya + 0.045*g, {m: 1, s: fs, c, fix: 1}); U.text(o.ly || 'y', xa + 0.04*g, y0 - 0.01, {m: 1, s: fs, c, fix: 1}); if(!o.noO && X(0) >= x0 && X(0) <= x1 && Y(0) >= y0 && Y(0) <= y1) U.text('O', xa - 0.03*g, ya + 0.04*g, {m: 1, s: fs - 1, c, fix: 1}); },
     curve(fn, a, b, opt, n){ n = n || 160; let run = []; const out = () => { if(run.length > 1) U.path(run, Object.assign({nos: 0}, opt)); run = []; };
       for(let i = 0; i <= n; i++){ const x = a + (b - a)*i/n, y = fn(x); if(!isFinite(y)){ out(); continue; } const py = Y(y), px = X(x); if(py < y0 - 0.002 || py > y1 + 0.002){ if(run.length){ run.push([px, Math.max(y0, Math.min(y1, py))]); } out(); if(i < n){ const yn = fn(a + (b - a)*(i + 1)/n), pn = Y(yn); if(isFinite(yn) && pn >= y0 && pn <= y1) run.push([px, Math.max(y0, Math.min(y1, py))]); } continue; } run.push([px, py]); }
       out(); }
@@ -8789,30 +8798,30 @@ function figRich(U, s, parts, x, y, sz, al, ff){   // 여러 색 글자를 한 �
   if(U.obs) U.obs.push({b: [x - (al === 'center' ? W/2/k : 0), y - sz*fs*0.5/k, x + W/k, y + sz*fs*0.5/k]}); }
 const CMP_F = [['t² − 2', t => t*t - 2], ['t³ − 3t', t => t*t*t - 3*t], ['2 sin t', t => 2*Math.sin(t)], ['|t| − 1', t => Math.abs(t) - 1], ['−t + 1', t => -t + 1], ['2ᵗ − 2', t => Math.pow(2, t) - 2]];
 const CMP_G = [['x² − 2', x => x*x - 2], ['2 sin x', x => 2*Math.sin(x)], ['x³ − 3x', x => x*x*x - 3*x], ['|x| − 1', x => Math.abs(x) - 1], ['x/2 + 1', x => x/2 + 1], ['−x', x => -x]];
-FIG.compF = {n:'합성함수 그래프', w: 230, a: 0.9, wbg: 1, lws: 1, big: 1.3, tip: '아래 왼쪽 g 그래프(90° 돌림)의 주황 점을 위아래로 끌면 x → g(x) → f(g(x))가 따라가고 오른쪽에 h(x) = f(g(x))가 그려져요 · 설정 ▾에서 f, g 바꾸기',
-  init: o => ({fk: (o && o.fk) || 0, gk: o && o.gk != null ? o.gk : 1, x: o && o.ex ? 0 : -2.4, full: 0, ex: o && o.ex ? 1 : 0}),
-  cfg(p){ if(p.ex) return {f: CMP_EX.f, g: CMP_EX.g, xr: [-0.35, 4.35], tr: [-0.35, 4.35], vr: [-0.35, 4.35], d0: 0, d1: 4, grid: 1, fn: CMP_EX.fn, gn: CMP_EX.gn};
-    return {f: CMP_F[p.fk % CMP_F.length][1], g: CMP_G[p.gk % CMP_G.length][1], xr: [-3.2, 3.2], tr: [-3.2, 3.2], vr: [-3.2, 3.2], d0: -3.2, d1: 3.2, fn: 'y = ' + CMP_F[p.fk % CMP_F.length][0], gn: 'g(x) = ' + CMP_G[p.gk % CMP_G.length][0]}; },
+FIG.compF = {ins: {fw: 0.5, left: 1}, n:'합성함수 그래프', w: 230, a: 0.9, wbg: 1, lws: 1, big: 1.3, tip: '아래 왼쪽 g 그래프(90° 돌림)의 주황 점을 위아래로 끌면 x → g(x) → f(g(x))가 따라가고 오른쪽에 h(x) = f(g(x))가 그려져요 · 설정 ▾에서 f, g 바꾸기',
+  init: o => { const ex = (o && o.ex) || 0; return {fk: (o && o.fk) || 0, gk: o && o.gk != null ? o.gk : 1, x: ex ? CMP_EXS[(ex - 1) % CMP_EXS.length].d[0] : -2.4, full: 0, ex}; },
+  cfg(p){ if(p.ex){ const E = CMP_EXS[(p.ex - 1) % CMP_EXS.length]; return {f: E.f, g: E.g, xr: E.xr, tr: E.tr, vr: E.vr, d0: E.d[0], d1: E.d[1], grid: 1, fn: E.fn, gn: E.gn, O: E.O || 'f', I: E.I || 'g'}; }
+    return {f: CMP_F[p.fk % CMP_F.length][1], g: CMP_G[p.gk % CMP_G.length][1], xr: [-3.2, 3.2], tr: [-3.2, 3.2], vr: [-3.2, 3.2], d0: -3.2, d1: 3.2, fn: 'y = ' + CMP_F[p.fk % CMP_F.length][0], gn: 'g(x) = ' + CMP_G[p.gk % CMP_G.length][0], O: 'f', I: 'g'}; },
   box(s){ const A = figA(s), m = 0.035; return {A, PF: [-0.97, -A + 0.1, -0.03, -m/2], PG: [-0.97, m/2, -0.03, A - 0.02], PH: [0.03, -A + 0.1, 0.97, -m/2], PT: [0.03, m/2, 0.97, A - 0.02]}; },
   draw(U, s, p){ const C = this.cfg(p), {A, PF, PG, PH, PT} = this.box(s), f = C.f, g = C.g, h = x => f(g(x));
     const L = (r, a, b, v) => a + (v - r[0])/(r[1] - r[0])*(b - a);
     const tx = t => L(C.tr, PF[0], PF[2], t), vy = v => L(C.vr, PF[3], PF[1], v), xy = x => L(C.xr, PG[1], PG[3], x), hx = x => L(C.xr, PH[0], PH[2], x);
     const inB = (b, q) => q[0] >= b[0] - 1e-6 && q[0] <= b[2] + 1e-6 && q[1] >= b[1] - 1e-6 && q[1] <= b[3] + 1e-6;
-    const crv = (b, fn, opt, a0, a1, n) => { let run = []; n = n || 240; const out = () => { if(run.length > 1) U.path(run, opt); run = []; }; for(let i = 0; i <= n; i++){ const q = fn(a0 + (a1 - a0)*i/n); if(!q || !isFinite(q[0]) || !isFinite(q[1]) || !inB(b, q)){ out(); continue; } run.push(q); } out(); };
-    const grid = (b, rx, ry, mx, my, rot) => { if(!C.grid) return; for(let v = 0; v <= 4.0001; v += 0.5){ const a = mx(v); U.line(a, b[1], a, b[3], {c: '#cbd5e1', w: 0.8, d: 2, rm: 1}); const c = my(v); U.line(b[0], c, b[2], c, {c: '#cbd5e1', w: 0.8, d: 2, rm: 1}); } };
-    const frame = (b, lh, lv, mx, my, down) => { U.path([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], {z: 1, c: '#d4d0dc', w: 1, rm: 1});
+    const crv = (b, fn, opt, a0, a1, n) => { let run = []; n = n || 240; const out = () => { if(run.length > 1) U.path(run, opt); run = []; }; for(let i = 0; i <= n; i++){ const q = fn(a0 + (a1 - a0)*i/n); if(!q || !isFinite(q[0]) || !isFinite(q[1]) || !inB(b, q)){ out(); continue; } const r = run[run.length - 1]; if(r && Math.hypot(q[0] - r[0], q[1] - r[1]) > 0.12) out(); run.push(q); } out(); };   /* 11.40: 끊긴 함수(계단)는 세로선 없이 */
+    const grid = (b, rx, ry, mx, my) => { if(!C.grid) return; for(let v = Math.ceil(rx[0]*2)/2; v <= rx[1] + 1e-6; v += 0.5){ const a = mx(v); U.line(a, b[1], a, b[3], {c: '#cbd5e1', w: 0.8, d: 2, rm: 1}); } for(let v = Math.ceil(ry[0]*2)/2; v <= ry[1] + 1e-6; v += 0.5){ const c = my(v); U.line(b[0], c, b[2], c, {c: '#cbd5e1', w: 0.8, d: 2, rm: 1}); } };
+    const frame = (b, lh, lv, mx, my, down, rx, ry) => { U.path([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], {z: 1, c: '#d4d0dc', w: 1, rm: 1});
       const ax = Math.max(b[0], Math.min(b[2], mx(0))), ay = Math.max(b[1], Math.min(b[3], my(0)));
       U.line(b[0], ay, b[2], ay, {c: '#9a95a6', w: 1.2, rm: 1}); U.line(ax, b[1], ax, b[3], {c: '#9a95a6', w: 1.2, rm: 1});
-      if(C.grid){ for(let v = 1; v <= 4; v++){ U.text(String(v), mx(v), ay + 0.028, {s: 8, c: '#6b6676', fix: 1}); U.text(String(v), ax - 0.02, my(v), {s: 8, c: '#6b6676', al: 'right', fix: 1}); } U.text('0', ax - 0.018, ay + 0.028, {s: 8, c: '#6b6676', fix: 1}); }
+      if(C.grid){ for(let v = Math.ceil(rx[0]); v <= rx[1]; v++){ if(v) U.text(String(v), mx(v), ay + 0.028, {s: 8, c: '#6b6676', fix: 1}); } for(let v = Math.ceil(ry[0]); v <= ry[1]; v++){ if(v) U.text(String(v), ax - 0.02, my(v), {s: 8, c: '#6b6676', al: 'right', fix: 1}); } U.text('0', ax - 0.018, ay + 0.028, {s: 8, c: '#6b6676', fix: 1}); }
       U.text(lh, b[2] - 0.02, ay - 0.03, {m: 1, s: 10, al: 'right', c: '#6b6676', fix: 1}); U.text(lv, ax + 0.02, down ? b[3] - 0.03 : b[1] + 0.03, {m: 1, s: 10, al: 'left', c: '#6b6676', fix: 1}); };
-    grid(PF, 0, 0, tx, vy); grid(PG, 0, 0, tx, xy); grid(PH, 0, 0, hx, vy);
-    frame(PF, 't', 'f(t)', tx, vy); frame(PG, 't = g(x)', 'x ↓', tx, xy, 1); frame(PH, 'x', 'h(x)', hx, vy);
+    grid(PF, C.tr, C.vr, tx, vy); grid(PG, C.tr, C.xr, tx, xy); grid(PH, C.xr, C.vr, hx, vy);
+    const O = C.O, I = C.I; frame(PF, 't', O + '(t)', tx, vy, 0, C.tr, C.vr); frame(PG, 't = ' + I + '(x)', 'x ↓', tx, xy, 1, C.tr, C.xr); frame(PH, 'x', 'h(x)', hx, vy, 0, C.xr, C.vr);
     crv(PT, s2 => [hx(s2), xy(s2)], {c: '#c9c3d6', w: 1.3, d: 1, rm: 1}, C.xr[0], C.xr[1]);
     crv(PF, t => [tx(t), vy(f(t))], {c: FIGC[1], w: 2.4}, C.d0, C.d1); crv(PG, x => [tx(g(x)), xy(x)], {c: FIGC[2], w: 2.4}, C.d0, C.d1);
     if(p.full) crv(PH, x => [hx(x), vy(h(x))], {c: '#c4b5fd', w: 1.6, d: 1, rm: 1}, C.d0, C.d1);
     { const N = Math.max(2, Math.round((p.x - C.d0)/(C.d1 - C.d0)*240)); if(p.x > C.d0) crv(PH, x => [hx(x), vy(h(x))], {c: FIGC[4], w: 3}, C.d0, p.x, N); }   // 자취
-    U.text('f(t)', PF[0] + 0.03, PF[1] - 0.045, {m: 1, s: 13, al: 'left', c: FIGC[1], b: 1, fix: 1}); U.text(C.fn, PF[2] - 0.01, PF[1] - 0.045, {s: 11, al: 'right', c: FIGC[1], fix: 1});
-    U.text('h(x) = f(g(x))', PH[0] + 0.03, PH[1] - 0.045, {m: 1, s: 13, al: 'left', c: FIGC[4], b: 1, fix: 1}); U.text(C.gn, PG[0] + 0.02, PG[3] - 0.03, {s: 11, al: 'left', c: FIGC[2], fix: 1});
+    U.text(O + '(t)', PF[0] + 0.03, PF[1] - 0.045, {m: 1, s: 13, al: 'left', c: FIGC[1], b: 1, fix: 1}); U.text(C.fn, PF[2] - 0.01, PF[1] - 0.045, {s: 11, al: 'right', c: FIGC[1], fix: 1});
+    U.text('h(x) = ' + O + '(' + I + '(x)) = (' + O + ' ∘ ' + I + ')(x)', PH[0] + 0.03, PH[1] - 0.045, {m: 1, s: 13, al: 'left', c: FIGC[4], b: 1, fix: 1}); U.text(C.gn, PG[0] + 0.02, PG[3] - 0.03, {s: 11, al: 'left', c: FIGC[2], fix: 1});
     const x0 = p.x, gx = g(x0), fy = f(gx), inF = gx >= C.tr[0] && gx <= C.tr[1], inV = fy >= C.vr[0] && fy <= C.vr[1];
     const ax0 = Math.max(PG[0], Math.min(PG[2], tx(0))), Aq = [ax0, xy(x0)], Bg = [tx(gx), xy(x0)], Bf = [tx(gx), vy(fy)], Tm = [hx(x0), xy(x0)], Hp = [hx(x0), vy(fy)], vy0 = Math.max(PF[1], Math.min(PF[3], vy(0))), hy0 = Math.max(PH[1], Math.min(PH[3], vy(0)));
     U.line(Aq[0], Aq[1], inF ? Bg[0] : Tm[0], Aq[1], {c: FIGC[0], w: 1.5, d: 1, rm: 1});
@@ -8821,139 +8830,349 @@ FIG.compF = {n:'합성함수 그래프', w: 230, a: 0.9, wbg: 1, lws: 1, big: 1.
     if(inF && inV){ U.line(Bf[0], Bf[1], Hp[0], Hp[1], {c: FIGC[1], w: 1.5, d: 1, rm: 1}); U.dot(Bf[0], Bf[1], 4, FIGC[1]); U.dot(Hp[0], Hp[1], 4.6, FIGC[4]); }
     if(inF) U.dot(Bg[0], Bg[1], 4, FIGC[2]); U.dot(Tm[0], Tm[1], 2.6, '#b8b2c4');
     U.text('x = ' + (+x0.toFixed(2)), Aq[0] + 0.04, Aq[1] + 0.035, {s: 11, al: 'left', c: FIGC[0], fix: 1});
-    if(inF) U.text('g(x) = ' + (+gx.toFixed(2)), Bg[0], vy0 + 0.04, {s: 11, c: FIGC[2], fix: 1});
-    if(inF && inV) U.text('f(g(x)) = ' + (+fy.toFixed(2)), Hp[0] + 0.03, Hp[1] - 0.04, {s: 11, al: 'left', c: FIGC[1], fix: 1}); },
+    if(inF) U.text(I + '(x) = ' + (+gx.toFixed(2)), Bg[0], vy0 + 0.04, {s: 11, c: FIGC[2], fix: 1});
+    if(inF && inV) U.text(O + '(' + I + '(x)) = ' + (+fy.toFixed(2)), Hp[0] + 0.03, Hp[1] - 0.04, {s: 11, al: 'left', c: FIGC[1], fix: 1}); },
   hd(s, p){ const C = this.cfg(p), {PG} = this.box(s), L = (r, a, b, v) => a + (v - r[0])/(r[1] - r[0])*(b - a), tx0 = Math.max(PG[0], Math.min(PG[2], L(C.tr, PG[0], PG[2], 0)));
     return [{id: 'x', x: tx0, y: L(C.xr, PG[1], PG[3], p.x)}]; },
   drag(s, id, x, y, p){ const C = this.cfg(p), {PG} = this.box(s), v = C.xr[0] + (y - PG[1])/(PG[3] - PG[1])*(C.xr[1] - C.xr[0]); p.x = clamp(Math.round(v*(C.grid ? 20 : 100))/(C.grid ? 20 : 100), C.d0, C.d1); },
-  opt(s, p){ if(p.ex) return [{t: (p.full ? '✓ ' : '') + T('h(x) 전체 미리 보기'), f: () => { p.full = p.full ? 0 : 1; }}, {t: T('자취 지우기 (처음으로)'), f: () => { p.x = 0; }}, {t: T('다른 f, g로 바꾸기'), f: () => { p.ex = 0; p.x = -3.2; }}];
+  opt(s, p){ const exs = CMP_EXS.map((E, i) => ({t: (p.ex === i + 1 ? '✓ ' : '') + T('수업 예시 ') + (i + 1) + ': ' + E.nm, f: () => { p.ex = i + 1; p.x = E.d[0]; }}));
+    if(p.ex) return [{t: (p.full ? '✓ ' : '') + T('h(x) 전체 미리 보기'), f: () => { p.full = p.full ? 0 : 1; }}, {t: T('자취 지우기 (처음으로)'), f: () => { p.x = this.cfg(p).d0; }}].concat(exs, [{t: T('다른 f, g로 바꾸기'), f: () => { p.ex = 0; p.x = -3.2; }}]);
     return CMP_F.map(([nm], i) => ({t: (p.fk === i ? '✓ ' : '') + 'f(t) = ' + nm, f: () => { p.fk = i; }}))
     .concat(CMP_G.map(([nm], i) => ({t: (p.gk === i ? '✓ ' : '') + 'g(x) = ' + nm, f: () => { p.gk = i; }})))
-    .concat([{t: (p.full ? '✓ ' : '') + T('h(x) 전체 미리 보기'), f: () => { p.full = p.full ? 0 : 1; }}, {t: T('자취 지우기 (처음으로)'), f: () => { p.x = -3.2; }}, {t: T('수업 예시 (꺾은선 f, g)'), f: () => { p.ex = 1; p.x = 0; }}]); }
+    .concat([{t: (p.full ? '✓ ' : '') + T('h(x) 전체 미리 보기'), f: () => { p.full = p.full ? 0 : 1; }}, {t: T('자취 지우기 (처음으로)'), f: () => { p.x = -3.2; }}], exs); }
 };
 const CMP_EX = {f: x => x < 0 || x > 4 ? NaN : 2*Math.abs(x - 2), g: x => x < 0 || x > 4 ? NaN : 4 - 2*Math.abs(x - 2), fn: 'f: (0,4)–(2,0)–(4,4)', gn: 'g: (0,0)–(2,4)–(4,0)'};
-FIG.cubSum = {n:'삼차함수와 직선의 교점 x좌표의 합', w: 230, a: 0.75, wbg: 1, lws: 1, big: 1.3, tip: 'x축 위 주황 점 β, γ를 끌어 근 바꾸기(자연수에 착) · 직선 끝 주황 점으로 기울기 바꾸기(교점이 자연수에 오면 착)',
-  init: () => ({b: 3, g: 7, m: 2}),
-  geo(s, p){ const A = figA(s), xr = [-1, 11], bx = [-0.97, -A + 0.16, 0.97, A - 0.04], k = 1, f = x => k*x*(x - p.b)*(x - p.g);
-    let M = 0.5; for(let i = 0; i <= 120; i++){ const x = Math.min(p.b, p.g)*0 + Math.max(p.b, p.g)*i/120; M = Math.max(M, Math.abs(f(x))); }
-    const yr = [-M*1.35, M*1.35], X = x => bx[0] + (x - xr[0])/(xr[1] - xr[0])*(bx[2] - bx[0]), Y = y => bx[3] - (y - yr[0])/(yr[1] - yr[0])*(bx[3] - bx[1]);
-    const xh = Math.min(10.4, Math.abs(p.m) > 1e-9 ? 0.9*yr[1]/Math.abs(p.m) : 10.4); return {A, xr, yr, bx, f, X, Y, xh}; },
-  draw(U, s, p){ const G = this.geo(s, p), {A, xr, yr, bx, f, X, Y} = G, P = fPlane(U, bx, xr, yr), L = x => p.m*x;
-    for(let i = 1; i <= 10; i++){ U.line(X(i), Y(0) - 0.012, X(i), Y(0) + 0.012, {w: 1, c: '#555555', rm: 1}); U.text(String(i), X(i), Y(0) + 0.035, {s: 9, c: '#555555', fix: 1}); }
+/* 11.40: 수업 예시 — 문제집 그림 그대로 (바깥 함수 O, 안쪽 함수 I) */
+const cmpPW = pts => x => { if(x < pts[0][0] - 1e-9 || x > pts[pts.length - 1][0] + 1e-9) return NaN; for(let i = 1; i < pts.length; i++){ const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; if(x <= x1 + 1e-9) return x1 === x0 ? y1 : y0 + (y1 - y0)*(x - x0)/(x1 - x0); } return NaN; };
+const CMP_EXS = [
+  {nm: 'f: (0,4)–(2,0)–(4,4), g: (0,0)–(2,4)–(4,0)', f: CMP_EX.f, g: CMP_EX.g, xr: [-0.35, 4.35], tr: [-0.35, 4.35], vr: [-0.35, 4.35], d: [0, 4], fn: CMP_EX.fn, gn: CMP_EX.gn},
+  {nm: 'f ∘ f, f: (0,3)–(3,0)–(4,3)', O: 'f', I: 'f', f: cmpPW([[0, 3], [3, 0], [4, 3]]), g: cmpPW([[0, 3], [3, 0], [4, 3]]), xr: [-0.35, 4.35], tr: [-0.35, 4.35], vr: [-0.35, 3.35], d: [0, 4], fn: 'f: (0,3)–(3,0)–(4,3)', gn: 'f: (0,3)–(3,0)–(4,3)'},
+  {nm: 'g ∘ f, f 계단 · g 톱니', O: 'g', I: 'f', f: t => { const r = t - 2*Math.round(t/2); return Math.abs(r); }, g: x => x < 1 ? 1 : 3, xr: [-2.35, 3.35], tr: [-2.35, 4.35], vr: [-0.35, 1.35], d: [-2, 3], fn: 'g: 0과 1 사이 톱니', gn: 'f: x < 1이면 1, x ≥ 1이면 3'},
+  {nm: 'f ∘ g, X = {x | 0 ≤ x ≤ 2}', O: 'f', I: 'g', f: cmpPW([[0, 0], [1, 2], [2, 0]]), g: cmpPW([[0, 1], [1, 0], [2, 2]]), xr: [-0.3, 2.3], tr: [-0.3, 2.3], vr: [-0.3, 2.3], d: [0, 2], fn: 'f: (0,0)–(1,2)–(2,0)', gn: 'g: (0,1)–(1,0)–(2,2)'},
+  {nm: 'g ∘ f, 0 ≤ x ≤ 2', O: 'g', I: 'f', f: cmpPW([[0, 2], [1, 2], [2, 0]]), g: cmpPW([[0, 0], [1, 2], [2, 0]]), xr: [-0.3, 2.3], tr: [-0.3, 2.3], vr: [-0.3, 2.3], d: [0, 2], fn: 'g: (0,2)–(1,2)–(2,0)', gn: 'f: (0,0)–(1,2)–(2,0)'},
+  {nm: 'g ∘ f, f: (0,0)–(3/2,3)–(3,0)', O: 'g', I: 'f', f: cmpPW([[0, 0], [1, 2], [3, 3]]), g: cmpPW([[0, 0], [1.5, 3], [3, 0]]), xr: [-0.35, 3.35], tr: [-0.35, 3.35], vr: [-0.35, 3.35], d: [0, 3], fn: 'g: (0,0)–(1,2)–(3,3)', gn: 'f: (0,0)–(3/2,3)–(3,0)'},
+  {nm: 'f ∘ f, f: 1 · −x · −1', O: 'f', I: 'f', f: x => Math.max(-1, Math.min(1, -x)), g: x => Math.max(-1, Math.min(1, -x)), xr: [-2.35, 2.35], tr: [-2.35, 2.35], vr: [-1.6, 1.6], d: [-2.2, 2.2], fn: 'f: 1 → −x → −1', gn: 'f: 1 → −x → −1'}];
+FIG.cubSum = {ins: {fw: 0.56}, n:'삼차함수와 직선의 교점 x좌표의 합', w: 230, a: 0.75, wbg: 1, lws: 1, big: 1.3, tip: 'β = 4로 고정 · x축 위 주황 점 γ를 끌어 근 바꾸기(1~8 자연수에 착) · 직선 끝 주황 점으로 기울기 바꾸기(교점이 자연수에 오면 착)',
+  init: () => ({b: 4, g: 7, m: 2}),
+  geo(s, p){ p.b = 4; if(p.g === 4) p.g = 5; const A = figA(s), xr = [-0.6, 15.6], bx = [-0.97, -A + 0.16, 0.97, A - 0.1], f = x => x*(x - p.b)*(x - p.g);
+    let M = 0.5; for(let i = 0; i <= 120; i++){ const x = Math.max(p.b, p.g)*i/120; M = Math.max(M, Math.abs(f(x))); }
+    const Ft = f(14.3), yr = [-Math.max(M*1.15, Ft*0.08), Ft], X = x => bx[0] + (x - xr[0])/(xr[1] - xr[0])*(bx[2] - bx[0]), Y = y => bx[3] - (y - yr[0])/(yr[1] - yr[0])*(bx[3] - bx[1]);   /* 11.40: 곡선 높이를 줄여 직선이 그림 안에 넉넉히 */
+    let mMax = 0; for(let i = 0; i <= 400; i++){ const x = Math.max(p.b, p.g) + 0.02 + i*0.025; if(x > 15.4 || f(x) > 0.92*yr[1]) break; mMax = f(x)/x; }   // 가장 오른쪽 교점이 그림 안에 있는 한도
+    const mMin = Math.max(p.b*p.g - (p.b + p.g)*(p.b + p.g)/4 - 3, 0.92*yr[0]/15.4);
+    const xh = Math.min(15.4, Math.abs(p.m) > 1e-9 ? 0.9*yr[1]/Math.abs(p.m) : 15.4); return {A, xr, yr, bx, f, X, Y, xh, mMax: Math.max(mMax, 0.5), mMin}; },
+  draw(U, s, p){ const G = this.geo(s, p), {A, xr, yr, bx, f, X, Y} = G, P = fPlane(U, bx, xr, yr), m = clamp(p.m, G.mMin, G.mMax), L = x => m*x;
+    for(let i = 1; i <= 15; i++){ U.line(X(i), Y(0) - 0.012, X(i), Y(0) + 0.012, {w: 1, c: '#555555', rm: 1}); U.text(String(i), X(i), Y(0) + 0.035, {s: 9, c: '#555555', fix: 1}); }
     U.arrow(bx[0], Y(0), bx[2] + 0.02, Y(0), {c: '#555555', w: 1.3, hs: 0.6}); U.arrow(X(0), bx[3], X(0), bx[1] - 0.02, {c: '#555555', w: 1.3, hs: 0.6}); U.text('O', X(0) - 0.025, Y(0) + 0.035, {m: 1, s: 10, c: '#555555', fix: 1});
-    P.curve(f, xr[0], xr[1], {c: FIGC[0], w: 2.4}, 260); P.curve(L, xr[0], xr[1], {c: FIGC[1], w: 2}, 2);
-    const S = p.b + p.g, D = S*S - 4*(p.b*p.g - p.m), xs = [0]; if(D >= 0){ xs.push((S - Math.sqrt(D))/2, (S + Math.sqrt(D))/2); }
+    P.curve(f, xr[0], xr[1], {c: FIGC[0], w: 2.4}, 260);
+    { let lo = xr[0], hi = xr[1]; if(m > 1e-9){ lo = Math.max(lo, yr[0]/m); hi = Math.min(hi, yr[1]/m); } else if(m < -1e-9){ lo = Math.max(lo, yr[1]/m); hi = Math.min(hi, yr[0]/m); }   /* 11.40: 직선은 테두리에서 잘라 한 번에 (꺾임 없음) */
+      if(hi > lo) U.line(X(lo), Y(L(lo)), X(hi), Y(L(hi)), {c: FIGC[1], w: 2}); }
+    const S = p.b + p.g, D = S*S - 4*(p.b*p.g - m), xs = [0]; if(D >= 0){ xs.push((S - Math.sqrt(D))/2, (S + Math.sqrt(D))/2); }
     const R2 = v => { const r = Math.round(v*100)/100; return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(2); };
-    xs.forEach((x, i) => { const y = L(x); if(x < xr[0] || x > xr[1] || y < yr[0] || y > yr[1]) return; if(i) U.line(X(x), Y(y), X(x), Y(0), {c: FIGC[1], w: 1.1, d: 1, rm: 1}); U.dot(X(x), Y(y), 4, FIGC[1]); U.text('x' + '₁₂₃'[i] + ' = ' + R2(x), X(x) + 0.02, Y(y) - 0.045, {s: 10, al: 'left', c: FIGC[1], fix: 1}); });
+    const used = [];   // x축 아래 줄에 xᵢ 값 (눈금 숫자와 안 겹치게 한 줄 아래, 서로 겹치면 또 한 줄 아래)
+    xs.forEach((x, i) => { const y = L(x); if(x < xr[0] || x > xr[1] || y < yr[0] || y > yr[1]) return; if(i) U.line(X(x), Y(y), X(x), Y(0), {c: FIGC[1], w: 1.1, d: 1, rm: 1}); U.dot(X(x), Y(y), 4, FIGC[1]);
+      const lx = i ? X(x) : X(0.5); let row = 0; while(used.some(q => q[1] === row && Math.abs(q[0] - lx) < 0.17)) row++; used.push([lx, row]);
+      U.text('x' + '₁₂₃'[i] + ' = ' + R2(x), lx, Y(0) + 0.075 + row*0.04, {s: 9, c: FIGC[1], b: 1, fix: 1}); });
     U.text('α + β + γ = x₁ + x₂ + x₃', -0.95, -A + 0.07, {s: 15, al: 'left', b: 1, fix: 1});
     U.text('0 + ' + p.b + ' + ' + p.g + ' = ' + S + (xs.length === 3 ? '   ·   ' + xs.map(R2).join(' + ') + ' = ' + R2(xs[0] + xs[1] + xs[2]) : ''), 0.95, -A + 0.07, {s: 11, al: 'right', c: '#444444', fix: 1}); },
-  hd(s, p){ const {X, Y, xh} = this.geo(s, p); return [{id: 'b', x: X(p.b), y: Y(0)}, {id: 'g', x: X(p.g), y: Y(0)}, {id: 'm', x: X(xh), y: Y(p.m*xh)}]; },
+  hd(s, p){ const G = this.geo(s, p), {X, Y} = G, m = clamp(p.m, G.mMin, G.mMax), xh = Math.min(15.4, Math.abs(m) > 1e-9 ? 0.9*G.yr[1]/Math.abs(m) : 15.4); return [{id: 'g', x: X(p.g), y: Y(0)}, {id: 'm', x: X(xh), y: Y(m*xh)}]; },
   drag(s, id, x, y, p){ const G = this.geo(s, p), {xr, yr, bx} = G, ux = xr[0] + (x - bx[0])/(bx[2] - bx[0])*(xr[1] - xr[0]), uy = yr[0] + (bx[3] - y)/(bx[3] - bx[1])*(yr[1] - yr[0]);
-    if(id === 'b' || id === 'g'){ const n = clamp(Math.round(ux), 1, 10), o = id === 'b' ? p.g : p.b; if(n !== o) p[id] = n; return; }
+    if(id === 'g'){ const n = clamp(Math.round(ux), 1, 8); if(n !== 4) p.g = n; const G2 = this.geo(s, p); p.m = clamp(p.m, G2.mMin, G2.mMax); return; }
     if(ux < 0.3) return; let m = uy/ux; const S = p.b + p.g, P0 = p.b*p.g, tol = (yr[1] - yr[0])/ux*0.03;   // 교점이 자연수 n 에 오는 기울기 m = n² − Sn + βγ
-    for(let n = 1; n <= 10; n++){ const mn = n*n - S*n + P0; if(Math.abs(m - mn) < tol){ m = mn; break; } }
-    p.m = Math.round(m*1000)/1000; }
+    for(let n = 1; n <= 15; n++){ const mn = n*n - S*n + P0; if(Math.abs(m - mn) < tol){ m = mn; break; } }
+    p.m = Math.round(clamp(m, G.mMin, G.mMax)*1000)/1000; figLbl = p.m >= G.mMax - 1e-6 ? T('더 올리면 교점이 그림 밖으로 나가요') : null; }
 };
 /* 11.39: 삼차·사차함수 비율 그림 — x축 대신 위아래로 움직이는 가로선 + 점선 직사각형 */
-FIG.cubR2 = {n:'삼차함수의 비율', w: 210, a: 0.7, wbg: 1, lws: 1, big: 1.3, tip: '주황 점으로 그래프 모양 바꾸기 · 회색 손잡이로 가로선을 위아래로 · 설정 ▾에서 다른 비율 그림',
-  init: o => ({k: (o && o.k) || 'rect', a: 0.35, c: 1, d: 0, m: 0, t: 0.7, h: 0, kk: 0, L: 0}),
-  draw(U, s, p){ const A = figA(s), X = x => x*0.33, Y = y => -y*0.25, k = p.k, gr = '#64748b', B = FIGC[0], R = FIGC[1], XL = -2.85, XR = 2.85;
-    const curve = (f, a0 = XL, b0 = XR) => U.clip(() => U.path(curvePts(f, a0, b0, X, Y, 220), {w: 2.4}));
-    const vline = (x, y1, y2) => U.line(X(x), Y(y1), X(x), Y(y2), {d: 1, w: 1.1, a: 0.8, c: gr});
-    const hline = (y, x1, x2, c) => U.line(X(x1), Y(y), X(x2), Y(y), {d: 1, w: 1.3, c: c || gr});
-    const mark = (xa, xb, t, c) => { const yy = Y(p.L) + 0.07; U.line(X(xa), yy, X(xb), yy, {w: 1.5, c, rm: 1}); [xa, xb].forEach(x => U.line(X(x), yy - 0.02, X(x), yy + 0.02, {w: 1.5, c, rm: 1})); U.text(t, (X(xa) + X(xb))/2, yy + 0.05, {s: 13, b: 1, c, fix: 1}); };
-    const axisL = () => { U.clip(() => U.line(X(XL), Y(p.L), X(XR), Y(p.L), {w: 1.6, c: '#111111'})); };   // 움직이는 가로선 (x축 대신)
-    if(k === 'rect'){ const a = p.a, c = p.c, f = x => a*(x*x*x - 3*c*c*x), e = 2*a*c*c*c, r3 = Math.sqrt(3)*c;
-      axisL(); curve(f); hline(e, -c, 2*c, B); hline(-e, -2*c, c, R); hline(0, -r3, r3);
-      [-2*c, -c, 0, c, 2*c].forEach(x => vline(x, Math.max(e, p.L), Math.min(-e, p.L)));
-      [-r3, r3].forEach(x => vline(x, 0, p.L));
-      [[-c, e], [2*c, e], [c, -e], [-2*c, -e]].forEach(([x, y]) => U.dot(X(x), Y(y), 3.6, y > 0 ? B : R)); [-r3, 0, r3].forEach(x => U.dot(X(x), Y(0), 3.2));
-      [[-2*c, -c], [-c, 0], [0, c], [c, 2*c]].forEach(([u, v]) => mark(u, v, '1', B));
-      U.text(T('극값을 지나는 수평선 · 변곡점 가로선'), -0.97, -A + 0.06, {s: 12, al: 'left', fix: 1}); U.text('x = ±√3', X(r3) + 0.02, Y(0) - 0.05, {s: 10, al: 'left', c: gr, fix: 1}); }
-    else if(k === 'tilt'){ const a = 0.35, f = x => a*(x*x*x - 3*x), m = p.m || 0, r = Math.sqrt(Math.max(0.05, 1 + m/(3*a))), xs = [-2*r, -r, r, 2*r], L1 = x => f(r) + m*(x - r), L2 = x => f(-r) + m*(x + r);
-      axisL(); curve(f); U.clip(() => { U.line(X(XL), Y(L1(XL)), X(XR), Y(L1(XR)), {w: 1.7, c: B}); U.line(X(XL), Y(L2(XL)), X(XR), Y(L2(XR)), {d: 1, w: 1.4, c: R}); });
-      xs.concat([0]).forEach(x => { const ys = [L1(x), L2(x), p.L]; vline(x, Math.max(...ys), Math.min(...ys)); });   // 위쪽 선까지 이어서
-      xs.forEach((x, i) => { const y = i % 2 ? L2(x) : L1(x); U.dot(X(x), Y(y), 3.8, i % 2 ? R : B); U.text('ABCD'[i], X(x) - 0.03, Y(y) - 0.05, {m: 1, s: 13, b: 1, c: i % 2 ? R : B}); });
-      [[xs[0], xs[1]], [xs[1], 0], [0, xs[2]], [xs[2], xs[3]]].forEach(([u, v]) => mark(u, v, '1', B));
-      U.text(Math.abs(m) < 1e-9 ? T('극값을 지나는 수평선') : T('기울기가 같은 두 접선 — 비율은 그대로'), -0.97, -A + 0.06, {s: 12, al: 'left', fix: 1}); }
-    else if(k === 'tan'){ const h = p.h || 0, kk = p.kk || 0, f = x => 0.35*((x - h)**3 - 3*(x - h)) + kk, t = h + p.t, mm = 0.35*(3*p.t*p.t - 3), g = x => f(t) + mm*(x - t), q = h - 2*p.t;
-      axisL(); curve(f); U.clip(() => U.line(X(XL), Y(g(XL)), X(XR), Y(g(XR)), {c: R, w: 1.8}));
-      [t, q, h].forEach(x => vline(x, f(x), p.L)); U.dot(X(t), Y(f(t)), 4.2, R); U.dot(X(q), Y(f(q)), 4.2, R); U.dot(X(h), Y(kk), 3.4);
-      mark(Math.min(h, t), Math.max(h, t), '1', B); mark(Math.min(q, h), Math.max(q, h), '2', B);
-      U.text(T('접점'), X(t) + 0.03, Y(f(t)) - 0.06, {s: 11, c: R, al: 'left'}); U.text(T('변곡점'), X(h) + 0.03, Y(kk) - 0.05, {s: 11, al: 'left'});
-      U.text(T('접선이 다시 만나는 점까지 1 : 2'), -0.97, -A + 0.06, {s: 12, al: 'left', fix: 1}); }
-    else { const c = p.c, d = p.d || 0, b = 0.45, f = x => b*(x*x - c*c)**2 + d, xi = c/Math.sqrt(3), yi = f(xi), xm = c*Math.sqrt(5/3);
-      axisL(); curve(f); hline(yi, -xm, xm, B);
-      [-xm, -c, -xi, 0, xi, c, xm].forEach(x => vline(x, Math.max(f(x), yi), Math.min(f(x), yi, p.L)));
-      [-xm, xm].forEach(x => U.dot(X(x), Y(yi), 3.6, B)); [-xi, xi].forEach(x => U.dot(X(x), Y(yi), 3.8, R)); [-c, c].forEach(x => U.dot(X(x), Y(d), 3.4));
-      const yy = Y(p.L) + 0.07; [[0, xi, '1'], [0, c, '√3'], [0, xm, '√5']].forEach(([u, v, t], i) => { const y2 = yy + i*0.075; U.line(X(u), y2, X(v), y2, {w: 1.4, c: B, rm: 1}); U.line(X(v), y2 - 0.018, X(v), y2 + 0.018, {w: 1.4, c: B, rm: 1}); U.text(t, X(v) + 0.025, y2, {s: 11, b: 1, c: B, al: 'left', fix: 1}); });
-      U.text(T('축 대칭인 사차함수 — 변곡점 : 극값 : 만나는 점 = 1 : √3 : √5'), -0.97, -A + 0.06, {s: 12, al: 'left', fix: 1}); } },
-  hd(s, p){ const X = x => x*0.33, Y = y => -y*0.25, H = [{id: 'L', x: X(2.65), y: Y(p.L), c: '#475569'}];
-    if(p.k === 'rect') H.push({id: 'mn', x: X(p.c), y: Y(-2*p.a*p.c**3)});
-    else if(p.k === 'tilt'){ const a = 0.35, f = x => a*(x*x*x - 3*x), m = p.m || 0, r = Math.sqrt(Math.max(0.05, 1 + m/(3*a))), x = Math.min(2.5, r + 0.9); H.push({id: 'm', x: X(x), y: Y(f(r) + m*(x - r))}); }
-    else if(p.k === 'tan'){ const h = p.h || 0, kk = p.kk || 0, f = x => 0.35*((x - h)**3 - 3*(x - h)) + kk; H.push({id: 't', x: X(h + p.t), y: Y(f(h + p.t))}, {id: 'c', x: X(h), y: Y(kk), c: '#2563eb'}); }
-    else H.push({id: 'mn', x: X(p.c), y: Y(p.d || 0)});
-    return H; },
-  drag(s, id, x, y, p){ const ux = x/0.33, uy = -y/0.25;
-    if(id === 'L'){ p.L = clamp(Math.round(snapTo(uy, [0], 0.12)*20)/20, -2.5, 2.5); figLbl = Math.abs(p.L) < 1e-9 ? T('변곡점을 지나는 가로선') : T('가로선 옮기기'); return; }
-    if(id === 'mn' && p.k === 'rect'){ p.c = clamp(Math.round(ux*20)/20, 0.45, 1.35); p.a = clamp(-uy/(2*p.c**3), 0.08, 1.2); return; }
-    if(id === 'mn'){ p.c = clamp(Math.round(ux*20)/20, 0.5, 1.7); p.d = clamp(Math.round(snapTo(uy, [0], 0.12)*20)/20, -2, 1.5); return; }
-    if(id === 'm'){ const a = 0.35, f = xx => a*(xx*xx*xx - 3*xx); let best = 0, bd = 1e9; for(let i = 0; i <= 300; i++){ const m = -0.95 + 2.4*i/300, r = Math.sqrt(Math.max(0.05, 1 + m/(3*a))), xx = Math.min(2.5, r + 0.9), v = f(r) + m*(xx - r), dd = Math.abs(v - uy) + Math.abs(xx - ux)*0.3; if(dd < bd){ bd = dd; best = m; } } p.m = Math.round(snapTo(best, [0], 0.06)*50)/50; figLbl = Math.abs(p.m) < 1e-9 ? T('수평') : TT`기울기 ${p.m}`; return; }
-    if(id === 'c'){ p.h = clamp(Math.round(snapTo(ux, [0], 0.08)*20)/20, -0.9, 0.9); p.kk = clamp(Math.round(snapTo(uy, [0], 0.15)*10)/10, -1.6, 1.6); figLbl = T('변곡점'); return; }
-    let t = ux - (p.h || 0); if(Math.abs(t) < 0.15) t = t < 0 ? -0.15 : 0.15; p.t = clamp(Math.round(t*100)/100, -1.15, 1.15); },
-  opt(s, p){ return CUBR2_T.map(([nm, k]) => ({t: (p.k === k ? '✓ ' : '') + T(nm), f: () => { p.k = k; }})); }
+/* 11.43: 3차·4차함수의 주요 비율관계 (그림 5개) */
+FIG.cubR2 = {n:'삼차·사차함수의 비율', w: 210, a: 0.68, wbg: 1, lws: 1, big: 1.3, ins: {fw: 0.6}, tip: '주황 점으로 그래프 높이 바꾸기 · (3)은 회색 점으로 변곡점을 지나는 선을 돌리기 · 설정 ▾에서 다른 그림',
+  init: o => { const mp = {rect: 'grid', tilt: 'mid', tan: 'infl', quart: 'qsym'}, k = (o && (mp[o.k] || o.k)) || 'mid'; return {k, v: 1, m: 0}; },
+  K(p){ const mp = {rect: 'grid', tilt: 'mid', tan: 'infl', quart: 'qsym'}; return mp[p.k] || p.k || 'mid'; },
+  geo(s, p){ const A = figA(s), k = this.K(p), v = clamp(p.v || 1, 0.45, 1.8), bx = [-0.95, -A + 0.2, 0.95, A - 0.22];
+    let f, xr, M;
+    if(k === 'qsym'){ f = x => (x*x*x*x - 6*x*x)/9; xr = [-2.9, 2.9]; M = 1.25; }          // 변곡점 ±1, 극소 ±√3, 극대 0 → 수평선 교점 ±√6
+    else if(k === 'qtrip'){ f = x => x*x*x*(x - 4)/27; xr = [-1.1, 4.6]; M = 1.15; }        // A = 0(삼중근), 변곡점 2, 극소 3, C = 4
+    else { f = x => x*x*x - 3*x; xr = [-2.6, 2.6]; M = 2.6; }                               // 극대 −1, 극소 1, 변곡점 0
+    const X = x => bx[0] + (x - xr[0])/(xr[1] - xr[0])*(bx[2] - bx[0]), cy = (bx[1] + bx[3])/2 + (k === 'qsym' ? -0.12 : k === 'qtrip' ? -0.05 : 0), sy = (bx[3] - bx[1])/2/M*v, Y = y => cy - y*sy;
+    return {A, k, f, xr, bx, X, Y}; },
+  draw(U, s, p){ const G = this.geo(s, p), {A, k, f, xr, bx, X, Y} = G, gr = '#64748b', PU = '#7c3aed', OR = '#f59e0b', PK = '#ec4899', RD = '#dc2626', BL = '#3b82f6';
+    const clipB = fn => { const c = U.ctx, kk = U.k; c.save(); c.beginPath(); c.rect(bx[0]*kk, (bx[1] - 0.05)*kk, (bx[2] - bx[0])*kk, (bx[3] - bx[1] + 0.1)*kk); c.clip(); fn(); c.restore(); };
+    const hl = (y, x1, x2) => U.line(X(x1), Y(y), X(x2), Y(y), {d: 1, w: 1.4, c: BL});
+    const vl = (x, y1, y2) => U.line(X(x), Y(y1), X(x), Y(y2), {d: 1, w: 1, c: gr, a: 0.8});
+    const pt = (x, y, c, lab, dy) => { U.dot(X(x), Y(y), 4.2, c); if(lab) U.text(lab, X(x), Y(y) + (dy || -0.05), {s: 11, c: PU, b: 1}); };
+    const dim = (xs, yy, labs) => { for(let i = 0; i < xs.length - 1; i++){ const a = X(xs[i]), b = X(xs[i + 1]), m = (a + b)/2; U.arrow(m, yy, a + 0.004, yy, {c: RD, w: 1.5, hs: 0.35}); U.arrow(m, yy, b - 0.004, yy, {c: RD, w: 1.5, hs: 0.35}); if(labs[i]) U.text(labs[i], m, yy + 0.05, {s: 14, b: 1, c: '#111111', fix: 1}); } };
+    const box = (lines) => { lines.forEach((t, i) => U.text(t, 0.95, -A + 0.08 + i*0.065, {s: i === lines.length - 1 ? 14 : 11, al: 'right', b: i === lines.length - 1 ? 1 : 0, c: i === lines.length - 1 ? '#111111' : '#475569', fix: 1})); };
+    const yb = bx[3] + 0.1;
+    if(k === 'mid'){ clipB(() => U.path(curvePts(f, xr[0], xr[1], X, Y, 260), {w: 2.4, c: '#2563eb'}));
+      [-1, 0, 1].forEach(x => vl(x, f(x), f(1) - 0.3)); pt(-1, 2, PU, T('극대')); pt(1, -2, PU); U.text(T('극소'), X(1) + 0.05, Y(-2) + 0.02, {s: 11, c: PU, b: 1, al: 'left'}); pt(0, 0, OR);
+      dim([-1, 0, 1], Y(-2.35), ['1', '1']); box([T('극대와 극소의 중점이 변곡점'), '⇒ 1 : 1']);
+      U.text(T('(1) 변곡점과 두 극점의 위치 (중점)'), -0.95, -A + 0.08, {s: 12, al: 'left', b: 1, fix: 1}); }
+    else if(k === 'grid'){ clipB(() => U.path(curvePts(f, xr[0], xr[1], X, Y, 260), {w: 2.4, c: '#2563eb'})); hl(2, -2.4, 2.4); hl(-2, -2.4, 2.4);
+      [-2, -1, 0, 1, 2].forEach(x => vl(x, f(x), -2.45)); pt(-1, 2, PU, T('극대')); pt(1, -2, PU); U.text(T('극소'), X(1) + 0.05, Y(-2) - 0.03, {s: 11, c: PU, b: 1, al: 'left'}); pt(0, 0, OR); pt(2, 2, PK); pt(-2, -2, PK);
+      dim([-2, -1, 0, 1, 2], Y(-2.45) + 0.04, ['1', '1', '1', '1']); box([T('극대·극소를 지나는 수평선과의'), T('교점까지 모두 등간격!'), '⇒ 1 : 1 : 1 : 1']);
+      U.text(T('(2) 극점과 같은 높이의 점, 변곡점의 위치'), -0.95, -A + 0.08, {s: 12, al: 'left', b: 1, fix: 1}); }
+    else if(k === 'infl'){ const m = p.m || 0, r = Math.sqrt(3 + m); clipB(() => { U.path(curvePts(f, xr[0], xr[1], X, Y, 260), {w: 2.4, c: '#2563eb'}); U.line(X(xr[0]), Y(m*xr[0]), X(xr[1]), Y(m*xr[1]), {d: 1, w: 1.5, c: BL}); });   /* 변곡점을 지나는 선 — 회색 점으로 돌림 */
+      [-1, 1].forEach(x => pt(x, f(x), PU)); pt(0, 0, OR); [-r, r].forEach(x => { pt(x, m*x, PK); vl(x, m*x, -2.4); }); vl(0, 0, -2.4); vl(1, -2, -2.4);
+      const yy = Y(-2.4); dim([0, 1], yy - 0.02, ['1']); dim([0, r], yy + 0.08, [Math.abs(m) < 1e-9 ? '√3' : (+r.toFixed(2)).toString()]);
+      box([T('변곡점에서 극점까지 : 교점까지'), T('(좌우 대칭)'), Math.abs(m) < 1e-9 ? '⇒ 1 : √3' : '⇒ 1 : ' + (+r.toFixed(2))]);
+      U.text(T('(3) 변곡점을 지나는 수평선과의 교점'), -0.95, -A + 0.08, {s: 12, al: 'left', b: 1, fix: 1}); }
+    else if(k === 'qsym'){ const r3 = Math.sqrt(3), r6 = Math.sqrt(6); clipB(() => U.path(curvePts(f, xr[0], xr[1], X, Y, 300), {w: 2.4, c: '#2563eb'})); hl(0, -2.75, 2.75);
+      [-r6, -r3, -1, 0, 1, r3, r6].forEach(x => vl(x, f(x), -1.25)); [-r3, r3].forEach(x => pt(x, -1, PU)); pt(0, 0, PU, T('극대')); [-1, 1].forEach(x => pt(x, f(x), OR)); [-r6, r6].forEach(x => pt(x, 0, PK));
+      [[-r6, '−√6'], [-r3, '−√3'], [-1, '−1'], [0, '0'], [1, '1'], [r3, '√3'], [r6, '√6']].forEach(([x, t]) => U.text(t, X(x), Y(-1.25) + 0.05, {s: 11, c: '#111111', fix: 1}));
+      box([T('대칭축 기준 거리'), T('변곡점 : 극소점 = 1 : √3'), T('극소점 : 수평선 교점 = 1 : √2'), '⇒ 1 : √3 : √6']);
+      U.text(T('(4) 축대칭인 사차함수  f(x) = ax⁴ + bx² + c'), -0.95, -A + 0.08, {s: 12, al: 'left', b: 1, fix: 1}); }
+    else { clipB(() => U.path(curvePts(f, xr[0], xr[1], X, Y, 300), {w: 2.4, c: '#2563eb'})); hl(0, -1, 4.5);   /* 아프리카형 */
+      [0, 2, 3, 4].forEach(x => vl(x, f(x), -1.12)); pt(0, 0, PU, 'A'); pt(2, f(2), OR); pt(3, f(3), PU); U.text('B', X(3) + 0.035, Y(f(3)) + 0.02, {s: 12, c: PU, b: 1, al: 'left'}); pt(4, 0, PU, 'C');
+      U.text(T('변곡점'), X(2) + 0.06, Y(f(2)) - 0.03, {s: 10, c: OR, al: 'left'}); U.text(T('A: 기울기 0인 변곡점'), X(0) - 0.02, Y(0) + 0.07, {s: 9.5, c: gr, al: 'right'});
+      dim([0, 2, 3, 4], Y(-1.12) + 0.03, ['2', '1', '1']); box(['f(x) = a(x − α)³(x − β)', T('A : B : C 간격 = 3 : 1'), '⇒ A : 변곡점 : B : C = 2 : 1 : 1']);
+      U.text(T('(5) "아프리카형" 사차함수 (삼중근)'), -0.95, -A + 0.08, {s: 12, al: 'left', b: 1, fix: 1}); } },
+  hd(s, p){ const G = this.geo(s, p), {k, f, X, Y, xr} = G, H = []; const xh = k === 'qsym' ? 0 : k === 'qtrip' ? 3 : 1; H.push({id: 'v', x: X(xh), y: Y(f(xh))});
+    if(k === 'infl'){ const x = xr[1] - 0.35; H.push({id: 'm', x: X(x), y: Y((p.m || 0)*x), c: '#475569'}); } return H; },
+  drag(s, id, x, y, p){ const G = this.geo(s, p), {k, f, X, Y, xr, bx} = G;
+    if(id === 'v'){ const xh = k === 'qsym' ? 0 : k === 'qtrip' ? 3 : 1, fy = f(xh), cy = Y(0); if(Math.abs(fy) < 1e-9) return; const cur = clamp(p.v || 1, 0.45, 1.8), dyc = Y(fy) - cy, dyn = y - cy; if(Math.abs(dyc) < 1e-6) return; p.v = clamp(cur*dyn/dyc, 0.45, 1.8); return; }
+    if(id === 'm'){ const xx = xr[0] + (x - bx[0])/(bx[2] - bx[0])*(xr[1] - xr[0]); if(xx < 0.4) return; const yy = (Y(0) - y)/((Y(0) - Y(1))); let m = yy/xx; m = Math.abs(m) < 0.12 ? 0 : clamp(Math.round(m*10)/10, -2.5, 2.5); p.m = m; figLbl = m ? TT`기울기 ${m}` : T('수평'); } },
+  opt(s, p){ return CUBR2_T.map(([nm, k]) => ({t: (this.K(p) === k ? '✓ ' : '') + T(nm), f: () => { p.k = k; p.m = 0; p.v = 1; }})); }
 };
-const CUBR2_T = [['극값·변곡점 직사각형 (1 : 1 : 1 : 1)', 'rect'], ['기울기가 같은 두 접선 (A, C를 잇는 직선)', 'tilt'], ['접선과 다시 만나는 점 (1 : 2)', 'tan'], ['축 대칭 사차함수 (1 : √3 : √5)', 'quart']];
-/* 11.39: 거리곱 — 가로선 y = k 위의 점 P에서 교점까지 거리의 곱 */
-const DPROD = {2: {n: '이차함수', f: x => 0.5*(x*x - 4), xr: [-3.6, 3.6], yr: [-3, 3.5], a: 0.5}, 3: {n: '삼차함수', f: x => 0.25*(x*x*x - 6*x), xr: [-3.6, 3.6], yr: [-3.2, 3.2], a: 0.25}, 4: {n: '사차함수', f: x => 0.12*(x*x - 1)*(x*x - 6.25) - 1, xr: [-3.4, 3.4], yr: [-2.8, 3.2], a: 0.12}};
-FIG.dprod = {n:'거리곱', w: 220, a: 0.75, wbg: 1, lws: 1, big: 1.3, tip: '가로선 위 주황 점 P를 좌우로, 회색 손잡이로 가로선을 위아래로 · 설정 ▾에서 2·3·4차',
-  init: o => ({n: (o && o.n) || 2, x: 0.6, k: 0}),
-  draw(U, s, p){ const A = figA(s), D = DPROD[p.n] || DPROD[2], P = fPlane(U, [-0.95, -A + 0.18, 0.4, A - 0.05], D.xr, D.yr), g = x => D.f(x) - p.k;
-    P.curve(D.f, D.xr[0], D.xr[1], {c: FIGC[0], w: 2.4}, 220); U.line(P.X(D.xr[0]), P.Y(p.k), P.X(D.xr[1]), P.Y(p.k), {w: 1.6, c: '#111111'});
-    const xi = []; for(let i = 0; i < 1200; i++){ const a = D.xr[0] + (D.xr[1] - D.xr[0])*i/1200, b = a + (D.xr[1] - D.xr[0])/1200; if(g(a)*g(b) < 0 || g(a) === 0){ let lo = a, hi = b; for(let j = 0; j < 40; j++){ const md = (lo + hi)/2; if(g(lo)*g(md) <= 0) hi = md; else lo = md; } const r = (lo + hi)/2; if(!xi.length || Math.abs(r - xi[xi.length - 1]) > 1e-3) xi.push(r); } }
-    const px = p.x, R2 = v => (Math.round(v*100)/100).toString(), names = 'ABCD';
-    xi.forEach((x, i) => { U.dot(P.X(x), P.Y(p.k), 3.8, FIGC[1]); U.text(names[i] || '', P.X(x), P.Y(p.k) + 0.05, {m: 1, s: 12, c: FIGC[1]}); });
-    const fy = D.f(px); U.line(P.X(px), P.Y(p.k), P.X(px), P.Y(fy), {c: FIGC[2], w: 2}); U.dot(P.X(px), P.Y(fy), 3.2, FIGC[2]);
-    U.text('P', P.X(px), P.Y(p.k) + (fy > p.k ? 0.05 : -0.05), {m: 1, s: 13, b: 1, c: '#f97316'});
-    U.text('y = f(x)', P.X(D.xr[1]) - 0.02, P.bx[1] + 0.03, {m: 1, s: 11, al: 'right', c: FIGC[0], fix: 1});
-    U.text(T(D.n) + T('의 거리곱'), -0.95, -A + 0.07, {s: 14, al: 'left', b: 1, fix: 1});
-    let y = -A + 0.2; const tx = 0.45, ds = xi.map(x => Math.abs(px - x)), prod = ds.reduce((a, b) => a*b, 1);
-    xi.forEach((x, i) => { U.text('P' + (names[i] || '') + ' = ' + R2(ds[i]), tx, y, {s: 11, al: 'left', fix: 1}); y += 0.08; });
-    y += 0.03; U.text((xi.map((_, i) => 'P' + names[i]).join('×') || '—') + ' = ' + R2(prod), tx, y, {s: 11, al: 'left', b: 1, c: FIGC[1], fix: 1}); y += 0.1;
-    U.text(T('세로 길이') + ' = ' + R2(Math.abs(fy - p.k)), tx, y, {s: 11, al: 'left', c: FIGC[2], fix: 1}); y += 0.08;
-    U.text('|a| × ' + T('곱') + ' = ' + R2(D.a*prod), tx, y, {s: 11, al: 'left', c: FIGC[2], fix: 1}); y += 0.1;
-    U.text(xi.length === p.n ? T('두 값이 같아요') : TT`교점이 ${p.n}개가 되게`, tx, y, {s: 11, al: 'left', b: 1, c: xi.length === p.n ? '#16a34a' : '#888888', fix: 1}); },
-  hd(s, p){ const A = figA(s), D = DPROD[p.n] || DPROD[2], X = x => -0.95 + (x - D.xr[0])/(D.xr[1] - D.xr[0])*1.35, Y = y => (A - 0.05) - (y - D.yr[0])/(D.yr[1] - D.yr[0])*((A - 0.05) - (-A + 0.18));
-    return [{id: 'p', x: X(p.x), y: Y(p.k)}, {id: 'k', x: X(D.xr[1]) - 0.02, y: Y(p.k), c: '#475569'}]; },
-  drag(s, id, x, y, p){ const A = figA(s), D = DPROD[p.n] || DPROD[2], y0 = -A + 0.18, y1 = A - 0.05, ux = D.xr[0] + (x + 0.95)/1.35*(D.xr[1] - D.xr[0]), uy = D.yr[0] + (y1 - y)/(y1 - y0)*(D.yr[1] - D.yr[0]);
-    if(id === 'k'){ p.k = clamp(Math.round(snapTo(uy, [0], 0.12)*10)/10, D.yr[0] + 0.2, D.yr[1] - 0.2); return; } p.x = clamp(Math.round(ux*20)/20, D.xr[0] + 0.1, D.xr[1] - 0.1); },
-  opt(s, p){ return [2, 3, 4].map(n => ({t: (p.n === n ? '✓ ' : '') + T(DPROD[n].n), f: () => { p.n = n; }})); }
+const CUBR2_T = [['(1) 변곡점과 두 극점의 위치 (1 : 1)', 'mid'], ['(2) 극점과 같은 높이의 점 (1 : 1 : 1 : 1)', 'grid'], ['(3) 변곡점을 지나는 수평선 (1 : √3)', 'infl'], ['(4) 축대칭인 사차함수 (1 : √3 : √6)', 'qsym'], ['(5) 아프리카형 사차함수 (2 : 1 : 1)', 'qtrip']];
+/* 11.42: 거리곱 — A는 원점 고정, 나머지 근은 자연수에 착(겹쳐도 됨). 손잡이로 가로선 대신 그래프 전체가 위아래로 평행이동, 빨간 선은 가운데 고정 */
+const DPROD = {2: {n: '이차함수', r: [0, 2], x: 3, xr: [-2.6, 8.6], P: [-2, 6], lim: [[0, 0], [0, 4]]}, 3: {n: '삼차함수', r: [0, 2, 5], x: 3, xr: [-2.6, 10.6], P: [-2, 8], lim: [[0, 0], [0, 5], [0, 5]]}, 4: {n: '사차함수', r: [0, 1, 3, 5], x: 2, xr: [-2.6, 8.6], P: [-2, 6], lim: [[0, 0], [0, 4], [0, 5], [0, 5]]}};
+const DP_COL = ['#2563eb', '#16a34a', '#d97706', '#7c3aed'], DP_PH = '#dc2626';
+const niceStep = r => { const e = Math.pow(10, Math.floor(Math.log10(r))), m = r/e; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10)*e; };
+FIG.dprod = {n:'거리곱', w: 210, a: 0.95, wbg: 1, lws: 1, big: 1.3, ins: {fw: 0.56}, tip: '주황 점 P를 좌우로(자연수 점에 착) · x축 오른쪽 끝 회색 손잡이로 그래프 전체를 위아래로 평행이동 · x축 위 파란 점으로 근 옮기기 · 설정 ▾에서 2·3·4차',
+  init: o => { const n = (o && o.n) || 2; return {n, r: DPROD[n].r.slice(), x: DPROD[n].x, k: 0}; },
+  R(p){ const D = DPROD[p.n] || DPROD[2]; return p.r && p.r.length === (p.n || 2) && p.r[0] === 0 ? p.r : D.r.slice(); },
+  geo(s, p){ const A = figA(s), D = DPROD[p.n] || DPROD[2], r = this.R(p), n = r.length, f = x => r.reduce((a, ri) => a*(x - ri), 1), xr = D.xr, bx = [-0.95, -A + 0.14, 0.95, A - 0.08], k = p.k || 0;
+    let U0 = 1, lo = 0; for(let i = 0; i <= 300; i++){ const x = r[0] + (r[n - 1] - r[0])*i/300, v = f(x); U0 = Math.max(U0, Math.abs(v)); lo = Math.min(lo, v); }
+    const vt = 5*U0, vb = -2*U0, hi = vt, lineY = bx[1] + (bx[3] - bx[1] - 0.06)*vt/(vt - vb), sc = (lineY - bx[1])/vt;   /* 11.43: 배율은 근 사이 모양만 보고 정함 (끌어도 안 바뀜 → 진짜 평행이동), 바깥은 위로 잘려도 됨 */
+    const X = x => bx[0] + (x - xr[0])/(xr[1] - xr[0])*(bx[2] - bx[0]), Y = v => lineY - (v - k)*sc;
+    const lv = []; if(n === 2){ const w = (r[1] - r[0])/2; for(let d = w % 1; d <= w + 8; d += 1){ lv.push(d*d - w*w); } }
+    return {A, D, r, n, f, xr, bx, X, Y, lv, lo, hi, lineY, sc, U0}; },
+  cross(G, k){ const {f, xr, r} = G; if(Math.abs(k) < 1e-9) return r.slice();
+    const g = x => f(x) - k, xi = [], N = 1600; for(let i = 0; i < N; i++){ const a = xr[0] + (xr[1] - xr[0])*i/N, b = a + (xr[1] - xr[0])/N;
+      if(Math.abs(g(a)) < 1e-9){ if(!xi.length || Math.abs(a - xi[xi.length - 1]) > 1e-3) xi.push(a); continue; } if(g(a)*g(b) < 0){ let l = a, h = b; for(let j = 0; j < 50; j++){ const md = (l + h)/2; if(g(l)*g(md) <= 0) h = md; else l = md; } const q = (l + h)/2; if(!xi.length || Math.abs(q - xi[xi.length - 1]) > 1e-3) xi.push(q); } }
+    return xi.map(x => Math.abs(x - Math.round(x)) < 1e-6 ? Math.round(x) : x); },
+  draw(U, s, p){ const G = this.geo(s, p), {A, D, r, n, f, xr, bx, X, Y, lineY, sc} = G, k = p.k || 0, px = p.x, fy = f(px), R2 = v => { const q = Math.round(v*100)/100; return Math.abs(q - Math.round(q)) < 1e-9 ? String(Math.round(q)) : q.toFixed(2); };
+    const clipB = fn => { const c = U.ctx, kk = U.k; c.save(); c.beginPath(); c.rect(bx[0]*kk, bx[1]*kk, (bx[2] - bx[0])*kk, (bx[3] - bx[1])*kk); c.clip(); fn(); c.restore(); };
+    const ys = niceStep(G.hi/14), vTop = k + (lineY - bx[1])/sc, vBot = k - (bx[3] - lineY)/sc;   /* 촘촘한 격자 */
+    clipB(() => { for(let i = Math.ceil(xr[0]); i <= Math.floor(xr[1]); i++) U.line(X(i), bx[1], X(i), bx[3], {c: '#dbe2ea', w: 0.8, rm: 1});
+      for(let v = Math.ceil(vBot/ys)*ys; v <= vTop; v += ys) U.line(bx[0], Y(v), bx[2], Y(v), {c: '#dbe2ea', w: 0.8, rm: 1});
+      const c = '#555555'; U.line(bx[0], Y(0), bx[2], Y(0), {c, w: 1.3}); U.line(X(0), bx[3], X(0), bx[1], {c, w: 1.1});
+      for(let v = Math.ceil(vBot/ys)*ys; v <= vTop; v += ys){ if(Math.abs(v) < 1e-9) continue; U.text(String(+v.toFixed(3)), X(0) - 0.012, Y(v), {s: 7.5, al: 'right', c: '#777777', fix: 1}); }
+      U.path(curvePts(f, xr[0], xr[1], X, Y, 400), {w: 2.4, c: U.base}); r.forEach(ri => U.dot(X(ri), Y(0), 3, '#2563eb')); });
+    for(let i = Math.ceil(xr[0]); i <= Math.floor(xr[1]); i++) U.text(String(i), X(i), bx[3] + 0.035, {s: 9, c: '#555555', fix: 1});   /* x 눈금은 맨 아래 줄 */
+    U.line(bx[0], lineY, bx[2], lineY, {w: 2, c: '#475569'});
+    const xi = this.cross(G, k), names = 'ABCD', DOWN = {2: [1], 3: [2], 4: [1, 3]}[n] || [];
+    clipB(() => U.line(X(px), lineY, X(px), Y(fy), {c: DP_PH, w: 2.4}));
+    const ds = xi.map(x => Math.abs(px - x)), PH = Math.abs(fy - k), lv = {u: 0, d: 0};
+    xi.map((x, i) => i).filter(i => Math.abs(xi[i] - px) > 1e-9).sort((a, b) => ds[a] - ds[b] || a - b).forEach(i => { const dn = DOWN.includes(i), lvl = dn ? lv.d++ : lv.u++, xa2 = X(px), xb = X(xi[i]), h = (dn ? 0.04 : 0.05) + (dn ? 0.03 : 0.035)*lvl, pts = [], col = DP_COL[i % 4];
+      for(let j = 0; j <= 28; j++){ const t = j/28; pts.push([xa2 + (xb - xa2)*t, lineY + (dn ? 1 : -1)*h*Math.sin(Math.PI*t)]); }
+      U.path(pts, {c: col, w: 1.6, rm: 1}); U.text(R2(ds[i]), (xa2 + xb)/2, lineY + (dn ? 1 : -1)*(h + 0.028), {s: 11, b: 1, c: col, fix: 1}); });   /* 초록·주황·보라 일부는 선 아래로 */
+    const seen = {}; xi.forEach((x, i) => { if(x < xr[0] || x > xr[1]) return; const key = Math.round(x*1000), dup = seen[key] = (seen[key] || 0) + 1; U.dot(X(x), lineY, 4, DP_COL[i % 4]); U.text(names[i] || '', X(x) - 0.03 + (dup - 1)*0.05, lineY - 0.035, {m: 1, s: 12, b: 1, c: DP_COL[i % 4]}); });
+    if(Y(fy) >= bx[1] && Y(fy) <= bx[3]){ const y0 = lineY, y1 = Y(fy), pts = []; for(let j = 0; j <= 24; j++){ const t = j/24; pts.push([X(px) + 0.04*Math.sin(Math.PI*t), y0 + (y1 - y0)*t]); }
+      if(Math.abs(y1 - y0) > 0.02){ U.path(pts, {c: DP_PH, w: 1.6, rm: 1}); const full = xi.length === n && ds.every(d => d > 1e-9), parts = [];
+        if(full){ ds.forEach((d, i) => { if(i) parts.push([' × ', '#334155', 1]); parts.push([R2(d), DP_COL[i % 4], 1]); }); parts.push([' = ', '#334155', 1]); }
+        parts.push([R2(PH), DP_PH, 1]); figRich(U, s, parts, X(px) + 0.055, (y0 + y1)/2, 12, 'left'); }
+      U.dot(X(px), y1, 4, DP_PH); U.text('H', X(px) - 0.035, y1 - 0.03, {m: 1, s: 13, b: 1, c: DP_PH}); }
+    U.text('P', X(px) - 0.03, lineY + 0.045, {m: 1, s: 13, b: 1, c: '#f97316'});
+    U.text(T(D.n) + T('의 거리곱'), -0.95, -A + 0.07, {s: 13, al: 'left', b: 1, fix: 1}); },
+  hd(s, p){ const G = this.geo(s, p), {X, Y, r, bx, lineY} = G, ya = clamp(Y(0), bx[1], bx[3]), H = [{id: 'k', x: bx[2] - 0.03, y: ya, c: '#475569'}, {id: 'p', x: X(p.x), y: lineY}];
+    if(Y(0) >= bx[1] && Y(0) <= bx[3]) r.forEach((ri, i) => { if(i) H.push({id: 'r' + i, x: X(ri), y: Y(0), c: '#2563eb'}); }); return H; },
+  drag(s, id, x, y, p){ const G = this.geo(s, p), {xr, bx, lv, D, sc} = G, ux = xr[0] + (x - bx[0])/(bx[2] - bx[0])*(xr[1] - xr[0]), now = Date.now();
+    if(id === 'k'){ if(!p._dk || now - p._dk.t > 400) p._dk = {y0: y, k0: p.k || 0}; p._dk.t = now;   /* x축(그래프 전체)을 끈 만큼 그대로 평행이동 */
+      let k = p._dk.k0 + (y - p._dk.y0)/sc; k = clamp(k, Math.min(G.lo, 0), 3*G.U0);
+      if(lv.length){ let b = lv[0]; lv.forEach(v => { if(Math.abs(v - k) < Math.abs(b - k)) b = v; }); k = b; }
+      else { const st = Math.max(0.5, niceStep(G.U0/10)); k = Math.abs(k) < st*0.6 ? 0 : Math.round(k/st)*st; }
+      p.k = k; figLbl = Math.abs(k) < 1e-9 ? T('x축') : 'y = ' + (+k.toFixed(2)); return; }
+    if(id === 'p'){ p.x = clamp(Math.round(ux), D.P[0], D.P[1]); return; }
+    if(id[0] === 'r'){ const i = +id.slice(1), r = this.R(p).slice(), L = D.lim[i], lo = Math.max(L[0], r[i - 1] ?? 0), hi = Math.min(L[1], i < r.length - 1 ? r[i + 1] : L[1]); r[i] = clamp(Math.round(ux), lo, Math.max(lo, hi)); p.r = r;
+      const G2 = this.geo(s, p); if(G2.lv.length && !G2.lv.some(v => Math.abs(v - p.k) < 1e-9)) p.k = 0; return; } },
+  opt(s, p){ return [2, 3, 4].map(n => ({t: (p.n === n ? '✓ ' : '') + T(DPROD[n].n), f: () => { p.n = n; p.r = DPROD[n].r.slice(); p.x = DPROD[n].x; p.k = 0; }})); }
 };
-FIG.parRefl = {n:'포물선의 반사와 평행사변형', w: 210, a: 0.92, wbg: 1, lws: 1, big: 1.3, tip: '주황 점 P(접점)를 포물선 위에서 위아래로 끌어 보세요 · 마름모와 직각이 계속 유지돼요',
+FIG.parRefl = {n:'포물선의 반사와 평행사변형', w: 210, a: 0.72, wbg: 1, lws: 1, big: 1.3, tip: '주황 점 P(접점)를 포물선 위에서 위아래로 끌어 보세요 · 마름모와 직각이 계속 유지돼요',
   init: () => ({y: 2.4, fill: 1}),
-  draw(U, s, p){ const A = figA(s), pp = 1, sc = 1.92/9.6, X = x => -0.96 + (x + 3.2)*sc, Y = y => -y*sc, X1 = 6.4, Yt = A/sc - 0.1;
+  draw(U, s, p){ const A = figA(s), pp = 1, G = this.geo(s), sc = G.sc, X = G.X, Y = G.Y, X1 = G.X1, Yt = G.Yt, Yb = G.Yb;   /* 11.40: y<0 쪽은 조금만, x축 끝 = 그래프 끝 */
     const y0 = p.y, x0 = y0*y0/(4*pp), k = 2*pp/y0, tl = x => k*(x + x0), Pp = [x0, y0], F = [pp, 0], H = [-pp, y0], Tt = [-x0, 0], M = [0, y0/2];
     const Q = q => [X(q[0]), Y(q[1])], OR = '#f97316', ORd = '#ea580c', BL = FIGC[0], GR = '#555555';
-    U.arrow(X(-3.2), 0, X(X1) + 0.02, 0, {c: '#888888', w: 1.2, hs: 0.6}); U.arrow(X(0), Y(-Yt), X(0), Y(Yt) - 0.02, {c: '#888888', w: 1.2, hs: 0.6});
-    U.text('x', X(X1) - 0.01, 0.045, {m: 1, s: 12, c: '#888888', fix: 1}); U.text('y', X(0) + 0.035, Y(Yt) + 0.01, {m: 1, s: 12, c: '#888888', fix: 1});
+    U.arrow(X(-3.2), Y(0), X(X1) + 0.02, Y(0), {c: '#888888', w: 1.2, hs: 0.6}); U.arrow(X(0), Y(-Yb), X(0), Y(Yt) - 0.02, {c: '#888888', w: 1.2, hs: 0.6});
+    U.text('x', X(X1) - 0.01, Y(0) + 0.045, {m: 1, s: 12, c: '#888888', fix: 1}); U.text('y', X(0) + 0.035, Y(Yt) + 0.01, {m: 1, s: 12, c: '#888888', fix: 1});
     if(p.fill) U.fill([Tt, F, Pp, H].map(Q), OR, 0.13);
-    U.line(X(-pp), Y(-Yt), X(-pp), Y(Yt), {c: '#fb923c', w: 1.9, rm: 1}); U.text('x = −p', X(-pp) - 0.015, Y(Yt) + 0.03, {m: 1, s: 11, al: 'right', c: ORd, fix: 1});
-    const par = []; for(let i = 0; i <= 160; i++){ const y = -Yt + 2*Yt*i/160, x = y*y/(4*pp); if(x <= X1) par.push([X(x), Y(y)]); else if(par.length && i > 80) break; } U.path(par.filter(q => q[0] <= X(X1)), {w: 2.4});
-    { const dx = x0 - Tt[0], e = 0.32; let xa = Tt[0] - dx*e, xb = x0 + dx*e; const ok = x => x >= -3.2 && x <= X1 && Math.abs(tl(x)) <= Yt; for(let i = 0; i < 40 && !ok(xa); i++) xa += (Tt[0] - xa)*0.15; for(let i = 0; i < 40 && !ok(xb); i++) xb += (x0 - xb)*0.15;   /* 11.39: 접선 바깥 점선은 짧게, 그림 안에서만 */
+    U.line(X(-pp), Y(-Yb), X(-pp), Y(Yt), {c: '#fb923c', w: 1.9, rm: 1}); U.text('x = −p', X(-pp) - 0.015, Y(Yt) + 0.03, {m: 1, s: 11, al: 'right', c: ORd, fix: 1});
+    const par = []; for(let i = 0; i <= 160; i++){ const y = -Yb + (Yt + Yb)*i/160, x = y*y/(4*pp); if(x <= X1 + 1e-9) par.push([X(x), Y(y)]); } U.path(par.filter(q => q[0] <= X(X1)), {w: 2.4});
+    { const dx = x0 - Tt[0], e = 0.32; let xa = Tt[0] - dx*e, xb = x0 + dx*e; const ok = x => x >= -3.2 && x <= X1 && tl(x) <= Yt && tl(x) >= -Yb; for(let i = 0; i < 40 && !ok(xa); i++) xa += (Tt[0] - xa)*0.15; for(let i = 0; i < 40 && !ok(xb); i++) xb += (x0 - xb)*0.15;   /* 11.39: 접선 바깥 점선은 짧게, 그림 안에서만 */
       U.line(X(xa), Y(tl(xa)), X(Tt[0]), Y(0), {c: GR, w: 1.3, d: 1, rm: 1}); U.line(X(x0), Y(y0), X(xb), Y(tl(xb)), {c: GR, w: 1.3, d: 1, rm: 1}); U.line(X(Tt[0]), Y(0), X(x0), Y(y0), {c: GR, w: 2}); }   // 접선: 평행사변형 안쪽 실선, 바깥 점선
     U.line(X(X1), Y(y0), X(x0), Y(y0), {c: BL, w: 2.2}); { const mx = (X(X1) + X(x0))/2; U.arrow(mx + 0.03, Y(y0), mx - 0.01, Y(y0), {c: BL, w: 2.2, hs: 0.8}); }   // 들어오는 빛
     U.line(X(x0), Y(y0), X(pp), Y(0), {c: BL, w: 2.2}); { const ax = (X(x0) + X(pp))/2, ay = (Y(y0) + Y(0))/2, dx = X(pp) - X(x0), dy = Y(0) - Y(y0), L = Math.hypot(dx, dy) || 1; U.arrow(ax - dx/L*0.02, ay - dy/L*0.02, ax + dx/L*0.02, ay + dy/L*0.02, {c: BL, w: 2.2, hs: 0.8}); }   // 반사되어 초점으로
     U.line(X(x0), Y(y0), X(-pp), Y(y0), {c: BL, w: 1.8, d: 1, rm: 1});   // 반사하지 않았다면 준선까지
-    U.line(X(-pp), Y(y0), X(pp), 0, {c: GR, w: 1.6}); U.line(X(-pp), Y(y0), X(Tt[0]), 0, {c: GR, w: 1.6}); U.line(X(Tt[0]), 0, X(pp), 0, {c: GR, w: 2.1});
+    U.line(X(-pp), Y(y0), X(pp), Y(0), {c: GR, w: 1.6}); U.line(X(-pp), Y(y0), X(Tt[0]), Y(0), {c: GR, w: 1.6}); U.line(X(Tt[0]), Y(0), X(pp), Y(0), {c: GR, w: 2.1});
     { const u = [1, -k], ul = Math.hypot(u[0], u[1]), v = [2*pp, y0], vl = Math.hypot(v[0], v[1]); U.right(X(0), Y(y0/2), u[0]/ul, u[1]/ul, v[0]/vl, v[1]/vl, 0.05, {c: ORd, w: 1.5}); }   // 접선 ⟂ HF
     [[Tt, F], [F, Pp], [Pp, H], [H, Tt]].forEach(([a, b]) => { const ma = [(X(a[0]) + X(b[0]))/2, (Y(a[1]) + Y(b[1]))/2], dx = X(b[0]) - X(a[0]), dy = Y(b[1]) - Y(a[1]), L = Math.hypot(dx, dy) || 1, nx = -dy/L*0.022, ny = dx/L*0.022; U.line(ma[0] - nx, ma[1] - ny, ma[0] + nx, ma[1] + ny, {c: ORd, w: 1.7, rm: 1}); });   // 네 변의 길이가 같음 (마름모)
     const lb = (q, t, dx, dy) => { U.dot(X(q[0]), Y(q[1]), 3.4); U.text(t, X(q[0]) + dx, Y(q[1]) + dy, {m: 1, s: 13, b: 1}); };
     lb(F, 'F', 0.02, 0.05); lb(H, 'H', -0.045, y0 > 0 ? -0.03 : 0.04); lb(Tt, 'T', -0.01, 0.05); lb(M, 'M', -0.05, y0 > 0 ? -0.02 : 0.04);
     U.text('P', X(x0) + 0.02, Y(y0) + (y0 > 0 ? -0.05 : 0.06), {m: 1, s: 13, b: 1});
-    U.text('PF = PH  →  TFPH는 마름모', -0.96, A - 0.05, {s: 11, al: 'left', c: '#444444', fix: 1}); },
-  hd(s, p){ const sc = 1.92/9.6, x0 = p.y*p.y/4; return [{id: 'P', x: -0.96 + (x0 + 3.2)*sc, y: -p.y*sc}]; },
-  drag(s, id, x, y, p){ const sc = 1.92/9.6, A = figA(s); let v = -y/sc; const lim = Math.min(A/sc - 0.4, Math.sqrt(4*(6.4 - 0.6))); v = Math.max(-lim, Math.min(lim, v)); if(Math.abs(v) < 0.35) v = v < 0 ? -0.35 : 0.35; p.y = Math.round(v*100)/100; },
+    U.text('PF = PH  →  TFPH는 마름모', -0.96, -A + 0.05, {s: 11, al: 'left', c: '#444444', fix: 1}); },
+  geo(s){ const A = figA(s), Yt = 5.2, Yb = 1.3, X1 = Yt*Yt/4, sc = Math.min(1.92/(X1 + 3.2), (2*A - 0.2)/(Yt + Yb)), x0 = -0.96, top = -A + 0.12; return {sc, X1, Yt, Yb, X: x => x0 + (x + 3.2)*sc, Y: y => top + (Yt - y)*sc, A}; },
+  hd(s, p){ const G = this.geo(s), x0 = p.y*p.y/4; return [{id: 'P', x: G.X(x0), y: G.Y(p.y)}]; },
+  drag(s, id, x, y, p){ const G = this.geo(s); let v = G.Yt - (y - (-G.A + 0.12))/G.sc; v = Math.max(-(G.Yb - 0.25), Math.min(3.5, v));   /* T(−x₀, 0)이 그림 안에 */ if(Math.abs(v) < 0.35) v = v < 0 ? -0.35 : 0.35; p.y = Math.round(v*100)/100; },
   opt(s, p){ return [{t: (p.fill ? '✓ ' : '') + T('평행사변형 색칠'), f: () => { p.fill = p.fill ? 0 : 1; }}]; }
+};
+/* 11.40: 이차곡선 — 점의 자취 23가지 (주황 점을 끌면 빨간 자취가 그려져요) */
+const lcD = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const lcFoot = (q, a, d) => { const L = d[0]*d[0] + d[1]*d[1], t = ((q[0] - a[0])*d[0] + (q[1] - a[1])*d[1])/L; return [a[0] + t*d[0], a[1] + t*d[1]]; };
+const lcIn = (P, F1, F2) => { const a = lcD(F1, F2), b = lcD(P, F2), c = lcD(P, F1), s = a + b + c; return [(a*P[0] + b*F1[0] + c*F2[0])/s, (a*P[1] + b*F1[1] + c*F2[1])/s, Math.abs((F1[0] - P[0])*(F2[1] - P[1]) - (F2[0] - P[0])*(F1[1] - P[1]))/s]; };
+const ch = Math.cosh, sh = Math.sinh, PI2 = Math.PI*2;
+const LOCUS = [
+ {n: '정점과 정직선에 동시에 접하는 원의 중심', xr: [-5, 5], yr: [-2, 6], T: [-4.4, 4.4], t0: -3,
+  drv: t => [t, -1], q: t => [t, t*t/4],
+  sc(D, t){ const C = [t, t*t/4]; D.ln([0, -1], [1, -1], {c: D.B, w: 1.8}); D.circ(C, C[1] + 1, {c: '#94a3b8', w: 1.3}); D.seg(C, [0, 1], {c: D.G, w: 1.4}); D.seg(C, [t, -1], {c: D.G, w: 1.4, d: 1}); D.pt([0, 1], D.B, 'F'); D.pt(C, D.R, 'P'); D.tx('y = −1', [4.2, -1.35]); },
+  ans: '자취: 포물선 x² = 4y (초점 F, 준선 y = −1)'},
+ {n: '종이접기 포물선 (접는 선이 감싸는 곡선)', xr: [-5, 5], yr: [-2, 6], T: [-4.4, 4.4], t0: -3, env: 1,
+  drv: t => [t, -1], q: t => [t, t*t/4], fold: t => [[t/2, 0], [2, t]],
+  sc(D, t){ const Q = [t, -1], M = [t/2, 0]; D.ln([0, -1], [1, -1], {c: D.B, w: 1.8}); D.seg([0, 1], Q, {c: '#94a3b8', w: 1.2, d: 1}); D.ln(M, [M[0] + 2, M[1] + t], {c: D.R, w: 1.8}); D.seg(Q, [t, t*t/4], {c: D.G, w: 1.2, d: 1}); D.pt([0, 1], D.B, 'F'); D.pt(Q, '#475569', 'Q'); D.pt([t, t*t/4], D.R, 'P'); },
+  ans: '접는 선들이 감싸는 곡선: 포물선 x² = 4y'},
+ {n: '포물선의 초점을 지나는 현의 중점', xr: [-2, 9], yr: [-5.5, 5.5], T: [0.35, Math.PI - 0.35], t0: 1.1,
+  ends: t => { const c = Math.cos(t), s = Math.sin(t); return [2*(c + 1)/(s*s), 2*(c - 1)/(s*s)].map(k => [1 + k*c, k*s]); },
+  drv(t){ return this.ends(t)[0]; }, q(t){ const [a, b] = this.ends(t); return [(a[0] + b[0])/2, (a[1] + b[1])/2]; },
+  sc(D, t){ const [a, b] = this.ends(t), M = this.q(t); D.par(); D.seg(a, b, {c: D.G, w: 1.6}); D.pt([1, 0], D.B, 'F'); D.pt(a, D.G, 'A'); D.pt(b, D.G, 'B'); D.pt(M, D.R, 'M'); },
+  ans: '자취: 포물선 y² = 2(x − 1)'},
+ {n: '포물선의 서로 수직인 두 접선의 교점', xr: [-4, 8], yr: [-6, 6], T: [0.3, 1.27], t0: 0.75,
+  P: t => { const m = Math.tan(t); return [-1, -m + 1/m]; }, drv(t){ return this.P(t); }, q(t){ return this.P(t); },
+  sc(D, t){ const m1 = Math.tan(t), m2 = -1/m1, P = this.P(t), T1 = [1/(m1*m1), 2/m1], T2 = [1/(m2*m2), 2/m2]; D.par(); D.ln([-1, 0], [-1, 1], {c: '#94a3b8', w: 1.2, d: 1}); D.ln(P, T1, {c: D.G, w: 1.6}); D.ln(P, T2, {c: D.G, w: 1.6}); D.rt(P, [T1[0] - P[0], T1[1] - P[1]], [T2[0] - P[0], T2[1] - P[1]]); D.seg(T1, T2, {c: '#7c3aed', w: 1.8, d: 1}); D.pt(T1, D.G); D.pt(T2, D.G); D.pt([1, 0], D.B, 'F'); D.tx('두 접점을 이은 선은 늘 초점 F를 지나요', [7.8, -5.4], 'right');   /* 11.43 */ D.pt(P, D.R, 'P'); D.tx('x = −1', [-1.1, 5.3], 'right'); },
+  ans: '자취: 준선 x = −1'},
+ {n: '원 안의 정점 A를 지나고 큰 원에 내접하는 원의 중심', xr: [-5, 5], yr: [-4.6, 4.6], T: [0, PI2], t0: 1,
+  s: t => 12/(8 - 4*Math.cos(t)), drv: t => [4*Math.cos(t), 4*Math.sin(t)], q(t){ const s = this.s(t); return [s*Math.cos(t), s*Math.sin(t)]; },
+  sc(D, t){ const C = this.q(t), Tp = this.drv(t); D.circ([0, 0], 4, {c: D.B, w: 1.8}); D.circ(C, 4 - this.s(t), {c: '#94a3b8', w: 1.4}); D.seg([0, 0], Tp, {c: '#94a3b8', w: 1.1, d: 1}); D.seg(C, [2, 0], {c: D.G, w: 1.3}); D.pt([0, 0], D.B, 'O'); D.pt([2, 0], D.B, 'A'); D.pt(C, D.R, 'P'); },
+  ans: '자취: 타원 (두 초점 O, A, PO + PA = 4)'},
+ {n: '원 위의 점 Q와 원 안의 점 A — 수직이등분선 작도', xr: [-5, 5], yr: [-4.6, 4.6], T: [0, PI2], t0: 1,
+  s: t => 12/(8 - 4*Math.cos(t)), drv: t => [4*Math.cos(t), 4*Math.sin(t)], q(t){ const s = this.s(t); return [s*Math.cos(t), s*Math.sin(t)]; },
+  sc(D, t){ const Q = this.drv(t), P = this.q(t), A = [2, 0], M = [(Q[0] + 2)/2, Q[1]/2]; D.circ([0, 0], 4, {c: D.B, w: 1.8}); D.seg([0, 0], Q, {c: '#475569', w: 1.3}); D.seg(A, Q, {c: '#94a3b8', w: 1.2, d: 1}); D.ln(M, [M[0] - Q[1], M[1] + (Q[0] - 2)], {c: D.G, w: 1.4}); D.seg(P, A, {c: D.G, w: 1.2}); D.pt([0, 0], D.B, 'O'); D.pt(A, D.B, 'A'); D.pt(Q, '#475569', 'Q'); D.pt(P, D.R, 'P'); },
+  ans: '자취: 타원 (PA = PQ 이므로 PO + PA = 4)'},
+ {n: '사다리 위의 점 (길이가 일정한 선분 AB, AP : PB = 1 : 2)', xr: [-6.5, 6.5], yr: [-6.5, 6.5], T: [0, PI2], t0: 0.8,
+  drv: t => [4*Math.cos(t), 2*Math.sin(t)], q: t => [4*Math.cos(t), 2*Math.sin(t)],
+  sc(D, t){ const A = [6*Math.cos(t), 0], B = [0, 6*Math.sin(t)]; D.seg(A, B, {c: '#a16207', w: 3}); D.pt(A, '#a16207', 'A'); D.pt(B, '#a16207', 'B'); D.pt(this.q(t), D.R, 'P'); },
+  ans: '자취: 타원 x²/16 + y²/4 = 1 (AB = 6)'},
+ {n: '원 위의 점의 y좌표를 1/2배', xr: [-5, 5], yr: [-4.6, 4.6], T: [0, PI2], t0: 1,
+  drv: t => [4*Math.cos(t), 4*Math.sin(t)], q: t => [4*Math.cos(t), 2*Math.sin(t)],
+  sc(D, t){ const Q = this.drv(t), P = this.q(t); D.circ([0, 0], 4, {c: D.B, w: 1.8}); D.seg(Q, [Q[0], 0], {c: '#94a3b8', w: 1.2, d: 1}); D.pt([Q[0], 0], '#94a3b8', 'H'); D.pt(Q, '#475569', 'Q'); D.pt(P, D.R, 'P'); D.tx('PH = ½ QH', [-4.6, -4.2], 'left'); },
+  ans: '자취: 타원 x²/16 + y²/4 = 1'},
+ {n: '실과 압정으로 타원 그리기 (실의 길이 10)', xr: [-6, 6], yr: [-5, 5], T: [0, PI2], t0: 1,
+  drv: t => [5*Math.cos(t), 4*Math.sin(t)], q: t => [5*Math.cos(t), 4*Math.sin(t)],
+  sc(D, t){ const P = this.q(t), F1 = [-3, 0], F2 = [3, 0], a = lcD(P, F1), b = lcD(P, F2); D.seg(F1, P, {c: '#a16207', w: 2.4}); D.seg(P, F2, {c: '#a16207', w: 2.4}); D.pt(F1, '#111111', 'F₁'); D.pt(F2, '#111111', 'F₂'); D.pt(P, D.R, 'P'); D.tx('PF₁ + PF₂ = ' + D.f(a) + ' + ' + D.f(b) + ' = 10', [-5.8, -4.5], 'left'); },
+  ans: '자취: 타원 x²/25 + y²/16 = 1'},
+ {n: '타원의 초점삼각형 PF₁F₂의 내심', xr: [-6, 6], yr: [-5, 5], T: [0, PI2], t0: 1.2,
+  drv: t => [5*Math.cos(t), 4*Math.sin(t)], q(t){ const I = lcIn(this.drv(t), [-3, 0], [3, 0]); return [I[0], I[1]]; },
+  sc(D, t){ const P = this.drv(t), F1 = [-3, 0], F2 = [3, 0], I = lcIn(P, F1, F2); D.ell(5, 4, {c: D.B, w: 1.8}); D.poly([P, F1, F2], {c: D.G, w: 1.4}); D.circ([I[0], I[1]], I[2], {c: '#94a3b8', w: 1.2}); D.pt(F1, D.B, 'F₁'); D.pt(F2, D.B, 'F₂'); D.pt(P, '#475569', 'P'); D.pt([I[0], I[1]], D.R, 'I'); },
+  ans: '자취: 타원 x²/9 + y²/(9/4) = 1'},
+ {n: '타원의 서로 수직인 두 접선의 교점 (준원)', xr: [-6.5, 6.5], yr: [-6, 6], T: [0, PI2], t0: 0.6,
+  drv: t => [5*Math.cos(t), 5*Math.sin(t)], q: t => [5*Math.cos(t), 5*Math.sin(t)],
+  sc(D, t){ const P = this.drv(t), [x, y] = P, a2 = 16, b2 = 9, A2 = x*x - a2, ds = []; if(Math.abs(A2) < 1e-6){ ds.push([0, 1], [1, (y*y - b2)/(2*x*y)]); } else { const B = -2*x*y, C = y*y - b2, d = Math.sqrt(Math.max(0, B*B - 4*A2*C)); [(-B + d)/(2*A2), (-B - d)/(2*A2)].forEach(m => ds.push([1, m])); }
+    D.ell(4, 3, {c: D.B, w: 1.8}); ds.forEach(d => D.ln(P, [P[0] + d[0], P[1] + d[1]], {c: D.G, w: 1.5})); if(ds.length === 2) D.rt(P, ds[0], ds[1]); D.pt(P, D.R, 'P'); },
+  ans: '자취: 원 x² + y² = 25 (a² + b² = 25)'},
+ {n: '두 초점까지 거리의 차가 일정 (|PF₁ − PF₂| = 6)', xr: [-9, 9], yr: [-7, 7], T: [-2, 2], t0: 0.8, both: 1,
+  drv: t => [3*ch(t), 4*sh(t)], q: t => [3*ch(t), 4*sh(t)], q2: t => [-3*ch(t), 4*sh(t)],
+  sc(D, t){ const P = this.q(t), F1 = [-5, 0], F2 = [5, 0], a = lcD(P, F1), b = lcD(P, F2); D.seg(F1, P, {c: D.G, w: 1.6}); D.seg(F2, P, {c: D.G, w: 1.6}); D.pt(F1, D.B, 'F₁'); D.pt(F2, D.B, 'F₂'); D.pt(P, D.R, 'P'); D.tx('PF₁ − PF₂ = ' + D.f(a) + ' − ' + D.f(b) + ' = 6', [-8.8, -6.3], 'left'); },
+  ans: '자취: 쌍곡선 x²/9 − y²/16 = 1'},
+ {n: '원 위의 점 Q와 원 밖의 점 A — 수직이등분선 작도', xr: [-7, 9], yr: [-6.5, 6.5], T: [0, PI2], t0: 2.2,
+  s: t => 3/(2*Math.cos(t) - 1), drv: t => [2*Math.cos(t), 2*Math.sin(t)], q(t){ const s = this.s(t); return Math.abs(s) > 14 ? null : [s*Math.cos(t), s*Math.sin(t)]; },
+  sc(D, t){ const Q = this.drv(t), P = this.q(t), A = [4, 0], M = [(Q[0] + 4)/2, Q[1]/2]; D.circ([0, 0], 2, {c: D.B, w: 1.8}); D.ln([0, 0], Q, {c: '#475569', w: 1.2}); D.seg(A, Q, {c: '#94a3b8', w: 1.2, d: 1}); D.ln(M, [M[0] - Q[1], M[1] + (Q[0] - 4)], {c: D.G, w: 1.4}); if(P) D.seg(P, A, {c: D.G, w: 1.2}); D.pt([0, 0], D.B, 'O'); D.pt(A, D.B, 'A'); D.pt(Q, '#475569', 'Q'); if(P) D.pt(P, D.R, 'P'); },
+  ans: '자취: 쌍곡선 (PA = PQ 이므로 |PO − PA| = 2)'},
+ {n: '원 밖의 정점 A를 지나고 원에 외접하는 원의 중심', xr: [-4, 9], yr: [-5.5, 5.5], T: [-1.9, 1.9], t0: 0.7,
+  drv: t => [2.5 + ch(t), Math.sqrt(5.25)*sh(t)], q: t => [2.5 + ch(t), Math.sqrt(5.25)*sh(t)],
+  sc(D, t){ const P = this.q(t), A = [5, 0], r = lcD(P, A); D.circ([0, 0], 2, {c: D.B, w: 1.8}); D.circ(P, r, {c: '#94a3b8', w: 1.4}); D.seg(P, [0, 0], {c: D.G, w: 1.2}); D.seg(P, A, {c: D.G, w: 1.2}); D.pt([0, 0], D.B, 'O'); D.pt(A, D.B, 'A'); D.pt(P, D.R, 'P'); D.tx('PO − PA = 2', [-3.8, -5], 'left'); },
+  ans: '자취: 쌍곡선의 한쪽 (두 초점 O, A)'},
+ {n: '쌍곡선의 초점삼각형 PF₁F₂의 내심', xr: [-8, 8], yr: [-6.5, 6.5], T: [-1.5, 1.5], t0: 0.7,
+  drv: t => [3*ch(t), 4*sh(t)], q(t){ const I = lcIn(this.drv(t), [-5, 0], [5, 0]); return [I[0], I[1]]; },
+  sc(D, t){ const P = this.drv(t), F1 = [-5, 0], F2 = [5, 0], I = lcIn(P, F1, F2); D.hyp(3, 4, {c: D.B, w: 1.8}); D.poly([P, F1, F2], {c: D.G, w: 1.4}); D.circ([I[0], I[1]], I[2], {c: '#94a3b8', w: 1.2}); D.pt(F1, D.B, 'F₁'); D.pt(F2, D.B, 'F₂'); D.pt(P, '#475569', 'P'); D.pt([I[0], I[1]], D.R, 'I'); },
+  ans: '자취: 직선 x = 3 (꼭짓점을 지나는 세로선)'},
+ {n: '두 원에 동시에 접하는 원의 중심', xr: [-7, 7], yr: [-5.5, 5.5], modes: ['안쪽 원에 외접 · 바깥 원에 내접 → 타원', '두 원에 모두 외접 → 쌍곡선'],
+  T: m => m ? [-1.9, 1.9] : [0, PI2], t0: m => m ? 0.6 : 1,
+  drv: (t, m) => m ? [-0.5*ch(t), Math.sqrt(8.75)*sh(t)] : [3*Math.cos(t), Math.sqrt(8)*Math.sin(t)], q(t, m){ return this.drv(t, m); },
+  sc(D, t, m){ const P = this.q(t, m), C1 = m ? [-3, 0] : [-1, 0], r1 = 1, C2 = m ? [3, 0] : [1, 0], r2 = m ? 2 : 5, r = lcD(P, C1) - r1; D.circ(C1, r1, {c: D.B, w: 1.8}); D.circ(C2, r2, {c: D.B, w: 1.8}); if(r > 0) D.circ(P, r, {c: '#94a3b8', w: 1.4}); D.seg(P, C1, {c: D.G, w: 1.1, d: 1}); D.seg(P, C2, {c: D.G, w: 1.1, d: 1}); D.pt(C1, D.B, 'O₁'); D.pt(C2, D.B, 'O₂'); D.pt(P, D.R, 'P'); D.tx(m ? 'PO₂ − PO₁ = 2 − 1 = 1' : 'PO₁ + PO₂ = 1 + 5 = 6', [-6.8, -5], 'left'); },
+  ans: m => m ? '자취: 쌍곡선의 한쪽 (두 초점 O₁, O₂)' : '자취: 타원 (두 초점 O₁, O₂)'},
+ {n: '두 정점 A, B와 잇는 직선의 기울기의 곱이 일정', xr: [-7, 7], yr: [-5.5, 5.5], modes: ['기울기의 곱 = −4/9 → 타원', '기울기의 곱 = 4/9 → 쌍곡선'], both: 1,
+  T: m => m ? [-1.9, 1.9] : [0.12, PI2 - 0.12], t0: m => m ? 0.6 : 1.1,
+  drv: (t, m) => m ? [3*ch(t), 2*sh(t)] : [3*Math.cos(t), 2*Math.sin(t)], q(t, m){ return this.drv(t, m); }, q2: (t, m) => m ? [-3*ch(t), 2*sh(t)] : null,
+  sc(D, t, m){ const P = this.q(t, m), A = [-3, 0], B = [3, 0], ma = P[1]/(P[0] + 3), mb = P[1]/(P[0] - 3); D.ln(A, P, {c: D.G, w: 1.5}); D.ln(B, P, {c: D.G, w: 1.5}); D.pt(A, D.B, 'A'); D.pt(B, D.B, 'B'); D.pt(P, D.R, 'P'); D.tx(D.f(ma) + ' × ' + D.f(mb) + ' = ' + (m ? '4/9' : '−4/9'), [-6.8, -5], 'left'); },
+  ans: m => m ? '자취: 쌍곡선 x²/9 − y²/4 = 1' : '자취: 타원 x²/9 + y²/4 = 1'},
+ {n: '초점에서 접선에 내린 수선의 발', xr: [-6.5, 6.5], yr: [-5.5, 5.5], modes: ['타원 → 원 x² + y² = a²', '쌍곡선 → 원 x² + y² = a²', '포물선 → 꼭짓점의 접선 (y축)'],
+  T: m => m === 2 ? [-2.2, 2.2] : m ? [-1.5, 1.5] : [0, PI2], t0: m => m === 2 ? 1 : m ? 0.6 : 1,
+  geo(t, m){ if(m === 2) return {P: [t*t, 2*t], d: [t, 1], F: [1, 0]}; if(m) return {P: [3*ch(t), 4*sh(t)], d: [3*sh(t), 4*ch(t)], F: [5, 0]}; return {P: [4*Math.cos(t), 3*Math.sin(t)], d: [-4*Math.sin(t), 3*Math.cos(t)], F: [Math.sqrt(7), 0]}; },
+  drv(t, m){ return this.geo(t, m).P; }, q(t, m){ const g = this.geo(t, m); return lcFoot(g.F, g.P, g.d); },
+  sc(D, t, m){ const g = this.geo(t, m), H = lcFoot(g.F, g.P, g.d); if(m === 2) D.par(); else if(m) D.hyp(3, 4, {c: D.B, w: 1.8}); else D.ell(4, 3, {c: D.B, w: 1.8}); D.ln(g.P, [g.P[0] + g.d[0], g.P[1] + g.d[1]], {c: D.G, w: 1.5}); D.seg(g.F, H, {c: '#475569', w: 1.3}); D.rt(H, [g.F[0] - H[0], g.F[1] - H[1]], g.d, 0.035); D.pt(g.F, D.B, 'F'); D.pt(g.P, '#475569', 'P'); D.pt(H, D.R, 'H'); },
+  ans: m => m === 2 ? '자취: y축 (꼭짓점에서의 접선)' : m ? '자취: 원 x² + y² = 9' : '자취: 원 x² + y² = 16'},
+ {n: '정점 Q(2, 1)을 지나는 직선과 타원이 만드는 현의 중점', xr: [-5, 5], yr: [-4, 4], T: [0, Math.PI], t0: 0.5,
+  ss(t){ const c = Math.cos(t), s = Math.sin(t), A = c*c/16 + s*s/9, B = 2*c/16 + 1*s/9, C = 4/16 + 1/9 - 1, d = Math.sqrt(B*B - A*C); return [(-B + d)/A, (-B - d)/A, -B/A].map(k => [2 + k*c, 1 + k*s]); },
+  drv(t){ return this.ss(t)[0]; }, q(t){ return this.ss(t)[2]; },
+  sc(D, t){ const [a, b, M] = this.ss(t); D.ell(4, 3, {c: D.B, w: 1.8}); D.seg(a, b, {c: D.G, w: 1.6}); D.pt([2, 1], D.B, 'Q'); D.pt(a, D.G); D.pt(b, D.G); D.pt(M, D.R, 'M'); },
+  ans: '자취: 타원 (중심 (1, 1/2), 원래 타원과 닮은 모양)'},
+ {n: '포물선 위의 점 P와 정점 A를 잇는 선분의 내분점 (AM : MP = 1 : 2)', xr: [-6, 10], yr: [-7, 7], T: [-2.6, 2.6], t0: 1.6,
+  drv: t => [t*t, 2*t], q: t => [-4 + (t*t + 4)/3, 4 + (2*t - 4)/3],
+  sc(D, t){ const P = this.drv(t), A = [-4, 4], M = this.q(t); D.par(); D.seg(A, P, {c: D.G, w: 1.5}); D.pt(A, D.B, 'A'); D.pt(P, '#475569', 'P'); D.pt(M, D.R, 'M'); },
+  ans: '자취: 포물선 (A를 중심으로 1/3로 줄인 모양)'},
+ {n: '이심률 e = PF / PH 로 보는 타원 · 포물선 · 쌍곡선', xr: [-6, 9], yr: [-6, 6], T: [0.2, 2.2], t0: 0.6, slider: 1,
+  drv: t => [-5.5 + (t - 0.2)/2*13, -5.3], snap: t => Math.abs(t - 1) < 0.06 ? 1 : Math.round(t*20)/20,
+  sc(D, t){ const e = t, d = 3, r = th => e*d/(1 - e*Math.cos(th)), pts = th => { const R = r(th); return R > 0 && R < 60 ? [R*Math.cos(th), R*Math.sin(th)] : null; };
+    D.ln([-3, 0], [-3, 1], {c: '#475569', w: 1.6}); D.tx('준선', [-3.15, -4.4], 'right'); D.curve(pts, 0, PI2, {c: D.R, w: 2.4}, 720);
+    const P = pts(2.1) || pts(1.5); if(P){ const H = [-3, P[1]]; D.seg(P, [0, 0], {c: D.G, w: 1.4}); D.seg(P, H, {c: D.G, w: 1.4, d: 1}); D.pt(P, D.R, 'P'); D.pt(H, '#475569', 'H'); }
+    D.pt([0, 0], D.B, 'F'); D.seg([-5.5, -5.3], [7.5, -5.3], {c: '#cbd5e1', w: 3});
+    D.tx('e = ' + (+e.toFixed(2)) + '  →  ' + (Math.abs(e - 1) < 1e-9 ? '포물선' : e < 1 ? '타원' : '쌍곡선'), [-5.8, 5.4], 'left', 1); },
+  ans: 'e < 1 타원 · e = 1 포물선 · e > 1 쌍곡선'},
+ {n: '원뿔을 자르는 각도에 따라 바뀌는 곡선', xr: [-8, 8], yr: [-5.5, 5.5], noAx: 1, T: [0, 1.45], t0: 0.4, slider: 1,
+  drv: t => [-4.5 + 3*Math.cos(t), 2 + 3*Math.sin(t)], snap: t => Math.abs(t - Math.PI/3) < 0.05 ? Math.PI/3 : t,
+  sc(D, t){ const ap = [-4.5, 0], b = Math.PI/6, L = 6; [1, -1].forEach(sg => { D.seg([ap[0] - L*Math.sin(b), sg*L*Math.cos(b)], [ap[0] + L*Math.sin(b), -sg*L*Math.cos(b)], {c: D.B, w: 1.8}); });
+    D.seg([-4.5, -5.3], [-4.5, 5.3], {c: '#94a3b8', w: 1, d: 1}); const C = [-4.5, 2], dv = [Math.cos(t), Math.sin(t)]; D.seg([C[0] - 4*dv[0], C[1] - 4*dv[1]], [C[0] + 4*dv[0], C[1] + 4*dv[1]], {c: D.R, w: 2.2});
+    const e = Math.sin(t)/Math.cos(b), d = 2.4, F = [3.2, 0], r = th => e*d/(1 - e*Math.cos(th)), pts = th => { const R = r(th); return R > 0 && R < 40 ? [F[0] + R*Math.cos(th) - (e < 1e-6 ? 0 : 0), R*Math.sin(th)] : null; };
+    D.seg([0.2, -5.3], [0.2, 5.3], {c: '#e2e8f0', w: 1});
+    if(e < 0.02) D.circ([3.2, 0], 2.4, {c: D.R, w: 2.4}); else D.curve(pts, 0, PI2, {c: D.R, w: 2.4}, 720, 0.25);
+    const k = Math.abs(e - 1) < 0.01 ? '포물선' : e < 0.02 ? '원' : e < 1 ? '타원' : '쌍곡선'; D.tx('자르는 면의 기울기 ' + Math.round(t*180/Math.PI) + '°  →  ' + k, [0.6, 5.1], 'left', 1); },
+  ans: '모선과 평행하게 자르면(60°) 포물선, 그보다 눕히면 타원, 세우면 쌍곡선'},
+ {n: '아폴로니오스의 원 (PA : PB = 2 : 1)', xr: [-4, 7.5], yr: [-4.5, 4.5], T: [0, PI2], t0: 1.6,
+  drv: t => [10/3 + 8/3*Math.cos(t), 8/3*Math.sin(t)], q(t){ return this.drv(t); },
+  sc(D, t){ const P = this.q(t), A = [-2, 0], B = [2, 0], a = lcD(P, A), b = lcD(P, B); D.seg(P, A, {c: D.G, w: 1.6}); D.seg(P, B, {c: D.G, w: 1.6}); D.pt(A, D.B, 'A'); D.pt(B, D.B, 'B'); D.pt(P, D.R, 'P'); D.tx('PA : PB = ' + D.f(a) + ' : ' + D.f(b) + ' = 2 : 1', [-3.8, -4.1], 'left'); },
+  ans: '자취: 원 (중심 (10/3, 0), 반지름 8/3)'},
+ {n: '포물선의 정의 (PF = PH)', xr: [-6, 6], yr: [-2, 7.5], T: [-4.6, 4.6], t0: 2.5,
+  drv: t => [t, t*t/4], q: t => [t, t*t/4],
+  sc(D, t){ const P = [t, t*t/4], H = [t, -1], a = lcD(P, [0, 1]); D.ln([0, -1], [1, -1], {c: D.B, w: 1.8}); D.seg(P, [0, 1], {c: D.G, w: 1.6}); D.seg(P, H, {c: D.G, w: 1.6, d: 1}); D.rt(H, [0, 1], [1, 0], 0.03); D.pt([0, 1], D.B, 'F'); D.pt(H, '#475569', 'H'); D.pt(P, D.R, 'P'); D.tx('PF = PH = ' + D.f(a), [-5.8, 6.9], 'left'); D.tx('준선 y = −1', [5.8, -1.5], 'right'); },
+  ans: '자취: 포물선 x² = 4y (초점 F(0, 1), 준선 y = −1)'}
+];
+const LOCUS_NM = {parRefl: ['포물선의 반사와 평행사변형', '초점에서 나온 빛은 축과 평행하게']};
+const CON_MENU = [['포물선'], [23, 0, '정의: 초점까지 = 준선까지'], [0, 0, '자취가 포물선'], [1, 0, '접는 선이 포물선을 감싸요'], [2, 0, '중점의 자취도 포물선'], [3, 0, '교점은 준선 위, 접점을 이은 선은 초점을 지나요'], [17, 2, '수선의 발은 꼭짓점의 접선 위'], [19, 0, '1/3로 줄어든 포물선'], ['parRefl'],
+  ['타원'], [8, 0, '정의: 두 초점까지 거리의 합이 일정'], [4, 0, '자취가 타원'], [5, 0, 'PO + PA가 일정'], [6, 0, '길이가 일정한 선분 위의 점'], [7, 0, '원을 세로로 눌러요'], [9, 0, '내심의 자취도 타원'], [10, 0, '교점은 준원 위'], [15, 0, '안쪽 원에 외접, 바깥 원에 내접'], [16, 0, '기울기의 곱이 음수로 일정'], [17, 0, '수선의 발은 보조원 위'], [18, 0, '현의 중점도 타원'],
+  ['쌍곡선'], [11, 0, '정의: 두 초점까지 거리의 차가 일정'], [12, 0, '|PO − PA|가 일정'], [13, 0, '쌍곡선의 한쪽'], [14, 0, '내심은 꼭짓점을 지나는 세로선 위'], [15, 1, '두 원에 모두 외접'], [16, 1, '기울기의 곱이 양수로 일정'], [17, 1, '수선의 발은 보조원 위'],
+  ['이차곡선 전체'], [20, 0, 'e < 1 타원, e = 1 포물선, e > 1 쌍곡선'], [21, 0, '자르는 각도에 따라'], [22, 0, '거리의 비가 일정하면 원']];
+FIG.locus = {n:'점의 자취', w: 220, a: 0.75, wbg: 1, lws: 1, big: 1.3, tip: '주황 점을 끌면 빨간 자취가 그려져요 · 설정 ▾에서 자취 전체 보기',
+  init: o => { const k = (o && o.k) || 0, m = (o && o.m) || 0, E = LOCUS[k], t0 = typeof E.t0 === 'function' ? E.t0(m) : E.t0; return {k, m, t: t0, t0, full: 0}; },
+  E(p){ return LOCUS[p.k % LOCUS.length]; }, TT(E, m){ return typeof E.T === 'function' ? E.T(m) : E.T; },
+  geo(s, p){ const A = figA(s), E = this.E(p), bx = [-0.96, -A + 0.13, 0.96, A - 0.1], sc = Math.min((bx[2] - bx[0])/(E.xr[1] - E.xr[0]), (bx[3] - bx[1])/(E.yr[1] - E.yr[0])), cx = (bx[0] + bx[2])/2, cy = (bx[1] + bx[3])/2, mx = (E.xr[0] + E.xr[1])/2, my = (E.yr[0] + E.yr[1])/2;
+    return {A, E, bx, sc, X: x => cx + (x - mx)*sc, Y: y => cy - (y - my)*sc, ux: x => mx + (x - cx)/sc, uy: y => my - (y - cy)/sc}; },
+  draw(U, s, p){ const G = this.geo(s, p), {A, E, X, Y, sc} = G, m = p.m || 0, [T0, T1] = this.TT(E, m), t = clamp(p.t, T0, T1), R2 = v => (Math.round(v*100)/100).toString();
+    const D = {B: U.base, R: FIGC[1], G: FIGC[2], f: R2,
+      seg: (a, b, o) => U.line(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), o),
+      ln: (a, b, o) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, K = 80; U.line(X(a[0] - dx/L*K), Y(a[1] - dy/L*K), X(a[0] + dx/L*K), Y(a[1] + dy/L*K), o); },
+      circ: (c, r, o) => { const q = []; for(let i = 0; i <= 96; i++){ const a = i/96*PI2; q.push([X(c[0] + r*Math.cos(a)), Y(c[1] + r*Math.sin(a))]); } U.path(q, o); },
+      poly: (ps, o) => U.path(ps.map(q => [X(q[0]), Y(q[1])]), Object.assign({z: 1}, o)),
+      curve: (fn, a, b, o, n, jump) => { n = n || 240; let run = []; const out = () => { if(run.length > 1) U.path(run, o); run = []; }; let prev = null;
+        for(let i = 0; i <= n; i++){ const q = fn(a + (b - a)*i/n); if(!q || !isFinite(q[0]) || !isFinite(q[1]) || Math.abs(q[0]) > 60 || Math.abs(q[1]) > 60){ out(); prev = null; continue; } if(prev && lcD(prev, q) > (jump || 3)) out(); run.push([X(q[0]), Y(q[1])]); prev = q; } out(); },
+      ell: (a, b, o) => D.curve(th => [a*Math.cos(th), b*Math.sin(th)], 0, PI2, o, 160),
+      hyp: (a, b, o) => { D.curve(u => [a*ch(u), b*sh(u)], -3, 3, o, 160); D.curve(u => [-a*ch(u), b*sh(u)], -3, 3, o, 160); },
+      par: () => D.curve(y => [y*y/4, y], -8, 8, {c: U.base, w: 1.8}, 160),
+      pt: (q, c, lab) => { U.dot(X(q[0]), Y(q[1]), 3.6, c); if(lab) U.text(lab, X(q[0]) + 0.028, Y(q[1]) - 0.035, {m: 1, s: 12, b: 1, c}); },
+      tx: (t2, q, al, b) => U.text(t2, X(q[0]), Y(q[1]), {s: 11, al: al || 'center', b: b ? 1 : 0, c: '#334155', fix: 1}),
+      rt: (q, u, v, sz) => { const n = w => { const L = Math.hypot(w[0], w[1]) || 1; return [w[0]/L, -w[1]/L]; }, a = n(u), b = n(v); U.right(X(q[0]), Y(q[1]), a[0], a[1], b[0], b[1], sz || 0.04, {c: '#ea580c', w: 1.4}); }};
+    const cx2 = U.ctx, kk = U.k; cx2.save(); cx2.beginPath(); cx2.rect(G.bx[0]*kk, G.bx[1]*kk, (G.bx[2] - G.bx[0])*kk, (G.bx[3] - G.bx[1])*kk); cx2.clip(); {
+      if(!E.noAx){ U.line(X(E.xr[0]), Y(0), X(E.xr[1]), Y(0), {c: '#cbd5e1', w: 1, rm: 1}); U.line(X(0), Y(E.yr[0]), X(0), Y(E.yr[1]), {c: '#cbd5e1', w: 1, rm: 1}); }
+      if(E.q){ const qf = tt => E.q(tt, m);
+        if(p.full){ D.curve(qf, T0, T1, {c: FIGC[1], w: 1.4, d: 1, a: 0.7}, 400); if(E.q2) D.curve(tt => E.q2(tt, m), T0, T1, {c: FIGC[1], w: 1.4, d: 1, a: 0.7}, 400); }
+        if(E.env){ const n = Math.ceil((t - T0)/0.3); for(let i = 0; i <= n; i++){ const tt = Math.min(t, T0 + 0.3*i), [M, d] = E.fold(tt); D.ln(M, [M[0] + d[0], M[1] + d[1]], {c: '#fca5a5', w: 0.9, rm: 1}); } }
+        const N = Math.max(2, Math.round(Math.abs(t - T0)/(T1 - T0)*400)); if(t > T0) D.curve(qf, T0, t, {c: FIGC[1], w: 2.6}, N); }
+      E.sc(D, t, m); } cx2.restore();
+    U.text(T(E.n), -0.95, -A + 0.06, {s: 12, al: 'left', b: 1, fix: 1});
+    if(E.modes) U.text(T(E.modes[m % E.modes.length]), 0.95, -A + 0.06, {s: 10, al: 'right', c: '#64748b', fix: 1});
+    if(p.full){ const a2 = typeof E.ans === 'function' ? E.ans(m) : E.ans; U.text(T(a2), -0.95, A - 0.05, {s: 12, al: 'left', b: 1, c: FIGC[1], fix: 1}); } },
+  hd(s, p){ const G = this.geo(s, p), E = G.E, m = p.m || 0, [T0, T1] = this.TT(E, m), q = E.drv(clamp(p.t, T0, T1), m); return [{id: 't', x: G.X(q[0]), y: G.Y(q[1])}]; },
+  drag(s, id, x, y, p){ const G = this.geo(s, p), E = G.E, m = p.m || 0, [T0, T1] = this.TT(E, m), ux = G.ux(x), uy = G.uy(y); let best = p.t, bd = 1e18;
+    const N = 900; for(let i = 0; i <= N; i++){ const tt = T0 + (T1 - T0)*i/N, q = E.drv(tt, m); if(!q) continue; const d = (q[0] - ux)**2 + (q[1] - uy)**2 + (E.slider ? 0 : 0.002*(tt - p.t)**2); if(d < bd){ bd = d; best = tt; } }   // 가까운 쪽 (지금 t 근처 우선)
+    p.t = E.snap ? E.snap(best) : best; },
+  opt(s, p){ const E = this.E(p), o = [{t: (p.full ? '✓ ' : '') + T('자취 전체 보기 (답)'), f: () => { p.full = p.full ? 0 : 1; }}, {t: T('자취 지우기 (처음으로)'), f: () => { const m = p.m || 0; p.t = this.TT(E, m)[0]; }}];
+    if(E.modes) E.modes.forEach((nm, i) => o.push({t: ((p.m || 0) === i ? '✓ ' : '') + T(nm), f: () => { p.m = i; const t0 = typeof E.t0 === 'function' ? E.t0(i) : E.t0; p.t = t0; }}));
+    return o; }
 };
 const Q4R = [   // 복이차식 x⁴ + a x² + b = 0 : t = x² 로 놓기
   {a: -5, b: 6, eq: 'x⁴ − 5x² + 6 = 0', fac: '(x² − 2)(x² − 3) = 0', tr: [2, 3], xs: '±√2, ±√3', res: '서로 다른 네 실근', xr: [-2.2, 2.2], yr: [-1, 7]},
@@ -8991,7 +9210,7 @@ const RSEP = [   // x² + ax + b = 0 근의 분리 (f(x) = (x − h)² + m 의 �
   {n: '한 근은 2와 5 사이, 다른 근은 5와 6 사이', h: 4.3, m: -1.5, xr: [-1, 8], c: ['f2+', 'f5-', 'f6+']},
   {n: '두 근 사이에 3이 있을 때', h: 3.2, m: -2.5, xr: [-1, 7], c: ['f3-']},
   {n: '두 근이 모두 5와 6 사이에 있을 때', h: 5.5, m: -0.15, xr: [3.6, 7.4], yr: [-0.6, 2.4], c: ['D', 'ax56', 'f5+', 'f6+']}];
-FIG.absWS = {n:'절댓값 그래프 활동지', w: 300, a: 0.7, wbg: 1, lws: 1, big: 1.3, tip: '빈 좌표평면에 직접 그려 보세요 · 설명 글은 색 바꾸기로 색을 바꿀 수 있어요 · 설정 ▾에서 정답 보기',
+FIG.absWS = {ins: {fw: 0.92}, n:'절댓값 그래프 활동지', w: 300, a: 0.7, wbg: 1, lws: 1, big: 1.3, tip: '빈 좌표평면에 직접 그려 보세요 · 설명 글은 색 바꾸기로 색을 바꿀 수 있어요 · 설정 ▾에서 정답 보기',
   init: () => ({ans: 0}),
   draw(U, s, p){ const A = figA(s), f = x => x < 0 ? 1 : -x/2 + 1, R = '#e11d48', xr = [-3.5, 3.5], yr = [-2.5, 2.5], JF = EL_F;
     const plane = (bx, fnList) => { const P = fPlane(U, bx, xr, yr), ya = P.Y(0), xa = P.X(0), c = '#555555';
@@ -9013,29 +9232,56 @@ FIG.absWS = {n:'절댓값 그래프 활동지', w: 300, a: 0.7, wbg: 1, lws: 1, 
     cell(2, 1, [n('④ '), ab('|'), ['y'], ab('|'), [' = f('], ab('|'), ['x'], ab('|'), [')']], T('x ≥ 0, y ≥ 0 부분만 그린 후 → x축, y축, 원점 대칭'), an ? [[x => f(Math.abs(x)), -2, 2], [x => -f(Math.abs(x)), -2, 2]] : []); },
   opt(s, p){ return [{t: (p.ans ? '✓ ' : '') + T('정답 보기'), f: () => { p.ans = p.ans ? 0 : 1; }}]; }
 };
-FIG.q4ws = {n:'사차방정식 근의 종류 (활동지)', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '식 아래 빈 곳에 풀이를 써 보세요',
+/* 11.42: 절댓값 그래프 활용지 — |x − a| 여러 개의 합 (정사각형 격자) */
+const ABSUM = [{r: [-1, -3], xr: [-6, 2]}, {r: [-1, 1, 3, 6], xr: [-2, 8]}, {r: [1, 4, 6], xr: [-1, 8]}, {r: [-1, 1, 3, 5, 7], xr: [-2, 9]}];
+const absTerm = a => '|x ' + (a < 0 ? '+ ' + (-a) : '− ' + a) + '|';
+FIG.absSum = {ins: {fw: 0.92}, n:'절댓값 그래프 활용지', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '설정 ▾에서 그래프 숨기기·보이기',
+  init: () => ({hide: 0}),
+  draw(U, s, p){ const A = figA(s), slots = [[-0.95, -A + 0.04], [0.05, -A + 0.04], [-0.95, 0.03], [0.05, 0.03]], order = [0, 2, 1, 3], W = 0.5, Hh = A - 0.1;   /* 11.43: 정사각형에 가깝게, 오른쪽은 풀이 칸 */   /* ① ③ 위, ② ④ 아래 */
+    ABSUM.forEach((C, i) => { const [x0, y0] = slots[order[i]], f = x => C.r.reduce((t, a) => t + Math.abs(x - a), 0);
+      U.text('①②③④'[i] + '  y = ' + C.r.map(absTerm).join(' + '), x0, y0 + 0.03, {s: 11, al: 'left', fix: 1, b: 1});
+      const nx = C.xr[1] - C.xr[0], cell = Math.min(W/nx, (Hh - 0.08)/nx*1.15), ny = Math.max(3, Math.floor((Hh - 0.08)/cell)); let ymax = 0; for(let x = C.xr[0]; x <= C.xr[1]; x += 0.25) ymax = Math.max(ymax, f(x));
+      const sy = [1, 2, 5, 10].find(v => v*(ny - 1) >= ymax) || 10, bx = [x0 + 0.02, y0 + 0.07, x0 + 0.02 + nx*cell, y0 + 0.07 + ny*cell], X = x => bx[0] + (x - C.xr[0])*cell, Y = y => bx[3] - y/sy*cell;
+      for(let i2 = 0; i2 <= nx; i2++) U.line(bx[0] + i2*cell, bx[1], bx[0] + i2*cell, bx[3], {c: '#cbd5e1', w: 0.7, rm: 1});
+      for(let j = 0; j <= ny; j++) U.line(bx[0], bx[3] - j*cell, bx[2], bx[3] - j*cell, {c: '#cbd5e1', w: 0.7, rm: 1});
+      const c = '#555555'; U.arrow(bx[0], Y(0), bx[2] + 0.015, Y(0), {c, w: 1, hs: 0.3}); U.arrow(X(0), bx[3], X(0), bx[1] - 0.015, {c, w: 1, hs: 0.3});
+      for(let x = Math.ceil(C.xr[0]); x <= C.xr[1]; x++) if(x) U.text(String(x), X(x), Y(0) + 0.018, {s: 6.5, c, fix: 1});
+      for(let j = 1; j <= ny; j++) U.text(String(j*sy), X(0) - 0.01, Y(j*sy), {s: 6.5, c, al: 'right', fix: 1}); U.text('O', X(0) - 0.012, Y(0) + 0.018, {s: 6.5, c, fix: 1});
+      if(!p.hide){ const pts = []; for(let k2 = 0; k2 <= 400; k2++){ const x = C.xr[0] + nx*k2/400, y = f(x); if(y/sy <= ny) pts.push([X(x), Y(y)]); else if(pts.length){ U.path(pts.splice(0), {c: FIGC[0], w: 2}); } } if(pts.length > 1) U.path(pts, {c: FIGC[0], w: 2}); } }); },
+  opt(s, p){ return [{t: (p.hide ? '✓ ' : '') + T('그래프 숨기기 (빈 격자만)'), f: () => { p.hide = p.hide ? 0 : 1; }}]; }
+};
+FIG.q4ws = {ins: {fw: 0.92}, n:'복이차방정식의 근의 종류', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '식 아래 빈 곳에 풀이를 써 보세요',
   init: () => ({}),
   draw(U, s, p){ const A = figA(s), xs = [-0.95, -0.3, 0.35], ys = [-A + 0.08, 0.04];
     Q4R.forEach((C, i) => { const x = xs[i % 3], y = ys[i < 3 ? 0 : 1]; U.text('①②③④⑤⑥'[i] + '  ' + C.eq, x, y, {s: 13, al: 'left', fix: 1}); }); }
 };
-FIG.rsWS = {n:'근의 분리 (활동지)', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '①~⑤는 이 쪽, ⑥~⑨는 다음 쪽 · 꼭짓점(주황)을 끌어 포물선을 옮겨 보세요',
-  init: o => ({pg: (o && o.pg) || 0, v: RSEP.map(C => [C.h, C.m])}),
-  lay(s, p){ const A = figA(s), ids = p.pg ? [5, 6, 7, 8] : [0, 1, 2, 3, 4], n = ids.length, top = p.pg ? -A + 0.08 : -A + 0.2;
-    return ids.map((k, j) => { const r = p.pg ? (j < 2 ? 0 : 1) : (j < 3 ? 0 : 1), c = p.pg ? j % 2 : (j < 3 ? j : j - 3), per = p.pg ? 2 : 3, cw = 1.9/per, x0 = -0.95 + c*cw + (p.pg ? 0 : r ? cw/2 : 0), y0 = top + r*(A - top)/2;
-      return {k, x0, y0, bx: [x0 + 0.03, y0 + 0.1, x0 + cw - 0.06, y0 + (A - top)/2 - 0.06]}; }); },
-  draw(U, s, p){ const A = figA(s); if(!p.pg) U.text(T('x² + ax + b = 0의 두 근을 α, β라 하자'), -0.95, -A + 0.07, {s: 13, al: 'left', b: 1, fix: 1});
-    this.lay(s, p).forEach(({k, x0, y0, bx}) => { const C = RSEP[k], v = (p.v && p.v[k]) || [C.h, C.m], f = x => (x - v[0])*(x - v[0]) + v[1], yr = C.yr || [-4, 7];
-      const xc = (C.xr[0] + C.xr[1])/2, hw = (C.xr[1] - C.xr[0])/2, xr = [Math.min(-hw, C.xr[0]), Math.max(hw, C.xr[1])], half = Math.max(Math.abs(xr[0]), Math.abs(xr[1])), xrr = C.yr ? C.xr : [-half, half];
-      { const nm = T(C.n), L = [...nm].length; if(L > 13){ const sp = nm.indexOf(' ', Math.floor(nm.length*0.45)); const cut = sp > 0 ? sp : Math.floor(nm.length/2); U.text('①②③④⑤⑥⑦⑧⑨'[k] + ' ' + nm.slice(0, cut), x0, y0 + 0.0, {s: 10, al: 'left', fix: 1}); U.text(nm.slice(cut).trim(), x0 + 0.04, y0 + 0.05, {s: 10, al: 'left', fix: 1}); } else U.text('①②③④⑤⑥⑦⑧⑨'[k] + ' ' + nm, x0, y0 + 0.03, {s: 10, al: 'left', fix: 1}); }
-      const P = fPlane(U, bx, xrr, yr); P.axes({fs: 9});
+/* 11.40: 근의 분리 활동지 — 그래프·글씨를 작게, 옆·아래에 필기 칸. 1쪽 ①②③ / ④ + ⑤(비슷한 그래프 3개), 2쪽 ⑥⑦ / ⑧⑨ */
+const RSWS5 = [[-1, -2.5], [0.5, -3], [1.5, -3.5]];
+FIG.rsWS = {ins: {fw: 0.92}, n:'근의 분리 (활동지)', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '①~⑤는 이 쪽, ⑥~⑨는 다음 쪽 · 꼭짓점(주황)을 끌어 포물선을 옮겨 보세요 · 그래프 옆과 아래 빈 곳에 풀이를 써요',
+  init: o => ({pg: (o && o.pg) || 0, v: RSEP.map(C => [C.h, C.m]), v5: RSWS5.map(q => q.slice())}),
+  lay(s, p){ const A = figA(s), L = [];
+    if(!p.pg){ const r1 = -A + 0.15, r2 = 0.03, gh = 0.24, gw = 0.27, cw = 1.9/3;
+      [0, 1, 2].forEach(c => { const x0 = -0.95 + c*cw; L.push({k: c, x0, y0: r1, bx: [x0 + 0.02, r1 + 0.045, x0 + 0.02 + gw, r1 + 0.045 + gh]}); });
+      L.push({k: 3, x0: -0.95, y0: r2, bx: [-0.93, r2 + 0.045, -0.93 + gw, r2 + 0.045 + gh]});
+      [0, 1, 2].forEach(j => { const x = -0.95 + cw + 0.02 + j*0.4; L.push({k: 4, sub: j, x0: -0.95 + cw, y0: r2, bx: [x, r2 + 0.045, x + gw, r2 + 0.045 + gh]}); }); }
+    else { const r1 = -A + 0.05, r2 = 0.05, gh = 0.25, gw = 0.33;
+      [[5, -0.95, r1], [6, 0.1, r1], [7, -0.95, r2], [8, 0.1, r2]].forEach(([k, x0, y0]) => L.push({k, x0, y0, bx: [x0 + 0.02, y0 + 0.045, x0 + 0.02 + gw, y0 + 0.045 + gh]})); }
+    return L; },
+  rng(C){ const yr = C.yr || [-4, 7], half = Math.max(Math.abs(C.xr[0]), Math.abs(C.xr[1]), (C.xr[1] - C.xr[0])/2), xrr = C.yr ? C.xr : [-half, half]; return {yr, xrr}; },
+  vv(p, k, sub){ const C = RSEP[k]; if(k === 4 && sub != null) return (p.v5 && p.v5[sub]) || RSWS5[sub]; return (p.v && p.v[k]) || [C.h, C.m]; },
+  draw(U, s, p){ const A = figA(s); if(!p.pg) U.text(T('x² + ax + b = 0의 두 근을 α, β라 하자'), -0.95, -A + 0.05, {s: 11, al: 'left', b: 1, fix: 1});
+    this.lay(s, p).forEach(({k, sub, x0, y0, bx}) => { const C = RSEP[k], v = this.vv(p, k, sub), f = x => (x - v[0])*(x - v[0]) + v[1], {yr, xrr} = this.rng(C);
+      if(!sub){ const nm = T(C.n), mk = '①②③④⑤⑥⑦⑧⑨'[k] + ' '; if([...nm].length > 22 && !p.pg){ const sp = nm.indexOf(' ', Math.floor(nm.length*0.45)), cut = sp > 0 ? sp : Math.floor(nm.length/2); U.text(mk + nm.slice(0, cut), x0, y0 - 0.02, {s: 8, al: 'left', fix: 1}); U.text(nm.slice(cut).trim(), x0 + 0.03, y0 + 0.012, {s: 8, al: 'left', fix: 1}); } else U.text(mk + nm, x0, y0, {s: 8, al: 'left', fix: 1}); }
+      const P = fPlane(U, bx, xrr, yr); P.axes({fs: 7, w: 0.9, hs: 0.2, ex: 0.012});
       const ks = []; C.c.forEach(c => { const m = /^f(\d)/.exec(c); if(m && +m[1]) ks.push(+m[1]); if(c === 'ax>1') ks.push(1); });
-      [...new Set(ks)].forEach(kx => { U.line(P.X(kx), bx[1], P.X(kx), bx[3], {c: '#94a3b8', w: 0.9, d: 1, rm: 1}); U.text(String(kx), P.X(kx) + 0.012, P.Y(0) + 0.03, {s: 8, c: '#475569', fix: 1}); });
-      P.curve(f, xrr[0], xrr[1], {c: FIGC[0], w: 2}, 160); }); },
-  hd(s, p){ return this.lay(s, p).map(({k, bx}) => { const C = RSEP[k], v = (p.v && p.v[k]) || [C.h, C.m], yr = C.yr || [-4, 7], half = Math.max(Math.abs(C.xr[0]), Math.abs(C.xr[1]), (C.xr[1] - C.xr[0])/2), xrr = C.yr ? C.xr : [-half, half];
-    return {id: 'v' + k, x: bx[0] + (v[0] - xrr[0])/(xrr[1] - xrr[0])*(bx[2] - bx[0]), y: bx[3] - (v[1] - yr[0])/(yr[1] - yr[0])*(bx[3] - bx[1])}; }); },
-  drag(s, id, x, y, p){ const k = +id.slice(1), L = this.lay(s, p).find(q => q.k === k); if(!L) return; const C = RSEP[k], bx = L.bx, yr = C.yr || [-4, 7], half = Math.max(Math.abs(C.xr[0]), Math.abs(C.xr[1]), (C.xr[1] - C.xr[0])/2), xrr = C.yr ? C.xr : [-half, half];
-    if(!p.v) p.v = RSEP.map(c => [c.h, c.m]); const st = C.yr ? 100 : 10;
-    p.v[k] = [Math.round(clamp(xrr[0] + (x - bx[0])/(bx[2] - bx[0])*(xrr[1] - xrr[0]), xrr[0] + 0.2, xrr[1] - 0.2)*10)/10, Math.round(clamp(yr[0] + (bx[3] - y)/(bx[3] - bx[1])*(yr[1] - yr[0]), yr[0] + 0.05, yr[1] - 0.3)*st)/st]; }
+      [...new Set(ks)].forEach(kx => { U.line(P.X(kx), bx[1], P.X(kx), bx[3], {c: '#94a3b8', w: 0.8, d: 1, rm: 1}); U.text(String(kx), P.X(kx) + 0.01, P.Y(0) + 0.022, {s: 6.5, c: '#475569', fix: 1}); });
+      P.curve(f, xrr[0], xrr[1], {c: FIGC[0], w: 1.6}, 140); U.dot(P.X(v[0]), P.Y(v[1]), 3.2, '#f97316'); }); },   /* 11.43: 꼭짓점 점은 늘 보이게 */
+  hd(s, p){ return this.lay(s, p).map(({k, sub, bx}) => { const C = RSEP[k], v = this.vv(p, k, sub), {yr, xrr} = this.rng(C);
+    return {id: 'v' + k + (sub != null ? '_' + sub : ''), x: bx[0] + (v[0] - xrr[0])/(xrr[1] - xrr[0])*(bx[2] - bx[0]), y: bx[3] - (v[1] - yr[0])/(yr[1] - yr[0])*(bx[3] - bx[1])}; }); },
+  drag(s, id, x, y, p){ const m = /^v(\d)(?:_(\d))?$/.exec(id); if(!m) return; const k = +m[1], sub = m[2] != null ? +m[2] : undefined, L = this.lay(s, p).find(q => q.k === k && q.sub === sub); if(!L) return;
+    const C = RSEP[k], bx = L.bx, {yr, xrr} = this.rng(C), st = C.yr ? 100 : 10;
+    const nv = [Math.round(clamp(xrr[0] + (x - bx[0])/(bx[2] - bx[0])*(xrr[1] - xrr[0]), xrr[0] + 0.2, xrr[1] - 0.2)*10)/10, Math.round(clamp(yr[0] + (bx[3] - y)/(bx[3] - bx[1])*(yr[1] - yr[0]), yr[0] + 0.05, yr[1] - 0.3)*st)/st];
+    if(sub != null){ if(!p.v5) p.v5 = RSWS5.map(q => q.slice()); p.v5[sub] = nv; } else { if(!p.v) p.v = RSEP.map(c => [c.h, c.m]); p.v[k] = nv; } }
 };
 FIG.rootSep = {n:'이차방정식 근의 분리', w: 220, a: 0.72, wbg: 1, lws: 1, big: 1.3, tip: '주황 점(꼭짓점)을 끌어 보세요 · 조건을 모두 만족하면 초록 ✓ · 설정 ▾에서 다른 유형',
   init: o => { const k = (o && o.k) || 0; return {k, h: RSEP[k].h, m: RSEP[k].m}; },
@@ -10573,7 +10819,7 @@ function sitFront(a, C, dog){ const X = RX, t = RT, sd = a.flip > 0 ? 1 : -1, W 
   if(dog) dogHead(Object.assign({}, a, {pose: 'sit'}), C, 0, -47, Math.sin(t*.7 + a.i) > .5, t); else catHead(a, C, 0, -46, 'open', Math.sin(t*.5 + a.i)*.05);
   X.restore(); }
 const RIG_OLD = new Set(['brawl', 'scratchB', 'climbU', 'climbD', 'climbB', 'hangB']);
-function drawCat(a){ const X = RX, t = RT, p = a.pose, C = CAT_C[a.coat] || CAT_C.cheese; if(p === 'brawlB' && !R.pets.some(o => o !== a && o.pose === 'brawl')){ RIGX.draw(Object.assign(a, {pose: 'sit'}), C); return; } if(p === 'house' || p === 'hidden' || p === 'brawlB') return; if(p === 'sit' && a.fs && !a.hop){ sitFront(a, C, 0); return; } if(!RIG_OLD.has(p)){ RIGX.draw(a, C); return; } X.save(); X.translate(a.x, a.y); X.scale(a.flip*a.k, a.k);
+function drawCat(a){ const X = RX, t = RT, p = a.pose, C = CAT_C[a.coat] || CAT_C.cheese; if(p === 'held'){ heldDraw(a, C, 0); return; } if(p === 'brawlB' && !R.pets.some(o => o !== a && o.pose === 'brawl')){ RIGX.draw(Object.assign(a, {pose: 'sit'}), C); return; } if(p === 'house' || p === 'hidden' || p === 'brawlB') return; if(p === 'sit' && a.fs && !a.hop){ sitFront(a, C, 0); return; } if(!RIG_OLD.has(p)){ RIGX.draw(a, C); return; } X.save(); X.translate(a.x, a.y); X.scale(a.flip*a.k, a.k);
   X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(0, 0, 18, 3, 0, 0, 7); X.fill();
   const stripes = (y0) => { if(C.d === C.b || C.pat) return; X.strokeStyle = C.d; X.lineWidth = 2.2; for(let i = 0; i < 4; i++){ X.beginPath(); X.moveTo(-8 + i*6, y0); X.lineTo(-6 + i*6, y0 + 6); X.stroke(); } };
   if(p === 'loaf'){ X.fillStyle = lg2(0, -22, 0, 0, shd(C.b, .12), C.b); X.beginPath(); X.ellipse(4, -9, 20, 10, 0, 0, 7); X.fill();   /* 10.93: 엎드려서 이마를 내밈 */
@@ -10674,7 +10920,7 @@ function dogHead(a, C, hx, hy, happy, t){ const X = RX; X.save(); X.translate(hx
   X.restore(); }
 function dogTail(C, x, y, sp, t, up){ const X = RX; X.save(); X.translate(x, y); X.rotate(-(up ? 1.1 : .5) + Math.sin(t*sp)*.55); X.strokeStyle = C.b; X.lineWidth = 5.5; X.lineCap = 'round'; X.beginPath(); X.moveTo(0, 0); X.quadraticCurveTo(8, -2, 14, -8); X.stroke(); X.strokeStyle = C.l; X.lineWidth = 3; X.beginPath(); X.moveTo(9, -4); X.quadraticCurveTo(12, -6, 14, -8); X.stroke(); X.restore(); }
 function dogBody(C, y, w, h, rot){ const X = RX; X.save(); X.rotate(rot || 0); X.fillStyle = lg2(0, y - h, 0, y + h, shd(C.b, .12), shd(C.b, -.05)); X.beginPath(); X.ellipse(0, y, w, h, 0, 0, 7); X.fill(); X.fillStyle = C.l; X.beginPath(); X.ellipse(-2, y + h*.45, w*.6, h*.4, 0, 0, 7); X.fill(); X.restore(); }
-function drawDog(a){ const X = RX, t = RT, p = a.pose, C = DOG_C[a.coat] || DOG_C.golden; if(p === 'sit' && a.fs && !a.hop){ sitFront(a, C, 1); return; } if(p !== 'dhouse'){ RIGX.draw(a, C); return; } X.save(); X.translate(a.x, a.y); X.scale(a.flip*a.k, a.k);
+function drawDog(a){ const X = RX, t = RT, p = a.pose, C = DOG_C[a.coat] || DOG_C.golden; if(p === 'held'){ heldDraw(a, C, 1); return; } if(p === 'sit' && a.fs && !a.hop){ sitFront(a, C, 1); return; } if(p !== 'dhouse'){ RIGX.draw(a, C); return; } X.save(); X.translate(a.x, a.y); X.scale(a.flip*a.k, a.k);
   X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(0, 0, 22, 3, 0, 0, 7); X.fill();
   if(p === 'spin') X.rotate(Math.sin(t*8)*.5); if(a.lean){ X.translate(0, -14); X.rotate(a.lean); X.translate(0, 14); }
   if(p === 'belly'){ dogBody(C, -11, 20, 10); X.fillStyle = '#F6D9C4'; X.beginPath(); X.ellipse(2, -16, 10, 5, 0, 0, 7); X.fill(); const k = Math.sin(t*16)*4; X.fillStyle = C.b; rr2(-8, -30 + k, 5, 13, 2.5); X.fill(); rr2(6, -30 - k, 5, 13, 2.5); X.fill(); X.fillStyle = C.l; X.beginPath(); X.arc(-5.5, -30 + k, 3, 0, 7); X.arc(8.5, -30 - k, 3, 0, 7); X.fill(); dogTail(C, 18, -8, 22, t); X.save(); X.translate(-23, -11); X.rotate(Math.PI*.82 + Math.sin(t*3)*.08); dogHead(a, C, 0, 0, true, t); X.restore(); }
@@ -10746,7 +10992,7 @@ function catToRow(a, i, x){ if(!R.tower || !R.rows[i]) return false; if(qlv(a) =
   const e = entryRow(R.lv[R.lv.length - 1].y); if(e == null || !R.rows[e]) return false; const k = tNear(rowY(e)), ex = R.rows[e].x0 + 16; walkTo(a, k); pgo(a, ex, rowY(e), e, 0); plv(a, 'n', e); if(i !== e) rowHops(a, e, i); pgo(a, x, rowY(i), i, 0); return true; }
 function wandTop(){ const b = wandRow(); return b != null ? Math.max(30, rowY(b) - 150*R.k) : Math.max(30, R.FL - 230*R.k); }
 function wandStart(p){ R.wand = {on: true, held: true, hx: p.x, hy: p.y, fx: p.x, fy: p.y + 30, vx: 0, vy: 0, lm: RT, turn: null, tt: RT}; wandGrab(p);
-  cats().forEach((a, i) => { if(a.pose === 'house'){ outHouse(a); } pclr(a); a.wj = null; a.q.push({wand: 1, i}); }); }
+  cats().forEach((a, i) => { if(a.pose === 'house'){ outHouse(a); } pclr(a); a.wj = null; a.q.forEach(q => { if(q.m && !q.j && !q.wp) q.wp = 'run'; }); a.q.push({wand: 1, i}); }); }
 function wandGrab(p){ const W = R.wand; W.held = true; W.lm = RT; R.drag = [{x: p.x, y: p.y, t: performance.now()}]; R.dragKind = 'wand'; scrollLock(true); R.bgKey = ''; }
 function wandMove(cx, cy){ const r = R.cv.getBoundingClientRect(), W = R.wand; if(!W) return; const nx = Math.max(10, Math.min(R.W - 10, cx - r.left)), ny = Math.max(wandTop(), Math.min(R.FL - 8, cy - r.top)); if(Math.hypot(nx - W.hx, ny - W.hy) > 1.5) W.lm = RT; if(!W.away && Math.hypot(nx - R.wandX, ny - (R.FL - 30)) > 90) W.away = true; W.vx += (nx - W.hx)*3; W.vy += (ny - W.hy)*2; W.hx = nx; W.hy = ny; R.tPtr = Date.now(); }
 /* 손을 떼면 낚싯대는 그 자리에 머물고, 통에 다시 넣거나 통을 누르면 정리 */
@@ -10808,7 +11054,7 @@ function roomPets(){ const old = R.pets; R.pets = [];
   room.cats.slice(0, mx).forEach((coat, i) => { const o = old.find(a => a.kind === 'c' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'c', i, coat, x: i ? R.cx0 + 70 + (i - 1)*44 : (R.sc[0] ? R.sc[0].x + 30 : R.tx + 40), y: i === 1 || i === 2 ? R.CT : R.FL, lv: i === 1 || i === 2 ? 'c' : 'f', pose: 'sit', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); });
   room.dogs.slice(0, mx).forEach((coat, i) => { const o = old.find(a => a.kind === 'd' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'd', i, coat, x: R.cush - i*46, y: R.FL, lv: 'f', pose: 'lie', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); });
   R.sig = ''; roomLayout(); }
-const cats = () => R.pets.filter(a => a.kind === 'c'), dogs = () => R.pets.filter(a => a.kind === 'd');
+const isHeld = a => !!(a.q[0] && (a.q[0].held || a.q[0].fall != null)), cats = () => R.pets.filter(a => a.kind === 'c' && !isHeld(a)), dogs = () => R.pets.filter(a => a.kind === 'd' && !isHeld(a));   /* 11.40: 들려 있거나 떨어지는 중이면 다른 놀이에 안 불림 */
 const pgo = (a, x, y, row, dy) => a.q.push({m: 1, x, y, row, dy: dy || 0}), ppo = (a, p, d, f) => a.q.push({p, d: d || 1.6, f}), pclr = (a, raw) => { const hop = a.hop, s0 = a.q[0], q0 = a.q; a.q = []; a.hop = null; a.st = 0; if(raw) return;
   if(s0 && s0.face){ a.q.push({m: 1, x: R.sx + 12*a.k, y: R.hY, j: 1, top: 1}); plv(a, 'h'); return; }   /* 11.36: 액자를 기어오르다 방울·간식·낚싯대 → 숨숨집으로 뛰어내림 */
   frameEsc(a, hop && s0 && s0.m ? s0 : null, hop);
@@ -10921,12 +11167,15 @@ function toNoteShelf(a){ if(!R.tower) return false; const ok = R.rows.map((_, i)
 function pstep(a, dt){
   if(a.lv === 'n' && !a.hop){ const y = rowY(a.row); if(y != null) a.y = y + (a.dy || 0); }
   if(a.q.length) a.idleAt = 0; else if(!a.idleAt) a.idleAt = Date.now();   /* 11.22: 움직임이 끝난 시각 (5초 더 쉬기) */
+  if(!a.q.length && a.kind === 'd' && (a.ball || R.ball.held === a)){ a._bt = (a._bt || 0) + dt; if(a._bt > 1.2){ a._bt = 0; dropBall(a); } } else a._bt = 0;   /* 11.44: 놀이가 끊겨 공을 문 채로 남으면 내려놓기 */
   if(!a.q.length){ a.lean = 0; if(!a.ball && !['house', 'sleep', 'dhouse'].includes(a.pose)) a.pose = a.kind === 'c' ? 'sit' : (a.pose === 'bow' ? 'bow' : 'lie'); if(a.pose === 'house' && a.lv !== 'h') a.pose = 'sit'; return; }
   const s = a.q[0];
   if(s.lv != null){ a.lv = s.lv; if(s.row != null) a.row = s.row; a._planY = null; a.q.shift(); return; }
+  if(s.held){ a.pose = 'held'; return; }   /* 11.40: 들려 있는 동안 */
+  if(s.fall != null){ s.v = (s.v || 0) + 1500*dt; a.pose = 'held'; a.y = Math.min(s.fall, a.y + s.v*dt); if(a.y >= s.fall - 0.5){ a.y = s.fall; a.q.shift(); } return; }
   if(s.fh != null){ const dx = s.fh - a.x, mv = Math.min(Math.abs(dx), 38*dt); a.pose = 'hangB'; a.flip = 1; a.clW = (a.clW || 0) + mv/60; if(Math.abs(dx) < 1.5){ a.x = s.fh; a.q.shift(); } else a.x += Math.sign(dx)*mv; return; }
-  if(s.fc != null){ const dy = s.fc - a.y, mv = Math.min(Math.abs(dy), (dy < 0 ? (s.face ? 46 : 72) : 100)*dt); s.cp = (s.cp || 0) + mv/95; a.clW = s.cp; a.x = s.px != null ? s.px : R.fx1 - 2*a.k; a.flip = 1; a.pose = s.face ? 'climbB' : dy < 0 ? 'cling' : 'clingD'; if(Math.abs(dy) < 2){ a.y = s.fc; a.q.shift(); } else a.y += Math.sign(dy)*mv; return; }
-  if(s.cl != null){ const dy = s.cl - a.y, mv = Math.min(Math.abs(dy), (dy < 0 ? 66 : 90)*dt); s.cp = (s.cp || 0) + mv/95;   /* 10.99: 기둥을 끼고 왼쪽·오른쪽을 번갈아 매달려 오르내림 (가운데 지날 땐 뒷모습) */
+  if(s.fc != null){ const dy = s.fc - a.y, mv = Math.min(Math.abs(dy), (dy < 0 ? (s.face ? 70 : 100) : 130)*dt);   /* 11.42: 액자 오르기 빠르게 */ s.cp = (s.cp || 0) + mv/95; a.clW = s.cp; a.x = s.px != null ? s.px : R.fx1 - 2*a.k; a.flip = 1; a.pose = s.face ? 'climbB' : dy < 0 ? 'cling' : 'clingD'; if(Math.abs(dy) < 2){ a.y = s.fc; a.q.shift(); } else a.y += Math.sign(dy)*mv; return; }
+  if(s.cl != null){ const dy = s.cl - a.y, mv = Math.min(Math.abs(dy), (dy < 0 ? 96 : 125)*dt); s.cp = (s.cp || 0) + mv/95;   /* 10.99: 기둥을 끼고 왼쪽·오른쪽을 번갈아 매달려 오르내림 (가운데 지날 땐 뒷모습) */
     const px = s.px ?? R.tx, off = 15*a.k*Math.max(-1, Math.min(1, 1.7*Math.sin(2*Math.PI*s.cp))); a.x = px + off; a.clW = s.cp;
     if(Math.abs(off) < 6*a.k){ a.pose = 'climbB'; a.flip = 1; } else { a.pose = dy < 0 ? 'cling' : 'clingD'; a.flip = off > 0 ? 1 : -1; }
     if(Math.abs(dy) < 2){ a.y = s.cl; a.x = px; a.q.shift(); } else a.y += Math.sign(dy)*mv; return; }
@@ -10944,7 +11193,7 @@ function pstep(a, dt){
     if(my === 'x'){ pclr(a); a._tx = W.fx; toFloor(a); a._tx = null; a.q.push({wand: 1, i: s.i}); return; }   /* 11.09: 캣타워·숨숨집에서도 낚싯대 쪽으로 바로 폴짝 */
     const rr = my === 'f' ? null : R.rows[a.row], by = rr ? (rowY(a.row) ?? a.y) : R.FL, x0 = rr ? rr.x0 + 14 : 16, x1 = rr ? rr.x1 - 14 : R.W - 16; a.y = by;
     const want = Math.max(x0, Math.min(x1, W.fx + side*(50 + (s.i > 1 ? 22 : 0))*k)), dx = want - a.x;
-    if(Math.abs(dx) > (a.pose === 'huntT' || a.pose === 'crouch' ? 26 : 8)){ a.flip = dx < 0 ? 1 : -1; a.x += Math.sign(dx)*Math.min(Math.abs(dx), (Math.abs(dx) > 50 ? 300 : 160)*dt); a.pose = Math.abs(dx) > 50 ? 'run' : 'walk'; s.ct = 0; return; }
+    if(Math.abs(dx) > (a.pose === 'huntT' || a.pose === 'crouch' ? 26 : 8)){ a.flip = dx < 0 ? 1 : -1; a.x += Math.sign(dx)*Math.min(Math.abs(dx), (Math.abs(dx) > 50 ? 400 : 200)*dt); a.pose = Math.abs(dx) > 50 ? 'run' : 'walk'; s.ct = 0; return; }
     a.flip = W.fx < a.x ? 1 : -1; const hgt = by - W.fy, moving = W.held && RT - W.lm < .35;
     if(hgt > 190*k || hgt < 0 || W.fx < x0 - 30 || W.fx > x1 + 30){ a.pose = 'sit'; s.ct = 0; return; }
     if(moving){ s.ct = 0; s.cool = Math.max(0, (s.cool || 0) - dt); if(hgt < 46*k){ if(a.pose !== 'punch'){ a.st = 0; a.st0 = (a.st0 || 0) + 1; } a.pose = 'punch'; a.pdur = 99; a.st += dt; return; }   /* 흔드는 동안: 낮으면 앞발로 탁탁, 높으면 마구 뛰어올라 잡기 */
@@ -10954,10 +11203,10 @@ function pstep(a, dt){
     if(myTurn && s.ct > 1.1 + (s.rnd || 0)){ const h = Math.max(10*k, Math.min(150*k, hgt - 36*k)); a.wj = {t: 0, d: .4 + h/420, h, by, x0: a.x, x1: a.x + (W.fx - a.x)*.85}; W.turn = a; W.tt = RT; s.ct = 0; }
     return; }
   if(s.wb){ a.pose = 'watchB'; const b = R.ball; if(!b.inB) a.flip = b.x < a.x ? 1 : -1; s.tt = (s.tt || 0) + dt; if((!s.hold && (b.landed || s.tt > 5)) || (s.hold && (b.inB || s.tt > 30 || (b.held !== 'hand' && b.landed)))) a.q.shift(); return; }
-  if(s.chase){ a.pose = 'run'; const b = R.ball; if(b.inB || (b.held && b.held !== a)){ a.q.shift(); return; } const dx = b.x - (a.x - 20*a.flip*a.k); if(Math.abs(dx) > 4){ a.flip = dx < 0 ? 1 : -1; a.x += Math.sign(dx)*Math.min(Math.abs(dx), 230*dt); }
+  if(s.chase){ a.pose = 'run'; const b = R.ball; if(b.inB || (b.held && b.held !== a)){ a.q.shift(); return; } const dx = b.x - (a.x - 20*a.flip*a.k); if(Math.abs(dx) > 4){ a.flip = dx < 0 ? 1 : -1; a.x += Math.sign(dx)*Math.min(Math.abs(dx), 330*dt); }
     if(!b.held && Math.abs(dx) < 12 && b.y > R.FL - 16 && Math.abs(b.vx) < 150){ a.ball = true; b.held = a; a.q.shift(); } if((s.tt = (s.tt || 0) + dt) > 9) a.q.shift(); return; }
   if(s.sync){ a.syncAt = s.sync; const o = s.with; s.t = (s.t || 0) + dt; if(!o || !R.pets.includes(o) || o.syncAt === s.sync || s.t > 7){ a.q.shift(); return; } if(o.q[0] && o.q[0].sync === s.sync){ a.q.shift(); return; } if(s.w) a.pose = s.w; return; }   /* 11.10: 둘이 같이 시작하도록 서로 기다리기 */
-  if(s.m){ const ty = (s.row != null ? (rowY(s.row) ?? s.y) : s.y) + (s.row != null ? s.dy : 0); if(!a.hop) a.hop = {j: !!(s.j || a.q[1] && a.q[1].lv != null && Math.hypot(s.x - a.x, ty - a.y) > 24), x0: a.x, y0: a.y, t: 0, d: Math.max(.35, Math.hypot(s.x - a.x, ty - a.y)/(s.wp === 'sniff' ? 30 : s.wp === 'run' ? 300 : a.kind === 'd' ? 215 : 146))*(Math.abs(a.y - ty) > 18 || (a.q[1] && a.q[1].lv != null && Math.hypot(s.x - a.x, ty - a.y) > 24) ? .7 : 1)}; if(s.j) a.hop.d = .34; else if(a.hop.j || Math.abs(a.y - ty) > 18) a.hop.d = Math.max(.5, a.hop.d);
+  if(s.m){ const ty = (s.row != null ? (rowY(s.row) ?? s.y) : s.y) + (s.row != null ? s.dy : 0); if(!a.hop) a.hop = {j: !!(s.j || a.q[1] && a.q[1].lv != null && Math.hypot(s.x - a.x, ty - a.y) > 24), x0: a.x, y0: a.y, t: 0, d: Math.max(.35, Math.hypot(s.x - a.x, ty - a.y)/(s.wp === 'sniff' ? 30 : s.wp === 'run' ? 390 : a.kind === 'd' ? 215 : 146))*(Math.abs(a.y - ty) > 18 || (a.q[1] && a.q[1].lv != null && Math.hypot(s.x - a.x, ty - a.y) > 24) ? .7 : 1)}; if(s.j) a.hop.d = .34; else if(a.hop.j || Math.abs(a.y - ty) > 18) a.hop.d = Math.max(.5, a.hop.d);
     const h = a.hop; h.t += dt; const u = Math.min(1, h.t/h.d), up = h.y0 - ty, big = Math.abs(up) > 18 || h.j, v = big ? Math.max(0, Math.min(1, (u - .07)/.86)) : u; a.x = h.x0 + (s.x - h.x0)*v; const lift = Math.abs(up) > 4 || h.j ? Math.sin(Math.PI*v)*(up > 4 ? 22 + up*0.25 : up < -4 ? 18 : 16) : 0; a.y = h.y0 + (ty - h.y0)*v - lift; if(R.fb && a.x < R.x0 + 20 && !s.top) a.y = Math.max(a.y, R.fb + 50*a.k);   /* 10.96: 액자 안으로 안 들어가게 */
     if(Math.abs(s.x - h.x0) > 1) a.flip = s.x < h.x0 ? 1 : -1; a.lean = 0;
     if(big){ const air = u >= .07 && u <= .93; if(a.kind === 'c') a.pose = air ? (up > 4 ? (v < .55 ? 'leapU' : 'reach') : up < -4 ? 'leapD' : (v < .5 ? 'leapU' : 'leapD')) : 'crouch'; else { a.pose = air ? 'run' : 'bow'; if(air) a.lean = (up > 0 ? .5 : -.45)*Math.sin(Math.PI*Math.min(1, v*1.2)); } }
@@ -11066,16 +11315,23 @@ function pomCost(a, P){ const sv = {q: a.q, hop: a.hop, st: a.st, x: a.x, y: a.y
   catch(_){ t = 1e3 + Math.hypot(a.x - P.x, a.y - P.y); }
   finally{ Math.random = rnd; a.q = sv.q; a.hop = sv.hop; a.st = sv.st; a.x = sv.x; a.y = sv.y; a.lv = sv.lv; a.row = sv.row; a.pose = sv.pose; a._tx = sv.tx; }
   return t; }
-function pomHit(P0){ const P = P0 && P0.top ? P0 : R.pom, now = Date.now(); P.amp = 1; P.taps = P.taps.filter(t => now - t < 30000).concat(now); const bored = P.taps.length > 8;
+function pomHit(P0){ pomHit0(P0); cats().forEach(c => c.q.forEach(q => { if(q.m && !q.j && !q.wp) q.wp = 'run'; })); }   /* 11.42: 방울·물고기면 모두 빠르게 */
+function pomHit0(P0){ const P = P0 && P0.top ? P0 : R.pom, now = Date.now(); P.amp = 1; P.taps = P.taps.filter(t => now - t < 30000).concat(now); const bored = P.taps.length > 8;
   const cs = cats().slice(); if(!cs.length) return; const cm = new Map(cs.map(a => [a, pomCost(a, P)])); cs.sort((a, b) => cm.get(a) - cm.get(b));   /* 11.21: 실제로 가는 길 시간으로 — 먼저 도착하는 고양이가 치고 늦게 오는 고양이가 구경 */   /* 10.97: 선반·집에 있던 고양이도 내려와서 반응 */ const a = cs[0];
   pclr(a); if(P.lv === 'h') toHouseTop(a, 1); else if(P.lv) walkTo(a, P.lv); else toFloor(a); const by = P.base ?? R.FL, sx = P.seat ?? P.x + 41*a.k, fl = P.sflip || 1; if(bored){ pgo(a, P.lv ? sx : sx + 30, by); ppo(a, 'sit', 3, () => { a.flip = fl; }); return; }
-  if(P.seat != null) a.q.push({m: 1, x: sx, y: by, j: 1}); else pgo(a, sx, by); ppo(a, P.lv ? 'sit' : 'hunt', P.lv ? .4 : 1, () => { a.flip = fl; a.x = sx; }); ppo(a, 'punch', 2.8, () => { a.flip = fl; a.x = sx; }); ppo(a, 'face', 1.4); ppo(a, 'sit', .4);
+  if(P.seat != null) a.q.push({m: 1, x: sx, y: by, j: 1}); else pgo(a, sx, by); ppo(a, P.lv ? 'sit' : 'hunt', P.lv ? .4 : 1, () => { a.flip = fl; a.x = sx; }); ppo(a, 'punch', 7.5, () => { a.flip = fl; a.x = sx; }); ppo(a, 'face', 1.4); ppo(a, 'sit', .4, () => { WCH.forEach(b => { if(b.q[0] && b.q[0].p === 'watch') b.q.shift(); }); });   /* 11.42: 더 오래 놀고, 끝나면 구경하던 고양이도 바로 제 할 일로 */   /* 11.40: 노는 시간 두 배 */
   if(P.frameHang && R.kb){ a.q.push({m: 1, x: R.sx - 10*a.k, y: R.hY, j: 1}); climbFrame(a) || hangFrame(a, 1); }   /* 11.21: 방울 놀이 뒤 액자 밑에 매달려 오른쪽으로 → 높은 캣타워 */
-  else if(P.obs){ walkTo(a, nT()); ppo(a, 'sit', 1.6); toNoteShelf(a); ppo(a, 'sit', 4); }   /* 전망대에 올라갔다가 책장으로 */
-  if(cs[1] && !P.lv){ const b = cs[1]; pclr(b); toFloor(b); pgo(b, sx + 78*a.k, R.FL); ppo(b, 'watch', 6, () => { b.flip = 1; }); ppo(b, 'sit', .5); }
-  else if(cs[1] && P.frameHang && R.kb){ const b = cs[1]; pclr(b); b.watchP = P; walkTo(b, R.kb); const mx = (R.brA + R.brB)/2 + 10*b.k; pgo(b, R.brB - 4, brY(R.brB - 4)); pgo(b, mx, brY(mx)); ppo(b, 'watch', 7, () => { b.flip = 1; }); ppo(b, 'sit', .5); }   /* 11.14: 브릿지에서 구경 */
-  else if(cs[1] && P.obs){ const b = cs[1]; pclr(b); b.watchP = P; const hi = R.lv.findIndex(q => q.bub); walkTo(b, hi + 1); ppo(b, 'watch', 7, () => { b.flip = 1; }); ppo(b, 'sit', .5); }
-  cs.slice(2).forEach((b, j) => { pclr(b); outHouse(b); b._tx = sx; toFloor(b); b._tx = null; const wx = Math.max(R.x0 + 24, Math.min(R.W - 24, sx + (j % 2 ? -1 : 1)*(120 + j*34)*b.k)); b.q.forEach(q => { if(q.m && !q.j && !q.wp) q.wp = 'run'; }); pgo(b, wx, R.FL); ppo(b, 'watch', 6, () => { b.flip = wx > sx ? 1 : -1; }); ppo(b, 'sit', .5); catUp(b); }); }   /* 11.39: 3·4번째 고양이도 달려와 구경   /* 해먹에서 구경 */
+  else if(P.obs){ toNoteShelf(a) || toFloor(a); ppo(a, 'sit', 4); }   /* 11.42: 왼쪽 선반에서 꼭대기로 뛰어오르기 없앰 */   /* 전망대에 올라갔다가 책장으로 */
+  const WT = 24, toward = b => () => { b.flip = P.x > b.x ? -1 : 1; }, WCH = cs.slice(1), last = cs.length > 1 ? cs[cs.length - 1] : null, triEnd = () => { if(last && R.tri){ const x = R.tri.x0 + R.tri.w*.62; toFloor(last); last.q.forEach(q => { if(q.m && !q.j && !q.wp) q.wp = 'run'; }); pgo(last, x, R.FL); ppo(last, 'scratchT', 2.6, () => { last.flip = 1; last.x = x; }); pgo(last, R.tri.x0 + R.tri.w + 26*R.k, R.FL); ppo(last, 'sit', .5); } };   /* 맨 마지막에 온 고양이는 끝나고 삼각 스크래처를 긁고 지나감 */   /* 11.40: 구경도 두 배 · 3~4마리일 때 자리 나누기 */
+  if(P.frameHang && R.kb){   /* 물고기: 2·3등은 브릿지에서 (겹치지 않게), 4등은 스크래처 밑에서 구경하다 끝나면 한 번 긁기 */
+    cs.slice(1, 3).forEach((b, j) => { pclr(b); b.watchP = P; walkTo(b, R.kb); const x = R.brA + (R.brB - R.brA)*(j ? 0.28 : 0.72); pgo(b, R.brB - 4, brY(R.brB - 4)); pgo(b, x, brY(x)); ppo(b, 'watch', WT, () => { b.flip = 1; }); ppo(b, 'sit', .5); });
+    if(cs[3]){ const b = cs[3], S = R.sc[b.i] || R.sc[0]; pclr(b); toFloor(b); b.q.forEach(q => { if(q.m && !q.j && !q.wp) q.wp = 'run'; }); const wx = S ? S.x + 22*b.k : R.tx + 30; pgo(b, wx, R.FL); ppo(b, 'watch', WT, toward(b)); } triEnd(); return; }
+  if(P.obs && R.tower){   /* 방울: 2등은 해먹, 3·4등은 서로 다른 선반 위에서 구경 */
+    const hi = R.lv.findIndex(q => q.bub), sh = R.lv.map((q, i) => i).filter(i => !R.lv[i].bub && !R.lv[i].punch && !R.lv[i].obs && !R.lv[i].bridge).sort((x, y) => R.lv[x].y - R.lv[y].y);
+    if(cs[1]){ const b = cs[1]; pclr(b); b.watchP = P; walkTo(b, hi + 1); ppo(b, 'watch', WT, () => { b.flip = 1; }); ppo(b, 'sit', .5); }
+    cs.slice(2, 4).forEach((b, j) => { pclr(b); b.watchP = P; if(sh[j] != null) walkTo(b, sh[j] + 1); else if(!toNoteShelf(b)) toFloor(b); ppo(b, 'watch', WT, toward(b)); ppo(b, 'sit', .5); }); triEnd(); return; }
+  if(cs[1] && !P.lv){ const b = cs[1]; pclr(b); toFloor(b); pgo(b, sx + 78*a.k, R.FL); ppo(b, 'watch', WT, () => { b.flip = 1; }); ppo(b, 'sit', .5); }
+  cs.slice(2).forEach((b, j) => { pclr(b); outHouse(b); b._tx = sx; toFloor(b); b._tx = null; const wx = Math.max(R.x0 + 24, Math.min(R.W - 24, sx + (j % 2 ? -1 : 1)*(120 + j*34)*b.k)); b.q.forEach(q => { if(q.m && !q.j && !q.wp) q.wp = 'run'; }); pgo(b, wx, R.FL); ppo(b, 'watch', WT, () => { b.flip = wx > sx ? 1 : -1; }); ppo(b, 'sit', .5); if(b === last) triEnd(); else catUp(b); }); }   /* 11.39: 3·4번째 고양이도 달려와 구경 */
 const bubbles = () => R.rows.map((_, i) => i).filter(i => i >= 2 && rowY(i) != null && rowY(i) > swTop() + 30 && rowY(i) < R.FL - 40).map(rowY);
 /* 창문형 투명 해먹: 원목 테두리 + 투명 반구 + 양옆 흡착판 (f=1: 고양이 앞쪽 유리) */
 function drawBubble(x, y, f){ const X = RX, rx = 27, ry = 20;
@@ -11226,7 +11482,10 @@ function petHead(a){ if(a.rg && a.rg.hc && !RIG_OLD.has(a.pose)) return [a.x + a
 function inBody(a, p){ if(a.rg && a.rg.bb && !RIG_OLD.has(a.pose)){ const b = a.rg.bb, lx = (p.x - a.x)/(a.flip*a.k), ly = (p.y - a.y)/a.k; return lx >= b[0] && lx <= b[1] && ly >= b[2] && ly <= b[3]; } const wide = WIDE.has(a.pose) && !(a.kind === 'c' && a.pose === 'sleep'), cl = a.pose === 'climbU' || a.pose === 'climbD', x0 = cl ? -14 : wide ? -38 : -18, x1 = cl ? 14 : wide ? 32 : 18, y0 = cl ? -52 : wide ? -36 : -62;
   const lx = (p.x - a.x)/(a.flip*a.k), ly = (p.y - a.y)/a.k; return lx >= x0 && lx <= x1 && ly >= y0 && ly <= 4; }
 const isMov = a => !!(a.hop || a.wj || (a.q[0] && (a.q[0].m || a.q[0].meal || a.q[0].cl != null || a.q[0].fc != null || a.q[0].fh != null)));   /* 11.36: 이동 중(걷기·점프·오르내리기·매달리기)에는 동물 터치를 받지 않음 */
-function roomHit(p, e){ if(!R.cv || R.cv.style.display === 'none' || $('lib').classList.contains('hidden') || $('lib').classList.contains('selecting')) return null; if(p.x < 0 || p.y < 0 || p.x > R.W || p.y > R.H) return null; const b = R.ball, k = R.k;
+function roomHit(p, e){ const f = roomHit0(p, e); if(!f){ if(R.cv && R.cv.style.display !== 'none' && !$('lib').classList.contains('hidden') && R.pets.some(a => a.pose !== 'house' && a.pose !== 'dhouse' && (inBody(a, p) || (() => { const [hx, hy] = petHead(a); return Math.hypot(p.x - hx, p.y - hy) < 22; })()))) return () => {}; return null; }   /* 11.42: 움직이는 동물을 눌러도 뒤의 노트가 열리지 않게 */ if(R.drag) return f;   /* 11.40: 동물을 꾹 누르면 들어 옮기기 (짧게 누르면 원래 반응) */
+  const a = R.pets.find(a => !isMov(a) && !a.ng && !['house', 'dhouse', 'held'].includes(a.pose) && a.lv !== 'k' && (inBody(a, p) || (() => { const [hx, hy] = petHead(a); return Math.hypot(p.x - hx, p.y - hy) < 20; })()));
+  return a ? () => holdStart(a, p, f) : f; }
+function roomHit0(p, e){ if(!R.cv || R.cv.style.display === 'none' || $('lib').classList.contains('hidden') || $('lib').classList.contains('selecting')) return null; if(p.x < 0 || p.y < 0 || p.x > R.W || p.y > R.H) return null; const b = R.ball, k = R.k;
   if(R.basket && Math.abs(p.x - R.basket.x) < 24*k && p.y > R.FL - 30*k && p.y < R.FL + 6) return () => basketTake(p);
   if(dogs().length && !b.held && !b.inB && Math.hypot(p.x - b.x, p.y - b.y) < 34) return () => { R.drag = [{x: p.x, y: p.y, t: performance.now()}]; b.held = 'hand'; b.vx = b.vy = 0; scrollLock(true); dogsAttend(); };
   { const C = cubbyBox(); if(p.x > C.x0 - 4 && p.x < C.x1 + 4 && p.y > C.mid && p.y < R.FL + 6) return treatGive; }
@@ -11253,10 +11512,45 @@ function roomHit(p, e){ if(!R.cv || R.cv.style.display === 'none' || $('lib').cl
     return () => { pclr(a); a.flip = p.x < a.x ? 1 : -1; ppo(a, a.kind === 'c' ? 'happy' : 'wiggle', 1.2); }; }
   if(Math.abs(p.x - R.hX) < 27*hs && p.y > R.hY - 36*hs && p.y < R.hY + 4 && cats().length) return () => { const a = cats().find(c => c.pose !== 'house') || cats()[0]; pclr(a); goHouse(a, 20); };
   return null; }
+/* 11.40: 꾹 눌러 들어 옮기기 — 강아지는 정면 보고 발버둥, 고양이는 앞발 앞으로 나란히 · 뒷다리 축 */
+function heldDraw(a, C, dog){ const X = RX, t = RT, W = dog ? 1.12 : 1; X.save(); X.translate(a.x, a.y); X.scale(a.k, a.k); X.lineCap = 'round';
+  const kick = i => dog ? Math.sin(t*15 + i*Math.PI)*5 : Math.sin(t*2 + i)*0.8;
+  X.strokeStyle = shd(C.b, -.06); X.lineWidth = dog ? 6 : 5; X.beginPath(); X.moveTo(3, -6); X.bezierCurveTo(6, 4, dog ? 10 + Math.sin(t*12)*5 : 5, 12, dog ? 12 + Math.sin(t*12)*7 : 4 + Math.sin(t*1.5)*1.5, dog ? 14 : 22); X.stroke();   /* 꼬리 */
+  const leg = (x, y0, y1, dx, col, wd) => { X.strokeStyle = col; X.lineWidth = wd; X.beginPath(); X.moveTo(x, y0); X.quadraticCurveTo(x + dx*.4, (y0 + y1)/2, x + dx, y1); X.stroke(); X.fillStyle = C.l; X.beginPath(); X.ellipse(x + dx, y1 + 1, 3.6*W, 2.6, 0, 0, 7); X.fill(); };
+  [-1, 1].forEach((s2, i) => leg(s2*7*W, -8, dog ? 10 + kick(i)*.6 : 15, dog ? s2*2 + kick(i) : s2*1 + kick(i), shd(C.b, -.04), dog ? 6 : 5.5));   /* 뒷다리: 고양이는 축, 강아지는 버둥 */
+  const g = X.createRadialGradient(0, -24, 4, 0, -16, 26); g.addColorStop(0, shd(C.b, .1)); g.addColorStop(1, shd(C.b, -.08)); X.fillStyle = g; X.beginPath(); X.ellipse(0, -18, 13*W, 19, 0, 0, 7); X.fill();   /* 늘어진 몸 */
+  X.fillStyle = C.l; X.beginPath(); X.ellipse(0, -26, dog ? 8 : 6.5, dog ? 10 : 9, 0, 0, 7); X.fill();
+  { const arm = (s2, wv) => { const x0 = s2*7*W, y0 = -30, x1 = s2*(12 + wv*.4)*W, y1 = -58 + Math.abs(wv)*.5; X.strokeStyle = shd(C.b, .1); X.lineWidth = dog ? 6 : 5.5; X.beginPath(); X.moveTo(x0, y0); X.quadraticCurveTo(s2*11*W, (y0 + y1)/2, x1, y1); X.stroke(); X.fillStyle = C.l; X.beginPath(); X.ellipse(x1, y1 - 1, 3.6*W, 3.2, 0, 0, 7); X.fill(); };   /* 앞발 만세 (강아지는 흔들흔들) */
+    [-1, 1].forEach((s2, i) => arm(s2, dog ? Math.sin(t*14 + i*Math.PI)*6 : Math.sin(t*2 + i)*1)); }
+  if(dog) dogHead(Object.assign({}, a, {pose: 'sit'}), C, 0, -42, 1, t); else catHead(a, C, 0, -42, 'open', Math.sin(t*2)*.05);
+  X.restore(); }
+function dropBall(a){ const b = R.ball; a.ball = false; if(b.held === a){ b.held = null; b.x = a.x - 24*(a.flip || 1)*(a.k || 1); b.y = Math.min(a.y - 10, R.FL - 6); b.vx = 0; b.vy = 0; b.landed = false; } }   /* 11.44: 공을 문 강아지가 굳지 않게 */
+function holdStart(a, p, f){ R.drag = [{x: p.x, y: p.y, t: performance.now()}]; R.dragKind = 'pet'; R.hold = {a, f, on: 0, p0: p, p}; scrollLock(true); R.hold.tm = setTimeout(() => { if(R.hold && R.hold.a === a && !R.hold.on) holdOn(); }, 430); }
+function holdOn(){ const H = R.hold, a = H.a; H.on = 1; if(a.ball || R.ball.held === a) dropBall(a); pclr(a, 1); a.fs = 0; a.ball = null; if(a.lv === 'n') a.dy = 0; a.lv = 'f'; a.q = [{held: 1}]; a.pose = 'held'; holdPos(H.p); try{ navigator.vibrate && navigator.vibrate(15); }catch(_){} }
+function holdPos(p){ const a = R.hold.a; a.x = Math.max(R.x0 + 14, Math.min(R.W - 14, p.x)); a.y = Math.max(50*a.k, Math.min(R.FL, p.y + 26*a.k)); }
+function holdMove(cx, cy){ const r = R.cv.getBoundingClientRect(), H = R.hold, p = {x: cx - r.left, y: cy - r.top}; H.p = p; R.tPtr = Date.now(); if(!H.on && Math.hypot(p.x - H.p0.x, p.y - H.p0.y) > 14) holdOn(); if(H.on) holdPos(p); }
+function holdUp(){ const H = R.hold; clearTimeout(H.tm); R.drag = null; R.dragKind = null; R.hold = null; scrollLock(false); if(!H.on){ H.f && H.f(); return; } petDrop(H.a); }
+/* 놓은 곳 아래에서 가장 가까운 자리로 떨어져 사뿐히 착지 (공중에 뜨지 않게) */
+function petDrop(a){ const x = a.x, y = a.y, k = a.k, cand = [{y: R.FL, lv: 'f'}];
+  R.rows.forEach((r, i) => { if(!rowOk(i)) return; const ry = rowY(i); if(x > r.x0 + 10 && x < r.x1 - 10) cand.push({y: ry, lv: 'n', row: i}); });
+  let frame = null;
+  if(a.kind === 'c' && R.tower){ R.lv.forEach((L, i) => { const w = (L.bridge ? 80 : 66)*k, x0 = L.bub ? L.x - 27 : L.obs ? L.x - 30 : L.side < 0 ? R.tx + 8 - w : R.tx - 8, x1 = L.bub ? L.x + 27 : L.obs ? L.x + 30 : x0 + w; if(x > x0 && x < x1) cand.push({y: L.y + (L.bub ? 9 : 0), lv: i + 1}); });
+    const fx0 = R.fx0 != null ? R.fx0 : null, fx1 = R.fx1, ft = R.ft; if(R.fb && fx0 != null && ft != null && x > fx0 + 6 && x < fx1 - 6 && y > ft - 30 && y < R.fb + 20) frame = {fx0, fx1, ft}; }
+  pclr(a, 1); a.q = []; a.ng = a.kind === 'c' ? 1 : 0; clearTimeout(a.ngT); a.ngT = setTimeout(() => { a.ng = 0; }, 30000);
+  if(frame){ a.q.push({fc: frame.ft + 34*k, px: Math.max(frame.fx0 + 20, Math.min(frame.fx1 - 20, x)), face: 1}); a.q.push({m: 1, x: Math.max(frame.fx0 + 20, Math.min(frame.fx1 - 20, x)) + 4*k, y: frame.ft, j: 1, top: 1}); ppo(a, 'sit', .9);   /* 액자 위로 올라간 다음 가까운 길로 */
+    let best = 1, bd = 1e9; R.lv.forEach((L, q) => { if(L.bub) return; const d = Math.abs(L.y - frame.ft) + (L.y < frame.ft - 150 ? 999 : 0); if(d < bd){ bd = d; best = q + 1; } }); const N = nodeAt(best);
+    a.q.push({m: 1, x: frame.fx1 - 18*k, y: frame.ft, top: 1}); a.q.push({m: 1, x: N.x, y: N.y, j: 1, top: 1}); plv(a, best); petAfter(a); return; }
+  const below = cand.filter(c => c.y >= y - 10).sort((u, v) => u.y - v.y)[0] || cand[0];
+  a.q.push({fall: below.y}); if(below.lv === 'n'){ a.q.push({lv: 'n', row: below.row}); a.dy = 0; } else a.q.push({lv: below.lv});
+  ppo(a, 'crouch', .25); petAfter(a); }
+function petAfter(a){ if(a.kind === 'd'){ ppo(a, 'sit', 2.4, () => { a.fs = 1; rheart(a.x, a.y - 58*a.k); setTimeout(() => rheart(a.x, a.y - 62*a.k), 500); }); ppo(a, 'wiggle', .8, () => { a.fs = 0; }); return; }   /* 강아지: 정면 보고 하트 */
+  ppo(a, 'sit', .6); walkTo(a, 0); a.q.forEach(q => { if(q.m && !q.j && !q.wp) q.wp = 'run'; }); const S = R.sc[a.i] || R.sc[0];   /* 고양이: 자기 스크래처로 달려가 긁기 (가는 동안은 못 잡음) */
+  if(S){ a.q.push({m: 1, x: S.x, y: R.FL + 1, wp: 'run'}); ppo(a, 'scratchB', 3.2, () => { a.flip = 1; }); } else ppo(a, 'scratch', 2.4, () => { a.flip = 1; });
+  ppo(a, 'sit', .4, () => { a.ng = 0; }); catUp(a); }
 /* 공을 잡는 동안에는 책장·폴더 스크롤을 잠깐 멈춤 */
 function scrollLock(on){ ['shelfWrap', 'folders'].forEach(id => { const el = $(id); if(el) el.style.overflow = on ? 'hidden' : ''; }); $('lib').classList.toggle('ballDrag', on); }
-function ballMove(cx, cy){ if(!R.drag) return; if(R.dragKind === 'wand'){ wandMove(cx, cy); return; } const r = R.cv.getBoundingClientRect(), b = R.ball; b.x = Math.max(R.x0 + 8, Math.min(R.W - 8, cx - r.left)); b.y = Math.max(24, Math.min(R.FL - 6, cy - r.top));   /* 10.99: 공을 화면 위쪽까지 들어 올릴 수 있게 */ R.drag.push({x: b.x, y: b.y, t: performance.now()}); if(R.drag.length > 8) R.drag.shift(); R.tPtr = Date.now(); }
-function ballUp(){ if(!R.drag) return; if(R.dragKind === 'wand'){ wandUp(); return; } const now = performance.now(), D = R.drag, a = D.find(q => now - q.t < 90) || D[0], z = D[D.length - 1], dt = Math.max(.016, (z.t - a.t)/1000), b = R.ball; b.held = null; b.vx = Math.max(-1100, Math.min(1100, (z.x - a.x)/dt)); b.vy = Math.max(-1300, Math.min(700, (z.y - a.y)/dt)); R.drag = null; scrollLock(false);
+function ballMove(cx, cy){ if(!R.drag) return; if(R.dragKind === 'pet'){ holdMove(cx, cy); return; } if(R.dragKind === 'wand'){ wandMove(cx, cy); return; } const r = R.cv.getBoundingClientRect(), b = R.ball; b.x = Math.max(R.x0 + 8, Math.min(R.W - 8, cx - r.left)); b.y = Math.max(24, Math.min(R.FL - 6, cy - r.top));   /* 10.99: 공을 화면 위쪽까지 들어 올릴 수 있게 */ R.drag.push({x: b.x, y: b.y, t: performance.now()}); if(R.drag.length > 8) R.drag.shift(); R.tPtr = Date.now(); }
+function ballUp(){ if(!R.drag) return; if(R.dragKind === 'pet'){ holdUp(); return; } if(R.dragKind === 'wand'){ wandUp(); return; } const now = performance.now(), D = R.drag, a = D.find(q => now - q.t < 90) || D[0], z = D[D.length - 1], dt = Math.max(.016, (z.t - a.t)/1000), b = R.ball; b.held = null; b.vx = Math.max(-1100, Math.min(1100, (z.x - a.x)/dt)); b.vy = Math.max(-1300, Math.min(700, (z.y - a.y)/dt)); R.drag = null; scrollLock(false);
   if(Math.hypot(b.vx, b.vy) < 60){ dogs().forEach(pclr); return; } fetchBall(); }
 function roomInit(){ if(R.cv) return; const cv = document.createElement('canvas'); cv.id = 'room'; $('libBody').appendChild(cv); R.cv = cv; $('lib').classList.add('hasRoom');
   roomLayout(true); roomPets(); addEventListener('resize', () => { if(R.cv) roomLayout(); });
