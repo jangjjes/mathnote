@@ -1144,7 +1144,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.44';
+const APP_VER = '11.45';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -3710,7 +3710,8 @@ $('wrap').addEventListener('pointerdown', e => {
       if(EH && Math.hypot(EH[0]-x, EH[1]-y) < 26/scale){ snap(); const sh = selSet.shapes[0], ap0 = asymAP(sh).slice(), C = ellMap(sh)(ap0); drag = {k:'ers', sh, C, d0: Math.max(1, Math.hypot(EH[0]-C[0], EH[1]-C[1])), k0: sh.k || 1, ap0}; activeId = e.pointerId; return; }
       const CH = circleHandle();
       if(CH && Math.hypot(CH[0]-x, CH[1]-y) < 26/scale){ snap(); const sh = selSet.shapes[0]; drag = {k:'crs', sh, C: circleGeo(sh).C}; activeId = e.pointerId; return; }
-      const DH = domHandles(), dhi = DH ? DH.findIndex(q => Math.hypot(q[0]-x, q[1]-y) < 24/scale) : -1;
+      const DH = domHandles(); let dhi = DH ? DH.findIndex(q => Math.hypot(q[0]-x, q[1]-y) < 24/scale) : -1;
+      if(dhi >= 0){ const dd = Math.hypot(DH[dhi][0]-x, DH[dhi][1]-y), oth = [heightHandle(), widthHandle(), asymHandle()].filter(Boolean).map(q => Math.hypot(q[0]-x, q[1]-y)); if(oth.some(d => d < 26/scale && d <= dd)) dhi = -1; }   /* 11.45: 정의역 끝 점이 가로·세로·꼭짓점 손잡이와 겹치면 더 가까운 쪽 (√x 가로 손잡이가 안 먹던 문제) */
       if(dhi >= 0){ snap(); drag = {k:'dom', sh: selSet.shapes[0], side: DH[dhi].side != null ? DH[dhi].side : dhi}; activeId = e.pointerId; return; }
       const LE = linEnds(), lei = LE ? LE.findIndex(q => Math.hypot(q[0]-x, q[1]-y) < 26/scale) : -1;
       if(lei >= 0){ snap(); const sh = selSet.shapes[0]; if(sh.ls == null) sh.ls = shapeFn(sh)(1) - linB(sh); drag = {k:'lnE', sh, side: lei}; activeId = e.pointerId; return; }
