@@ -853,6 +853,27 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 #subBox .subPlan.best{border-color:#f8c9a6;background:#fff8f2}#subBox .subPrice{font-size:26px;font-weight:800;color:var(--acc)}#subBox small{color:#636366;font-size:12px;line-height:1.35}
 #subBox .subPlan button{margin-top:auto;min-height:38px;border-radius:12px;border:0;background:#ececf0;color:#8e8e93;font-weight:700;font-size:12.5px}
 #subBox .subSafe{margin:14px 0 6px;font-weight:800;color:#15803d;font-size:15px}#subBox ul{margin:0 0 12px;padding-left:20px;color:#3a3a3c;font-size:13.5px;line-height:1.5}
+
+/* 11.46: 위쪽 버튼 2/3 크기(글자는 두 줄), 날짜는 책장 버튼 바로 옆, 꺼진 기능은 흐리게 */
+#top .topBook{font-size:11px!important;padding:0 8px!important;gap:4px!important;margin-left:5px!important;height:34px!important;line-height:1.08}
+#top .topBook svg{width:14px!important;height:14px!important;flex:none}
+#top .topBook span{white-space:normal;display:inline-block;max-width:4.3em;text-align:left;word-break:keep-all}
+#top #noteName{flex:0 1 auto!important;min-width:0!important;max-width:none!important;text-align:left;margin-left:2px;padding-left:4px!important}
+#top #back{margin-right:4px!important}
+.featOff{opacity:.36!important;filter:grayscale(1)}
+.ftList{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ftRow{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
+.ftRow input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
+.ftRow b{display:block;font-size:16px}.ftRow small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.dcPetsBtn{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;text-align:left;cursor:pointer}
+.dcPetsBtn b{display:block;font-size:15px}.dcPetsBtn small{display:block;color:var(--mut);font-size:13px}.dcPetsBtn em{margin-left:auto;font-style:normal;font-size:22px;color:var(--mut)}
+.dcTitle{display:flex;align-items:center;gap:8px}.dcTitle button{border:0;background:#f2f2f5;border-radius:10px;width:34px;height:34px;font-size:22px;line-height:1;cursor:pointer}
+.dcPet{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;background:#fffdf9}.dcPet>b{display:block;font-size:14px;margin-bottom:6px}
+.dcBrs{display:flex;flex-wrap:wrap;gap:6px}.dcBr2{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;cursor:pointer;min-width:64px}
+.dcBr2 small{font-size:11px}.dcBr2.on,.dcCol.on{border-color:var(--acc);background:#fff4ec;box-shadow:0 0 0 1px var(--acc)}
+.dcCols{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.dcCols>small{color:var(--mut);margin-right:2px;font-size:12px}
+.dcCol{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;cursor:pointer}
+.dcCol i{width:22px;height:22px;border-radius:50%;display:block}.dcCol small{font-size:11px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 </head>
@@ -1144,7 +1165,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.45';
+const APP_VER = '11.46';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1446,7 +1467,7 @@ function noteSeqSave(base, nm){ const k = noteSeqOf(base, nm); if(!k) return; tr
 function madeTime(n){ if(!n.made) return ''; const d = new Date(n.made); if(LANG === 'ko'){ const h = d.getHours(); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; } try{ return d.toLocaleTimeString(navigator.language || 'en', {hour: 'numeric', minute: '2-digit'}); }catch(_){ return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; } }
 $('newNote').onclick = async () => {
   const d = new Date();
-  const base = TT`${d.getMonth()+1}월 ${d.getDate()}일 수업`;   // 10.76: 이름 없이 만들면 2, 3, 4… 번호 (지워도 다음 번호로)
+  const base = LANG === 'ko' ? `${d.getMonth()+1}/${d.getDate()} 수업` : TT`${d.getMonth()+1}월 ${d.getDate()}일 수업`;   /* 11.46: 3/25 수업 */   // 10.76: 이름 없이 만들면 2, 3, 4… 번호 (지워도 다음 번호로)
   const name = await dialog({title:T('새 노트'), input:noteNextName(base), ok:T('만들기')});
   if(!name) return;
   noteSeqSave(base, name);
@@ -3548,7 +3569,7 @@ function renderInk(){
       bar.style.top = Math.min($('wrap').clientHeight - bar.offsetHeight - 6, maxY*scale + 14) + 'px'; }
   } else bar.classList.add('hidden');
 }
-function renderAll(){ renderBg(); renderInk(); { const hb = P().shapes.some(s => s.bk); $('tAns').classList.toggle('hidden', !hb || !ansApp() || !P().shapes.some(s => { const b = s.bk && books.find(x => x.id === s.bk); return b && b.ansOk === 1; }));   /* 10.56: 답을 보여 줄 수 있을 때만 */ $('tSol').classList.toggle('hidden', !hb); if(hb){ const bs = P().shapes.filter(s => s.bk).map(s => books.find(b => b.id === s.bk)), known = bs.length && bs.every(Boolean); $('tAns').disabled = !!known && !bs.some(b => b.key); $('tSol').disabled = !!known && !bs.some(b => b.ans); } $('tAns').classList.toggle('on', ansOn && hb); if(ansOn && hb && (!ansOvl || ansOvl.pid !== P().id)) ansOvlBuild(); } $('pageInfo').textContent = (cur+1)+'/'+pages.length; document.querySelectorAll('[data-bg]').forEach(b => b.classList.toggle('on', b.dataset.bg === bgBase(P().bg))); markBc(); updateUR(); }
+function renderAll(){ renderBg(); renderInk(); { const hb = P().shapes.some(s => s.bk); $('tAns').classList.toggle('hidden', !hb || !ansApp() || !P().shapes.some(s => { const b = s.bk && books.find(x => x.id === s.bk); return b && b.ansOk === 1; }));   /* 10.56: 답을 보여 줄 수 있을 때만 */ $('tSol').classList.remove('hidden'); if(hb){ const bs = P().shapes.filter(s => s.bk).map(s => books.find(b => b.id === s.bk)), known = bs.length && bs.every(Boolean); $('tAns').disabled = !!known && !bs.some(b => b.key); $('tSol').disabled = !!known && !bs.some(b => b.ans); } $('tAns').classList.toggle('on', ansOn && hb); if(ansOn && hb && (!ansOvl || ansOvl.pid !== P().id)) ansOvlBuild(); } $('pageInfo').textContent = (cur+1)+'/'+pages.length; document.querySelectorAll('[data-bg]').forEach(b => b.classList.toggle('on', b.dataset.bg === bgBase(P().bg))); markBc(); updateUR(); }
 
 let redoStack = [];
 // 되돌리기 기록: 선 목록은 참조만 복사 (선을 바꿀 땐 cow 로 새로 만들어 바꿈), 도형은 작아서 통째로
@@ -6463,7 +6484,7 @@ $('ansClose').onclick = ansClose;
 $('tAns').onclick = () => ansToggle();
 $('ansShow').onclick = () => { ansClose(); ansToggle(true); };
 $('tSol').onclick = () => { closeFlys(); closePop();
-  const sh = (selSet && selSet.shapes.find(s => s.bk)) || P().shapes.find(s => s.bk); if(!sh) return;
+  const sh = (selSet && selSet.shapes.find(s => s.bk)) || P().shapes.find(s => s.bk); if(!sh){ toast(T('이 쪽에는 교재에서 불러온 문제가 없어요 · 교재 불러오기로 문제를 넣으면 해설을 볼 수 있어요'), 3200); return; }
   openAns({id: sh.bk}, sh.bp, sh.pdf ? null : sh.br, sh); };
 $('bookAnsGo').onclick = () => { const bk = bookCur; bookClose(); bookFree(); openAns(bk, 0, null); };
 $('bookBtn').onclick = () => bookManage();
@@ -10375,6 +10396,7 @@ async function start(){
   if(store === local) loaded = await local.loadLib();
   $('storeNote').textContent = (store.kind === 'cloud' ? T('내 Claude 계정에 자동 저장 · 다른 기기에서도 열려요') : T('이 탭에 자동 저장돼요')) + T(' · 버전 ') + APP_VER;
   lib = loaded && loaded.notes ? loaded : {folders:[], notes:[]};
+  try{ if(!localStorage.getItem('mn2-feat')){ let had = (lib.notes || []).length > 0; if(!had){ try{ had = ((await kv.get('mn2-books')) || []).length > 0; }catch(_){} } localStorage.setItem('mn2-feat', JSON.stringify(had ? {book: 1, lesson: 1} : {book: 0, lesson: 0})); } featApply(); }catch(_){}   /* 11.46: 처음 설치는 교재·수업 도구 꺼 둠 (이미 쓰던 기기는 켜 둠) */
   lib.folders ||= [];
 
   // 예전 수학노트 파일에서 쓰던 내용 가져오기
@@ -11050,7 +11072,7 @@ function roomLayout(force){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBod
     if(room.dogs.length){ const n = one ? Math.min(4, room.dogs.length) : 1, gap = 34*k, pw = 76*k, x0 = R.cx0 + (R.cx1 - R.cx0)*.42 - (n - 1)*pw/2; for(let i = 0; i < n; i++) R.bowls.push({kind: 'd', x: x0 + i*pw, w: 0, pi: i}, {kind: 'd', x: x0 + i*pw + gap, w: 1, pi: i}); } }   /* 11.36: 밥그릇·물그릇 (고양이용·강아지용 따로) */
   if(R.ball.inB == null){ R.ball.inB = !!R.basket; R.ball.col = '#3D7BE0'; }
   if(!R.ball.x || R.ball.x > w || R.ball.x < side) Object.assign(R.ball, {x: Math.min(side + (w - side)*0.34, R.cush - 50), y: R.FL - 6, vx: 0, vy: 0, held: null}); else R.ball.y = Math.min(R.ball.y, R.FL - 6); }
-function roomPets(){ const old = R.pets; R.pets = [];
+function roomPets(){ petsReg(); const old = R.pets; R.pets = [];
   const mx = room.cats.length && room.dogs.length ? 2 : 4;   /* 11.36: 한 종류만이면 4마리까지, 함께면 각 2마리 */
   room.cats.slice(0, mx).forEach((coat, i) => { const o = old.find(a => a.kind === 'c' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'c', i, coat, x: i ? R.cx0 + 70 + (i - 1)*44 : (R.sc[0] ? R.sc[0].x + 30 : R.tx + 40), y: i === 1 || i === 2 ? R.CT : R.FL, lv: i === 1 || i === 2 ? 'c' : 'f', pose: 'sit', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); });
   room.dogs.slice(0, mx).forEach((coat, i) => { const o = old.find(a => a.kind === 'd' && a.i === i); R.pets.push(o ? Object.assign(o, {coat}) : {kind: 'd', i, coat, x: R.cush - i*46, y: R.FL, lv: 'f', pose: 'lie', flip: 1, q: [], st: 0, pet: 0, k: R.k, hop: null}); });
@@ -11620,52 +11642,84 @@ function guideIcon(k){ const cat = {x: 22, y: 42, flip: 1, k: .62, coat: (room.c
   else if(k === 'house'){ drawHouse(22, 38); drawPeek(cat, 22, 38); }
   else if(k === 'sleep'){ cat.pose = 'sleep'; petIcon(cat, 0); RX.fillStyle = '#8a7d70'; RX.font = '10px sans-serif'; RX.fillText('z', 32, 12); RX.fillText('z', 37, 7); }
   else { cat.pose = 'petme'; petIcon(cat, 0); } }
-function decorOpen(){ const coatBtns = (map, cur, kind, i) => Object.keys(map).map(k => `<button class="dcCoat ${cur === k ? 'on' : ''}" data-kind="${kind}" data-i="${i}" data-coat="${k}" title="${esc(T(map[k].n))}"><i style="background:${map[k].b};${light(map[k].b) ? 'box-shadow:inset 0 0 0 1px #d6d0c6' : ''}"></i><small>${esc(T(map[k].n))}</small></button>`).join('');
-  const brBtns = (map, cur, kind, i) => Object.keys(map).filter(k => map[k].br).map(k => `<button class="dcBr dcCoat ${cur === k ? 'on' : ''}" data-kind="${kind}" data-i="${i}" data-coat="${k}"><span data-pi="${kind}:${k}"></span><small>${esc(T(map[k].n))}</small></button>`).join('');
-  const coatOnly = (map) => Object.fromEntries(Object.entries(map).filter(([k, v]) => !v.br));
-  const petRows = (kind, map, arr, max) => { let h = `<div class="dcCnt" data-kind="${kind}">${[1, 2, 3, 4].slice(0, max).map(n => `<button data-n="${n}" class="${arr.length === n ? 'on' : ''}" aria-label="${n}"></button>`).join('')}</div>`;   /* 11.36: 마릿수 + 품종(그림) + 색 */
-    arr.forEach((c, i) => { h += `<div class="dcBrRow">${arr.length > 1 ? `<b>${i + 1}${T('번째')}</b>` : ''}<span class="dcCoats" style="width:100%"><small style="color:var(--mut);margin-right:4px">${kind === 'c' ? T('코리안 숏헤어') : T('믹스')}</small>${coatBtns(coatOnly(map), c, kind, i)}</span>${brBtns(map, c, kind, i)}</div>`; }); return h; };
-  const mix = room.cats.length && room.dogs.length ? 'both' : room.cats.length ? 'cat' : room.dogs.length ? 'dog' : 'none';
-  const thumb = (pl) => pl ? `<i style="background:#f2f2f7"><b style="left:10px;top:10px"></b><b style="left:36px;top:10px"></b><b style="left:62px;top:10px"></b><b style="left:10px;top:32px"></b></i>` : `<i style="background:${(SHELF_C[room.shelf] || SHELF_C.oak)[2]}"><b style="left:10px;top:8px"></b><b style="left:36px;top:8px"></b><b style="left:62px;top:8px"></b><s style="position:absolute;left:4px;right:4px;top:25px;height:4px;background:${(SHELF_C[room.shelf] || SHELF_C.oak)[0]}"></s><s style="position:absolute;left:8px;bottom:4px;width:12px;height:10px;border-radius:6px 6px 2px 2px;background:#E8A54B"></s></i>`;
-  xOpen(`<h3>${T('책장 꾸미기')}</h3>
-    <h5>${T('책장 모양')}</h5><div class="dcMode"><button data-md="room" class="${room.plain ? '' : 'on'}">${thumb(0)}<span>${T('꾸민 책장')}</span></button><button data-md="plain" class="${room.plain ? 'on' : ''}">${thumb(1)}<span>${T('기본 화면 (꾸미기 없음)')}</span></button></div>
-    ${room.plain ? `<p class="xHint">${T('기본 화면에서는 선반·소품·액자·고양이·강아지가 보이지 않아요. 꾸며 둔 것은 그대로 남아 있어요.')}</p><div class="xBtns"><button id="dcClose" class="pri">${T('닫기')}</button></div>` : `
+/* 11.46: 책장 설정 — 큰 항목 3개(서재 꾸미기·교재·수업 도구)를 체크로 켜고 끄기. 동물 키우기는 안쪽 화면에서 품종 + 털 색 */
+function petKey(kind, key){ const M = kind === 'c' ? CAT_C : DOG_C; if(!key) return key; if(M[key]) return key;
+  if(key.includes('~')){ const [br, col] = key.split('~'); if(M[br] && M[col]){ const B = M[br], C = M[col], o = Object.assign({}, B, {b: C.b, d: C.d, l: C.l, eye: C.eye || B.eye, pat: C.pat, cx: 1}); delete o.br; if(B.mask) o.mask = 1; M[key] = o; return key; } }
+  return null; }
+function petsReg(){ (room.cats || []).forEach(k => petKey('c', k)); (room.dogs || []).forEach(k => petKey('d', k)); }
+function petSplit(kind, key){ const M = kind === 'c' ? CAT_C : DOG_C, base = kind === 'c' ? 'ksh' : 'mix'; if(key && key.includes('~')) return key.split('~'); if(M[key] && M[key].br) return [key, '']; return [base, key || '']; }
+function petJoin(kind, br, col){ const base = kind === 'c' ? 'ksh' : 'mix', def = kind === 'c' ? 'cheese' : 'golden'; if(br === base) return col || def; return col ? br + '~' + col : br; }
+function featGet(){ let v = null; try{ v = JSON.parse(localStorage.getItem('mn2-feat') || 'null'); }catch(_){} return Object.assign({book: 1, lesson: 1}, v || {}); }
+function featSet(k, on){ const v = featGet(); v[k] = on ? 1 : 0; try{ localStorage.setItem('mn2-feat', JSON.stringify(v)); }catch(_){} featApply(); }
+function featApply(){ const v = featGet(); ['bookBtn', 'tBook', 'tSol'].forEach(id => { const e = $(id); if(e) e.classList.toggle('featOff', !v.book); }); const l = $('tLesson'); if(l) l.classList.toggle('featOff', !v.lesson); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.featOff'); if(!b) return; e.preventDefault(); e.stopImmediatePropagation(); toast(T('책장 설정에서 켜면 쓸 수 있어요 (액자 또는 ⋮ → 책장 설정)'), 3000); }, true);
+function decorOpen(pg){ const coatOnly = (map) => Object.keys(map).filter(k => !map[k].br && !map[k].cx);
+  const mix = room.cats.length && room.dogs.length ? 'both' : room.cats.length ? 'cat' : room.dogs.length ? 'dog' : 'none', F = featGet();
+  const petRows = (kind, map, arr, max) => { let h = `<div class="dcCnt" data-kind="${kind}">${[1, 2, 3, 4].slice(0, max).map(n => `<button data-n="${n}" class="${arr.length === n ? 'on' : ''}" aria-label="${n}"></button>`).join('')}</div>`;
+    const base = kind === 'c' ? 'ksh' : 'mix', brs = [base].concat(Object.keys(map).filter(k => map[k].br));
+    arr.forEach((key, i) => { const [br, col] = petSplit(kind, key);
+      h += `<div class="dcPet"><b>${arr.length > 1 ? i + 1 + T('번째') : T(kind === 'c' ? '고양이' : '강아지')}</b>
+        <div class="dcBrs">${brs.map(k => `<button class="dcBr2 ${br === k ? 'on' : ''}" data-kind="${kind}" data-i="${i}" data-br="${k}"><span data-pi="${kind}:${petJoin(kind, k, k === base ? (col || '') : col)}"></span><small>${esc(T(k === base ? (kind === 'c' ? '코리안 숏헤어' : '믹스') : map[k].n))}</small></button>`).join('')}</div>
+        <div class="dcCols"><small>${T('털 색')}</small>${br !== base ? `<button class="dcCol ${!col ? 'on' : ''}" data-kind="${kind}" data-i="${i}" data-col=""><i style="background:${map[br].b}"></i><small>${T('기본')}</small></button>` : ''}${coatOnly(map).map(c => `<button class="dcCol ${(col || (br === base ? (kind === 'c' ? 'cheese' : 'golden') : '')) === c ? 'on' : ''}" data-kind="${kind}" data-i="${i}" data-col="${c}"><i style="background:${map[c].b};${light(map[c].b) ? 'box-shadow:inset 0 0 0 1px #d6d0c6' : ''}"></i><small>${esc(T(map[c].n))}</small></button>`).join('')}</div></div>`; });
+    return h; };
+  const changed = () => { petsReg(); roomSave(); frameHint(false, true); roomPets(); libFrameRender(); };
+  if(pg === 'pets' && !room.plain){
+    xOpen(`<h3 class="dcTitle"><button id="dcBack" aria-label="${T('뒤로')}">‹</button>${T('동물 키우기')}</h3>
+      <h5>${T('함께 사는 동물')}</h5><div class="dcMix">${[['none', '없음'], ['cat', '고양이만'], ['dog', '강아지만'], ['both', '고양이 + 강아지']].map(([k, n]) => `<button data-mx="${k}" class="${mix === k ? 'on' : ''}"><span data-mi="${k}"></span>${esc(T(n))}<small>${k === 'cat' || k === 'dog' ? T('최대 4마리') : k === 'both' ? T('각각 최대 2마리') : ''}</small></button>`).join('')}</div>
+      ${room.cats.length ? `<h5>${T('고양이')} · ${T('몇 마리')}</h5>${petRows('c', CAT_C, room.cats, mix === 'both' ? 2 : 4)}` : ''}
+      ${room.dogs.length ? `<h5>${T('강아지')} · ${T('몇 마리')}</h5>${petRows('d', DOG_C, room.dogs, mix === 'both' ? 2 : 4)}` : ''}
+      <label class="scOpt"><input type="checkbox" id="dcStill" ${room.still ? 'checked' : ''}> ${T('움직이기 끄기 (가만히 있는 그림으로)')}</label>
+      <h5>${T('같이 노는 법')}</h5><div class="dcGuide">${DC_GUIDE.map(([k, t, d]) => `<div><span data-gd="${k}"></span><span><b>${esc(T(t))}</b>${esc(T(d))}</span></div>`).join('')}</div>
+      <div class="xBtns"><button id="dcBack2">${T('뒤로')}</button><button id="dcClose" class="pri">${T('닫기')}</button></div>`, true);
+    $('xCard').classList.add('dcBig'); petsReg();
+    document.querySelectorAll('#xCard [data-pi]').forEach(sp => { const [kind, coat] = sp.dataset.pi.split(':'); petKey(kind, coat); sp.appendChild(miniCv(46, 40, () => { const a = {x: 24, y: 38, flip: 1, k: .62, pose: 'sit', fs: true, coat, i: 0, kind}; kind === 'c' ? drawCat(a) : drawDog(a); })); });
+    document.querySelectorAll('#xCard [data-mi]').forEach(sp => { const m = sp.dataset.mi; sp.appendChild(miniCv(64, 36, () => { if(m === 'none'){ RX.strokeStyle = '#b9b2a6'; RX.lineWidth = 2; RX.beginPath(); RX.arc(32, 18, 10, 0, 7); RX.moveTo(25, 25); RX.lineTo(39, 11); RX.stroke(); return; }
+      const L = m === 'cat' ? ['c', 'c'] : m === 'dog' ? ['d', 'd'] : ['c', 'd']; L.forEach((kind, i) => { const a = {x: 20 + i*24, y: 35, flip: 1, k: .5, pose: 'sit', fs: true, coat: kind === 'c' ? ['cheese', 'mack'][i] : ['golden', 'cream'][i], i, kind}; kind === 'c' ? drawCat(a) : drawDog(a); }); })); });
+    document.querySelectorAll('.dcMix button').forEach(b => b.onclick = () => { const m = b.dataset.mx, C0 = room.cats.length ? room.cats : ['cheese'], D0 = room.dogs.length ? room.dogs : ['golden'];
+      room.cats = m === 'cat' ? C0 : m === 'both' ? C0.slice(0, 2) : []; room.dogs = m === 'dog' ? D0 : m === 'both' ? D0.slice(0, 2) : []; changed(); try{ roomLayout(true); }catch(_){} roomPets(); decorOpen('pets'); });
+    document.querySelectorAll('#xCard [data-gd]').forEach(s => s.appendChild(miniCv(44, 44, () => guideIcon(s.dataset.gd))));
+    document.querySelectorAll('.dcCnt button').forEach(b => { const kind = b.closest('.dcCnt').dataset.kind, n = +b.dataset.n; b.appendChild(miniCv(30 + (n - 1)*22, 34, () => {
+      for(let i = 0; i < n; i++){ const coat = (kind === 'c' ? room.cats : room.dogs)[i] || (kind === 'c' ? ['cheese', 'mack', 'tux', 'white'] : ['golden', 'cream', 'white', 'brown'])[i], a = {x: 15 + i*22, y: 33, flip: 1, k: .5, pose: 'sit', fs: true, coat, i, kind}; kind === 'c' ? drawCat(a) : drawDog(a); } })); });
+    document.querySelectorAll('.dcCnt button').forEach(b => b.onclick = () => { const kind = b.closest('.dcCnt').dataset.kind, n = +b.dataset.n, key = kind === 'c' ? 'cats' : 'dogs', def = kind === 'c' ? ['cheese', 'mack', 'tux', 'white'] : ['golden', 'cream', 'white', 'brown']; const arr = room[key].slice(0, n); while(arr.length < n) arr.push(def[arr.length]); room[key] = arr; changed(); decorOpen('pets'); });
+    document.querySelectorAll('.dcBr2').forEach(b => b.onclick = () => { const kind = b.dataset.kind, key = kind === 'c' ? 'cats' : 'dogs', i = +b.dataset.i, [, col] = petSplit(kind, room[key][i]); room[key][i] = petJoin(kind, b.dataset.br, col); changed(); decorOpen('pets'); });
+    document.querySelectorAll('.dcCol').forEach(b => b.onclick = () => { const kind = b.dataset.kind, key = kind === 'c' ? 'cats' : 'dogs', i = +b.dataset.i, [br] = petSplit(kind, room[key][i]); room[key][i] = petJoin(kind, br, b.dataset.col); changed(); decorOpen('pets'); });
+    $('dcStill').onchange = e => { room.still = e.target.checked; changed(); };
+    $('dcBack').onclick = $('dcBack2').onclick = () => decorOpen(); $('dcClose').onclick = xClose; return; }
+  const petSum = room.cats.length || room.dogs.length ? [room.cats.length ? TT`고양이 ${room.cats.length}마리` : '', room.dogs.length ? TT`강아지 ${room.dogs.length}마리` : ''].filter(Boolean).join(' · ') : T('없음');
+  xOpen(`<h3>${T('책장 설정')}</h3>
+    <div class="ftList">
+      <label class="ftRow"><input type="checkbox" id="ftDeco" ${room.plain ? '' : 'checked'}><span><b>${T('서재 꾸미기')}</b><small>${T('액자 사진 · 책장 색 · 소품 · 동물 키우기')}</small></span></label>
+      <label class="ftRow"><input type="checkbox" id="ftBook" ${F.book ? 'checked' : ''}><span><b>${T('교재')}</b><small>${T('교재 넣기 · 교재 불러오기 · 해설 보기')}</small></span></label>
+      <label class="ftRow"><input type="checkbox" id="ftLesson" ${F.lesson ? 'checked' : ''}><span><b>${T('수업 도구')}</b><small>${T('수업에 쓰는 도형 · 그림 모음')}</small></span></label>
+    </div>
+    <p class="xHint">${T('꺼 두면 버튼이 흐리게 바뀌고 눌리지 않아요. 넣어 둔 교재나 꾸민 것은 지워지지 않고, 다시 켜면 그대로 나와요.')}</p>
+    ${room.plain ? '' : `
     <h5>${T('액자 사진')}</h5><div class="dcPhoto"><span class="fw sm"><span class="fp">${frameSrc ? `<img src="${frameSrc}" alt="">` : ''}</span></span><div><button id="dcPh" class="pri">${frameSrc ? T('사진 바꾸기') : T('사진 넣기')}</button>${frameSrc ? `<button id="dcPhX">${T('사진 빼기')}</button>` : ''}<p class="xHint">${T('사진은 이 기기에만 저장돼요')}</p></div></div>
     <h5>${T('책장 색')}</h5><div class="dcShelf">${Object.keys(SHELF_C).map(k => `<button data-sh="${k}" class="${room.shelf === k ? 'on' : ''}"><i style="background:${SHELF_C[k][2]}"><s style="background:${SHELF_C[k][0]};box-shadow:inset 0 2px 0 ${SHELF_C[k][1]}"></s><s style="background:${SHELF_C[k][0]};box-shadow:inset 0 2px 0 ${SHELF_C[k][1]}"></s></i><small>${esc(T(SHELF_C[k][3]))}</small></button>`).join('')}</div>
     <h5>${T('소품')}</h5><div class="dcProps">${PROPS.map(([k, n]) => `<button data-pr="${k}" class="${room.props.includes(k) ? 'on' : ''}"><span data-ic="${k}"></span><small>${esc(T(n))}</small></button>`).join('')}</div>
-    <h5>${T('함께 사는 동물')}</h5><div class="dcMix">${[['none', '없음'], ['cat', '고양이만'], ['dog', '강아지만'], ['both', '고양이 + 강아지']].map(([k, n]) => `<button data-mx="${k}" class="${mix === k ? 'on' : ''}"><span data-mi="${k}"></span>${esc(T(n))}<small>${k === 'cat' || k === 'dog' ? T('최대 4마리') : k === 'both' ? T('각각 최대 2마리') : ''}</small></button>`).join('')}</div>
-    ${room.cats.length ? `<h5>${T('고양이')}</h5>${petRows('c', CAT_C, room.cats, mix === 'both' ? 2 : 4)}` : ''}
-    ${room.dogs.length ? `<h5>${T('강아지')}</h5>${petRows('d', DOG_C, room.dogs, mix === 'both' ? 2 : 4)}` : ''}
-    <label class="scOpt"><input type="checkbox" id="dcStill" ${room.still ? 'checked' : ''}> ${T('움직이기 끄기 (가만히 있는 그림으로)')}</label>
-    <h5>${T('같이 노는 법')}</h5><div class="dcGuide">${DC_GUIDE.map(([k, t, d]) => `<div><span data-gd="${k}"></span><span><b>${esc(T(t))}</b>${esc(T(d))}</span></div>`).join('')}</div>
-    <div class="xBtns"><button id="dcClose" class="pri">${T('닫기')}</button></div>`}`, true);
-  document.querySelectorAll('.dcMode button').forEach(b => b.onclick = () => { const pl = b.dataset.md === 'plain'; if(!!room.plain === pl) return; room.plain = pl; roomSave(); shelfApply(); frameHint(false, true); try{ renderLib(); }catch(_){} if(!pl){ try{ roomLayout(true); roomPets(); }catch(_){} } decorOpen(); });
+    <h5>${T('동물 키우기')}</h5><button id="dcPets" class="dcPetsBtn"><span data-mi="sum"></span><span><b>${T('고양이 · 강아지 고르기')}</b><small>${esc(petSum)}</small></span><em>›</em></button>`}
+    <div class="xBtns"><button id="dcClose" class="pri">${T('닫기')}</button></div>`, true);
   $('xCard').classList.add('dcBig');
-  if(room.plain){ $('dcClose').onclick = xClose; return; }
-  document.querySelectorAll('#xCard [data-pi]').forEach(sp => { const [kind, coat] = sp.dataset.pi.split(':'); sp.appendChild(miniCv(46, 40, () => { const a = {x: 24, y: 38, flip: 1, k: .62, pose: 'sit', fs: true, coat, i: 0, kind}; kind === 'c' ? drawCat(a) : drawDog(a); })); });
-  document.querySelectorAll('#xCard [data-mi]').forEach(sp => { const m = sp.dataset.mi; sp.appendChild(miniCv(64, 36, () => { if(m === 'none'){ RX.strokeStyle = '#b9b2a6'; RX.lineWidth = 2; RX.beginPath(); RX.arc(32, 18, 10, 0, 7); RX.moveTo(25, 25); RX.lineTo(39, 11); RX.stroke(); return; }
-    const L = m === 'cat' ? ['c', 'c'] : m === 'dog' ? ['d', 'd'] : ['c', 'd']; L.forEach((kind, i) => { const a = {x: 20 + i*24, y: 35, flip: 1, k: .5, pose: 'sit', fs: true, coat: kind === 'c' ? ['cheese', 'mack'][i] : ['golden', 'cream'][i], i, kind}; kind === 'c' ? drawCat(a) : drawDog(a); }); })); });
-  document.querySelectorAll('.dcMix button').forEach(b => b.onclick = () => { const m = b.dataset.mx, C0 = room.cats.length ? room.cats : ['cheese'], D0 = room.dogs.length ? room.dogs : ['golden'];
-    room.cats = m === 'cat' ? C0 : m === 'both' ? C0.slice(0, 2) : []; room.dogs = m === 'dog' ? D0 : m === 'both' ? D0.slice(0, 2) : []; roomSave(); frameHint(false, true); try{ roomLayout(true); }catch(_){} roomPets(); libFrameRender(); decorOpen(); });
+  $('ftDeco').onchange = e => { const pl = !e.target.checked; room.plain = pl; roomSave(); shelfApply(); frameHint(false, true); try{ renderLib(); }catch(_){} if(!pl){ try{ roomLayout(true); roomPets(); }catch(_){} } decorOpen(); };
+  $('ftBook').onchange = e => featSet('book', e.target.checked); $('ftLesson').onchange = e => featSet('lesson', e.target.checked);
+  $('dcClose').onclick = xClose; if(room.plain) return;
+  petsReg();
+  document.querySelectorAll('#xCard [data-mi]').forEach(sp => sp.appendChild(miniCv(64, 36, () => { const L = room.cats.map(c => ['c', c]).concat(room.dogs.map(d => ['d', d])).slice(0, 3);
+    if(!L.length){ RX.strokeStyle = '#b9b2a6'; RX.lineWidth = 2; RX.beginPath(); RX.arc(32, 18, 10, 0, 7); RX.moveTo(25, 25); RX.lineTo(39, 11); RX.stroke(); return; }
+    L.forEach(([kind, coat], i) => { const a = {x: 14 + i*18, y: 35, flip: 1, k: .45, pose: 'sit', fs: true, coat, i, kind}; kind === 'c' ? drawCat(a) : drawDog(a); }); })));
   document.querySelectorAll('#xCard [data-ic]').forEach(s => s.appendChild(miniCv(44, 46, () => drawProp(s.dataset.ic, 22, 44))));
-  document.querySelectorAll('#xCard [data-gd]').forEach(s => s.appendChild(miniCv(44, 44, () => guideIcon(s.dataset.gd))));
-  document.querySelectorAll('.dcCnt button').forEach(b => { const kind = b.closest('.dcCnt').dataset.kind, n = +b.dataset.n; b.appendChild(miniCv(n ? 30 + (n - 1)*22 : 30, 34, () => { if(!n){ RX.strokeStyle = '#b9b2a6'; RX.lineWidth = 2; RX.beginPath(); RX.arc(15, 17, 9, 0, 7); RX.moveTo(9, 23); RX.lineTo(21, 11); RX.stroke(); return; }
-    for(let i = 0; i < n; i++){ const coat = (kind === 'c' ? room.cats : room.dogs)[i] || (kind === 'c' ? ['cheese', 'mack', 'tux', 'white'] : ['golden', 'cream', 'white', 'brown'])[i], a = {x: 15 + i*22, y: 33, flip: 1, k: .5, pose: 'sit', fs: true, coat, i, kind}; kind === 'c' ? drawCat(a) : drawDog(a); } })); });
-  const changed = () => { roomSave(); frameHint(false, true); roomPets(); libFrameRender(); };
   $('dcPh').onclick = () => $('frameFile').click(); if($('dcPhX')) $('dcPhX').onclick = async () => { await kv.del('mn2-frame'); frameSrc = null; libFrameRender(); changed(); decorOpen(); };
   document.querySelectorAll('.dcShelf button').forEach(b => b.onclick = () => { room.shelf = b.dataset.sh; shelfApply(); changed(); decorOpen(); });
   document.querySelectorAll('.dcProps button').forEach(b => b.onclick = () => { const k = b.dataset.pr; room.props = room.props.includes(k) ? room.props.filter(x => x !== k) : PROPS.map(p => p[0]).filter(x => x === k || room.props.includes(x)); changed(); b.classList.toggle('on', room.props.includes(k)); });
-  document.querySelectorAll('.dcCnt button').forEach(b => b.onclick = () => { const kind = b.closest('.dcCnt').dataset.kind, n = +b.dataset.n, key = kind === 'c' ? 'cats' : 'dogs', def = kind === 'c' ? ['cheese', 'mack', 'tux', 'white'] : ['golden', 'cream', 'white', 'brown']; const arr = room[key].slice(0, n); while(arr.length < n) arr.push(def[arr.length]); room[key] = arr; changed(); decorOpen(); });
-  document.querySelectorAll('.dcCoat').forEach(b => b.onclick = () => { const key = b.dataset.kind === 'c' ? 'cats' : 'dogs'; room[key][+b.dataset.i] = b.dataset.coat; changed(); decorOpen(); });
-  $('dcStill').onchange = e => { room.still = e.target.checked; changed(); };
-  $('dcClose').onclick = xClose; }
+  $('dcPets').onclick = () => decorOpen('pets'); }
 { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'frameFile'; inp.className = 'hidden'; document.body.appendChild(inp);
   inp.onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return; let r; try{ r = await shrinkImage(f, 1000); }catch(_){ toast(T('사진을 열지 못했어요'), 2500); return; }
     if(!await kv.set('mn2-frame', r.src)){ toast(T('기기 저장 공간이 부족해요'), 3000); return; } frameSrc = r.src; libFrameRender(); roomSave(); frameHint(false, true); toast(T('액자에 사진을 넣었어요')); if(!$('xBox').classList.contains('hidden')) decorOpen(); }; }
-{ const lm = $('libMore').onclick; $('libMore').onclick = e => { lm(e); const m = $('menu'), b = document.createElement('button'); b.textContent = T('책장 꾸미기'); b.onclick = ev => { ev.stopPropagation(); m.classList.add('hidden'); decorOpen(); }; m.insertBefore(b, m.firstChild); }; }
+{ const lm = $('libMore').onclick; $('libMore').onclick = e => { lm(e); const m = $('menu'), b = document.createElement('button'); b.textContent = T('책장 설정'); b.onclick = ev => { ev.stopPropagation(); m.classList.add('hidden'); decorOpen(); }; m.insertBefore(b, m.firstChild); }; }
 { const lib0 = $('lib'); let was = !lib0.classList.contains('hidden'); new MutationObserver(() => { const on = !lib0.classList.contains('hidden'); if(on && !was) roomOpened(); was = on; }).observe(lib0, {attributes: true, attributeFilter: ['class']}); }
 roomOpened();
 
+if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'책장 설정':'Bookshelf settings','서재 꾸미기':'Decorate bookshelf','액자 사진 · 책장 색 · 소품 · 동물 키우기':'Frame photo · shelf color · props · pets','교재':'Textbooks','교재 넣기 · 교재 불러오기 · 해설 보기':'Add textbooks · load problems · solutions','수업 도구':'Lesson tools','수업에 쓰는 도형 · 그림 모음':'Shapes and figures for lessons','꺼 두면 버튼이 흐리게 바뀌고 눌리지 않아요. 넣어 둔 교재나 꾸민 것은 지워지지 않고, 다시 켜면 그대로 나와요.':'When off, the buttons are dimmed. Your textbooks and decorations are kept and come back when you turn them on.','동물 키우기':'Pets','고양이 · 강아지 고르기':'Choose cats · dogs','털 색':'Coat color','기본':'Default','몇 마리':'How many','뒤로':'Back','책장 설정에서 켜면 쓸 수 있어요 (액자 또는 ⋮ → 책장 설정)':'Turn this on in Bookshelf settings (frame or ⋮ → Bookshelf settings)','이 쪽에는 교재에서 불러온 문제가 없어요 · 교재 불러오기로 문제를 넣으면 해설을 볼 수 있어요':'No textbook problem on this page · load one to see its solution','코리안 숏헤어':'Korean Shorthair','믹스':'Mixed'}); }
 setTimeout(() => { if(!$('loading').classList.contains('hidden')){ $('loading').textContent = T('불러오는 데 시간이 걸리고 있어요…'); } }, 10000);
 (()=>{ const m = {"간식 통을 누르면 간식을 줘요. 몇 번이든 줄 수 있어요.": {"en": "Tap the treat jar to give treats — as many as you like.", "ja": "おやつ瓶をタップするとおやつをあげられます。何回でも大丈夫です。", "de": "Tippe auf das Leckerli-Glas, um Leckerlis zu geben – so oft du willst.", "fr": "Touchez le pot pour donner des friandises, autant que vous voulez.", "es": "Toca el bote para dar premios, tantas veces como quieras.", "tw": "點零食罐就能餵零食，次數不限。"}, "앱을 켜서 책장이 처음 보이면 반갑다고 와서 인사해요.": {"en": "When you open the app, they come over to greet you.", "ja": "アプリを開くと、うれしそうにあいさつに来ます。", "de": "Wenn du die App öffnest, kommen sie zur Begrüßung.", "fr": "Quand vous ouvrez l’app, ils viennent vous saluer.", "es": "Al abrir la app, vienen a saludarte.", "tw": "打開應用程式時，牠們會開心地過來打招呼。"}, "책장 모양": {"en": "Bookshelf style", "ja": "本棚のスタイル", "de": "Regal-Stil", "fr": "Style de la bibliothèque", "es": "Estilo de estantería", "tw": "書櫃樣式"}, "꾸민 책장": {"en": "Decorated shelf", "ja": "飾った本棚", "de": "Dekoriertes Regal", "fr": "Bibliothèque décorée", "es": "Estantería decorada", "tw": "裝飾書櫃"}, "기본 화면 (꾸미기 없음)": {"en": "Plain (no decoration)", "ja": "シンプル（飾りなし）", "de": "Schlicht (ohne Deko)", "fr": "Simple (sans décoration)", "es": "Sencilla (sin decoración)", "tw": "簡潔（無裝飾）"}, "기본 화면에서는 선반·소품·액자·고양이·강아지가 보이지 않아요. 꾸며 둔 것은 그대로 남아 있어요.": {"en": "The plain style hides shelves, props, the frame and the pets. Your decorations are kept.", "ja": "シンプルでは棚・小物・額縁・ねこ・いぬが表示されません。飾りはそのまま残ります。", "de": "Im schlichten Stil sind Regalbretter, Deko, Bilderrahmen und Tiere ausgeblendet. Deine Deko bleibt erhalten.", "fr": "Le style simple masque étagères, objets, cadre et animaux. Vos décorations sont conservées.", "es": "El estilo sencillo oculta estantes, objetos, el marco y las mascotas. Tus decoraciones se conservan.", "tw": "簡潔樣式會隱藏層板、小物、相框和貓狗，已裝飾的內容會保留。"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
 (()=>{ const m = {"로봇 피규어": {"en": "Robot figure", "ja": "ロボットフィギュア", "de": "Roboterfigur", "fr": "Figurine robot", "es": "Figura de robot", "tw": "機器人公仔"}, "공룡 피규어": {"en": "Dinosaur figure", "ja": "恐竜フィギュア", "de": "Dino-Figur", "fr": "Figurine dinosaure", "es": "Figura de dinosaurio", "tw": "恐龍公仔"}, "곰 인형": {"en": "Teddy bear", "ja": "くまのぬいぐるみ", "de": "Teddybär", "fr": "Ours en peluche", "es": "Osito de peluche", "tw": "小熊玩偶"}, "토끼 인형": {"en": "Bunny plush", "ja": "うさぎのぬいぐるみ", "de": "Plüschhase", "fr": "Lapin en peluche", "es": "Conejo de peluche", "tw": "兔子玩偶"}, "오리 인형": {"en": "Duck plush", "ja": "アヒルのぬいぐるみ", "de": "Plüschente", "fr": "Canard en peluche", "es": "Pato de peluche", "tw": "鴨子玩偶"}, "간식을 줬어요": {"en": "Treats served!", "ja": "おやつをあげました", "de": "Leckerli verteilt!", "fr": "Friandises données !", "es": "¡Premios repartidos!", "tw": "給了點心"}, "공은 한 번에 하나만 던질 수 있어요": {"en": "You can throw only one ball at a time", "ja": "ボールは一度に一つだけ投げられます", "de": "Du kannst nur einen Ball auf einmal werfen", "fr": "Une seule balle à la fois", "es": "Solo puedes lanzar una pelota a la vez", "tw": "一次只能丟一顆球"}}; for(const k in m) for(const l in m[k]) if(I18N_ALL[l]){ I18N_ALL[l].lit[k] = m[k][l]; if(I18N_ALL[l].html) I18N_ALL[l].html[k] = m[k][l]; } })();
