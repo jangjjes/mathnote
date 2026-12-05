@@ -935,6 +935,8 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   </div>
   <div id="libActs" class="hidden">
     <button id="laShare"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>카톡 보내기</button>
+    <button id="laPrint"><svg viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 13.5h10v7H7z"/></svg>인쇄하기</button>
+    <button id="laCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5a1.5 1.5 0 00-1.5-1.5h-9A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16H8"/></svg>복사본 만들기</button>
     <button id="laRename"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>이름 바꾸기</button>
     <button id="laMove"><svg viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 015.5 5.5h4l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><path d="M10 13.5h6M13.5 11l2.5 2.5-2.5 2.5"/></svg>폴더 이동</button>
     <button id="laRestore" class="hidden"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5V9h4.5"/></svg>되살리기</button>
@@ -1190,7 +1192,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.57';
+const APP_VER = '11.58';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1572,15 +1574,17 @@ function updateLibSel(){
   const k = libSel.size;
   $('lsCount').textContent = k ? TT`${k}개 선택됨` : T('노트 선택');
   $('lsAll').classList.toggle('on', k > 0 && k === libList.length);
-  $('laRename').disabled = k !== 1; $('laShare').disabled = $('laMove').disabled = $('laDel').disabled = $('laRestore').disabled = k === 0;
+  $('laRename').disabled = k !== 1; $('laShare').disabled = $('laPrint').disabled = $('laCopy').disabled = $('laMove').disabled = $('laDel').disabled = $('laRestore').disabled = k === 0;
   const tv = curFolder === TRASH;
-  ['laShare','laRename','laMove'].forEach(id => $(id).classList.toggle('hidden', tv)); $('laRestore').classList.toggle('hidden', !tv);
+  ['laShare','laPrint','laCopy','laRename','laMove'].forEach(id => $(id).classList.toggle('hidden', tv)); $('laRestore').classList.toggle('hidden', !tv);
   $('laDel').lastChild.textContent = tv ? T('완전히 삭제') : T('삭제');
 }
 const selNotes = () => lib.notes.filter(n => libSel && libSel.has(n.id));
 $('lsClose').onclick = exitLibSel;
 $('lsAll').onclick = () => { if(!libSel) return; libSel = libSel.size === libList.length ? new Set() : new Set(libList.map(n => n.id)); renderLib(); };
 $('laShare').onclick = () => { const ns = selNotes(); if(ns.length) openNoteShare(ns.map(n => n.id)); };
+$('laPrint').onclick = () => { const ns = selNotes(); if(ns.length) shelfPrint(ns.map(n => n.id)); };   /* 11.58: 꾹 누르기 아래 줄에 인쇄하기 · 복사본 만들기 */
+$('laCopy').onclick = async () => { const ns = selNotes(); if(!ns.length) return; libSel = null; for(const n of ns) await dupNote(n.id); renderLib(); };
 $('laRename').onclick = async () => { const [n] = selNotes(); if(!n) return; const v = await dialog({title:T('노트 이름'), input:n.name}); if(v){ n.name = v; libSel = null; renderLib(); saveLib(); } };
 $('laMove').onclick = async () => {
   const ns = selNotes(); if(!ns.length) return;
@@ -1600,12 +1604,12 @@ $('laDel').onclick = async () => {
   toast(TT`${ns.length}개 노트를 휴지통으로 옮겼어요`);
 };
 /* 11.57: 서재에서 바로 인쇄 — 노트를 열지 않고 미리보기 → 고른 쪽만 인쇄 */
-async function shelfPrint(id){ const n = lib.notes.find(z => z.id === id); if(!n) return; await pagesReady();
+async function shelfPrint(idv){ const ids = [].concat(idv), ns = ids.map(i => lib.notes.find(z => z.id === i)).filter(Boolean); if(!ns.length) return; const n = ns.length === 1 ? ns[0] : {name: TT`노트 ${ns.length}개`}; await pagesReady();
   let b = $('prtBox'); if(!b){ b = document.createElement('div'); b.id = 'prtBox'; document.body.appendChild(b); }
   b.innerHTML = `<div class="pbCard"><div class="pbHead"><b>${T('인쇄하기')} · ${esc(n.name)}</b><button class="pbX" aria-label="${T('닫기')}">✕</button></div><div class="pbGrid"><p class="pbWait">${T('인쇄할 페이지를 준비하는 중…')}</p></div>
     <div class="pbFoot"><button class="pbAll">${T('모두 고르기')}</button><span class="pbInfo"></span><button class="pbGo pri" disabled>${T('인쇄하기')}</button></div></div>`;
   b.classList.remove('hidden'); const close = () => { b.classList.add('hidden'); b.innerHTML = ''; }; b.querySelector('.pbX').onclick = close; b.onpointerdown = e => { if(e.target === b) close(); };
-  let pgs; try{ const data = (note && note.id === id) ? Object.fromEntries(pages.map(p => [p.id, p])) : await store.loadPages(n.id, n.pages); pgs = n.pages.map(pid => ({id: pid, bg: 'grid', shapes: [], strokes: [], ...(data[pid] || {})})); await loadImgs(pgs); }
+  let pgs = []; try{ for(const m of ns){ const data = (note && note.id === m.id) ? Object.fromEntries(pages.map(p => [p.id, p])) : await store.loadPages(m.id, m.pages); pgs.push(...m.pages.map(pid => ({id: pid, bg: 'grid', shapes: [], strokes: [], ...(data[pid] || {})}))); } await loadImgs(pgs); }
   catch(_){ b.querySelector('.pbWait').textContent = T('노트를 불러오지 못했어요'); return; }
   if(b.classList.contains('hidden')) return;
   const cvs = pgs.map(pg => printCanvas(pg)), on = cvs.map(() => true), grid = b.querySelector('.pbGrid');
