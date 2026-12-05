@@ -889,6 +889,15 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 .cdPrev{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:0}.cdPrev small{font-size:13px;color:#475569;margin:4px 0}.cdPrev i{display:block;width:84px;height:40px;border:1px solid #94a3b8}
 @media (max-width:520px){#cdMain{flex-direction:column}#cdSide{width:auto;flex-direction:row;flex-wrap:wrap}.cdPrev{flex-direction:row}}
 #capAsk{position:fixed;inset:0;z-index:55;background:#0004;display:flex;align-items:center;justify-content:center}#capAsk.hidden{display:none}#capAsk .caCard{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 20px 60px #0004;display:flex;flex-direction:column;gap:14px;font-size:17px}#capAsk .caBtns{display:flex;gap:10px}#capAsk button{min-height:48px;padding:0 20px;border-radius:14px;font-size:16px;border:1px solid #e2e8f0;background:#f8fafc}#capAsk button.pri{background:var(--acc,#f26b21);color:#fff;border:0;font-weight:700}
+#prtBox{position:fixed;inset:0;z-index:58;background:#0006;display:flex;align-items:center;justify-content:center;padding:14px}#prtBox.hidden{display:none}
+#prtBox .pbCard{background:#fff;border-radius:20px;width:min(900px,100%);max-height:calc(100vh - 28px);display:flex;flex-direction:column;box-shadow:0 20px 60px #0004;overflow:hidden}
+#prtBox .pbHead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #eef0f3;font-size:17px}#prtBox .pbX{width:40px;height:40px;border-radius:12px;border:0;background:#f1f5f9;font-size:18px}
+#prtBox .pbGrid{flex:1;overflow-y:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;align-content:start;background:#f6f7f9}
+#prtBox .pbWait{grid-column:1/-1;text-align:center;color:#64748b;padding:40px 0}
+#prtBox .pbPg{position:relative;border:2px solid #e2e8f0;border-radius:10px;background:#fff;padding:6px 6px 22px;opacity:.45}#prtBox .pbPg.on{border-color:var(--acc,#f26b21);opacity:1}
+#prtBox .pbPg img{width:100%;display:block;box-shadow:0 1px 4px #0002}#prtBox .pbPg small{position:absolute;bottom:3px;left:0;right:0;text-align:center;color:#475569;font-size:13px}
+#prtBox .pbChk{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#cbd5e1;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}#prtBox .pbPg.on .pbChk{background:var(--acc,#f26b21)}
+#prtBox .pbFoot{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #eef0f3}#prtBox .pbInfo{flex:1;color:#64748b;font-size:14px}#prtBox .pbFoot button{min-height:46px;padding:0 18px;border-radius:14px;font-size:16px;border:1px solid #e2e8f0;background:#f8fafc}#prtBox .pbGo.pri{background:var(--acc,#f26b21);color:#fff;border:0;font-weight:700}#prtBox .pbGo:disabled{opacity:.5}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 </head>
@@ -1181,7 +1190,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.55';
+const APP_VER = '11.57';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1590,11 +1599,43 @@ $('laDel').onclick = async () => {
   const t = Date.now(); ns.forEach(n => n.trashed = t); libSel = null; renderLib(); await saveLib();
   toast(TT`${ns.length}개 노트를 휴지통으로 옮겼어요`);
 };
+/* 11.57: 서재에서 바로 인쇄 — 노트를 열지 않고 미리보기 → 고른 쪽만 인쇄 */
+async function shelfPrint(id){ const n = lib.notes.find(z => z.id === id); if(!n) return; await pagesReady();
+  let b = $('prtBox'); if(!b){ b = document.createElement('div'); b.id = 'prtBox'; document.body.appendChild(b); }
+  b.innerHTML = `<div class="pbCard"><div class="pbHead"><b>${T('인쇄하기')} · ${esc(n.name)}</b><button class="pbX" aria-label="${T('닫기')}">✕</button></div><div class="pbGrid"><p class="pbWait">${T('인쇄할 페이지를 준비하는 중…')}</p></div>
+    <div class="pbFoot"><button class="pbAll">${T('모두 고르기')}</button><span class="pbInfo"></span><button class="pbGo pri" disabled>${T('인쇄하기')}</button></div></div>`;
+  b.classList.remove('hidden'); const close = () => { b.classList.add('hidden'); b.innerHTML = ''; }; b.querySelector('.pbX').onclick = close; b.onpointerdown = e => { if(e.target === b) close(); };
+  let pgs; try{ const data = (note && note.id === id) ? Object.fromEntries(pages.map(p => [p.id, p])) : await store.loadPages(n.id, n.pages); pgs = n.pages.map(pid => ({id: pid, bg: 'grid', shapes: [], strokes: [], ...(data[pid] || {})})); await loadImgs(pgs); }
+  catch(_){ b.querySelector('.pbWait').textContent = T('노트를 불러오지 못했어요'); return; }
+  if(b.classList.contains('hidden')) return;
+  const cvs = pgs.map(pg => printCanvas(pg)), on = cvs.map(() => true), grid = b.querySelector('.pbGrid');
+  grid.innerHTML = cvs.map((c, i) => { const k = Math.min(1, 220/c.width), t = document.createElement('canvas'); t.width = Math.round(c.width*k); t.height = Math.round(c.height*k); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+    return `<button class="pbPg on" data-i="${i}"><img src="${t.toDataURL('image/jpeg', 0.8)}" alt=""><span class="pbChk">✓</span><small>${i + 1}</small></button>`; }).join('');
+  const upd = () => { const k = on.filter(Boolean).length; b.querySelector('.pbInfo').textContent = TT`${k}쪽 / ${on.length}쪽`; b.querySelector('.pbGo').disabled = !k; b.querySelector('.pbGo').textContent = k ? TT`${k}쪽 인쇄하기` : T('인쇄할 쪽을 골라 주세요'); b.querySelector('.pbAll').textContent = k === on.length ? T('모두 빼기') : T('모두 고르기'); };
+  grid.querySelectorAll('.pbPg').forEach(x => x.onclick = () => { const i = +x.dataset.i; on[i] = !on[i]; x.classList.toggle('on', on[i]); upd(); });
+  b.querySelector('.pbAll').onclick = () => { const all = on.every(Boolean); on.fill(!all); grid.querySelectorAll('.pbPg').forEach(x => x.classList.toggle('on', !all)); upd(); }; upd();
+  b.querySelector('.pbGo').onclick = async () => { const sel = cvs.filter((_, i) => on[i]); if(!sel.length) return;
+    if(prtApp()){ try{ const blob = makePdf(sel.map(c => ({w: c.width, h: c.height, jpg: jpegBytes(c)}))), name = `${safeName(n.name)}.pdf`; await shareFiles([new File([blob], name, {type: 'application/pdf'})], T('인쇄하기')); close(); }
+      catch(e){ if(e && e.name !== 'AbortError' && !/cancel/i.test(String(e && e.message))) toast(T('공유창을 열지 못했어요'), 3000); } return; }
+    let box = $('printArea'); if(!box){ box = document.createElement('div'); box.id = 'printArea'; document.body.appendChild(box); }
+    { let st = $('prtPage'); if(!st){ st = document.createElement('style'); st.id = 'prtPage'; document.head.appendChild(st); } st.textContent = oriMode === 'land' ? '@media print{@page{size:A4 landscape;margin:8mm}#printArea .pp{height:192mm!important}}' : ''; }
+    box.innerHTML = sel.map(c => `<div class="pp"><img src="${c.toDataURL('image/jpeg', 0.92)}" alt=""></div>`).join(''); await Promise.all([...box.querySelectorAll('img')].map(im => im.decode ? im.decode().catch(() => {}) : null));
+    close(); try{ window.print(); }catch(_){ toast(T('여기서는 인쇄 창을 열 수 없어요. 파일 버전에서 인쇄해 주세요'), 4000); } }; }
+/* 11.56: 노트 복사본 — 모든 쪽(필기·그림·수업 도구·교재 문제)을 그대로 새 노트로 */
+async function dupNote(id){ const n = lib.notes.find(z => z.id === id); if(!n) return; await pagesReady(); toast(T('복사본을 만드는 중…'), 4000);
+  let data; try{ data = (note && note.id === id) ? Object.fromEntries(pages.map(p => [p.id, p])) : await store.loadPages(n.id, n.pages); }catch(_){ toast(T('노트를 불러오지 못했어요'), 2500); return; }
+  const now = Date.now(), ids = n.pages.map(() => uid6()), nn = JSON.parse(JSON.stringify(n)); Object.assign(nn, {id: uid6(), name: TT`${n.name} (복사본)`, updated: now, made: now, pages: ids, fav: false}); delete nn.trashed;
+  try{ for(let i = 0; i < n.pages.length; i++){ const p = data[n.pages[i]] || {bg: 'grid', shapes: [], strokes: []}; await queue(() => store.savePage(nn.id, ids[i], {bg: p.bg, shapes: JSON.parse(JSON.stringify(p.shapes || [])), strokes: p.strokes || []})); }
+    try{ const t = await store.loadThumb(n.id); if(t) await store.saveThumb(nn.id, t); }catch(_){}
+  }catch(e){ toast(T('공간이 부족해서 복사하지 못했어요'), 3000); return; }
+  const at = lib.notes.indexOf(n); lib.notes.splice(at + 1, 0, nn); await saveLib(); renderLib(); toast(TT`'${nn.name}'을 만들었어요`, 2400); }
 function noteMenu(id, x, y){
   const n = lib.notes.find(z => z.id === id); if(!n) return;
   popMenu(x, y, [
     {t:T('열기'), f: () => openNote(id)},
     {t:T('카톡으로 보내기'), f: () => openNoteShare(id)},
+    {t:T('인쇄하기'), f: () => shelfPrint(id)},   /* 11.57: 서재에서 바로 · 미리보기 */
+    {t:T('복사본 만들기'), f: () => dupNote(id)},   /* 11.56 */
     {t:T('이름 바꾸기'), f: async () => { const v = await dialog({title:T('노트 이름'), input:n.name}); if(v){ n.name = v; renderLib(); saveLib(); } }},
     {t:T('폴더로 옮기기'), f: async () => {
       if(!lib.folders.length){ toast(T('먼저 ‘+ 새 폴더’로 폴더를 만들어 주세요')); return; }
@@ -10289,7 +10330,7 @@ async function backupExtras(){ const recs = {}, ab = buf => new Promise(r => { c
   for(const n of lib.notes){ const L = await kv.get('mn2-recs-' + n.id); if(!L || !L.length) continue; recs[n.id] = []; for(const x of L){ const a = await kv.get('mn2-reca-' + x.id); if(a) recs[n.id].push({...x, type: a.type, b64: await ab(a.buf)}); } }
   const mine = await myBgList(), bg = []; for(const m of mine){ const d = await kv.get('mn2-mybg-' + m.id); if(d) bg.push({...m, d}); } return {recs, mybg: bg}; }
 { const bb = buildBackup; buildBackup = async function(extra){ const s = await bb(); if(!extra) return s; const ex = await backupExtras(); return s.replace(/\}$/, `,"extras":${JSON.stringify(ex)}}`); }; }
-$('backupBtn').onclick = async () => { const v = await dialog({title: T('백업 파일 만들기'), text: T('녹음과 내 배경 사진까지 넣으면 파일이 커질 수 있어요.'), options: [{v: '0', t: T('필기와 그림만')}, {v: '1', t: T('녹음 · 내 배경까지 포함')}], ok: T('만들기')}); if(v === null) return;
+$('backupBtn').onclick = async () => { const v = await dialog({title: T('백업 파일 만들기'), text: T('내 배경 사진까지 넣으면 파일이 커질 수 있어요.'), options: [{v: '0', t: T('필기와 그림만')}, {v: '1', t: T('내 배경 사진까지 포함')}], ok: T('만들기')}); if(v === null) return;
   toast(T('백업 파일을 만드는 중…'), 20000); const d = new Date(); const r = await saveFile(TT`수학노트_백업_${ymd(d)}.json`, await buildBackup(v === '1'));
   if(r === 'saved'){ try{ localStorage.setItem('mn2-bk-at', String(Date.now())); }catch(_){} renderLib(); } toast(r === 'saved' ? T('백업 파일을 저장했어요') : r === 'declined' ? T('저장을 취소했어요') : T('백업 파일을 저장하지 못했어요')); };
 async function restoreExtras(ex, idMap, pgMap){ if(!ex) return; const toBuf = async u => await (await fetch(u)).arrayBuffer();
@@ -10304,7 +10345,7 @@ if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {'표지 바꾸기': 'Change cov
   '공부 기록': 'Study log', '일 연속': 'day streak', '오늘 쓴 쪽': 'pages today', '오늘 넣은 문제': 'problems today', '쪽': 'p', '닫기': 'Close',
   '사진으로 문제 넣기': 'Add problem from photo', '주황 점 네 개를 종이 모서리에 맞춰요': 'Drag the four orange dots to the paper corners', '그림자 정리 (스캔한 것처럼)': 'Clean shadows (scan look)', '필기 지우기 (연필·색펜 자국)': 'Remove handwriting (pencil, color pen)', '넣기': 'Insert', '사진을 정리하지 못했어요': "Couldn't process the photo", '사진 문제를 넣었어요 · 끌어서 옮기고 모서리로 크기 조절': 'Photo problem added · drag to move, corner to resize',
   '손으로 식 쓰기': 'Write the equation by hand', 'y = 는 빼고 오른쪽 식만 크게 써 주세요. 예: x² − 3x + 2': 'Write only the right side, large. e.g. x² − 3x + 2', '읽기': 'Read', '읽는 중…': 'Reading…', '손글씨 읽기는 갤럭시 앱에서만 돼요 · 식을 키보드로 입력해 주세요': 'Handwriting reading works only in the Android app · please type the equation', '글자를 못 읽었어요 · 더 크게 또박또박 써 주세요': "Couldn't read it · write larger and clearer", '읽은 식을 확인하고 고친 다음 ‘그리기’를 눌러요': 'Check and fix the equation, then tap Draw',
-  '백업 파일 만들기': 'Make backup file', '녹음과 내 배경 사진까지 넣으면 파일이 커질 수 있어요.': 'Including recordings and background photos can make the file large.', '필기와 그림만': 'Notes and drawings only', '녹음 · 내 배경까지 포함': 'Include recordings and my backgrounds', '만들기': 'Make', '타이머': 'Timer'});
+  '백업 파일 만들기': 'Make backup file', '내 배경 사진까지 넣으면 파일이 커질 수 있어요.': 'Including background photos can make the file large.', '내 배경 사진까지 포함': 'Include background photos', '필기와 그림만': 'Notes and drawings only', '녹음 · 내 배경까지 포함': 'Include recordings and my backgrounds', '만들기': 'Make', '타이머': 'Timer'});
   Object.assign(I18N_ALL.en.tpl, {'{} 오답노트 · {}': '{} retry · {}', '{}문제로 오답노트를 만들었어요': 'Made a retry note with {} problems', '{} · {} 오답': '{} · {} review', '{}쪽 · {}문제': '{} pages · {} problems', '이번 달 {}쪽 · {}문제 · 진할수록 많이 공부한 날': 'This month {} pages · {} problems · darker = more study'});
   Object.assign(I18N_ALL.en.html, {'메모지': 'Sticky note', '타이머': 'Timer', '사진으로 문제 넣기': 'Problem from photo', '✍ 손으로': '✍ Handwrite'}); }
 
@@ -10624,7 +10665,7 @@ if(I18N_ALL.en){ Object.assign(I18N_ALL.en.lit, {   /* 10.75 */
   '기록 지우기': 'Clear log', '공부 기록 지우기': 'Clear study log', '노트와 필기는 그대로 두고 공부 기록만 지워요.': 'Your notes and writing stay; only the study log is cleared.', '전부 지우기': 'Clear everything', '정말 지울까요?': 'Delete for sure?', '지운 기록은 되살릴 수 없어요.': "Cleared records can't be restored.", '공부 기록을 지웠어요': 'Study log cleared',
   '간식 통을 누르면 간식을 줘요 · 빨간 공을 끌어서 던지면 강아지가 물어 와요': 'Tap the treat jar to give treats · drag and throw the red ball and the puppy fetches it',
   '갈색': 'Brown', '강아지': 'Puppy', '검정': 'Black', '고등어': 'Tabby', '고양이': 'Cat', '골든': 'Golden', '구름': 'Cloud', '기기 저장 공간이 부족해요': 'Not enough storage on this device', '꽃': 'Flower', '닫기': 'Close', '마스킹 테이프': 'Washi tape', '무드등': 'Mood lamp', '물방울': 'Polka dots', '물방울 무늬': 'Polka dots',
-  '별': 'Star', '붙일 곳을 펜으로 쭉 그어요 · 다 붙였으면 펜을 눌러요': 'Draw a line with the pen where the tape goes · tap the pen when you are done', '사진 넣기': 'Add photo', '사진 바꾸기': 'Change photo', '사진 빼기': 'Remove photo', '다른 사진 고르기': 'Choose another photo', '다시 넣기': 'Put back', '펜 앞서 그리기 켜짐 (잔상이 보이면 끄세요)': 'Pen prediction on (turn off if you see ghosting)', '펜 앞서 그리기 꺼짐': 'Pen prediction off', '영상': 'Video', '수업 영상': 'Lesson video', '영상 녹화 중': 'Recording video', '수업 영상을 저장했어요': 'Lesson video saved', '바로 보내기': 'Send now', '닫기': 'Close', '영상을 저장하는 중이에요…': 'Saving video…', '수업 영상 녹화를 시작했어요 · 다시 누르면 멈추고 저장해요': 'Recording started · tap again to stop and save', '기기의 문서(Documents) 폴더에 저장했어요.': 'Saved to the Documents folder.', '다운로드 폴더에 저장했어요.': 'Saved to Downloads.', '이 기기에서는 영상 녹화를 쓸 수 없어요': 'Video recording is not available on this device', '녹화가 너무 짧아서 저장하지 않았어요': 'Too short, not saved', '영상을 저장하지 못했어요': "Couldn't save the video", '노트를 연 다음 녹화할 수 있어요': 'Open a note to record', '캡처한 그림을 어떻게 할까요?': 'What should I do with the capture?', '붙이기': 'Paste', '저장하기 (PNG)': 'Save (PNG)', '저장을 취소했어요': 'Save cancelled', '저장하지 못했어요': "Couldn't save", '색': 'Colors', '표준': 'Standard', '사용자 지정': 'Custom', '빨강': 'Red', '녹색': 'Green', '파랑': 'Blue', '육각': 'Hex', '새 색': 'New', '현재 색': 'Current', '취소': 'Cancel', '전체 지우기': 'Clear page', '꾹 눌러서 끌면 순서가 바뀌어요 · 톡 누르면 넣기/빼기': 'Press and hold, then drag to reorder · tap to show/hide', '사진은 이 기기에만 저장돼요': 'Photos are saved only on this device', '사진을 열지 못했어요': "Couldn't open the photo",
+  '별': 'Star', '붙일 곳을 펜으로 쭉 그어요 · 다 붙였으면 펜을 눌러요': 'Draw a line with the pen where the tape goes · tap the pen when you are done', '사진 넣기': 'Add photo', '사진 바꾸기': 'Change photo', '사진 빼기': 'Remove photo', '다른 사진 고르기': 'Choose another photo', '다시 넣기': 'Put back', '모두 고르기': 'Select all', '모두 빼기': 'Deselect all', '인쇄할 쪽을 골라 주세요': 'Choose pages to print', '인쇄하기': 'Print', '복사본 만들기': 'Make a copy', '복사본을 만드는 중…': 'Making a copy…', '공간이 부족해서 복사하지 못했어요': 'Not enough space to copy', '펜 앞서 그리기 켜짐 (잔상이 보이면 끄세요)': 'Pen prediction on (turn off if you see ghosting)', '펜 앞서 그리기 꺼짐': 'Pen prediction off', '영상': 'Video', '수업 영상': 'Lesson video', '영상 녹화 중': 'Recording video', '수업 영상을 저장했어요': 'Lesson video saved', '바로 보내기': 'Send now', '닫기': 'Close', '영상을 저장하는 중이에요…': 'Saving video…', '수업 영상 녹화를 시작했어요 · 다시 누르면 멈추고 저장해요': 'Recording started · tap again to stop and save', '기기의 문서(Documents) 폴더에 저장했어요.': 'Saved to the Documents folder.', '다운로드 폴더에 저장했어요.': 'Saved to Downloads.', '이 기기에서는 영상 녹화를 쓸 수 없어요': 'Video recording is not available on this device', '녹화가 너무 짧아서 저장하지 않았어요': 'Too short, not saved', '영상을 저장하지 못했어요': "Couldn't save the video", '노트를 연 다음 녹화할 수 있어요': 'Open a note to record', '캡처한 그림을 어떻게 할까요?': 'What should I do with the capture?', '붙이기': 'Paste', '저장하기 (PNG)': 'Save (PNG)', '저장을 취소했어요': 'Save cancelled', '저장하지 못했어요': "Couldn't save", '색': 'Colors', '표준': 'Standard', '사용자 지정': 'Custom', '빨강': 'Red', '녹색': 'Green', '파랑': 'Blue', '육각': 'Hex', '새 색': 'New', '현재 색': 'Current', '취소': 'Cancel', '전체 지우기': 'Clear page', '꾹 눌러서 끌면 순서가 바뀌어요 · 톡 누르면 넣기/빼기': 'Press and hold, then drag to reorder · tap to show/hide', '사진은 이 기기에만 저장돼요': 'Photos are saved only on this device', '사진을 열지 못했어요': "Couldn't open the photo",
   '사진이나 책장 색을 바꿔 보세요': 'Try changing the photo or the shelf color', '삼색': 'Calico', '선인장': 'Cactus', '소품': 'Decorations', '스티커': 'Sticker', '액자 사진': 'Frame photo', '액자를 눌러서 사진을 바꿔 보세요 · 책장 색과 고양이·강아지도 여기서 꾸며요': 'Tap the frame to change the photo · shelf colors, cats and puppies are here too',
   '액자에 사진을 넣었어요': 'Photo added to the frame', '오늘 간식은 다 먹었어요 · 내일 또 줘요': 'No more treats today · try again tomorrow', '움직이기 끄기 (가만히 있는 그림으로)': 'Turn off motion (still picture)', '웃는 얼굴': 'Smiley', '인형': 'Teddy bear', '줄무늬': 'Stripes', '지우기': 'Delete',
   '책장 꾸미기': 'Decorate bookshelf', '책장 색': 'Shelf color', '체크': 'Check', '체크 무늬': 'Gingham', '치즈': 'Ginger', '캔들': 'Candle', '크림': 'Cream', '탁상 시계': 'Desk clock', '턱시도': 'Tuxedo', '파스텔 줄무늬': 'Pastel stripes', '표지 사진 바꾸기': 'Change cover photo', '표지에 사진 넣기': 'Add a cover photo', '피규어': 'Figure', '하트': 'Heart', '흰색': 'White',
