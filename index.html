@@ -1195,7 +1195,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.62';
+const APP_VER = '11.63';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -2616,7 +2616,7 @@ function drawAsym(ctx, s, w, h){
 }
 // 좌표축 글씨: 수학책처럼 기울어진 세리프, 조금 굵게
 const AX_FONT = sz => `italic 600 ${sz}px "Cambria Math", "Times New Roman", "Noto Serif", "Noto Serif KR", Georgia, serif`;
-const AX_LW = s => Math.max(3, (s.lw || 2.5) * 1.25);
+const AX_LW = s => Math.max(2.3, (s.lw || 2.5) * 0.95);
 // y=x 대칭(역함수): 화면에서 정확히 45° 선에 대해 뒤집음 (상자 가로·세로 길이가 달라도). [u, v] 는 상자 좌표(위쪽 +)
 // 함수 그래프(2·3·4차, 삼각)의 그리는 범위 [왼쪽, 오른쪽] (원래 x)
 function domOf(s){ const VV = VARIANTS[s.t] && VARIANTS[s.t][(s.v||0) % VARIANTS[s.t].length]; let lo = VV && VV.half ? 0 : -Infinity, hi = Infinity; if(s.dom){ if(s.dom[0] != null) lo = Math.max(lo, s.dom[0]); if(s.dom[1] != null) hi = Math.min(hi, s.dom[1]); }   /* 저장하면 무한대는 null 이 됨 → 끝없음 */ return [lo, hi]; }
@@ -2686,13 +2686,13 @@ function miniYxSeg(s, w, h){
 }
 // 그래프에 딸린 좌표축 (상자 가운데가 원점)
 function drawMiniAxes(ctx, s, w, h){
-  ctx.save(); ctx.strokeStyle = '#111111'; ctx.fillStyle = '#111111'; ctx.lineWidth = 2.8; ctx.lineCap = 'round'; ctx.setLineDash([]);
+  ctx.save(); ctx.strokeStyle = '#111111'; ctx.fillStyle = '#111111'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.setLineDash([]);   /* 11.63: 좌표축 가늘게, 화살촉 날씬하게, x·y 글씨 작게 */
   const XE = w + 14, YE = -h - 14, ao = s.axo || [0, 0], X0 = ao[0]*w, Y0 = -ao[1]*h;
   ctx.beginPath(); ctx.moveTo(-w - 6, Y0); ctx.lineTo(XE, Y0); ctx.moveTo(X0, h + 6); ctx.lineTo(X0, YE); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(XE+2, Y0); ctx.lineTo(XE-13, Y0-7); ctx.lineTo(XE-13, Y0+7); ctx.closePath();
-  ctx.moveTo(X0, YE-2); ctx.lineTo(X0-7, YE+13); ctx.lineTo(X0+7, YE+13); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(XE+2, Y0); ctx.lineTo(XE-12, Y0-4.5); ctx.lineTo(XE-12, Y0+4.5); ctx.closePath();
+  ctx.moveTo(X0, YE-2); ctx.lineTo(X0-4.5, YE+12); ctx.lineTo(X0+4.5, YE+12); ctx.closePath(); ctx.fill();
   const label = (t, px, py) => { ctx.save(); ctx.translate(px, py); if(s.fx || s.fy) ctx.scale(s.fx?-1:1, s.fy?-1:1); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, 0, 0); ctx.restore(); };
-  ctx.font = AX_FONT(23); label('x', XE - 4, Y0 + 19); label('y', X0 + 17, YE + 7); label('O', X0 - 14, Y0 + 17);
+  ctx.font = AX_FONT(18); label('x', XE - 4, Y0 + 15); label('y', X0 + 14, YE + 6); label('O', X0 - 11, Y0 + 14);
   const Y = miniYxSeg(s, w, h);   // y=x 직선 (상자 안으로 자름)
   if(Y){ ctx.save(); ctx.strokeStyle = ctx.fillStyle = s.yc || '#111111'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(Y[0][0], Y[0][1]); ctx.lineTo(Y[1][0], Y[1][1]); ctx.stroke();
     ctx.font = '700 19px "Samsung One", "Noto Sans KR", Roboto, "Apple SD Gothic Neo", sans-serif'; label('y=x', Y[1][0] + 24, Y[1][1] - 12); ctx.restore(); }
@@ -3339,10 +3339,10 @@ function drawShape0(ctx, s, showSel){
     const A = axesVar(s), X0 = A.ox*w, Y0 = A.oy*h;
     const XE = A.x1*w; ctx.lineWidth = AX_LW(s);
     ctx.moveTo(A.x0*w, Y0); ctx.lineTo(XE, Y0); ctx.moveTo(X0, A.y1*h); ctx.lineTo(X0, -h); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(XE+2,Y0); ctx.lineTo(XE-15,Y0-8); ctx.lineTo(XE-15,Y0+8); ctx.closePath();
-    ctx.moveTo(X0,-h-2); ctx.lineTo(X0-8,-h+15); ctx.lineTo(X0+8,-h+15); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(XE+2,Y0); ctx.lineTo(XE-13,Y0-5); ctx.lineTo(XE-13,Y0+5); ctx.closePath();
+    ctx.moveTo(X0,-h-2); ctx.lineTo(X0-5,-h+13); ctx.lineTo(X0+5,-h+13); ctx.closePath(); ctx.fill();
     const label = (t, px, py) => { ctx.save(); ctx.translate(px, py); if(s.fx || s.fy) ctx.scale(s.fx?-1:1, s.fy?-1:1); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, 0, 0); ctx.restore(); };
-    ctx.font = AX_FONT(25); label('x', XE-8, Y0+22); label('y', X0+18, -h+10); label('O', X0-15, Y0+18);
+    ctx.font = AX_FONT(19); label('x', XE-7, Y0+17); label('y', X0+15, -h+9); label('O', X0-12, Y0+15);
     const Lyx = s.yx && yxSeg(s);
     if(Lyx){ ctx.save(); ctx.strokeStyle = ctx.fillStyle = s.yc || s.c; ctx.lineWidth = Math.max(2, (s.lw||2.5)*0.85); ctx.beginPath(); ctx.moveTo(Lyx[0][0], Lyx[0][1]); ctx.lineTo(Lyx[1][0], Lyx[1][1]); ctx.stroke();
       if(!s.yxc){ ctx.font = '700 19px "Samsung One", "Noto Sans KR", Roboto, "Apple SD Gothic Neo", sans-serif'; label('y=x', Lyx[1][0] + 24, Lyx[1][1] - 12); } ctx.restore(); }   // 직선 끝 오른쪽 위, 진하고 부드러운 글씨
@@ -4193,7 +4193,7 @@ function natCheck(q, e){
   const btn = (e && evBtnMode) ? !!(btnDown(e) && barrelOn) : natBtn;
   if(btn && stroke && stroke.k !== 'e' && !stroke.done){
     // 버튼을 누르고 바로 댔는데 버튼 신호가 펜보다 조금 늦게 온 경우: 방금 시작한 선을 지우개로 바꿈
-    if(stroke.t0 && Date.now() - stroke.t0 < 350 && !stroke.line && strokeLen(stroke)*scale < 40){ btnToEraser(); return; }
+    if(stroke.t0 && Date.now() - stroke.t0 < 500 && !stroke.line && strokeLen(stroke)*scale < 70){ btnToEraser(); return; }   /* 11.63: 늦게 온 버튼 신호를 조금 더 넉넉히 받아 줌 */
     return;   // 선을 긋는 도중에 누른 버튼은 무시 (펜을 뗀 뒤 다시 대면 지우개)
   }
   if(false){
@@ -4220,11 +4220,14 @@ function natCheck(q, e){
   }
 }
 // 펜이 화면에서 멀어지면 버튼 상태를 풀어 둠 (뗀 신호를 놓쳐 계속 지우개가 되는 것 막기)
-inkC.addEventListener('pointerleave', e => { if(e.pointerType === 'pen' && activeId === null && natBtn){ natBtn = false; hidePreview(); } });
+/* 11.63: 바로 풀지 않고 4초 기억 — 버튼을 누른 채 펜이 잠깐 나갔다 돌아와 닿으면 지우개여야 함 (전에는 선이 그려짐) */
+let natLeaveT = 0;
+inkC.addEventListener('pointerleave', e => { if(e.pointerType === 'pen' && activeId === null && natBtn){ hidePreview(); clearTimeout(natLeaveT); natLeaveT = setTimeout(() => { if(activeId === null && natBtn){ natBtn = false; hidePreview(); } }, 4000); } });
+inkC.addEventListener('pointerenter', e => { if(e.pointerType === 'pen') clearTimeout(natLeaveT); });
 window.mnPen = function(down){
   if(dbgOn) showDbg({type:T('앱알림 버튼') + (down ? T('누름') : T('뗌')), pointerType:'-', button:'-', buttons:'-'});
   if(!natPen){ natPen = true; armBridge(false); if(bStroke) endBarrel(); try{ localStorage.setItem('mn2-natpen', '1'); }catch(_){} }
-  natBtn = !!down && barrelOn;
+  natBtn = !!down && barrelOn; try{ clearTimeout(natLeaveT); }catch(_){}
   if($('ed').classList.contains('hidden')) return;
   if(activeId !== null) natCheck(null);
   else if(natBtn && lastHov) hoverPreview(lastHov[0], lastHov[1]);
@@ -4499,7 +4502,9 @@ function areaEraseSeg(ax, ay, bx, by, R){
   if(changed){ P().strokes = out; }
   return changed;
 }
-const ERASE_R = () => 3.2/scale;   // 선 지우개 동그라미 반지름 (화면 3.2px, 옆 선까지 지워지지 않게)
+/* 11.63: 지우개 크기 — S펜 버튼(또는 꾹 누르기)으로 지울 때는 펜 굵기를 따라 커짐(굵은 글씨는 큰 지우개). 선 전체 지우기도 지우개 크기를 따름(가장 작은 크기는 예전처럼 화면 3.2px) */
+function erD(){ const byBtn = tool !== 'eraser' && lastDraw === 'pen', f = byBtn ? Math.max(1, Math.min(3, sizes.pen/2.5)) : 1; return sizes.eraser*f; }
+const ERASE_R = () => Math.max(3.2/scale, erD()*0.3);   // 선 지우개 동그라미 반지름
 function eraserCursor(x, y, R){
   clearLive(); lctx.setTransform(dpr*scale,0,0,dpr*scale,0,-VYd);
   lctx.save(); lctx.strokeStyle = '#475569'; lctx.lineWidth = 1.2/scale;
@@ -4509,7 +4514,7 @@ function eraserCursor(x, y, R){
 let previewOn = false;
 function erasePreview(x, y){
   previewOn = true;
-  if(eraserMode !== 'stroke'){ eraserCursor(x, y, sizes.eraser/2); return; }
+  if(eraserMode !== 'stroke'){ eraserCursor(x, y, erD()/2); return; }
   clearLive(); lctx.setTransform(dpr*scale,0,0,dpr*scale,0,-VYd);
   const Rr = ERASE_R();   // 보이는 동그라미 = 실제로 지우는 범위
   lctx.save(); lctx.strokeStyle = '#475569'; lctx.lineWidth = 1.2/scale; lctx.beginPath(); lctx.arc(x, y, Rr, 0, 7); lctx.stroke(); lctx.restore();
@@ -4532,7 +4537,7 @@ window.addEventListener('pointermove', e => {
 }, true);
 window.addEventListener('pointerleave', () => hidePreview(), true);
 function aeraseTo(x, y, force){
-  const R = sizes.eraser/2, d = drag, [lx, ly] = d.last;
+  const R = erD()/2, d = drag, [lx, ly] = d.last;
   if(!force && Math.hypot(x-lx, y-ly) < Math.max(1, R*0.2)){ aeCursor(x, y, R); return; }
   // 빠르게: 데이터는 바로 자르고, 화면은 전체를 다시 그리지 않고 지나간 자리만 지움 (다 지운 뒤 한 번 다시 그림)
   if(areaEraseSeg(lx, ly, x, y, R)){ d.n++; d.dirty = true;
@@ -4563,7 +4568,8 @@ function strokeEraseAt(x, y){
   let kill = hits.filter(h => h[1] <= 1.2/scale).map(h => h[0]);
   if(!kill.length && hits.length){ hits.sort((a, b) => a[1] - b[1]); kill = [hits[0][0]]; }
   if(kill.length){ const K = new Set(kill); P().strokes = P().strokes.filter(st => !K.has(st)); }
-  else P().shapes = P().shapes.filter(sh => !shapeNear(sh, x, y, true));   // 선이 없을 때만 도형 (그래프·좌표축)
+  else { const RW = Math.max(R, 14/scale);   /* 11.63: 근처(화면 14px)에 필기·점이 있으면 그래프는 지우지 않음 — 점을 지우려다 그래프가 통째로 지워지던 것 */
+    if(!P().strokes.some(st => st.k !== 'e' && strokeHit(st, x, y, RW))) P().shapes = P().shapes.filter(sh => !shapeNear(sh, x, y, true)); }   // 선이 없을 때만 도형 (그래프·좌표축)
   const n = (before - P().strokes.length) + (sb - P().shapes.length);
   if(n){ const shp = P().shapes.length !== sb; if(shp) sel = null; requestRender(shp, true); drag.n += n; }
 }
@@ -10624,15 +10630,15 @@ function drawFx(ctx, s, w, h){
   ctx.save(); ctx.lineWidth = Math.max(1.6, (s.lw || 2.5)*0.7); ctx.strokeStyle = ctx.fillStyle = '#111111';
   // 축 + 화살표
   ctx.beginPath(); ctx.moveTo(X(-1) - 6, Y(G.oy)); ctx.lineTo(X(1) + 12, Y(G.oy)); ctx.moveTo(X(G.ox), Y(1) + 6); ctx.lineTo(X(G.ox), Y(-1) - 12); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(X(1) + 16, Y(G.oy)); ctx.lineTo(X(1) + 4, Y(G.oy) - 5.5); ctx.lineTo(X(1) + 4, Y(G.oy) + 5.5); ctx.closePath();
-  ctx.moveTo(X(G.ox), Y(-1) - 16); ctx.lineTo(X(G.ox) - 5.5, Y(-1) - 4); ctx.lineTo(X(G.ox) + 5.5, Y(-1) - 4); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(X(1) + 16, Y(G.oy)); ctx.lineTo(X(1) + 4, Y(G.oy) - 4); ctx.lineTo(X(1) + 4, Y(G.oy) + 4); ctx.closePath();
+  ctx.moveTo(X(G.ox), Y(-1) - 16); ctx.lineTo(X(G.ox) - 4, Y(-1) - 4); ctx.lineTo(X(G.ox) + 4, Y(-1) - 4); ctx.closePath(); ctx.fill();
   // 눈금 (1 단위, 많으면 2·5 단위)
   const unit = 2*w/(x1 - x0), step = unit >= 22 ? 1 : unit >= 11 ? 2 : 5, lab = unit*step >= 26;
   const ul = (t, px, py, al, bl) => { ctx.save(); ctx.translate(px, py); if(s.fx || s.fy) ctx.scale(s.fx?-1:1, s.fy?-1:1); ctx.textAlign = al; ctx.textBaseline = bl; ctx.fillText(t, 0, 0); ctx.restore(); };
   ctx.font = '500 13px "Noto Sans KR", Roboto, sans-serif'; ctx.lineWidth = 1.2;
   for(let n = Math.ceil(x0/step)*step; n <= x1 + 1e-9; n += step){ if(Math.abs(n) < 1e-9) continue; const px = X(G.U(n)); ctx.beginPath(); ctx.moveTo(px, Y(G.oy) - 4); ctx.lineTo(px, Y(G.oy) + 4); ctx.stroke(); if(lab) ul(String(n), px, Y(G.oy) + 7, 'center', 'top'); }
   for(let n = Math.ceil(y0/step)*step; n <= y1 + 1e-9; n += step){ if(Math.abs(n) < 1e-9) continue; const py = Y(G.V(n)); ctx.beginPath(); ctx.moveTo(X(G.ox) - 4, py); ctx.lineTo(X(G.ox) + 4, py); ctx.stroke(); if(lab) ul(String(n), X(G.ox) - 7, py, 'right', 'middle'); }
-  ctx.font = AX_FONT(22); ul('x', X(1) + 6, Y(G.oy) + 18, 'center', 'middle'); ul('y', X(G.ox) + 16, Y(-1) - 6, 'center', 'middle'); ul('O', X(G.ox) - 12, Y(G.oy) + 16, 'center', 'middle');
+  ctx.font = AX_FONT(18); ul('x', X(1) + 6, Y(G.oy) + 15, 'center', 'middle'); ul('y', X(G.ox) + 16, Y(-1) - 6, 'center', 'middle'); ul('O', X(G.ox) - 12, Y(G.oy) + 16, 'center', 'middle');
   ctx.restore();
   // 곡선 (상자 밖은 잘라냄)
   ctx.save(); ctx.beginPath(); ctx.rect(-w - 2, -h - 2, 2*w + 4, 2*h + 4); ctx.clip(); ctx.strokeStyle = s.c; ctx.lineWidth = s.lw || 2.5; ctx.lineJoin = ctx.lineCap = 'round';
