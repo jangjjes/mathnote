@@ -1205,7 +1205,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.69';
+const APP_VER = '11.72';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -3523,8 +3523,8 @@ function drawPred(e){
   clearPred(); const st = stroke; if(!LOWLAT || !predUse || !st || st.k !== 'p' || st.d || st.pt === 'c' || st.line) return; if(!e.getPredictedEvents && !st._v) return;
   let pe = null; try{ pe = e.getPredictedEvents(); }catch(_){ pe = null; }
   const L = st.p[st.p.length - 1]; let q = pe && pe.length ? pos(pe[pe.length - 1]) : null;
-  if(st._v){ const AH = 34, vq = [L[0] + st._v[0]*AH, L[1] + st._v[1]*AH]; if(!q || Math.hypot(vq[0] - L[0], vq[1] - L[1]) > Math.hypot(q[0] - L[0], q[1] - L[1])) q = vq; }   /* 11.64: 브라우저 예측이 없거나 짧으면 펜 속도로 0.02초 앞까지 */
-  if(!q) return; let d = Math.hypot(q[0] - L[0], q[1] - L[1]); if(d < 0.5/scale) return; if(d > 44/scale){ const k = 44/scale/d; q = [L[0] + (q[0] - L[0])*k, L[1] + (q[1] - L[1])*k]; }
+  if(st._v){ const AH = 22, vq = [L[0] + st._v[0]*AH, L[1] + st._v[1]*AH]; if(!q || Math.hypot(vq[0] - L[0], vq[1] - L[1]) > Math.hypot(q[0] - L[0], q[1] - L[1])) q = vq; }   /* 11.71: 34→22로 되돌림(긴 선에서 떨어진 직선 조각이 생겨서). 11.64: 브라우저 예측이 없거나 짧으면 펜 속도로 0.02초 앞까지 */
+  if(!q) return; let d = Math.hypot(q[0] - L[0], q[1] - L[1]); if(d < 0.5/scale) return; if(d > 30/scale){ const k = 30/scale/d; q = [L[0] + (q[0] - L[0])*k, L[1] + (q[1] - L[1])*k]; }
   pctx.setTransform(dpr*scale,0,0,dpr*scale,0,-VYd); pctx.strokeStyle = st.c; pctx.lineCap = 'round'; pctx.lineWidth = segW(st, L); pctx.beginPath(); pctx.moveTo(L[0], L[1]); pctx.lineTo(q[0], q[1]); pctx.stroke(); predOn = true;
 }
 // 11.37: 획 시작·끝의 작은 갈고리(펜이 닿거나 떨어질 때 살짝 꺾이는 것) 다듬기
@@ -4121,7 +4121,7 @@ function armBridge(on){
   if(on) buildBridge();
   SB.classList.toggle('armed', on);
 }
-const predUse = true;   /* 11.68: 펜 앞서 그리기는 항상 켬 (설정 메뉴에서 뺌 — 선이 펜을 뒤따라오는 느낌을 줄이는 기능) */
+const predUse = false;   /* 11.72: 펜 앞서 그리기(예측선) 끔 — 글씨·원 그릴 때 접선처럼 튀고 f의 꺾인 부분이 사라지는 문제 때문 */
 function markBarrel(){ if(!$('barrelBtn')) return; $('barrelBtn').classList.toggle('on', barrelOn); $('barrelBtn').textContent = barrelOn ? T('S펜 버튼으로 지우기 켜짐') : T('꾹 누르면 지우개 (펜, 형광펜)'); }
 if($('barrelBtn')) $('barrelBtn').onclick = () => { barrelOn = !barrelOn; try{ localStorage.setItem('mn2-barrel2', barrelOn ? '1' : '0'); }catch(_){} markBarrel(); armBridge(false);
   toast(barrelOn ? T('S펜 버튼을 누른 채 화면에 대고 문질러 보세요') : T('펜을 대고 잠깐 가만히 누르고 있으면 지우개가 돼요. 떼면 다시 펜이에요'), 3500); };
