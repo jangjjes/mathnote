@@ -462,6 +462,8 @@ button.round:active{background:#ececf0}
 .lsTabs button{flex:1;border:0!important;background:none!important;border-radius:9px!important;font-weight:600;color:#636366}
 .lsTabs button.on{background:#fff!important;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #lsMH,#lsEL{display:contents}
+#lsEmpty{display:none;grid-column:1/-1;text-align:center;color:#8a8a8f;font-size:14px;padding:26px 8px 30px}#flyLesson.sjOff>:not(.lsSj):not(#lsEmpty){display:none!important}#flyLesson.sjOff #lsEmpty{display:block}   /* 11.67: 과목 버튼 — 수학이 아니면 빈 창 */
+#flyLesson button.two small{display:block;font-size:10.5px;font-weight:500;color:#8a8a8f;line-height:1.1;margin-top:1px}
 #lsMH.hidden,#lsEL.hidden{display:none}
 #flyShapes .hint,#flyLesson .hint{grid-column:1/-1;margin:4px 2px 0;font-size:12px;color:var(--mut)}
 #flyLesson button{white-space:nowrap;padding-left:4px;padding-right:4px;font-size:14px;letter-spacing:-.03em}
@@ -1009,7 +1011,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <button data-grp="conic">이차곡선</button><button data-grp="inverse">역함수·합성함수</button>
   <p class="hint gvHint">누르면 개형을 골라 넣어요 · 넣은 뒤에도 손잡이로 조정</p></div>
   <button id="insImg" style="display:none">사진·그림</button><button id="insPdf" style="display:none">PDF</button></div>
-<div id="flyLesson" class="fly hidden"><div id="lsFav" class="hidden"></div><div class="lsTabs"><button data-lt="mh" class="on">중고등부</button><button data-lt="el">초등부</button></div>
+<div id="flyLesson" class="fly hidden"><div class="lsTabs lsSj"><button data-lsj="ma" class="on">수학</button><button data-lsj="ko">국어</button><button data-lsj="en">영어</button><button data-lsj="et">기타</button></div><div id="lsEmpty">아직 이 과목의 수업 도구는 없어요</div><div id="lsFav" class="hidden"></div><div class="lsTabs"><button data-lt="mh" class="on">중고등부</button><button data-lt="el">초등부</button></div>
   <div id="lsMH">
   <h5>도형</h5><button data-grp="polygon">평면도형</button><button data-grp="solid">입체도형</button>
   <button data-ch="tric">삼각형의 오심</button><button data-grp="sim">닮음 도형</button>
@@ -1017,13 +1019,13 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <button data-ch="quad">사각형의 성질</button><button data-ch="rotB">회전체</button>
   <button data-ch="trigv">삼각비</button>
   <h5>집합 / 대응도 / 확률과 통계</h5><button data-s="venn">집합</button><button data-s="mapping">대응도</button><button data-ch="normal">정규분포</button><button data-ch="prob">확률</button>
-  <h5>N축 / 절댓값 / 그래프 이론 / 근의 분리 / 이차곡선</h5><button data-ch="fnT">합성함수 그래프</button><button data-ch="absP">절댓값</button><button data-ch="grT">그래프 이론</button><button data-ch="rsep">근의 분리</button><button data-ch="conP">이차곡선</button>
+  <h5>N축 / 활동지 / 그래프 이론 / 이차곡선</h5><button data-ch="fnT">합성함수 그래프</button><button data-ch="wsP" class="two">절댓값 / 근의 분리 <small>활동지</small></button><button data-ch="grT">그래프 이론</button><button data-ch="conP">이차곡선</button>
   <h5>미적분</h5><button data-ch="oddEven">기/우 함수</button><button data-ch="cubR">다항함수의 비율</button><button data-ch="limApx">도형의 극한 근사</button>
   <button data-ch="riemann">구분구적법</button><button data-ch="area">정적분 넓이 공식</button>
   <h5>공간도형 · 공간좌표</h5><button data-ch="coord">공간좌표</button><button data-ch="solid3">공간도형</button>
   <h5>수업 도구</h5><button data-ch="tapeP">가리개</button><button data-ch="memoP">메모지</button><button data-ch="decoP">꾸미기</button><button id="lsTimer">타이머</button><button data-eqo="mh">수식 도장</button>
   </div>
-  <div id="lsEL" class="hidden"><h5>3~4학년</h5><button data-ch="elB">도형의 기초</button><button data-ch="elP">평면도형</button><h5>5~6학년</h5><button data-ch="elS">합동과 대칭</button><button data-ch="elD">입체도형</button><button data-ch="elM">넓이와 둘레</button><button data-ch="elV">겉넓이와 부피</button><h5>쌓기나무</h5><button data-ch="stk22">바닥 2×2</button><button data-ch="stk23">바닥 2×3</button><button data-ch="stk33">바닥 3×3</button><h5>수업 도구</h5><button data-eqo="el" class="wide">수식 도장 (초등)</button></div>
+  <div id="lsEL" class="hidden"><h5>3~4학년</h5><button data-ch="elB">도형의 기초</button><button data-ch="elP">평면도형</button><h5>5~6학년</h5><button data-ch="elS">합동과 대칭</button><button data-ch="elD">입체도형</button><button data-ch="elM">넓이와 둘레</button><button data-ch="elV">겉넓이와 부피</button><h5>쌓기나무</h5><button data-ch="stk22">바닥 2×2</button><button data-ch="stk23">바닥 2×3</button><button data-ch="stk33">바닥 3×3</button></div>
   <p class="hint lsTip">그림을 꾹 누르면 ★ 즐겨찾기 (맨 위에 모여요)</p></div>
 <input type="file" id="imgFile" accept="image/*" class="hidden"><input type="file" id="pdfFile" accept="application/pdf" class="hidden"><input type="file" id="bookFile" class="hidden"><input type="file" id="ansFile" class="hidden"><input type="file" id="anyFile" accept="image/*,application/pdf,.pdf" class="hidden">
 <input type="file" id="myBgFile" accept="image/*,application/pdf,.pdf" class="hidden">
@@ -1203,7 +1205,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.66';
+const APP_VER = '11.67';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1863,7 +1865,11 @@ function setSave(t){ const el = $('saveState'); if(el.textContent !== t) el.text
 //       ② 앱이 뒤로 갈 때(홈 버튼 등) 바로 저장 + 이 기기에 비상 사본
 //       ③ 노트를 닫을 때 저장
 let lastEditAt = 0;
-function pageFit(){ if(oriMode !== 'land' || !layout.pl || $('ed').classList.contains('hidden')) return; const m = notesMaxY(), want = landLH(m, layout.pl); if(Math.abs(want - LH) > 1){ const W = $('wrap'), st = W.scrollTop; layout(); W.scrollTop = Math.min(st, Math.max(0, W.scrollHeight - W.clientHeight)); renderAll(); } }   /* 11.26: 도형을 옮기거나 지우면 바로 페이지 길이 다시 맞춤 */
+function pageFit(){ if(oriMode !== 'land' || !layout.pl || $('ed').classList.contains('hidden')) return; const m = notesMaxY(); let want = landLH(m, layout.pl);
+  if(want < LH - 1){ let dg = null; try{ dg = drag; }catch(_){}   /* 11.67: 끄는 동안에는 쪽을 줄이지 않고, 지금 보고 있는 곳보다 위로는 줄이지 않음 (그림을 위로 올릴 때 화면이 딸려 내려가던 것) */
+    if(dg){ clearTimeout(pageFit.t); pageFit.t = setTimeout(pageFit, 300); return; }
+    const W0 = $('wrap'); if(W0.scrollTop > 2){ const vb = (W0.scrollTop + W0.clientHeight)/scale; want = Math.max(want, Math.min(LH, landLH(vb - 41, layout.pl))); } }
+  if(Math.abs(want - LH) > 1){ const W = $('wrap'), st = W.scrollTop; layout(); W.scrollTop = Math.min(st, Math.max(0, W.scrollHeight - W.clientHeight)); renderAll(); } }   /* 11.26: 도형을 옮기거나 지우면 바로 페이지 길이 다시 맞춤 */
 function touch(){ lastEditAt = Date.now(); clearTimeout(pageFit.t); pageFit.t = setTimeout(pageFit, 120); if(!note) return; dirty.add(P().id); setSave(''); clearTimeout(saveT); saveT = setTimeout(flush, 3000); }
 // 비상 사본: 저장이 끝나기 전에 앱이 꺼져도 다음에 열 때 되살림 (바로 끝나는 방식이라 꺼지기 전에 확실히 남음)
 function rescueSave(){
@@ -1963,7 +1969,16 @@ function zoomChipSync(){ pgEdgeSync(); let c = $('zoomChip'); if(!c){ c = docume
 function vsbUpdate(){ const v = $('vsb'), W = $('wrap'); if(!v) return; const on = W.classList.contains('scr') && !$('ed').classList.contains('hidden'); v.classList.toggle('hidden', !on); if(!on) return;
   const r = W.getBoundingClientRect(), H = r.height - 16, th = Math.max(40, H*W.clientHeight/W.scrollHeight), t = (H - th)*W.scrollTop/Math.max(1, W.scrollHeight - W.clientHeight);
   v.style.left = (r.right - 26) + 'px'; v.style.top = (r.top + 8) + 'px'; v.style.height = H + 'px'; v.firstElementChild.style.height = th + 'px'; v.firstElementChild.style.top = t + 'px'; }
-$('wrap').addEventListener('scroll', () => { inkRect = null; if(syncVY()){ rq.bg = rq.ink = true; kickFrame(); } vsbUpdate(); hidePasteBub && hidePasteBub(); });
+$('wrap').addEventListener('scroll', () => { inkRect = null; if(syncVY()){ rq.bg = rq.ink = true; kickFrame(); } vsbUpdate(); hidePasteBub && hidePasteBub(); clearTimeout(pageFit.t); pageFit.t = setTimeout(pageFit, 500);   /* 11.67: 위로 올라오면 남는 쪽 길이 정리 */ });
+/* 11.67: 그림을 잡고 끄는 동안 — 화면은 가만히 두고, 펜이 화면 위·아래 끝에 닿으면 그때 천천히 따라 움직임 */
+let edgeRaf = 0;
+function edgeArm(e){ if(!drag) return; drag.cy = e.clientY; if(!edgeRaf) edgeRaf = requestAnimationFrame(edgeTick); }
+function edgeTick(){ edgeRaf = 0; if(!drag || drag.k !== 'sm' || drag.cy == null || !selSet) return; const W = $('wrap'), r = W.getBoundingClientRect(), z = 44; let v = 0;
+  if(drag.cy < r.top + z) v = -Math.min(5, 1.2 + (r.top + z - drag.cy)*0.12); else if(drag.cy > r.bottom - z) v = Math.min(5, 1.2 + (drag.cy - (r.bottom - z))*0.15);
+  if(v){ if(v > 0 && W.scrollTop >= W.scrollHeight - W.clientHeight - 2){ try{ pageFit(); }catch(_){} }
+    const s0 = W.scrollTop; W.scrollTop = s0 + v; const d = (W.scrollTop - s0)/scale;
+    if(d){ inkRect = null; syncVY(); moveSel(0, d); drag.ly += d; if(drag.mag){ drag.mag.ay += d; drag.mag.py += d; } vsbUpdate(); } }
+  edgeRaf = requestAnimationFrame(edgeTick); }
 $('wrap').addEventListener('wheel', () => setTimeout(vsbUpdate, 30), {passive: true});
 { let dr = null; const v = $('vsb');
   v.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); const W = $('wrap'), r = v.getBoundingClientRect(), th = v.firstElementChild.offsetHeight, t0 = v.firstElementChild.offsetTop;
@@ -4013,6 +4028,7 @@ $('wrap').addEventListener('pointermove', e => {
     { const [x,y] = pos(e); frame('live', () => { if(drag && drag.k === 'serase') erasePreview(x, y); }); } return; }
   if(drag && drag.k === 'lend'){ const [x,y] = pos(e); lineEndTo(drag, x, y); return; }
   if(drag && drag.k === 'lrot'){ const [x,y] = pos(e); lineRotTo(drag, x, y); return; }
+  if(drag && drag.k === 'sm') edgeArm(e);
   if(drag && drag.k === 'sm' && drag.mag !== false){
     const [x,y] = pos(e);
     if(drag.mag === undefined){ const H = selSet && !selSet.strokes.length && snapHost(selSet.shapes); drag.mag = H ? {H, O0: hostOrigin(H), ax:0, ay:0, px:0, py:0} : false; }
@@ -5447,6 +5463,10 @@ document.querySelectorAll('[data-lt]').forEach(b => b.onclick = () => {
   try{ localStorage.setItem('mn2-lstab', b.dataset.lt); }catch(_){}
 });
 try{ if(localStorage.getItem('mn2-lstab') === 'el') document.querySelector('[data-lt="el"]').click(); }catch(_){}
+/* 11.67: 수업 도구 창 맨 위 과목 버튼 (수학 기본 · 고른 과목 기억) */
+function lsSjApply(v){ document.querySelectorAll('[data-lsj]').forEach(x => x.classList.toggle('on', x.dataset.lsj === v)); $('flyLesson').classList.toggle('sjOff', v !== 'ma'); }
+document.querySelectorAll('[data-lsj]').forEach(b => b.onclick = () => { try{ localStorage.setItem('mn2-sj-lesson', b.dataset.lsj); }catch(_){} lsSjApply(b.dataset.lsj); });
+try{ const v = localStorage.getItem('mn2-sj-lesson'); if(['ko', 'en', 'et'].includes(v)) lsSjApply(v); }catch(_){}
 /* 10.15: 수업 도구 즐겨찾기 — 그림을 꾹 누르면 ★, 맨 위에 모아 보여 줌 (모인 곳에서 다시 꾹 누르면 빠짐) */
 let favs = []; try{ const v = JSON.parse(localStorage.getItem('mn2-favs')); if(Array.isArray(v)) favs = v.filter(f => f && f.k && f.v); }catch(_){}
 const favKey = f => f.k + ':' + f.v;
@@ -5514,17 +5534,21 @@ const FP = {
   memoP: {title: '메모지 고르기', note: '오른쪽 위 접힌 귀퉁이를 펜으로 톡 → 접기 · 접힌 작은 네모를 톡 → 펴기', items: [['사각', 'memo', {sh: 'sq'}], ['말풍선', 'memo', {sh: 'bubble'}], ['테이프 붙인 메모', 'memo', {sh: 'tape'}], ['하트', 'memo', {sh: 'heart'}], ['둥근 메모', 'memo', {sh: 'round'}], ['구름', 'memo', {sh: 'cloud'}], ['동그라미', 'memo', {sh: 'circ'}]]},   /* 10.74 */
   tapeP: {title: '가리개 고르기', items: [['노랑', '#f4d35e'], ['회색', '#cfd8e3'], ['하늘', '#a5d8ff'], ['분홍', '#ffc9de'], ['연두', '#b2f2bb']].map(([n, c]) => [n, 'tape', {tc: c}, null, null, () => tapeStart(c)])},   /* 10.72: 고르면 가리개 붙이기 모드 (도형처럼 바로 넣지 않음) */
   fnT: {title: '합성함수 그래프 고르기', items: () => CMP_EXS.map((E, i) => ['수업 예시 ' + (i + 1) + ': ' + E.nm, 'compF', {ex: i + 1}]).concat([['합성함수 h(x) = f(g(x))', 'compF']])},
-  absP: {title: '절댓값 그래프 고르기', items: [['절댓값 그래프 활동지', 'absWS'], ['절댓값 그래프 활용지 (|x − a|의 합)', 'absSum']]},
+  wsP: {title: '절댓값 / 근의 분리 고르기', note: '활동지', items: () => { const two = (nm, o) => [nm, 'rsWS', Object.assign({pg: 0}, o), null, undefined, () => wsTwo('rsWS', o)];   /* 11.67: 활동지를 한 메뉴로 */
+    return [['절댓값', null], ['절댓값 그래프 활동지 (가로)', 'absWS'], ['절댓값 그래프 활동지 (세로)', 'absWS', {vt: 1}], ['절댓값 그래프 활용지 · |x − a|의 합 (가로)', 'absSum'], ['절댓값 그래프 활용지 · |x − a|의 합 (세로)', 'absSum', {vt: 1}],
+      ['근의 분리', null], two('근의 분리 활동지 (가로 · ①~⑤ / 다음 쪽 ⑥~⑨)', {}), two('근의 분리 활동지 (세로 · ①~⑤ / 다음 쪽 ⑥~⑨)', {vt: 1}), ['복이차방정식의 근의 종류', 'q4ws'],
+      ['그래프 그리기', null], ['그래프 그리기 (좌표축 8개)', 'grDraw']]; }},
   limApx: {title: '도형의 극한 근사 고르기', items: [['부채꼴 속 선분 (sin θ ≈ θ, 1 − cos θ ≈ θ²/2)', 'limApx', {k: 'sec'}], ['이등변삼각형과 내접원 (r ≈ θ/2)', 'limApx', {k: 'iso'}], ['활꼴의 넓이 (≈ θ³/12)', 'limApx', {k: 'seg'}], ['사분원 끝 조각에 내접하는 원 (r ≈ θ²/4)', 'limApx', {k: 'qc'}], ['호와 현의 길이 (호 − 현 ≈ θ³/24)', 'limApx', {k: 'ch'}]]},   /* 11.59 */
   grT: {title: '그래프 이론 고르기', items: [['근의 합이 일정 (삼차함수와 직선)', 'cubSum', {n: 3}], ['근의 합이 일정 (사차함수와 직선)', 'cubSum', {n: 4}], ['거리곱 (이차함수)', 'dprod', {n: 2}], ['거리곱 (삼차함수)', 'dprod', {n: 3}]]},
-  rsep: {title: '근의 분리 고르기', items: () => [['근의 분리 활동지 (①~⑤ / 다음 쪽 ⑥~⑨)', 'rsWS', {pg: 0}, null, undefined, () => { closeFlys(); insertFig('rsWS', {pg: 0}); newPageAfter(); go(cur + 1, 1); insertFig('rsWS', {pg: 1}); go(cur - 1, -1); toast(T('①~⑤는 이 쪽, ⑥~⑨는 다음 쪽에 넣었어요'), 2600); }], ['복이차방정식의 근의 종류', 'q4ws']]},
   conP: {title: '이차곡선 고르기', items: () => CON_MENU.map(r => r[0] === 'parRefl' ? [LOCUS_NM.parRefl[0], 'parRefl', null, null, undefined, undefined, LOCUS_NM.parRefl[1]] : r.length === 1 ? [r[0], null] : [LOCUS[r[0]].n, 'locus', {k: r[0], m: r[1] || 0}, null, undefined, undefined, r[2]])},   /* 11.43: 포물선 · 타원 · 쌍곡선 (정의 먼저) */
   riemann: {title: '구분구적법 고르기', items: [['넓이 (오른쪽 끝)', 'riem'], ['넓이 (왼쪽 끝)', 'riem', null, {side: 'l'}], ['부피 · 원뿔', 'riemV', {kind: 'cone'}], ['부피 · 사각뿔', 'riemV', {kind: 'sq'}], ['부피 · 삼각뿔', 'riemV', {kind: 'tri'}], ['부피 · 반구', 'riemV', {kind: 'hemi'}], ].concat(VOLX_T.map(([nm, b, sh]) => [nm, 'volX', null, {b, sh, x: -0.2}]))},   /* 10.66: 단면 모양은 미리보기로 */
   area: {title: '정적분 넓이 공식 고르기', items: () => AREA_MENU.map(k => k.length > 3 ? [k, null] : [AREA_K[k].n, 'areaF', {kind: k}])},   /* 11.43: 이차 · 삼차 · 사차 소제목 */
   coord: {title: '공간좌표 고르기', items: [['공간 좌표축', null, null, null, AX3_SVG, () => { closeFlys(); startShape('axes3', $('tLesson')); }], ['세 좌표평면', 'planes3'], ['구의 방정식', 'sphEq'], ['좌표 공간의 직육면체', 'cubeCoord']]},
   solid3: {title: '공간도형 고르기', items: [['삼수선의 정리', 'threePerp'], ['이면각', 'dihedral'], ['직선과 평면의 수직', 'linePerp'], ['직선과 평면이 이루는 각', 'lineThru'], ['정사영 (선분)', 'projSeg'], ['정사영 (도형)', 'projShape'], ['그림자 정사영', 'shadow'], ['원기둥 사선 단면', 'cylCut'], ['구와 평면', 'sphPlane'], ['평면의 법선벡터', 'nvec']]}
 };
-FP.path = FP.prob; FP.vol = FP.riemann; FP.proj = FP.solid3;   // 예전 즐겨찾기용
+FP.path = FP.prob; FP.vol = FP.riemann; FP.proj = FP.solid3; FP.absP = FP.rsep = FP.wsP;   // 예전 즐겨찾기용
+/* 11.67: 두 쪽짜리 활동지 — 뒷장을 먼저 다음 쪽에 넣고, 앞장을 이 쪽에 선택된 채로 띄움 (바로 손잡이를 움직일 수 있게) */
+function wsTwo(t, o){ closeFlys(); const na = turnNoAnim; turnNoAnim = true; try{ newPageAfter(); go(cur + 1, 1); insertFig(t, Object.assign({}, o, {pg: 1})); go(cur - 1, -1); }finally{ turnNoAnim = na; } insertFig(t, Object.assign({}, o, {pg: 0})); toast(T('①~⑤는 이 쪽, ⑥~⑨는 다음 쪽에 넣었어요'), 2600); }
 function fpInsert(t, o, set){ insertFig(t, o); if(set){ const sh = P().shapes[P().shapes.length - 1]; if(sh && sh.t === t){ Object.assign(sh.p, set); figFit(sh); selBox(); renderBg(); renderInk(); touch(); } } }
 function fpThumb(cv, t, o, set){ const F = FIG[t]; if(!F) return; const dpr = 2, cw = cv.clientWidth || 110, ch = cv.clientHeight || 62; cv.width = cw*dpr; cv.height = ch*dpr;
   const x = cv.getContext('2d'); x.scale(dpr, dpr); x.fillStyle = '#f8fafc'; x.fillRect(0, 0, cw, ch);
@@ -5964,7 +5988,7 @@ const saveX = () => { const k = LVDEF[bkLv].k; try{ localStorage.setItem('mn2-br
 loadX();
 let bkRe = null;   // 부를 바꾸면 다시 그릴 화면
 function markLv(){ document.querySelectorAll('[data-lv]').forEach(b => b.classList.toggle('on', b.dataset.lv === bkLv)); document.querySelectorAll('[data-sj]').forEach(b => b.classList.toggle('on', b.dataset.sj === bkSj)); }
-document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => { if(bkSj === b.dataset.sj) return; bkSj = b.dataset.sj; loadX(); markLv(); if(bkRe) bkRe(); });
+document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => { if(bkSj === b.dataset.sj) return; bkSj = b.dataset.sj; try{ localStorage.setItem('mn2-sj-book', bkSj); }catch(_){}   /* 11.67: 고른 과목을 기억 */ loadX(); markLv(); if(bkRe) bkRe(); });
 document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { if(bkLv === b.dataset.lv) return; bkLv = b.dataset.lv; try{ localStorage.setItem('mn2-bklv', bkLv); }catch(_){} loadX(); markLv(); if(bkRe) bkRe(); });
 const lvBooks = () => books.filter(b => (b.lv || 'h') === bkLv && (b.sj || 'ma') === bkSj);
 let books = [], bookCur = null, bookDoc = null, bookDocId = null, bookBrand = null, bookFromLib = false;
@@ -7476,10 +7500,11 @@ function placeFree(s, ext){ ext = ext || 1; const pg = P(), w = s.w*ext, h = s.h
 function insertFig(t, opt){
   const F = FIG[t]; if(!F) return; closeFlys(); snap();
   const p = F.init(opt), a = F.fit ? F.fit(p) : F.a || 0.75; let w = (F.w || 170)*(F.big || 1)*insK(), h = w*a; const hmax = (LH - 230)/2; if(h > hmax){ w *= hmax/h; h = hmax; }
-  if(F.ins){ w = LW/2*F.ins.fw; h = w*a; const hm = (LH - 150)/2; if(h > hm){ w *= hm/h; h = hm; } }   /* 11.42: 활동지·그래프 이론·합성함수는 정해진 크기로 */
-  let fitXY = null; if(F.ins && F.ins.fit){ const Wr = $('wrap'), pad = 10, vw = Math.min(LW, Wr.clientWidth/scale), vh = Wr.clientHeight/scale, vl = Wr.scrollLeft/scale, vt = Wr.scrollTop/scale;   /* 11.52: 화면 크기에 맞춰 크게, 왼쪽 위에 붙여서 */
-    const fk = typeof F.ins.fit === 'number' ? F.ins.fit : 1; w = (vw - 2*pad)/2*fk; h = w*a; const hm = (vh - 2*pad)/2*fk; if(h > hm){ w *= hm/h; h = hm; } fitXY = [vl + pad + w, vt + pad + h]; }   /* 11.65: fit이 숫자면 화면의 그 비율만큼만 */
-  const s = {t, x: fitXY ? fitXY[0] : F.ins ? (F.ins.left ? 24 + w : LW/2) : 95 + w, y: fitXY ? fitXY[1] : F.ins ? 110 + h : 135 + h, w, h, w0: w, c: F.c || (color === '#111111' ? '#111111' : color), f:false, lw: 2.5, p}; if(F.ins && F.ins.ts) s.w0 = s.w/F.ins.ts;   /* 11.65: 글씨 배율 */ if(fitXY){ if(P().shapes.some(q => q.t !== 'memo' && Math.abs(q.x - s.x) < s.w + q.w && Math.abs(q.y - s.y) < s.h + q.h)) placeFree(s);   /* 11.65: 큰 그림이 다른 그림을 덮지 않게 */ } else if(!F.ins || P().shapes.some(q => Math.abs(q.x - s.x) < s.w && Math.abs(q.y - s.y) < s.h)) placeFree(s);   /* 겹치면 빈 곳으로 */
+  const INS = F.insP ? F.insP(p) : F.ins;   /* 11.67: 가로·세로 버전마다 크기 규칙이 다를 수 있음 */
+  if(INS && INS.fw){ w = LW/2*INS.fw; h = w*a; const hm = (LH - 150)/2; if(h > hm){ w *= hm/h; h = hm; } }   /* 11.42: 활동지·그래프 이론·합성함수는 정해진 크기로 */
+  let fitXY = null; if(INS && INS.fit){ const Wr = $('wrap'), pad = 10, vw = Math.min(LW, Wr.clientWidth/scale), vh = Wr.clientHeight/scale, vl = Wr.scrollLeft/scale, vt = Wr.scrollTop/scale;   /* 11.52: 화면 크기에 맞춰 크게, 왼쪽 위에 붙여서 */
+    const fk = typeof INS.fit === 'number' ? INS.fit : 1; w = (vw - 2*pad)/2*fk; h = w*a; const hm = (vh - 2*pad)/2*(a > 1 ? 1 : fk);   /* 11.67: 세로 활동지는 화면 높이까지 */ if(h > hm){ w *= hm/h; h = hm; } fitXY = [vl + pad + w, vt + pad + h]; }   /* 11.65: fit이 숫자면 화면의 그 비율만큼만 */
+  const s = {t, x: fitXY ? fitXY[0] : INS ? (INS.left ? 24 + w : LW/2) : 95 + w, y: fitXY ? fitXY[1] : INS ? 110 + h : 135 + h, w, h, w0: w, c: F.c || (color === '#111111' ? '#111111' : color), f:false, lw: 2.5, p}; if(INS && INS.rw) s.w0 = INS.rw/(INS.ts || 1);   /* 11.67: 글씨가 활동지 크기를 따라 같이 커지고 작아지게 */ else if(INS && INS.ts) s.w0 = s.w/INS.ts;   /* 11.65: 글씨 배율 */ if(fitXY){ if(P().shapes.some(q => q.t !== 'memo' && Math.abs(q.x - s.x) < s.w + q.w && Math.abs(q.y - s.y) < s.h + q.h)) placeFree(s);   /* 11.65: 큰 그림이 다른 그림을 덮지 않게 */ } else if(!INS || P().shapes.some(q => Math.abs(q.x - s.x) < s.w && Math.abs(q.y - s.y) < s.h)) placeFree(s);   /* 겹치면 빈 곳으로 */
   P().shapes.push(s); setTool('sel'); autoSel = true; selSet = {strokes:[], shapes:[s], riders:[]}; selBox(); renderBg(); renderInk(); touch();
   if(F.tip) toast(T(F.tip), 2400);
 }
@@ -8824,7 +8849,7 @@ function axes2(U, x0, x1, y0, y1, X, Y, lab){ U.arrow(X(x0), Y(0), X(x1), Y(0), 
   if(lab !== false){ U.text('x', X(x1), Y(0) + 0.055, {m: 1, s: 12, nq: 1}); U.text('y', X(0) + 0.055, Y(y1) + 0.02, {m: 1, s: 12, nq: 1}); U.text('O', X(0) - 0.045, Y(0) + 0.055, {m: 1, s: 12, nq: 1}); } }
 function curvePts(f, a, b, X, Y, n){ const P = []; n = n || 120; for(let i = 0; i <= n; i++){ const x = a + (b-a)*i/n; P.push([X(x), Y(f(x))]); } return P; }
 /* 11.64: 우함수(왼쪽 위)·기함수(오른쪽 위)를 한 장에 — 나머지는 필기할 빈 곳, 화면에 맞춰 크게 */
-FIG.oddEvenWS = {ins: {fw: 0.96, fit: 0.84, ts: 1.15}, n:'우함수 · 기함수의 정적분 (활동지)', w: 300, a: 0.62, wbg: 1, lws: 1, big: 1.3, tip: '주황 점으로 적분 구간 a 바꾸기 · 그래프 아래와 옆 빈 곳에 풀이를 써요',
+FIG.oddEvenWS = {ins: {fw: 0.96, fit: 0.68, rw: 529, ts: 1.15}, n:'우함수 · 기함수의 정적분 (활동지)', w: 300, a: 0.62, wbg: 1, lws: 1, big: 1.3, tip: '주황 점으로 적분 구간 a 바꾸기 · 그래프 아래와 옆 빈 곳에 풀이를 써요',
   init: () => ({a: 1.4}),
   g(s){ const A = figA(s), sx = 0.125, sy = 0.085; return {A, sx, sy, cx: [-0.5, 0.5], cy: -A + 0.32}; },
   draw(U, s, p){ const G = this.g(s), {A, sx, sy} = G, a = clamp(p.a || 1.4, 0.3, 2.3);
@@ -9357,12 +9382,14 @@ FIG.limApx = {ins: {fw: 0.96, fit: 1}, n: '도형의 극한 근사', w: 300, a: 
         U.dot(hx, Ay, 3.4, k0); U.dot(Ax, Ay, 3.4, k0); U.text('H', hx - 0.03, Ay + 0.04, {m: 1, s: 14, c: k0, fix: 1}); U.text('A', Ax + 0.035, Ay + 0.035, {m: 1, s: 14, c: k0, fix: 1});
         U.text('HA ≈ θ²/2', (hx + Ax)/2, Ay + 0.05, {s: 14, nq: 1, b: 1, c: OR, fix: 1}); U.text(T('지름 ≈ HA'), X(cs + rr), Y(rr) - 0.035, {s: 14, nq: 1, b: 1, c: BL, fix: 1, bg: '#ffffff'}); U.text('r ≈ θ²/4', 0.06, top + 0.06, {s: 15, nq: 1, b: 1, al: 'left', c: BL, fix: 1}); U.text(T('PH와 호가 거의 평행한 띠'), 0.06, top + 0.13, {s: 12, nq: 1, al: 'left', c: GR, fix: 1});
         foot = 'HA ÷ (θ²/2) = ' + num(wd/(t*t/2)) + '    r ÷ (θ²/4) = ' + num(rr/(t*t/4)); }
-      else { const c = 2*Math.sin(t/2), h = 1 - Math.cos(t/2), kx = 0.78/c, ky = Math.min(H*0.62/h, kx*Math.max(1, H*0.62/(h*kx))), cx = 0.5, by = bot - 0.08, pts = [];
+      else { const c = 2*Math.sin(t/2), h = 1 - Math.cos(t/2), kx = 0.78/c, VS = 3.2, ky = kx*VS, cx = 0.5, by = bot - 0.08, pts = [];   /* 11.67: 세로 배율 고정 → θ가 작아지면 호가 현에 붙음 */
         for(let i = 0; i <= 40; i++){ const a = -t/2 + t*i/40; pts.push([cx + Math.sin(a)*kx, by - (Math.cos(a) - Math.cos(t/2))*ky]); }
         U.fill(pts, BL, 0.22); U.path(pts, {c: k0, w: 2.2, nos: 0}); U.line(cx - c/2*kx, by, cx + c/2*kx, by, {c: k0, w: 2}); U.line(cx, by, cx, by - h*ky, {c: RD, w: 1.8, d: 1, rm: 1});
-        if(K === 'ch'){ U.text(T('현 AB = 2 sin(θ/2) ≈ θ'), cx, by + 0.045, {s: 14, nq: 1, b: 1, c: k0, fix: 1}); U.text(T('호 AB = θ'), cx, by - h*ky - 0.05, {s: 14, nq: 1, b: 1, c: BL, fix: 1}); U.text(T('호 − 현 ≈ θ³/24'), 0.06, top + 0.06, {s: 15, nq: 1, b: 1, al: 'left', c: RD, fix: 1}); U.text(T('호와 현은 길이가 거의 같아요'), 0.06, top + 0.13, {s: 12, nq: 1, al: 'left', c: GR, fix: 1}); foot = T('현') + ' ÷ θ = ' + num(c/t) + '    (' + T('호 − 현') + ') ÷ (θ³/24) = ' + num((t - c)/(t*t*t/24)); } else {   /* 11.66: 호와 현 */
-        U.text(T('밑변 ≈ θ'), cx, by + 0.045, {s: 14, nq: 1, b: 1, c: k0, fix: 1}); U.text(T('높이 ≈ θ²/8'), cx + 0.03, by - h*ky/2, {s: 14, nq: 1, b: 1, al: 'left', c: RD, fix: 1});
-        U.text(T('넓이 ≈ (2/3)·θ·θ²/8 = θ³/12'), cx, by - h*ky - 0.05, {s: 14, nq: 1, b: 1, c: BL, fix: 1}); if(ky > kx*1.05) U.text(T('(세로를 더 늘려 그림)'), 0.97, top + 0.02, {s: 11, nq: 1, al: 'right', c: GR, fix: 1});
+        if(K === 'ch'){ U.text(T('현 AB = 2 sin(θ/2) ≈ θ'), cx, by + 0.045, {s: 14, nq: 1, b: 1, c: k0, fix: 1}); U.text(T('호 AB = θ'), cx, by - h*ky - 0.05, {s: 14, nq: 1, b: 1, c: BL, fix: 1}); U.text(T('호 − 현 ≈ θ³/24'), 0.06, top + 0.06, {s: 15, nq: 1, b: 1, al: 'left', c: RD, fix: 1}); U.text(T('θ를 줄이면 호가 현에 붙고, 길이 차이도 사라져요'), 0.06, top + 0.13, {s: 12, nq: 1, al: 'left', c: GR, fix: 1});
+          { const x0 = cx - c/2*kx, y1 = top + 0.215, y2 = top + 0.275; U.text(T('호'), x0 - 0.02, y1, {s: 12, nq: 1, al: 'right', c: BL, b: 1, fix: 1}); U.text(T('현'), x0 - 0.02, y2, {s: 12, nq: 1, al: 'right', c: k0, b: 1, fix: 1});
+            U.line(x0, y1, x0 + c*kx, y1, {c: BL, w: 5, rm: 1}); U.line(x0 + c*kx, y1, x0 + t*kx, y1, {c: RD, w: 5, rm: 1}); U.line(x0, y2, x0 + c*kx, y2, {c: k0, w: 5, rm: 1}); U.line(x0 + c*kx, y1 - 0.02, x0 + c*kx, y2 + 0.02, {c: GR, w: 1, d: 1, rm: 1}); U.text(T('(호를 곧게 편 길이)'), 0.97, y2 + 0.045, {s: 10.5, nq: 1, al: 'right', c: GR, fix: 1}); }   /* 11.67: 길이 비교 막대 */ foot = T('현') + ' ÷ θ = ' + num(c/t) + '    (' + T('호 − 현') + ') ÷ (θ³/24) = ' + num((t - c)/(t*t*t/24)); } else {   /* 11.66: 호와 현 */
+        U.text(T('밑변 ≈ θ'), cx, by + 0.045, {s: 14, nq: 1, b: 1, c: k0, fix: 1}); U.text(T('높이 ≈ θ²/8'), cx + 0.03, by - Math.max(h*ky/2, 0.03), {s: 14, nq: 1, b: 1, al: 'left', c: RD, fix: 1, bg: h*ky < 0.09 ? '#ffffff' : null});
+        U.text(T('넓이 ≈ (2/3)·θ·θ²/8 = θ³/12'), cx, by - h*ky - 0.05, {s: 14, nq: 1, b: 1, c: BL, fix: 1}); U.text(T('(세로만 3.2배로 늘려 그림 · θ를 줄이면 납작해져요)'), 0.97, top + 0.02, {s: 11, nq: 1, al: 'right', c: GR, fix: 1});
         foot = T('활꼴 넓이') + ' ÷ (θ³/12) = ' + num(((t - Math.sin(t))/2)/(t*t*t/12)) + '    ' + T('높이') + ' ÷ (θ²/8) = ' + num(h/(t*t/8)); } }
     } else { const L = H*0.96, Ap = [-0.5, top + 0.02], B = [Ap[0] - L*Math.sin(t/2), Ap[1] + L*Math.cos(t/2)], C = [Ap[0] + L*Math.sin(t/2), B[1]];
       const b = 2*Math.sin(t/2), area = Math.sin(t)/2, r = area/((2 + b)/2);
@@ -9404,23 +9431,26 @@ FIG.cubR2 = {n:'삼차·사차함수의 비율', w: 210, a: 0.68, wbg: 1, lws: 1
     const pt = (x, y, c, lab, dy) => { U.dot(X(x), Y(y), 4.2, c); if(lab) U.text(lab, X(x), Y(y) + (dy || -0.05), {s: 11, c: PU, b: 1}); };
     const dim = (xs, yy, labs) => { for(let i = 0; i < xs.length - 1; i++){ const a = X(xs[i]), b = X(xs[i + 1]), m = (a + b)/2; U.arrow(m, yy, a + 0.004, yy, {c: RD, w: 1.5, hs: 0.35}); U.arrow(m, yy, b - 0.004, yy, {c: RD, w: 1.5, hs: 0.35}); if(labs[i]) U.text(labs[i], m, yy + 0.05, {s: 14, b: 1, c: '#111111', fix: 1}); } };
     const box = (lines) => { lines.forEach((t, i) => U.text(t, 0.95, -A + 0.08 + i*0.065, {s: i === lines.length - 1 ? 14 : 11, al: 'right', b: i === lines.length - 1 ? 1 : 0, c: i === lines.length - 1 ? '#111111' : '#475569', fix: 1})); };
-    const yb = bx[3] + 0.1;
+    const yb = bx[3] + 0.1, AXC = '#334155';
+    const axO = (yBot, yTop) => { U.arrow(bx[0] - 0.02, Y(0), bx[2] + 0.035, Y(0), {c: AXC, w: 1.3, hs: 0.22}); U.arrow(X(0), yBot, X(0), yTop, {c: AXC, w: 1.3, hs: 0.22}); U.text('x', bx[2] + 0.03, Y(0) + 0.04, {m: 1, s: 13, c: AXC, fix: 1}); U.text('y', X(0) + 0.035, yTop + 0.01, {m: 1, s: 13, c: AXC, fix: 1}); U.text('O', X(0) - 0.03, Y(0) + 0.04, {s: 12, c: AXC, fix: 1}); };   /* 11.67 */
     if(k === 'mid'){ clipB(() => U.path(curvePts(f, xr[0], xr[1], X, Y, 260), {w: 2.4, c: '#2563eb'}));
       [-1, 0, 1].forEach(x => vl(x, f(x), f(1) - 0.3)); pt(-1, 2, PU, T('극대')); pt(1, -2, PU); U.text(T('극소'), X(1) + 0.05, Y(-2) + 0.02, {s: 11, c: PU, b: 1, al: 'left'}); pt(0, 0, OR);
       dim([-1, 0, 1], Y(-2.35), ['1', '1']); box([T('극대와 극소의 중점이 변곡점'), '⇒ 1 : 1']);
       U.text(T('변곡점과 두 극점의 위치 (중점)'), -0.95, -A + 0.08, {s: 12, al: 'left', b: 1, fix: 1}); }
     else if(k === 'grid' || k === 'infl'){ const m = k === 'grid' ? (p.m || 0) : 0, c = Math.sqrt((3 + m)/3), d = 2*c*c*c, lo = -2.55, tl = (x, dd) => m*x + dd;   /* 11.64: 한 그림으로 — 변곡점을 지나는 선(기울기 m)과 평행한 두 접선, 세로선은 위 선에서 아래까지 */
-      clipB(() => { U.path(curvePts(f, xr[0], xr[1], X, Y, 260), {w: 2.4, c: '#2563eb'}); [d, 0, -d].forEach(dd => U.line(X(xr[0]), Y(tl(xr[0], dd)), X(xr[1]), Y(tl(xr[1], dd)), {d: 1, w: dd ? 1.4 : 1.6, c: BL}));
-        [-2*c, -c, 0, c, 2*c].forEach(x => vl(x, tl(x, d), lo)); });
+      clipB(() => { U.path(curvePts(f, xr[0], xr[1], X, Y, 260), {w: 2.4, c: '#2563eb'}); [d, 0, -d].forEach(dd => { if(k === 'infl' && !dd) return; U.line(X(xr[0]), Y(tl(xr[0], dd)), X(xr[1]), Y(tl(xr[1], dd)), {d: 1, w: dd ? 1.4 : 1.6, c: BL}); });
+        [-2*c, -c, 0, c, 2*c].forEach(x => { if(k === 'infl' && !x) return; vl(x, tl(x, d), lo); }); });
+      if(k === 'infl') axO(Y(lo) + 0.02, Y(d) - 0.07);   /* 11.67: 변곡점을 지나는 가로선·세로선을 x축·y축으로 */
       pt(-c, f(-c), PU); pt(c, f(c), PU); pt(0, 0, OR); pt(2*c, f(2*c), PK); pt(-2*c, f(-2*c), PK);
       if(k === 'grid'){ dim([-2*c, -c, 0, c, 2*c], Y(lo) + 0.04, ['1', '1', '1', '1']); box([T('변곡점을 지나는 선을 돌려도'), T('평행한 접선의 접점·교점은 등간격'), '⇒ 1 : 1 : 1 : 1']);
         U.text(T('삼차함수의 비율'), -0.95, -A + 0.08, {s: 12, al: 'left', b: 1, fix: 1}); }
       else { const r = Math.sqrt(3); [-r, r].forEach(x => { pt(x, 0, RD); vl(x, 0, lo); }); const yy = Y(lo); dim([0, 1], yy + 0.0, ['1']); dim([0, r], yy + 0.1, ['√3']);
-        box([T('변곡점에서 극점까지 : 교점까지'), '⇒ 1 : √3']); U.text(T('변곡점을 지나는 수평선과의 교점'), -0.95, -A + 0.08, {s: 12, al: 'left', b: 1, fix: 1}); } }
-    else if(k === 'qsym'){ const r3 = Math.sqrt(3), r6 = Math.sqrt(6); const r5 = Math.sqrt(5); clipB(() => U.path(curvePts(f, xr[0], xr[1], X, Y, 300), {w: 2.4, c: '#2563eb'})); hl(0, -2.75, 2.75); hl(f(1), -2.75, 2.75); [-r5, r5].forEach(x => { pt(x, f(1), RD); vl(x, f(1), -1.25); });   /* 11.64: 변곡점을 지나는 가로선 (교점 ±√5) */
-      [-r6, -r3, -1, 0, 1, r3, r6].forEach(x => vl(x, Math.max(0, f(x)), -1.25)); [-r3, r3].forEach(x => pt(x, -1, PU)); pt(0, 0, PU, T('극대')); [-1, 1].forEach(x => pt(x, f(x), OR)); [-r6, r6].forEach(x => pt(x, 0, PK));
-      [[-r6, '−√6'], [-r3, '−√3'], [-1, '−1'], [0, '0'], [1, '1'], [r3, '√3'], [r6, '√6']].forEach(([x, t]) => U.text(t, X(x), Y(-1.25) + 0.05, {s: 11, c: '#111111', fix: 1}));
-      box([T('대칭축 기준 거리'), T('변곡점 : 극소점 = 1 : √3'), T('변곡점을 지나는 가로선 교점 = 1 : √5'), '⇒ 1 : √3 : √6']);
+        box([T('변곡점(원점)에서 극점까지 : x축과의 교점까지'), '⇒ 1 : √3']); U.text(T('변곡점을 지나는 수평선과의 교점'), -0.95, -A + 0.08, {s: 12, al: 'left', b: 1, fix: 1}); } }
+    else if(k === 'qsym'){ const r3 = Math.sqrt(3), r6 = Math.sqrt(6); const r5 = Math.sqrt(5); clipB(() => U.path(curvePts(f, xr[0], xr[1], X, Y, 300), {w: 2.4, c: '#2563eb'})); axO(Y(-1.25), bx[1] - 0.02); hl(f(1), -2.75, 2.75); [-r5, r5].forEach(x => { pt(x, f(1), RD); vl(x, f(1), -1.25); });   /* 11.64: 변곡점을 지나는 가로선 (교점 ±√5) */
+      [-r6, -r3, -1, 1, r3, r6].forEach(x => vl(x, Math.max(0, f(x)), -1.25)); [-r3, r3].forEach(x => pt(x, -1, PU)); pt(0, 0, PU); U.text(T('극대'), X(0) + 0.035, Y(0) - 0.05, {s: 11, c: PU, b: 1, al: 'left'}); [-1, 1].forEach(x => pt(x, f(x), OR)); [-r6, r6].forEach(x => pt(x, 0, PK));
+      [[-r6, '−√6'], [-r3, '−√3'], [-1, '−1'], [1, '1'], [r3, '√3'], [r6, '√6']].forEach(([x, t]) => U.text(t, X(x), Y(-1.25) + 0.05, {s: 11, c: '#111111', fix: 1}));
+      dim([0, r3], Y(-1.25) + 0.11, ['1']); dim([0, r6], Y(-1.25) + 0.2, ['√2']);   /* 11.67: 극소점까지 : x축과 만나는 점까지 = 1 : √2 */
+      [T('y축(대칭축)에서 잰 거리'), T('변곡점 : 극소점 : x축 교점 = 1 : √3 : √6'), T('변곡점을 지나는 가로선 교점은 √5'), T('⇒ 극소점 : x축 교점 = 1 : √2')].forEach((t, i) => U.text(t, X(0) + 0.085, -A + 0.075 + i*0.062, {s: i === 3 ? 13.5 : 10.5, al: 'left', b: i === 3 ? 1 : 0, c: i === 3 ? '#111111' : '#475569', fix: 1}));
       U.text(T('축대칭인 사차함수  f(x) = ax⁴ + bx² + c'), -0.95, -A + 0.08, {s: 12, al: 'left', b: 1, fix: 1}); }
     else { clipB(() => U.path(curvePts(f, xr[0], xr[1], X, Y, 300), {w: 2.4, c: '#2563eb'})); hl(0, -1, 4.5);   /* 아프리카형 */
       [0, 2, 3, 4].forEach(x => vl(x, 0, -1.12)); pt(0, 0, PU, 'A'); pt(2, f(2), OR); pt(3, f(3), PU); U.text('B', X(3) + 0.035, Y(f(3)) + 0.02, {s: 12, c: PU, b: 1, al: 'left'}); pt(4, 0, PU, 'C');
@@ -9739,17 +9769,17 @@ const RSEP = [   // x² + ax + b = 0 근의 분리 (f(x) = (x − h)² + m 의 �
   {n: '한 근은 2와 5 사이, 다른 근은 5와 6 사이', h: 4.3, m: -1.5, xr: [-1, 8], c: ['f2+', 'f5-', 'f6+']},
   {n: '두 근 사이에 3이 있을 때', h: 3.2, m: -2.5, xr: [-1, 7], c: ['f3-']},
   {n: '두 근이 모두 5와 6 사이에 있을 때', h: 5.5, m: -0.15, xr: [3.6, 7.4], yr: [-0.6, 2.4], c: ['D', 'ax56', 'f5+', 'f6+']}];
-FIG.absWS = {ins: {fw: 0.96, fit: 1}, n:'절댓값 그래프 활동지', w: 300, a: 0.62, wbg: 1, lws: 1, big: 1.3, tip: '빈 좌표평면에 직접 그려 보세요 · 설명 글은 색 바꾸기로 색을 바꿀 수 있어요 · 설정 ▾에서 정답 보기',
-  init: () => ({ans: 0}),
-  draw(U, s, p){ const A = figA(s), f = x => x < 0 ? 1 : -x/2 + 1, R = '#e11d48', xr = [-3.5, 3.5], yr = [-2.5, 2.5], JF = EL_F;
+FIG.absWS = {ins: {fw: 0.96, fit: 0.68}, insP: p => p.vt ? {fit: 0.68, rw: 388, ts: 1.5} : {fit: 0.68, rw: 590, ts: 1.4}, fit: p => p.vt ? 1.42 : 0.62, n:'절댓값 그래프 활동지', w: 300, a: 0.62, wbg: 1, lws: 1, big: 1.3, tip: '빈 좌표평면에 직접 그려 보세요 · 설명 글은 색 바꾸기로 색을 바꿀 수 있어요 · 설정 ▾에서 정답 보기',
+  init: o => ({ans: 0, vt: o && o.vt ? 1 : 0}),
+  draw(U, s, p){ const A = figA(s), f = x => x < 0 ? 1 : -x/2 + 1, R = '#e11d48', xr = [-3.5, 3.5], yr = [-2.5, 2.5], JF = EL_F, V = !!p.vt;   /* 11.67: 세로 버전 — 두 칸씩 네 줄 */
     const plane = (bx, fnList) => { const P = fPlane(U, bx, xr, yr), ya = P.Y(0), xa = P.X(0), c = '#64748b';   /* 11.53: 좌표축을 심플하게 · 화살표 작게 · 숫자 크게 */
       for(let i = -3; i <= 3; i++){ if(!i) continue; U.line(P.X(i), ya - 0.006, P.X(i), ya + 0.006, {c, w: 0.8, rm: 1}); U.text(String(i), P.X(i), ya + 0.03, {s: 9.5, c, fix: 1, nq: 1, ff: JF}); }
       for(let i = -2; i <= 2; i++){ if(!i) continue; U.line(xa - 0.006, P.Y(i), xa + 0.006, P.Y(i), {c, w: 0.8, rm: 1}); U.text(String(i), xa - 0.024, P.Y(i), {s: 9.5, c, al: 'right', fix: 1, nq: 1, ff: JF}); }
       U.arrow(bx[0], ya, bx[2] + 0.012, ya, {c, w: 1, hs: 0.17}); U.arrow(xa, bx[3], xa, bx[1] - 0.012, {c, w: 1, hs: 0.17});
       U.text('x', bx[2] + 0.014, ya + 0.032, {s: 10.5, c, fix: 1, nq: 1, ff: JF}); U.text('y', xa + 0.026, bx[1] - 0.006, {s: 10.5, c, fix: 1, nq: 1, ff: JF}); U.text('O', xa - 0.02, ya + 0.03, {s: 9.5, c, fix: 1, nq: 1, ff: JF});
       (fnList || []).forEach(([fn, a, b, cc]) => plPath(U, P.X, P.Y, bx, fn, a, b, {c: cc || FIGC[0], w: 2})); };
-    const ab = t => [t, R], cols = [-0.98, -0.49, 0], W = 0.48, ph = 0.38, rows = [-A + 0.03, 0.02];   /* 11.52: 오른쪽 넷째 칸에 연습용 빈 좌표평면 2개 */
-    const cell = (ci, ri, parts, note, list) => { const x0 = cols[ci], y0 = rows[ri]; figRich(U, s, parts, x0, y0 + 0.035, 19, 'left', JF);   /* 11.53: 함수식 크게 */
+    const ab = t => [t, R], W = V ? 0.8 : 0.48, ph = V ? 0.5 : 0.38, RH = (2*A - 0.06)/4, MAP = {'0,0': [0, 0], '1,0': [0, 1], '2,0': [1, 1], '1,1': [0, 2], '2,1': [1, 2]}, cols = V ? [-0.97, 0.03] : [-0.98, -0.49, 0], rows = V ? [0, 1, 2, 3].map(i => -A + 0.03 + i*RH) : [-A + 0.03, 0.02];   /* 11.52: 오른쪽 넷째 칸에 연습용 빈 좌표평면 2개 */
+    const cell = (ci, ri, parts, note, list) => { const m2 = V ? MAP[ci + ',' + ri] : [ci, ri], x0 = cols[m2[0]], y0 = rows[m2[1]]; figRich(U, s, parts, x0, y0 + 0.035, 19, 'left', JF);   /* 11.53: 함수식 크게 */
       if(note) U.text(note, x0, y0 + 0.1, {s: 10, al: 'left', fix: 1, nq: 1, ff: JF, c: '#475569'});
       plane([x0 + 0.03, y0 + 0.15, x0 + W - 0.02, y0 + 0.15 + ph], list); };
     const n = t => [t, null, 1];
@@ -9759,15 +9789,15 @@ FIG.absWS = {ins: {fw: 0.96, fit: 1}, n:'절댓값 그래프 활동지', w: 300,
     cell(2, 0, [n('② '), ['y = '], ab('|'), ['f(x)'], ab('|')], T('y = f(x) 전체를 그린 후 → y가 음수인 부분만 x축 대칭'), an ? [[x => Math.abs(f(x)), -3.5, 3.5]] : []);
     cell(1, 1, [n('③ '), ab('|'), ['y'], ab('|'), [' = f(x)']], T('y가 양수인 부분만 그린 후 → x축 대칭'), an ? [[x => x < 0 ? 1 : NaN, -3.5, -0.0001], [x => x < 0 ? -1 : NaN, -3.5, -0.0001], [f, 0, 2], [x => -f(x), 0, 2]] : []);
     cell(2, 1, [n('④ '), ab('|'), ['y'], ab('|'), [' = f('], ab('|'), ['x'], ab('|'), [')']], T('x ≥ 0, y ≥ 0 부분만 그린 후 → x축, y축, 원점 대칭'), an ? [[x => f(Math.abs(x)), -2, 2], [x => -f(Math.abs(x)), -2, 2]] : []);
-    [0, 1].forEach(ri => { const x0 = 0.5, y0 = rows[ri]; U.text(T('연습'), x0, y0 + 0.035, {s: 13, al: 'left', fix: 1, nq: 1, ff: JF, c: '#64748b'}); plane([x0 + 0.03, y0 + 0.15, x0 + W - 0.02, y0 + 0.15 + ph], []); }); },
+    (V ? [[1, 0], [0, 3], [1, 3]] : [[-1, 0], [-1, 1]]).forEach(([c2, r2]) => { const x0 = c2 < 0 ? 0.5 : cols[c2], y0 = rows[r2]; U.text(T('연습'), x0, y0 + 0.035, {s: 13, al: 'left', fix: 1, nq: 1, ff: JF, c: '#64748b'}); plane([x0 + 0.03, y0 + 0.15, x0 + W - 0.02, y0 + 0.15 + ph], []); }); },
   opt(s, p){ return [{t: (p.ans ? '✓ ' : '') + T('정답 보기'), f: () => { p.ans = p.ans ? 0 : 1; }}]; }
 };
 /* 11.42: 절댓값 그래프 활용지 — |x − a| 여러 개의 합 (정사각형 격자) */
 const ABSUM = [{r: [-1, -3], xr: [-6, 2]}, {r: [-1, 0, 2, 4], xr: [-3, 6]}, {r: [0, 2, 5], xr: [-2, 7]}, {r: [1, 0, 1, 3, 4], xr: [-2, 6]}];   /* 11.53: ②③④ 식 바꿈 */
 const absTerm = a => a === 0 ? '|x|' : '|x ' + (a < 0 ? '+ ' + (-a) : '− ' + a) + '|';
-FIG.absSum = {ins: {fw: 0.96, fit: 1}, n:'절댓값 그래프 활용지', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '설정 ▾에서 그래프 숨기기·보이기',
-  init: () => ({hide: 0}),
-  draw(U, s, p){ const A = figA(s), slots = [[-0.97, -A + 0.04], [-0.3, -A + 0.04], [-0.97, 0.03], [-0.3, 0.03]], order = [0, 2, 1, 3], W = 0.6, Hh = A - 0.1;   /* 11.52: 오른쪽 셋째 칸은 연습용 빈 좌표축 2개 */   /* 11.43: 정사각형에 가깝게, 오른쪽은 풀이 칸 */   /* ① ③ 위, ② ④ 아래 */
+FIG.absSum = {ins: {fw: 0.96, fit: 0.68}, insP: p => p.vt ? {fit: 0.68, rw: 388, ts: 1.6} : {fit: 0.68, rw: 590, ts: 1.28}, fit: p => p.vt ? 1.42 : 0.62, n:'절댓값 그래프 활용지', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '설정 ▾에서 그래프 숨기기·보이기',
+  init: o => ({hide: 0, vt: o && o.vt ? 1 : 0}),
+  draw(U, s, p){ const A = figA(s), V = !!p.vt, RH = (2*A - 0.06)/4, slots = V ? [0, 1, 2, 3].map(i => [-0.97, -A + 0.04 + i*RH]) : [[-0.97, -A + 0.04], [-0.3, -A + 0.04], [-0.97, 0.03], [-0.3, 0.03]], order = V ? [0, 1, 2, 3] : [0, 2, 1, 3], W = V ? 0.95 : 0.6, Hh = V ? RH*0.93 : A - 0.1;   /* 11.67: 세로 버전 — ①~④ 한 줄로, 오른쪽에 연습 */   /* 11.52: 오른쪽 셋째 칸은 연습용 빈 좌표축 2개 */   /* 11.43: 정사각형에 가깝게, 오른쪽은 풀이 칸 */   /* ① ③ 위, ② ④ 아래 */
     ABSUM.forEach((C, i) => { const [x0, y0] = slots[order[i]], f = x => C.r.reduce((t, a) => t + Math.abs(x - a), 0);
       U.text('①②③④'[i] + '  y = ' + C.r.map(absTerm).join(' + '), x0, y0 + 0.03, {s: 15, al: 'left', fix: 1, nq: 1, b: 1});
       const nx = C.xr[1] - C.xr[0], cell = Math.min(W/nx, (Hh - 0.08)/nx*1.15); let ymin = 1e9; for(let x = C.xr[0]; x <= C.xr[1]; x += 0.25) ymin = Math.min(ymin, f(x));
@@ -9786,16 +9816,31 @@ FIG.absSum = {ins: {fw: 0.96, fit: 1}, n:'절댓값 그래프 활용지', w: 420
       U.arrow(bx[0], Y(0), bx[2] + 0.015, Y(0), {c, w: 1, hs: 0.3}); U.arrow(X(0), bx[3], X(0), bx[1] - 0.015, {c, w: 1, hs: 0.3}); U.text('O', X(0) - 0.012, Y(0) + 0.018, {s: 6.5, c, fix: 1}); }); },
   opt(s, p){ return [{t: (p.hide ? '✓ ' : '') + T('그래프 숨기기 (빈 격자만)'), f: () => { p.hide = p.hide ? 0 : 1; }}]; }
 };
-FIG.q4ws = {ins: {fw: 0.92}, n:'복이차방정식의 근의 종류', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '식 아래 빈 곳에 풀이를 써 보세요',
+/* 11.67: 그래프 그리기 활동지 — 좌표축만 8개 (위 y = (x−1)ⁿ, 아래 y = −(x−1)ⁿ, 오른쪽은 연습) */
+FIG.grDraw = {ins: {fit: 0.68, rw: 590, ts: 1.4}, n:'그래프 그리기 (활동지)', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '빈 좌표축에 그래프를 직접 그려 보세요',
+  init: () => ({}),
+  draw(U, s, p){ const A = figA(s), c = '#475569', cw = 0.485, rows = [-A + 0.03, 0.02], T1 = ['y = (x − 1)', 'y = (x − 1)²', 'y = (x − 1)³'], T2 = ['y = −(x − 1)', 'y = −(x − 1)²', 'y = −(x − 1)³'];
+    rows.forEach((y0, ri) => { for(let ci = 0; ci < 4; ci++){ const x0 = -0.97 + ci*cw, pr = ci === 3, bx = [x0 + 0.03, y0 + 0.11, x0 + cw - 0.05, y0 + 0.55], xr = pr ? [-1, 4] : [-1.5, 3.5], X = x => bx[0] + (x - xr[0])/(xr[1] - xr[0])*(bx[2] - bx[0]), ya = (bx[1] + bx[3])/2, xa = X(0);
+      if(pr) U.text(T('연습'), x0, y0 + 0.04, {s: 13, al: 'left', fix: 1, nq: 1, b: 1, c: '#64748b'}); else U.text((ri ? T2 : T1)[ci], x0, y0 + 0.04, {s: 15, al: 'left', fix: 1, nq: 1, b: 1});
+      U.arrow(bx[0], ya, bx[2] + 0.014, ya, {c, w: 1.1, hs: 0.18}); U.arrow(xa, bx[3], xa, bx[1] - 0.014, {c, w: 1.1, hs: 0.18});
+      U.text('x', bx[2] + 0.016, ya + 0.032, {m: 1, s: 11, c, fix: 1}); U.text('y', xa + 0.026, bx[1] - 0.008, {m: 1, s: 11, c, fix: 1}); U.text('O', xa - 0.02, ya + 0.032, {s: 10, c, fix: 1}); } }); }
+};
+FIG.q4ws = {ins: {fit: 0.68, rw: 543, ts: 1.15}, n:'복이차방정식의 근의 종류', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '식 아래 빈 곳에 풀이를 써 보세요',
   init: () => ({}),
   draw(U, s, p){ const A = figA(s), xs = [-0.95, -0.3, 0.35], ys = [-A + 0.08, 0.04];
     Q4R.forEach((C, i) => { const x = xs[i % 3], y = ys[i < 3 ? 0 : 1]; U.text('①②③④⑤⑥'[i] + '  ' + C.eq, x, y, {s: 13, al: 'left', fix: 1}); }); }
 };
 /* 11.40: 근의 분리 활동지 — 그래프·글씨를 작게, 옆·아래에 필기 칸. 1쪽 ①②③ / ④ + ⑤(비슷한 그래프 3개), 2쪽 ⑥⑦ / ⑧⑨ */
 const RSWS5 = [[-1, -2.5], [0.5, -3], [1.5, -3.5]];
-FIG.rsWS = {ins: {fw: 0.96, fit: 0.68, ts: 1.45}, n:'근의 분리 (활동지)', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '①~⑤는 이 쪽, ⑥~⑨는 다음 쪽 · 꼭짓점(주황)을 끌어 포물선을 옮겨 보세요 · 그래프 옆과 아래 빈 곳에 풀이를 써요',
-  init: o => ({pg: (o && o.pg) || 0, v: RSEP.map(C => [C.h, C.m]), v5: RSWS5.map(q => q.slice())}),
+FIG.rsWS = {ins: {fw: 0.96, fit: 0.68, ts: 1.45}, insP: p => p.vt ? {fit: 0.68, rw: 388, ts: 2.2} : {fit: 0.68, ts: 1.45}, fit: p => p.vt ? 1.42 : 0.62, n:'근의 분리 (활동지)', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '①~⑤는 이 쪽, ⑥~⑨는 다음 쪽 · 꼭짓점(주황)을 끌어 포물선을 옮겨 보세요 · 그래프 옆과 아래 빈 곳에 풀이를 써요',
+  init: o => ({pg: (o && o.pg) || 0, vt: o && o.vt ? 1 : 0, v: RSEP.map(C => [C.h, C.m]), v5: RSWS5.map(q => q.slice())}),
   lay(s, p){ const A = figA(s), L = [];
+    if(p.vt){ const gw = 0.46, gh = 0.41;   /* 11.67: 세로 버전 — 1쪽 ①② / ③④ / ⑤, 2쪽 ⑥⑦ / ⑧⑨ */
+      if(!p.pg){ const RH = (2*A - 0.24)/3, r = i => -A + 0.2 + i*RH;
+        [[0, -0.95, 0], [1, 0.05, 0], [2, -0.95, 1], [3, 0.05, 1]].forEach(([k, x0, ri]) => L.push({k, x0, y0: r(ri), bx: [x0 + 0.02, r(ri) + 0.08, x0 + 0.02 + gw, r(ri) + 0.08 + gh]}));
+        [0, 1, 2].forEach(j => { const x = -0.93 + j*0.63; L.push({k: 4, sub: j, x0: -0.95, y0: r(2), bx: [x, r(2) + 0.08, x + gw, r(2) + 0.08 + gh]}); }); }
+      else { const RH = (2*A - 0.1)/2, r = i => -A + 0.06 + i*RH; [[5, -0.95, 0], [6, 0.05, 0], [7, -0.95, 1], [8, 0.05, 1]].forEach(([k, x0, ri]) => L.push({k, x0, y0: r(ri), bx: [x0 + 0.02, r(ri) + 0.08, x0 + 0.02 + gw + 0.03, r(ri) + 0.08 + gh + 0.04]})); }
+      return L; }
     if(!p.pg){ const r1 = -A + 0.15, r2 = 0.03, gh = 0.24, gw = 0.27, cw = 1.9/3;
       [0, 1, 2].forEach(c => { const x0 = -0.95 + c*cw; L.push({k: c, x0, y0: r1, bx: [x0 + 0.02, r1 + 0.045, x0 + 0.02 + gw, r1 + 0.045 + gh]}); });
       L.push({k: 3, x0: -0.95, y0: r2, bx: [-0.93, r2 + 0.045, -0.93 + gw, r2 + 0.045 + gh]});
@@ -10848,7 +10893,10 @@ function helpGuide(){
     sec(icOf('tLesson'), L('수업 도구 · 즐겨찾기', 'Class tools · Favorites'), [
       L(`노트 위쪽 오른쪽의 ${hpT('수업 도구')}를 누르면 과목별 그림이 나와요: <b>도형</b>(평면도형 · 입체도형 · 삼각형의 오심 · 닮음 도형 · 피타고라스 · 원의 성질), <b>집합·대응</b>, <b>확률과 통계</b>(정규분포 · 확률), <b>미적분</b>, <b>공간도형 · 공간좌표</b>, 맨 아래 <b>수식 도장</b> · <b>타이머</b>(막대 · 둥근 시계 · 모래시계) · <b>메모지</b> · <b>꾸미기</b>.`, `Tap ${hpT('수업 도구')} at the top right of a note for figures by subject: <b>Figures</b> (plane, solids, triangle centers, similar figures, Pythagoras, circle properties), <b>Sets · Mappings</b>, <b>Probability & statistics</b>, <b>Calculus</b>, <b>Solid geometry · 3D coordinates</b>, and <b>Formula stamps</b> at the bottom.`),
       L(`메뉴를 누르면 옆에 <b>그림 미리보기</b>가 떠요. 원하는 그림을 눌러 넣어요.`, `Tapping a menu shows <b>picture previews</b> beside it. Tap the one you want.`),
-      L(`위쪽 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs at the top.`),
+      L(`맨 위 <b>수학 · 국어 · 영어 · 기타</b> 버튼으로 과목을 바꿔요. 처음에는 수학이고, 바꾼 과목은 다음에도 그대로 열려요. (국어 · 영어 · 기타는 아직 비어 있어요)`, `The <b>Math · Korean · English · Other</b> buttons at the very top switch the subject. Math is the default and your choice is remembered. (The other subjects are still empty.)`),
+      L(`그 아래 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs below.`),
+      L(`<b>활동지</b>(절댓값 / 근의 분리 · 그래프 그리기)는 화면의 3분의 2쯤 크기로 왼쪽 위에, <b>고른 채로</b> 떠요. 바로 주황 점을 끌거나 옮길 수 있어요. 가로 · 세로 두 가지 모양이 있고, 근의 분리는 앞장이 이 쪽, 뒷장이 다음 쪽에 들어가요.`, `<b>Worksheets</b> (absolute value / root location · graph drawing) open at about two-thirds of the screen in the top left, <b>already selected</b>, so you can drag the orange dots or move them right away. They come in landscape and portrait layouts; the root-location sheet puts its second page on the next page.`),
+      L(`큰 그림을 잡고 끄는 동안에는 화면이 움직이지 않아요. 펜이 화면 <b>위 · 아래 끝</b>에 닿으면 그때 화면이 천천히 따라 움직여요.`, `While you drag a large figure the screen stays still; when the pen reaches the <b>top or bottom edge</b> the screen slowly follows.`),
       L(`자주 쓰는 메뉴나 그림을 <b>꾹 누르면 ★ 즐겨찾기</b>가 되어 수업 도구 맨 위에 모여요.`, `<b>Press and hold</b> a menu or figure to make it a <b>★ favorite</b>; favorites gather at the top of Class tools.`),
       L(`맨 위 즐겨찾기에서 다시 꾹 누르면 즐겨찾기에서 빠져요. 원래 메뉴에는 그대로 있어요.`, `Press and hold it again in the favorites area to remove it. It stays in its original menu.`)
     ]),
@@ -10859,7 +10907,7 @@ function helpGuide(){
       L(`${hpT('수식 도장')}을 누르면 <b>곱셈 공식</b>(중3 · 고1, 변형 포함)이 미리 보기로 나와요. 누르면 노트에 찍히고, 그림처럼 올가미로 옮기고 크기를 바꿔요.`, `${hpT('수식 도장')} shows formulas by course (grade 7 to geometry, elementary). Tap one to stamp it; move and resize it with the lasso like a figure.`)
     ], L('자주 쓰는 그림과 공식은 꾹 눌러 ★ 즐겨찾기로 맨 위에 모아 두세요.', 'Press and hold frequent figures to ★ favorite them at the top.')),
     sec(icOf('tBook'), L('교재 넣기 · 문제 불러오기', 'Adding books · Inserting problems'), [
-      L(`책장 위쪽 ${hpT('교재 추가')}에서 과목(수학 · 국어 · 영어 · 기타)과 고등부/중등부/초등부/일반, 교재 이름, 교과과정을 고르고 <b>PDF 고르기</b>로 교재 PDF를 넣어요. (처음 한 번만)`, `In the bookshelf, tap ${hpT('교재 추가')}, choose the level, book name and course, then add the book PDF with <b>Choose PDF</b>. (Only once.)`),
+      L(`책장 위쪽 ${hpT('교재 추가')}에서 과목(수학 · 국어 · 영어 · 기타)과 고등부/중등부/초등부/일반, 교재 이름, 교과과정을 고르고 <b>PDF 고르기</b>로 교재 PDF를 넣어요. (처음 한 번만) 고른 과목은 다음에 열 때도 그대로예요.`, `In the bookshelf, tap ${hpT('교재 추가')}, choose the level, book name and course, then add the book PDF with <b>Choose PDF</b>. (Only once.)`),
       L(`노트 안에서 위쪽 ${hpT('교재 불러오기')}를 누르고 교재 → 과정을 골라요.`, `In a note, tap ${hpT('교재 불러오기')} at the top and pick the book and course.`),
       L(`<b>쪽 보면서</b> 화면에서 쪽을 넘기다가, 필요한 문제를 <b>네모로 끌어서</b> 고르거나 쪽 전체를 눌러 골라요.`, `Flip through the pages and <b>drag a box</b> around the problems you need, or tap to take a whole page.`),
       L(`${hpT('불러오기')}를 누르면 고른 문제가 한 쪽에 하나씩 들어가요. 큰 그림은 화면 안에 맞춰 들어가요.`, `Tap ${hpT('불러오기')} to insert one problem per page. Large images are fitted to the screen.`),
@@ -12252,8 +12300,8 @@ function decorOpen(pg){ const coatOnly = (map) => Object.keys(map).filter(k => !
   xOpen(`<h3>${T('책장 설정')}</h3>
     <div class="ftList">
       <label class="ftRow"><input type="checkbox" id="ftDeco" ${room.plain ? '' : 'checked'}><span><b>${T('서재 꾸미기')}</b><small>${T('액자 사진 · 책장색 선택 · 반려견·반려묘 같이 놀기')}</small></span></label>
-      <div class="ftRowW"><label class="ftRow"><input type="checkbox" id="ftBook" ${F.book ? 'checked' : ''}><span><b>${T('교재')}</b><small>${T('교재 넣기 · 교재 불러오기 · 해설 보기')}</small></span></label><div class="ftSj ${F.book ? '' : 'off'}" data-sjk="book">${SJ_LIST.map(([k, n]) => `<button data-sjv="${k}" class="${sjGet('book') === k ? 'on' : ''}">${esc(T(n))}</button>`).join('')}</div></div>
-      <div class="ftRowW"><label class="ftRow"><input type="checkbox" id="ftLesson" ${F.lesson ? 'checked' : ''}><span><b>${T('수업 도구')}</b><small>${T('수업에 쓰는 도형 · 그림 모음')}</small></span></label><div class="ftSj ${F.lesson ? '' : 'off'}" data-sjk="lesson">${SJ_LIST.map(([k, n]) => `<button data-sjv="${k}" class="${sjGet('lesson') === k ? 'on' : ''}">${esc(T(n))}</button>`).join('')}</div></div>
+      <div class="ftRowW"><label class="ftRow"><input type="checkbox" id="ftBook" ${F.book ? 'checked' : ''}><span><b>${T('교재')}</b><small>${T('교재 넣기 · 교재 불러오기 · 해설 보기')}</small></span></label></div>
+      <div class="ftRowW"><label class="ftRow"><input type="checkbox" id="ftLesson" ${F.lesson ? 'checked' : ''}><span><b>${T('수업 도구')}</b><small>${T('수업에 쓰는 도형 · 그림 모음')}</small></span></label></div>
     </div>
     <p class="xHint">${T('꺼 두면 버튼이 흐리게 바뀌고 눌리지 않아요. 넣어 둔 교재나 꾸민 것은 지워지지 않고, 다시 켜면 그대로 나와요.')}</p>
     <h5>${T('액자 사진')}</h5><div class="dcPhoto"><span class="fw sm"><span class="fp">${frameSrc ? `<img src="${frameSrc}" alt="">` : ''}</span></span><div>${frameSrc || frameOff ? `<button id="dcPh" class="pri">${T('사진 바꾸기')}</button>${frameSrc ? `<button id="dcPhX">${T('사진 빼기')}</button>` : `<button id="dcPhIn">${T('다시 넣기')}</button>`}` : `<button id="dcPh" class="pri">${T('사진 넣기')}</button>`}<p class="xHint">${T('사진은 이 기기에만 저장돼요')}</p></div></div>   <!-- 11.50: 서재 꾸미기를 꺼도 액자 사진은 고를 수 있음 -->
