@@ -1025,7 +1025,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <h5>공간도형 · 공간좌표</h5><button data-ch="coord">공간좌표</button><button data-ch="solid3">공간도형</button>
   <h5>수업 도구</h5><button data-ch="tapeP">가리개</button><button data-ch="memoP">메모지</button><button data-ch="decoP">꾸미기</button><button id="lsTimer">타이머</button><button data-eqo="mh">수식 도장</button>
   </div>
-  <div id="lsEL" class="hidden"><h5>3~4학년</h5><button data-ch="elB">도형의 기초</button><button data-ch="elP">평면도형</button><h5>5~6학년</h5><button data-ch="elS">합동과 대칭</button><button data-ch="elD">입체도형</button><button data-ch="elM">넓이와 둘레</button><button data-ch="elV">겉넓이와 부피</button><h5>쌓기나무</h5><button data-ch="stk22">바닥 2×2</button><button data-ch="stk23">바닥 2×3</button><button data-ch="stk33">바닥 3×3</button></div>
+  <div id="lsEL" class="hidden"><h5>새 도구</h5><button data-ch="elNew">초등부 도구 12가지</button><h5>3~4학년</h5><button data-ch="elB">도형의 기초</button><button data-ch="elP">평면도형</button><h5>5~6학년</h5><button data-ch="elS">합동과 대칭</button><button data-ch="elD">입체도형</button><button data-ch="elM">넓이와 둘레</button><button data-ch="elV">겉넓이와 부피</button><h5>쌓기나무</h5><button data-ch="stk22">바닥 2×2</button><button data-ch="stk23">바닥 2×3</button><button data-ch="stk33">바닥 3×3</button></div>
   <p class="hint lsTip">그림을 꾹 누르면 ★ 즐겨찾기 (맨 위에 모여요)</p></div>
 <input type="file" id="imgFile" accept="image/*" class="hidden"><input type="file" id="pdfFile" accept="application/pdf" class="hidden"><input type="file" id="bookFile" class="hidden"><input type="file" id="ansFile" class="hidden"><input type="file" id="anyFile" accept="image/*,application/pdf,.pdf" class="hidden">
 <input type="file" id="myBgFile" accept="image/*,application/pdf,.pdf" class="hidden">
@@ -1051,7 +1051,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <h5 id="zoomH">두 손가락으로 확대·축소</h5><div class="seg" id="segZoom"><button data-z="0">끄기</button><button data-z="1">켜기</button></div>
   <p class="hint" id="zoomHint">화면 확대·축소는 안 돼요. S펜으로 쓰는 동안 닿는 손바닥은 무시해요.</p>
   <h5>툴바</h5><button id="orderBtn" class="wide">툴바 조정</button>
-  <h5>S펜</h5><button id="barrelBtn" class="wide">S펜 버튼으로 지우기</button><button id="predBtn" class="wide">펜 앞서 그리기 켜짐</button></div>
+  <h5>S펜</h5><button id="barrelBtn" class="wide">S펜 버튼으로 지우기</button></div>
 <div id="orderBox" class="hidden"><div id="orderCard"><h3>툴바 조정</h3>
   <h4>툴바 위치</h4><div id="posGrid"></div><p>왼쪽 가운데 · 아래 가운데 · 오른쪽 가운데 중에서 골라요. 툴바 위 손잡이(⠿)를 끌어 놓으면 가장 가까운 자리로 가요.</p>
   <h4>순서 · 넣고 빼기</h4><p id="ordHint">꾹 눌러서 끌면 순서가 바뀌어요 · 톡 누르면 넣기/빼기</p>
@@ -1205,7 +1205,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.67';
+const APP_VER = '11.68';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -4121,9 +4121,7 @@ function armBridge(on){
   if(on) buildBridge();
   SB.classList.toggle('armed', on);
 }
-let predUse = true; try{ predUse = localStorage.getItem('mn2-pred') !== '0'; }catch(_){}   /* 11.55: 펜 앞서 그리기(예측) 켜고 끄기 — 잔상이 거슬리면 끔 */
-function markPred(){ const b = $('predBtn'); if(!b) return; b.classList.toggle('on', predUse); b.textContent = predUse ? T('펜 앞서 그리기 켜짐 (잔상이 보이면 끄세요)') : T('펜 앞서 그리기 꺼짐'); }
-if($('predBtn')){ $('predBtn').onclick = () => { predUse = !predUse; try{ localStorage.setItem('mn2-pred', predUse ? '1' : '0'); }catch(_){} if(!predUse) try{ clearPred(); }catch(_){} markPred(); }; markPred(); }
+const predUse = true;   /* 11.68: 펜 앞서 그리기는 항상 켬 (설정 메뉴에서 뺌 — 선이 펜을 뒤따라오는 느낌을 줄이는 기능) */
 function markBarrel(){ if(!$('barrelBtn')) return; $('barrelBtn').classList.toggle('on', barrelOn); $('barrelBtn').textContent = barrelOn ? T('S펜 버튼으로 지우기 켜짐') : T('꾹 누르면 지우개 (펜, 형광펜)'); }
 if($('barrelBtn')) $('barrelBtn').onclick = () => { barrelOn = !barrelOn; try{ localStorage.setItem('mn2-barrel2', barrelOn ? '1' : '0'); }catch(_){} markBarrel(); armBridge(false);
   toast(barrelOn ? T('S펜 버튼을 누른 채 화면에 대고 문질러 보세요') : T('펜을 대고 잠깐 가만히 누르고 있으면 지우개가 돼요. 떼면 다시 펜이에요'), 3500); };
@@ -5517,6 +5515,7 @@ const FP = {
   trigv: {title: '삼각비 고르기', items: [['sin x의 값', 'trigCmp', {k: 'sin'}], ['cos x의 값', 'trigCmp', {k: 'cos'}], ['tan x의 값', 'trigCmp', {k: 'tan'}], ['sin·cos·tan', 'trigCmp', {k: 'all'}], ['삼각형의 넓이', 'trigArea', {k: 'tri'}], ['평행사변형의 넓이', 'trigArea', {k: 'para'}], ['사각형의 넓이', 'quadArea'], ['헤론의 공식', 'heron'], ['브라마굽타의 공식', 'brahma'], ['신발끈 공식', 'shoe']]},   /* 10.66: 넓이 공식들 */
   pythP: {title: '피타고라스 고르기', items: () => (VARIANTS.pyth.order || VARIANTS.pyth.map((_, k) => k)).map(k => [VARIANTS.pyth[k].n, null, null, null, variantSvg('pyth', k), () => { closeFlys(); insertShape('pyth', k); }]).concat([   /* 10.61: 원래 피타고라스 그림도 한눈에 */ ['S₁ + S₂ = S₃', 'pythProp', {k: 1}], ['히포크라테스의 초승달', 'pythProp', {k: 2}], ['a² + b² = c² + d²', 'pythProp', {k: 3}], ['a² + b² = c² + d²', 'pythProp', {k: 4}]])},
   normal: {title: '정규분포 고르기', items: [['정규분포 (X축)', 'norm', {ax: 'X'}], ['정규분포 (Z축)', 'norm', {ax: 'Z'}], ['추정 95%', 'norm', {est: 95}], ['추정 99%', 'norm', {est: 99}], ['확률밀도함수', 'pdfp']]},
+  elNew: {title: '초등부 도구 고르기', items: [['쌓기나무 직접 쌓기','ecube'],['수 모형 (백·십·일)','enum'],['분수 막대','efrac'],['원 분수 (피자)','ecirc'],['시계','eclock'],['수직선','eline'],['칠교판','etan'],['점판 (지오보드)','edotb'],['펜토미노','epento'],['곱셈 배열','emul'],['수 배열표','etable'],['주사위 전개도','edice']]},
   prob: {title: '확률 고르기', items: [['확률 벤다이어그램', 'pvenn'], ['최단경로 (평면)', 'grid2'], ['최단경로 (입체)', 'grid3'], ['파스칼의 삼각형', 'pascal'], ['조합 공식 정리', 'combF'], ['벌집 모양 · 경우의 수', 'hexPath', {m: 'cnt'}], ['벌집 모양 · 확률', 'hexPath', {m: 'prob'}]]},
   elB: {title: '도형의 기초 고르기', items: [['직선, 선분, 반직선', 'elLine'], ['각과 직각 (예각·둔각)', 'elAngle'], ['각도기로 각 재기', 'elAngle', {pro: 1}], ['수직과 평행', 'elPar'], ['평행선과 동위각·엇각', 'elPar', null, {ang: 1, per: 0}]]},
   elP: {title: '평면도형 고르기', items: [['밀기', 'elMove', {m: 'slide'}], ['뒤집기 (좌우)', 'elMove', {m: 'flipH'}], ['뒤집기 (위아래)', 'elMove', {m: 'flipV'}], ['돌리기', 'elMove', {m: 'rot'}], ['원', 'elCircle'], ['삼각형의 분류', 'elTri'], ['여러 가지 사각형', 'elQuad'], ['사각형의 관계', 'quadR'],
@@ -7613,6 +7612,102 @@ FIG.pvenn = {n:'확률 벤다이어그램', w: 170, a: 0.64, tip: 'B 위의 점�
     return L.map(([k, n]) => ({t: (p.shd === k ? '✓ ' : '') + (k ? T('색칠') + ': ' + n : T(n)), f: () => { p.shd = k; }})); }
 };
 const SUBD = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[+d]).join('');
+/* 11.68: 초등부 새 도구 12가지 (시안 그대로) */
+const eRect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+FIG.ecube = {n:'쌓기나무 직접 쌓기', w: 170, a: 0.85, tip: '칸 높이는 설정 ▾에서 바꾸기 · 위·앞·옆 모양이 같이 바뀌어요',
+  init: () => ({H: [[3,2,1],[2,1,1],[1,1,0]]}),
+  draw(U, s, p){ const u = 0.27, pt = (x, y, z) => [(x - y)*u*0.87, (x + y)*u*0.5 - z*u];
+    for(let sum = 0; sum <= 4; sum++) for(let y = 0; y < 3; y++){ const x = sum - y; if(x < 0 || x > 2) continue; const h = p.H[y][x];
+      for(let z = 0; z < h; z++){ const a = pt(x, y, z+1), b = pt(x+1, y, z+1), c = pt(x+1, y+1, z+1), d = pt(x, y+1, z+1), e = pt(x, y+1, z), f = pt(x+1, y+1, z), g = pt(x+1, y, z);
+        U.path([a, b, c, d], {z: 1, f: '#fde68a', fa: 1}); U.path([d, c, f, e], {z: 1, f: '#fbbf24', fa: 1}); U.path([b, g, f, c], {z: 1, f: '#f59e0b', fa: 1}); } } },
+  opt(s, p){ return [{t: T('계단 모양'), f: () => { p.H = [[3,2,1],[2,1,0],[1,0,0]]; }}, {t: T('한 칸 높이 +1 (가운데)'), f: () => { p.H[1][1]++; }}, {t: T('평평하게 (모두 1층)'), f: () => { p.H = [[1,1,1],[1,1,1],[1,1,1]]; }}]; }
+};
+FIG.enum = {n:'수 모형 (백 · 십 · 일)', w: 170, a: 0.9, tip: '모형을 보고 세 자리 수를 생각해 봐요',
+  init: () => ({m: 0}),
+  draw(U, s, p){
+    if(p.m === 0){ const L = 0.8, x0 = -0.95, y0 = -0.4; U.path(eRect(x0, y0, x0 + L, y0 + L), {z: 1, f: '#bbf7d0', fa: 1});
+      for(let i = 1; i < 10; i++){ U.line(x0 + i*L/10, y0, x0 + i*L/10, y0 + L, {w: 0.8}); U.line(x0, y0 + i*L/10, x0 + L, y0 + i*L/10, {w: 0.8}); }
+      U.path(eRect(0.0, y0, 0.1, y0 + L), {z: 1, f: '#bfdbfe', fa: 1}); for(let i = 1; i < 10; i++) U.line(0.0, y0 + i*L/10, 0.1, y0 + i*L/10, {w: 0.8});
+      U.path(eRect(0.3, y0 + L - 0.08, 0.38, y0 + L), {z: 1, f: '#fed7aa', fa: 1});
+      U.text('100', -0.55, 0.6, {s: 14, b: 1}); U.text('10', 0.05, 0.6, {s: 14, b: 1}); U.text('1', 0.34, 0.6, {s: 14, b: 1}); }
+    else if(p.m === 1){ for(let k = 0; k < 10; k++){ const x = -0.9 + k*0.18; U.path(eRect(x, -0.4, x + 0.12, 0.4), {z: 1, f: '#bfdbfe', fa: 1}); for(let i = 1; i < 10; i++) U.line(x, -0.4 + i*0.08, x + 0.12, -0.4 + i*0.08, {w: 0.8}); }
+      U.text('10 막대 10개 = 100', 0, 0.65, {s: 14, b: 1}); }
+    else { for(let k = 0; k < 10; k++){ const x = -0.9 + k*0.18; U.path(eRect(x, -0.06, x + 0.12, 0.06), {z: 1, f: '#fed7aa', fa: 1}); }
+      U.text('1 칸 10개 = 10', 0, 0.65, {s: 14, b: 1}); } },
+  opt(s, p){ return [{t: T('백 · 십 · 일 모형'), f: () => { p.m = 0; }}, {t: T('십 막대 (10개 묶음)'), f: () => { p.m = 1; }}, {t: T('일 칸 (낱개)'), f: () => { p.m = 2; }}]; }
+};
+FIG.efrac = {n:'분수 막대', w: 170, a: 0.9, tip: '같은 길이를 여러 번 나눠 크기 비교 · 1/2 = 2/4 = 4/8',
+  init: () => ({ds: [1,2,3,4,6,8]}),
+  draw(U, s, p){ const cols = ['#fecaca','#fed7aa','#fef08a','#bbf7d0','#bfdbfe','#ddd6fe'];
+    p.ds.forEach((d, i) => { const y0 = -0.66 + i*0.22, y1 = y0 + 0.16; for(let k = 0; k < d; k++){ const x0 = -0.9 + k*1.8/d, x1 = -0.9 + (k+1)*1.8/d; U.path(eRect(x0, y0, x1, y1), {z: 1, f: cols[i % 6], fa: 1}); }
+      U.text(`1/${d}`, -0.98, y0 + 0.08, {s: 11}); }); },
+  opt(s, p){ return [{t: T('1 · 2 · 3 · 4 · 6 · 8 분모'), f: () => { p.ds = [1,2,3,4,6,8]; }}, {t: T('2 · 3 · 4 · 5 · 6 · 10 분모'), f: () => { p.ds = [2,3,4,5,6,10]; }}]; }
+};
+FIG.ecirc = {n:'원 분수 (피자)', w: 170, a: 0.8, tip: '나눈 조각 수와 색칠한 수를 바꿔 봐요',
+  init: () => ({n: 4, k: 3}),
+  draw(U, s, p){ const r = 0.6, n = p.n; for(let i = 0; i < n; i++){ const a0 = -Math.PI/2 + 2*Math.PI*i/n, a1 = a0 + 2*Math.PI/n, P = [[0, 0]];
+      for(let j = 0; j <= 8; j++){ const t = a0 + (a1 - a0)*j/8; P.push([r*Math.cos(t), r*Math.sin(t)]); }
+      U.path(P, {z: 1, f: i < p.k ? '#93c5fd' : '#ffffff', fa: 1}); }
+    U.text(`${p.k}/${n}`, 0, 0.74, {s: 20, b: 1}); },
+  opt(s, p){ return [{t: T('2 등분 · 1 색칠'), f: () => { p.n = 2; p.k = 1; }}, {t: T('3 등분 · 1 색칠'), f: () => { p.n = 3; p.k = 1; }}, {t: T('4 등분 · 3 색칠'), f: () => { p.n = 4; p.k = 3; }}, {t: T('8 등분 · 5 색칠'), f: () => { p.n = 8; p.k = 5; }}]; }
+};
+FIG.eclock = {n:'시계', w: 170, a: 0.95, tip: '긴바늘을 끌면 짧은바늘도 같이 움직여요 (설정 ▾에서 시각 고르기)',
+  init: () => ({h: 7, m: 40}),
+  draw(U, s, p){ const r = 0.6; U.circ(0, 0, r, {w: 2.2});
+    for(let i = 0; i < 60; i++){ const a = Math.PI*2*i/60 - Math.PI/2, r0 = r - (i % 5 === 0 ? 0.08 : 0.04); U.line(Math.cos(a)*r0, Math.sin(a)*r0, Math.cos(a)*(r - 0.01), Math.sin(a)*(r - 0.01), {w: i % 5 === 0 ? 1.8 : 0.8}); }
+    for(let n = 1; n <= 12; n++){ const a = Math.PI*2*n/12 - Math.PI/2; U.text(String(n), Math.cos(a)*(r - 0.16), Math.sin(a)*(r - 0.16) + 0.02, {s: 13, b: 1}); }
+    const ah = ((p.h % 12) + p.m/60)*Math.PI*2/12 - Math.PI/2, am = p.m/60*Math.PI*2 - Math.PI/2;
+    U.line(0, 0, Math.cos(ah)*0.34, Math.sin(ah)*0.34, {w: 4, c: '#e11d48'}); U.line(0, 0, Math.cos(am)*0.5, Math.sin(am)*0.5, {w: 2.5, c: '#2563eb'}); U.dot(0, 0, 3);
+    U.text(`${p.h}시 ${p.m}분`, 0, 0.86, {s: 13, b: 1}); },
+  opt(s, p){ return [[7, 40], [3, 30], [10, 15], [12, 45]].map(([h, m]) => ({t: `${h}시 ${m < 10 ? '0' : ''}${m}분`, f: () => { p.h = h; p.m = m; }})); }
+};
+FIG.eline = {n:'수직선', w: 190, a: 0.45, tip: '눈금 사이를 뛰어 세기 · 점을 눈금 위에 놓아요',
+  init: () => ({lo: -5, hi: 5, st: 1, pt: 0}),
+  draw(U, s, p){ const fmt = v => Number.isInteger(v) ? String(v) : v.toFixed(2), X = v => -0.9 + (v - p.lo)/(p.hi - p.lo)*1.8;
+    U.line(-0.95, 0, 0.95, 0, {w: 2}); for(let v = p.lo; v <= p.hi + 1e-9; v += p.st){ U.line(X(v), -0.05, X(v), 0.05, {w: 1.2}); U.text(fmt(v), X(v), 0.2, {s: 12}); }
+    if(p.pt >= p.lo && p.pt <= p.hi) U.dot(X(p.pt), 0, 5, '#f97316'); },
+  opt(s, p){ return [{t: T('-5 ~ 5 (1 간격)'), f: () => { p.lo = -5; p.hi = 5; p.st = 1; p.pt = 0; }}, {t: T('0 ~ 10 (1 간격)'), f: () => { p.lo = 0; p.hi = 10; p.st = 1; p.pt = 3; }}, {t: T('0 ~ 1 (0.25 간격)'), f: () => { p.lo = 0; p.hi = 1; p.st = 0.25; p.pt = 0.5; }}]; }
+};
+FIG.etan = {n:'칠교판', w: 170, a: 0.85, tip: '조각을 옮기고 돌려서 모양 만들기 · 넓이 비교',
+  init: () => ({}),
+  draw(U, s, p){ const T7 = [[[[0,0],[1,0],[.5,.5]], '#fca5a5'], [[[0,0],[.5,.5],[0,1]], '#93c5fd'], [[[1,0],[1,.5],[.75,.25]], '#86efac'], [[[.75,.25],[1,.5],[.75,.75],[.5,.5]], '#fde047'], [[[.5,.5],[.75,.75],[.25,.75]], '#c4b5fd'], [[[0,1],[.25,.75],[.75,.75],[.5,1]], '#fdba74'], [[[1,.5],[1,1],[.5,1]], '#67e8f9']];
+    T7.forEach(([L, col]) => U.path(L.map(([x, y]) => [-0.8 + x*1.6, -0.8 + y*1.6]), {z: 1, f: col, fa: 1})); } 
+};
+FIG.edotb = {n:'점판 (지오보드)', w: 170, a: 0.9, tip: '점을 이어 도형 만들기 · 넓이 구하기 (설정 ▾에서 모양 바꾸기)',
+  init: () => ({sh: 0}),
+  draw(U, s, p){ const X = g => -0.7 + g*0.23, Y = g => -0.6 + g*0.23;
+    for(let i = 0; i < 7; i++) for(let j = 0; j < 6; j++) U.dot(X(i), Y(j), 2.4, '#64748b');
+    const L = [[[1,4],[5,4],[4,1],[2,1]], [[1,4],[5,4],[3,1]], [[1,1],[5,1],[5,4],[1,4]]][p.sh];
+    U.path(L.map(([x, y]) => [X(x), Y(y)]), {z: 1, f: '#bfdbfe', fa: 0.6});
+    L.forEach(([x, y]) => U.dot(X(x), Y(y), 5, '#f97316'));
+    U.text(['사다리꼴 · 넓이 9칸', '삼각형', '직사각형'][p.sh], 0, 0.72, {s: 13, b: 1}); },
+  opt(s, p){ return [{t: T('사다리꼴'), f: () => { p.sh = 0; }}, {t: T('삼각형'), f: () => { p.sh = 1; }}, {t: T('직사각형'), f: () => { p.sh = 2; }}]; }
+};
+FIG.epento = {n:'펜토미노', w: 190, a: 0.6, tip: '정사각형 5개로 만든 조각 · 직사각형 채우기',
+  init: () => ({}),
+  draw(U, s, p){ const sh = [[[[0,0],[0,1],[0,2],[0,3],[0,4]],'#fca5a5'], [[[2,0],[2,1],[2,2],[2,3],[3,3]],'#93c5fd'], [[[5,0],[6,0],[7,0],[6,1],[6,2]],'#86efac'], [[[9,0],[9,1],[10,1],[10,2],[11,2]],'#fde047'], [[[2,5],[3,5],[3,6],[4,6],[4,5]],'#c4b5fd'], [[[6,4],[7,4],[7,5],[8,5],[7,6]],'#fdba74'], [[[10,4],[11,4],[10,5],[10,6],[11,6]],'#67e8f9']];
+    sh.forEach(([cells, col]) => cells.forEach(([x, y]) => { const X = -0.9 + x*0.15, Y = -0.45 + y*0.15; U.path(eRect(X, Y, X + 0.15, Y + 0.15), {z: 1, f: col, fa: 1}); })); } 
+};
+FIG.emul = {n:'곱셈 배열', w: 170, a: 0.8, tip: '점을 줄과 칸으로 묶어 곱셈 · 설정 ▾에서 크기 바꾸기',
+  init: () => ({r: 4, c: 6}),
+  draw(U, s, p){ const dx = Math.min(0.28, 1.4/Math.max(1, p.c - 1)), dy = Math.min(0.27, 0.7/Math.max(1, p.r - 1));
+    for(let j = 0; j < p.r; j++) for(let i = 0; i < p.c; i++) U.dot(-0.7 + i*dx, -0.35 + j*dy, 4.2, i < p.c - 1 ? '#2563eb' : '#f97316');
+    U.text(`${p.r} × ${p.c} = ${p.r*p.c}`, 0, 0.7, {s: 14, b: 1}); },
+  opt(s, p){ return [[3, 4], [4, 6], [5, 7]].map(([r, c]) => ({t: `${r} × ${c}`, f: () => { p.r = r; p.c = c; }})); }
+};
+FIG.etable = {n:'수 배열표 (1~50)', w: 190, a: 0.75, tip: '3의 배수는 파랑 · 4의 배수는 주황 · 둘 다는 보라',
+  init: () => ({hl: 1}),
+  draw(U, s, p){ const c = 0.19;
+    for(let n = 1; n <= 50; n++){ const i = (n - 1) % 10, j = Math.floor((n - 1)/10), x = -0.95 + i*c, y = -0.475 + j*c, m3 = n % 3 === 0 && p.hl !== 2, m4 = n % 4 === 0 && p.hl !== 1;
+      const col = m3 && m4 ? '#c4b5fd' : m3 ? '#93c5fd' : m4 ? '#fdba74' : null; if(col) U.fill(eRect(x, y, x + c, y + c), col, 0.6); U.path(eRect(x, y, x + c, y + c), {z: 1, w: 0.6}); U.text(String(n), x + c/2, y + c/2, {s: 9}); } },
+  opt(s, p){ return [{t: T('3·4의 배수 모두'), f: () => { p.hl = 0; }}, {t: T('3의 배수만'), f: () => { p.hl = 1; }}, {t: T('4의 배수만'), f: () => { p.hl = 2; }}]; }
+};
+FIG.edice = {n:'주사위 전개도', w: 170, a: 0.65, tip: '접었을 때 마주 보는 면: 1↔6 · 2↔5 · 3↔4',
+  init: () => ({}),
+  draw(U, s, p){ const c = 0.4, cells = [[1,0,1],[0,1,2],[1,1,3],[2,1,5],[3,1,4],[1,2,6]], pips = {1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}, col = {1:'#e11d48',6:'#e11d48',2:'#2563eb',5:'#2563eb',3:'#16a34a',4:'#16a34a'};
+    cells.forEach(([x, y, n]) => { const X = -0.8 + x*c, Y = -0.6 + y*c; U.path(eRect(X, Y, X + c, Y + c), {z: 1, f: '#ffffff', fa: 1});
+      pips[n].forEach(([dx, dy]) => U.dot(X + c/2 + dx*0.11, Y + c/2 + dy*0.11, 3.4, col[n])); }); } 
+};
 FIG.pascal = {n:'파스칼의 삼각형', w: 380, tip: '₁C₀부터 ₁₀C₁₀까지 · 설정 ▾에서 몇 번째 줄까지 보일지 골라요',
   init: () => ({n: 10, mode: 'both', z0: 0}),
   rows: p => { const R = []; for(let n = p.z0 ? 0 : 1; n <= p.n; n++) R.push(n); return R; },
@@ -10891,7 +10986,7 @@ function helpGuide(){
       L(`접선의 접점을 끌면 x축·y축과 평행한 자리에서 자석처럼 붙어요. W자 4차함수에서는 <b>두 곳에서 동시에 접하는 이중접선</b> 자리에서도 붙어요.`, `Drag a tangent's point: it snaps where the tangent is parallel to an axis, and on W-shaped quartics it snaps to the <b>double tangent</b> that touches at two points.`)
     ], L('평면도형 · 집합 · 대응도 같은 수업용 그림은 위쪽 수업 도구에 있어요.', 'Plane figures, sets, mapping diagrams and other class figures are in Class tools at the top.')),
     sec(icOf('tLesson'), L('수업 도구 · 즐겨찾기', 'Class tools · Favorites'), [
-      L(`노트 위쪽 오른쪽의 ${hpT('수업 도구')}를 누르면 과목별 그림이 나와요: <b>도형</b>(평면도형 · 입체도형 · 삼각형의 오심 · 닮음 도형 · 피타고라스 · 원의 성질), <b>집합·대응</b>, <b>확률과 통계</b>(정규분포 · 확률), <b>미적분</b>, <b>공간도형 · 공간좌표</b>, 맨 아래 <b>수식 도장</b> · <b>타이머</b>(막대 · 둥근 시계 · 모래시계) · <b>메모지</b> · <b>꾸미기</b>.`, `Tap ${hpT('수업 도구')} at the top right of a note for figures by subject: <b>Figures</b> (plane, solids, triangle centers, similar figures, Pythagoras, circle properties), <b>Sets · Mappings</b>, <b>Probability & statistics</b>, <b>Calculus</b>, <b>Solid geometry · 3D coordinates</b>, and <b>Formula stamps</b> at the bottom.`),
+      L(`노트 위쪽 오른쪽의 ${hpT('수업 도구')}를 누르면 과목별 그림이 나와요: <b>도형</b>(평면도형 · 입체도형 · 삼각형의 오심 · 닮음 도형 · 피타고라스 · 원의 성질), <b>집합·대응</b>, <b>확률과 통계</b>(정규분포 · 확률), <b>미적분</b>, <b>공간도형 · 공간좌표</b>, 맨 아래 <b>수식 도장</b> · <b>타이머</b>(막대 · 둥근 시계 · 모래시계) · <b>메모지</b> · <b>꾸미기</b>. 초등부 탭 맨 위 <b>새 도구</b>에는 쌓기나무 · 수 모형 · 분수 막대 · 원 분수 · 시계 · 수직선 · 칠교판 · 점판 · 펜토미노 · 곱셈 배열 · 수 배열표 · 주사위 전개도가 있어요.`, `Tap ${hpT('수업 도구')} at the top right of a note for figures by subject: <b>Figures</b> (plane, solids, triangle centers, similar figures, Pythagoras, circle properties), <b>Sets · Mappings</b>, <b>Probability & statistics</b>, <b>Calculus</b>, <b>Solid geometry · 3D coordinates</b>, and <b>Formula stamps</b> at the bottom. On the 초등부 tab, the top <b>New tools</b> menu has 12 elementary figures (blocks, number blocks, fraction bars, circle fractions, clock, number line, tangram, geoboard, pentominoes, arrays, number chart, dice net).`),
       L(`메뉴를 누르면 옆에 <b>그림 미리보기</b>가 떠요. 원하는 그림을 눌러 넣어요.`, `Tapping a menu shows <b>picture previews</b> beside it. Tap the one you want.`),
       L(`맨 위 <b>수학 · 국어 · 영어 · 기타</b> 버튼으로 과목을 바꿔요. 처음에는 수학이고, 바꾼 과목은 다음에도 그대로 열려요. (국어 · 영어 · 기타는 아직 비어 있어요)`, `The <b>Math · Korean · English · Other</b> buttons at the very top switch the subject. Math is the default and your choice is remembered. (The other subjects are still empty.)`),
       L(`그 아래 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs below.`),
