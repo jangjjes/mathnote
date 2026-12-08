@@ -1293,7 +1293,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.80';
+const APP_VER = '11.81';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -13277,19 +13277,19 @@ let noTape76 = false;
 { const pc = pageCanvas; pageCanvas = function(){ noTape76 = true; try{ return pc(); } finally { noTape76 = false; } }; }
 
 /* 레이저 포인터: 펜으로 가리키면 빛나는 선이 1~2초 뒤 사라짐 (필기에는 남지 않음) */
-const laserCv = document.createElement('canvas'); laserCv.id = 'laserCv'; laserCv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4'; document.body.appendChild(laserCv);
+const laserCv = document.createElement('canvas'); laserCv.id = 'laserCv'; laserCv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:none';   /* 11.81: 안 쓸 때는 아예 숨김 — 화면 전체를 덮는 투명 층이 늘 떠 있으면 탭에서 쓰는 중인 선(빠른 층)이 안 보였음 */ document.body.appendChild(laserCv);
 let laserPts = [], laserRAF = 0, laserDown = null;
-function laserClear(){ laserPts = []; const x = laserCv.getContext('2d'); x.clearRect(0, 0, laserCv.width, laserCv.height); }
+function laserClear(){ laserPts = []; laserCv.style.display = 'none'; const x = laserCv.getContext('2d'); x.clearRect(0, 0, laserCv.width, laserCv.height); }
 function laserLoop(){ laserRAF = 0; const dp = window.devicePixelRatio || 1, w = Math.round(innerWidth*dp), h = Math.round(innerHeight*dp); if(laserCv.width !== w || laserCv.height !== h){ laserCv.width = w; laserCv.height = h; }
   const x = laserCv.getContext('2d'), now = Date.now(); x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, innerWidth, innerHeight);
-  laserPts = laserPts.filter(q => now - q.t < 1300); if(!laserPts.length) return;
+  laserPts = laserPts.filter(q => now - q.t < 1300); if(!laserPts.length){ laserCv.style.display = 'none'; return; }
   x.lineCap = 'round'; x.lineJoin = 'round';
   const groups = new Map(); laserPts.forEach(q => { if(!groups.has(q.s)) groups.set(q.s, []); groups.get(q.s).push(q); });
   groups.forEach(G => { if(G.length < 2) return; const al = Math.max(0, Math.min(1, 1.6 - (now - G[G.length - 1].t)/800)); const path = () => { x.beginPath(); x.moveTo(G[0].x, G[0].y); for(let i = 1; i < G.length; i++) x.lineTo(G[i].x, G[i].y); };
     x.globalAlpha = al*0.32; x.strokeStyle = laserC; x.lineWidth = 12; path(); x.stroke(); x.globalAlpha = al; x.lineWidth = 4; path(); x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 1.6; path(); x.stroke(); });
   const L = laserPts[laserPts.length - 1]; if(laserDown){ x.globalAlpha = 1; x.fillStyle = laserC; x.beginPath(); x.arc(L.x, L.y, 7, 0, 7); x.fill(); }
   laserRAF = requestAnimationFrame(laserLoop); }
-const laserKick = () => { if(!laserRAF) laserRAF = requestAnimationFrame(laserLoop); };
+const laserKick = () => { if(laserCv.style.display === 'none') laserCv.style.display = ''; if(!laserRAF) laserRAF = requestAnimationFrame(laserLoop); };
 $('wrap').addEventListener('pointerdown', e => { if(tool !== 'laser' || e.pointerType === 'touch') return; e.stopImmediatePropagation(); e.preventDefault(); laserDown = {id: e.pointerId, s: Date.now()}; laserPts.push({x: e.clientX, y: e.clientY, t: Date.now(), s: laserDown.s}); laserKick(); }, true);
 window.addEventListener('pointermove', e => { if(!laserDown || e.pointerId !== laserDown.id) return; const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; (ev.length ? ev : [e]).forEach(q => laserPts.push({x: q.clientX, y: q.clientY, t: Date.now(), s: laserDown.s})); laserKick(); }, true);
 ['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, e => { if(laserDown && e.pointerId === laserDown.id){ laserDown = null; laserKick(); } }, true));
