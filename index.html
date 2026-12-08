@@ -984,6 +984,15 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 #pvRangeW{position:relative;flex:1;display:flex;align-items:center}#pvRangeW #pvRange{flex:1;width:100%}
 #pvUnits{position:absolute;left:9px;right:9px;top:100%;height:28px;margin:0}
 #bkPagePane .pvBar.hasU{margin-bottom:28px}#pvUnits.dense .uTick:not(.on) span{display:none}
+
+/* ===== 11.78 ===== */
+#stL,#stR{font-size:13px!important;line-height:15px!important;top:1px!important;color:#475569!important}#top>button,#top>span:not(#stL):not(#stR){max-height:32px}#top #back{min-height:30px!important;padding-top:4px!important;padding-bottom:4px!important}#top{padding-bottom:2px}
+.p76Kinds button{gap:4px}.p76Kinds .tipCv{width:90px;height:26px;flex:none;margin-right:-6px}.p76Kinds button svg{width:84px}
+.p76Line{display:flex;gap:6px;margin:-2px 0 8px}.p76Line button{flex:1;min-height:0;border:0;background:#f4f4f6;border-radius:10px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.p76Line svg{width:60px;height:12px}.p76Line small{font-size:12px;color:#3a3a3c}.p76Line button.on{background:var(--accSoft,#e8efff);box-shadow:inset 0 0 0 1.5px #ffd2b5}.p76Line button.on small{font-weight:700}
+#ov.side76 .thumb .bm{clip-path:none!important;background:none!important;opacity:1!important;width:22px;height:26px;top:3px;right:3px}#ov.side76 .thumb .bm svg{width:20px;height:24px;filter:drop-shadow(0 1px 1px #fff)}
+#ovBmB{display:flex;align-items:center;gap:4px}#ovBmB svg{width:14px;height:17px}#ovBmB small{font-size:12px}
+#ov.side76 .thumb .ins2{position:absolute;right:-13px;top:calc(50% - 13px);width:24px;height:24px;min-height:0;padding:0;border-radius:50%;background:var(--acc,#f97316);color:#fff;border:2px solid #fff;font-size:16px;line-height:1;font-weight:700;box-shadow:0 2px 6px #0003;z-index:2}
+#ov.side76 #ovGrid{overflow-x:visible}#ov.side76 .thumb.ghost{opacity:.3}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 </head>
@@ -1284,7 +1293,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.77';
+const APP_VER = '11.80';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -3997,9 +4006,8 @@ $('wrap').addEventListener('pointerdown', e => {
   if(e.pointerType === 'touch'){
     if(palmTouch(e)) return;   /* 11.76: 손바닥(넓게 닿은 것)은 언제나 무시 */
     touches.set(e.pointerId, {x0:e.clientX, y0:e.clientY, x:e.clientX, y:e.clientY});
-    if(touches.size === 2){ cancelTouchStroke(); drag = null; gesture = {}; return; }
-    if(gesture) return;
-    if(touches.size === 1 && penSeen && !fingerEr && !e.target.closest('#ov,#pop,.fly')){ gesture = {}; return; }   /* 11.76: 펜을 쓰는 기기에서는 손가락 하나로도 밀기·쪽 넘기기 */
+    if(touches.size === 2){ try{ gReset78(); }catch(_){} cancelTouchStroke(); drag = null; gesture = {}; return; }   /* 11.78: 손가락 수가 바뀌면 넘기던 화면부터 치움 */
+    if(gesture) return;   /* 11.78: 한 손가락은 반응 없음 (쓰다가 손가락이 먼저 닿아 흔들리던 것 막기) */
   }
   if(splitHit(x, y) && !(e.pointerType === 'touch' && penSeen && Date.now() - lastPenT < 700)){ drag = {k:'split'}; activeId = e.pointerId; try{ inkC.setPointerCapture(e.pointerId); }catch(_){} return; }   // 10.67: 좌우 2단 손잡이
   // S펜 버튼을 누른 채 닿으면 올가미·색 바꾸기 중이어도 바로 지우개
@@ -4075,7 +4083,7 @@ $('wrap').addEventListener('pointerdown', e => {
       if(Math.abs(lx - F.hw) < tol && Math.abs(ly - F.hh) < tol){ snap(); cowSel(); if(selSet.loop){ selSet.loop = null; selSet.lz = 'rect'; } const A = frameToWorld(F, -F.hw, -F.hh); drag = {k:'sr', start:cloneSel(), A, hw0:F.hw, hh0:F.hh}; activeId = e.pointerId; return; }
       const CM = curveMode(), inBox = Math.abs(lx) < F.hw + 10/scale && Math.abs(ly) < F.hh + 10/scale;
       if(inBox && !selSet.strokes.length && selSet.shapes.length === 1 && (solidOf(selSet.shapes[0]) || {}).arr){ const sh0 = selSet.shapes[0]; if(vecNear(sh0, x, y)) setVecFocus(true); else if(shapeNear(sh0, x, y)) setVecFocus(false); }   // 벡터를 누르면 벡터, 도형 선을 누르면 도형
-      if(selSet.loop ? (inLoop(x, y) || (CM && geomDist(CM, x, y) < Math.max(22/scale, 12))) : selSet.lz ? inBox : CM ? geomDist(CM, x, y) < Math.max(22/scale, 12) : inBox){ snap(); cowSel(); drag = {k:'sm', lx:x, ly:y}; activeId = e.pointerId; return; }   /* 11.49: 고리·상자 안 아무 데나 끌면 이동 */
+      if(selSet.loop ? (inLoop(x, y) || inBox || (CM && geomDist(CM, x, y) < Math.max(22/scale, 12))) : selSet.lz ? inBox : CM ? geomDist(CM, x, y) < Math.max(22/scale, 12) : inBox){ snap(); cowSel(); drag = {k:'sm', lx:x, ly:y}; activeId = e.pointerId; return; }   /* 11.49: 고리·상자 안 아무 데나 끌면 이동 */
       if(selSet.lz){ selSet = null; renderInk(); return; }   /* 11.49: 고리·상자 밖을 누르면 선택 풀기 */
       if(CM){
         const o = hitAny(x, y, true);   // 겹친 다른 선·그래프를 정확히 누른 경우
@@ -4563,7 +4571,7 @@ function finishLasso(){
     for(const T of tanSegs(sh)){ const pts = densePts([T.seg], 6), inn = pts.filter(q => inPoly(q[0], q[1], poly)).length / pts.length;
       const cur = items.find(it => it.obj === sh);
       if(inn >= 0.6 && (!cur || cur.frac < 0.3)){ selSet = withRiders({strokes:[], shapes:[sh]}); selSet.tanFocus = T.i; selBox(); renderBg(); renderInk(); toast(T('접선 끝 동그라미를 끌면 길이가 바뀌어요'), 2200); return; } } }
-  let pick = (typeof selPart !== 'undefined' && !selPart) ? items.filter(it => it.frac >= 0.97) : items.filter(it => it.frac >= 0.5 || (it.kind === 's' && (selRect || it.frac >= 0.2 || it.inside >= 8)));   /* 11.76: '부분 선택된 개체 포함'을 끄면 완전히 들어온 것만 */   /* 11.49: 올가미에 걸린 선은 여러 개라도 모두 */   // 네모 올가미: 조금이라도 걸린 점·선은 모두
+  let pick = (typeof selPart !== 'undefined' && !selPart) ? items.filter(it => it.frac >= 0.97) : items.filter(it => it.frac >= 0.5 || it.kind === 's');   /* 11.79: 켜져 있으면 조금이라도 걸친 손글씨는 모두 */   /* 11.76: '부분 선택된 개체 포함'을 끄면 완전히 들어온 것만 */   /* 11.49: 올가미에 걸린 선은 여러 개라도 모두 */   // 네모 올가미: 조금이라도 걸린 점·선은 모두
   if(!pick.length && items.length) pick = [items.reduce((a, b) => b.inside > a.inside ? b : a)];
   const strokes = pick.filter(it => it.kind === 's').map(it => it.obj), shapes = pick.filter(it => it.kind === 'h').map(it => it.obj);
   if(!strokes.length && !shapes.length){ selSet = null; renderInk(); return; }
@@ -11655,7 +11663,7 @@ function helpGuide(){
   const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   return [
     sec(svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17h.01"/>'), L('자주 묻는 질문 (Q&A)', 'FAQ'), [L(`<div class="qa"><details><summary>Q. 펜이 이상하게 움직여요 (저절로 눌림 · 메뉴가 닫힘 · 선이 튐)</summary><p>대부분 펜 문제예요. ① 다른 S펜(또는 애플 펜슬)으로 써 보세요. 다른 펜이 괜찮으면 원래 펜 탓이에요. ② 펜촉이 닳았으면 새 펜촉으로 바꿔요. ③ 펜을 떨어뜨린 적이 있으면 속이 고장 났을 수 있어요 — 이때는 펜을 바꿔야 해요.</p></details><details><summary>Q. 쓰는데 선이 지워져요</summary><p>S펜 옆 버튼이 눌린 채로 쓰고 있을 수 있어요. 버튼을 누르면 지우개가 돼요. 손가락이 버튼에 닿지 않게 잡아 보세요.</p></details><details><summary>Q. 펜으로 쪽이 안 밀려요</summary><p>일부러 그렇게 했어요. 펜은 쓰기만 해요. 쪽 넘기기·스크롤은 손가락이나 옆 스크롤바로 해요. 툴바 자물쇠를 풀면 손가락 여러 개로도 돼요.</p></details><details><summary>Q. 노트는 어디에 저장돼요?</summary><p>이 기기 안에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에는 꼭 책장 ⋯ → 백업(모든 노트 파일로 저장)을 해 두세요.</p></details><details><summary>Q. 폴더는 어떻게 지워요?</summary><p>책장 왼쪽 ‘전체 노트’ 옆 화살표 → 폴더 목록에서 지울 폴더를 꾹 누르면 이름 바꾸기·삭제가 나와요.</p></details><details><summary>Q. 지운 노트를 되살리고 싶어요</summary><p>책장 왼쪽 ‘휴지통’을 누르고, 살릴 노트를 꾹 눌러 ‘되살리기’를 눌러요. 휴지통의 노트는 30일 뒤에 완전히 지워져요.</p></details><details><summary>Q. 아이패드에서 업데이트했는데 예전 화면이 나와요</summary><p>앱을 완전히 껐다가 다시 켜요(위로 밀어 닫기). 설정 맨 아래 ‘버전’이 새 번호인지 확인해요. 그래도 그대로면 1~2분 뒤 다시 껐다 켜요.</p></details><details><summary>Q. 그래프 식은 어떻게 넣어요?</summary><p>툴바 그래프 메뉴에서 ‘실제 비율’을 고르고 식 칸을 누르면 수식 키패드가 떠요. 기기 자판이 편하면 키패드의 ‘⌨ 자판으로 넣기’를 눌러요.</p></details><details><summary>Q. 그래프·좌표축이 지우개로 안 지워져요</summary><p>일부러 그렇게 했어요(필기를 지우다 그래프가 지워지지 않게). 올가미로 잡아서 삭제해요. 축을 짧게 하려면 끝의 손잡이를 끌어요.</p></details><details><summary>Q. 필기 중에 카톡·알림 창이 떠요</summary><p>수학노트에는 광고가 없어요. 뜨는 창은 기기 알림이에요. 갤럭시: 설정 → 알림 → 방해 금지 (시간 예약 · 예외 앱 지정 가능). 아이패드: 설정 → 집중 모드 → 방해 금지.</p></details></div>`, `Common questions are shown in Korean.`)]),
-    sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('새로 생긴 도구 (11.76~11.77)', 'New tools (11.76~11.77)'), [L(`툴바 <b>테이프</b>: 누르고 펜으로 네모를 그어 붙이면 아래가 가려져요. 붙인 테이프를 톡 누르면 반투명하게 비쳐 보이고, 다시 누르면 가려져요. 테이프 버튼을 한 번 더 누르면 무늬·색을 그림으로 골라요. 인쇄·PDF·그림 저장에는 테이프가 없던 것처럼 나와요.`, `See Korean help.`),L(`툴바 <b>레이저 포인터</b>: 펜으로 가리키면 빛나는 선이 나왔다가 1~2초 뒤 사라져요. 노트에는 남지 않아요. 한 번 더 누르면 색을 골라요.`, `See Korean help.`),L(`툴바 <b>도형 자동 변환</b>(켜기·끄기): 켜면 글씨보다 크게 원·세모·네모를 그리고 끝에서 펜을 잠깐 멈출 때 반듯한 도형이 돼요. 꺼 두면 그린 그대로예요. (곧은 선을 그리고 멈추면 직선이 되는 건 늘 돼요)`, `See Korean help.`),L(`<b>표 넣기</b>는 가져오기 메뉴와 수업 도구(집합·대응도 옆 '표') 두 곳에 있어요. 줄·칸 수를 그림으로 고르면 손글씨로 채우는 표가 들어가요.`, `See Korean help.`),L(`화면 맨 위 작은 줄: 왼쪽에 시간·날짜·요일, 오른쪽에 소리 상태(갤럭시)와 배터리(20% 이하면 빨강). 아이패드는 시간·날짜만 나와요.`, `See Korean help.`),L(`책장 설정에서 <b>수업 도구 · 교재 불러오기에 띄울 과목</b>(국어 · 영어 · 수학 · 과학 · 기타)을 따로 여러 개 고를 수 있어요. 과학 그림 31가지는 ‘과학’ 과목에 있어요.`, `See Korean help.`),L(`올가미로 <b>손글씨만</b> 잡으면 버튼 줄이 뜨지 않아요. 끌면 옮겨지고, 잡은 것 위를 <b>꾹 누르면</b> 복사 · 잘라내기 · 모음에 저장 같은 메뉴가 떠요. 복사하면 그 옆에 붙여넣기가 생겨요. 그래프·도형이 같이 잡히면 버튼 줄이 바로 떠요.`, `See Korean help.`), L(`<b>요소 모음</b>: 올가미로 고른 것의 메뉴에서 '모음에 저장'(30개까지). 꺼낼 때는 빈 곳을 펜으로 꾹 눌러 '요소 모음'을 고르면 그림으로 나오고, 누르면 그 자리에 붙어요.`, `See Korean help.`), L(`<b>교재 단원 책갈피</b>: 교재 불러오기의 쪽 막대 아래에 단원 눈금이 생겨요. 눈금이나 '단원 ▾' 목록을 누르면 그 단원 첫 쪽으로 바로 가요. 단원은 탭이 쉬는 틈에 자동으로 찾아 두고(글자가 든 PDF만), 스캔본은 '단원 ▾ → 지금 쪽을 단원 시작으로 표시'로 직접 달아요. 고치기·지우기도 돼요.`, `See Korean help.`), L(`그래프 손잡이로 그래프를 크게 늘리면 상자도 같이 커져서 처음 보이던 부분은 계속 보여요(화면 크기까지).`, `See Korean help.`)]),
+    sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('새로 생긴 도구 (11.76~11.77)', 'New tools (11.76~11.77)'), [L(`툴바 <b>테이프</b>: 누르고 펜으로 네모를 그어 붙이면 아래가 가려져요. 붙인 테이프를 톡 누르면 반투명하게 비쳐 보이고, 다시 누르면 가려져요. 테이프 버튼을 한 번 더 누르면 무늬·색을 그림으로 골라요. 인쇄·PDF·그림 저장에는 테이프가 없던 것처럼 나와요.`, `See Korean help.`),L(`툴바 <b>레이저 포인터</b>: 펜으로 가리키면 빛나는 선이 나왔다가 1~2초 뒤 사라져요. 노트에는 남지 않아요. 한 번 더 누르면 색을 골라요.`, `See Korean help.`),L(`툴바 <b>도형 자동 변환</b>(켜기·끄기): 켜면 글씨보다 크게 원·세모·네모를 그리고 끝에서 펜을 잠깐 멈출 때 반듯한 도형이 돼요. 꺼 두면 그린 그대로예요. (곧은 선을 그리고 멈추면 직선이 되는 건 늘 돼요)`, `See Korean help.`),L(`<b>표 넣기</b>는 가져오기 메뉴와 수업 도구(집합·대응도 옆 '표') 두 곳에 있어요. 줄·칸 수를 그림으로 고르면 손글씨로 채우는 표가 들어가요.`, `See Korean help.`),L(`화면 맨 위 작은 줄: 왼쪽에 시간·날짜·요일, 오른쪽에 소리 상태(갤럭시)와 배터리(20% 이하면 빨강). 아이패드는 시간·날짜만 나와요.`, `See Korean help.`),L(`책장 설정에서 <b>수업 도구 · 교재 불러오기에 띄울 과목</b>(국어 · 영어 · 수학 · 과학 · 기타)을 따로 여러 개 고를 수 있어요. 과학 그림 31가지는 ‘과학’ 과목에 있어요.`, `See Korean help.`),L(`올가미로 <b>손글씨만</b> 잡으면 버튼 줄이 뜨지 않아요. 잡힌 것을 감싸는 네모 범위 안 어디를 끌어도 옮겨지고, <b>꾹 누르면</b> 복사 · 잘라내기 · 모음에 저장 같은 메뉴가 떠요. 복사하면 그 옆에 붙여넣기가 생겨요. 그래프·도형이 같이 잡히면 버튼 줄이 바로 떠요.`, `See Korean help.`), L(`<b>요소 모음</b>: 올가미로 고른 것의 메뉴에서 '모음에 저장'(30개까지). 꺼낼 때는 빈 곳을 펜으로 꾹 눌러 '요소 모음'을 고르면 그림으로 나오고, 누르면 그 자리에 붙어요.`, `See Korean help.`), L(`<b>교재 단원 책갈피</b>: 교재 불러오기의 쪽 막대 아래에 단원 눈금이 생겨요. 눈금이나 '단원 ▾' 목록을 누르면 그 단원 첫 쪽으로 바로 가요. 단원은 탭이 쉬는 틈에 자동으로 찾아 두고(글자가 든 PDF만), 스캔본은 '단원 ▾ → 지금 쪽을 단원 시작으로 표시'로 직접 달아요. 고치기·지우기도 돼요.`, `See Korean help.`), L(`그래프 손잡이로 그래프를 크게 늘리면 상자도 같이 커져서 처음 보이던 부분은 계속 보여요(화면 크기까지).`, `See Korean help.`)]),
     sec(svg('<path d="M12 5v14M5 12h14"/>'), L('노트 만들고 정리하기', 'Creating and organizing notes'), [
       L(`책장 오른쪽 아래 ${hpT('+ 새 노트')} 버튼을 누르면 이름을 묻지 않고 바로 새 노트('12/8 수업' 같은 이름)가 열려요. <b>+ 새 폴더</b>도 바로 '새 폴더'로 생기고, 이름은 폴더 목록에서 꾹 눌러 바꿔요.`, `Tap ${hpT('+ 새 노트')} at the bottom right of the bookshelf to open a new note.`),
       L(`노트 맨 위 <b>제목</b>을 누르면 창이 떠요: 왼쪽에 제목 칸과 바로 밑 <b>표지 편집</b>, 오른쪽에 <b>즐겨찾기</b> · <b>폴더 고르기</b>.`, `Tap the <b>title</b> at the top of a note to rename it.`),
@@ -11667,8 +11675,8 @@ function helpGuide(){
     ], L('왼쪽 폴더 목록에서 폴더를 만들어 반·학년별로 나눠 두면 찾기 쉬워요.', 'Create folders in the list on the left to sort notes by class or grade.')),
     sec(icOf('tPen'), L('펜 · 형광펜 · 지우개', 'Pen · Highlighter · Eraser'), [
       L(`${hpIc('tPen')} <b>펜</b>을 누르고 S펜으로 쓰면 돼요. 손바닥이 화면에 닿아도 무시해요.`, `Tap ${hpIc('tPen')} <b>Pen</b> and write with the S Pen. Your palm touching the screen is ignored.`),
-      L(`고른 펜을 <b>한 번 더 누르면</b> 설정창이 떠요. 펜 종류(사인펜 · 볼펜 · 연필 · 만년필 · 붓펜), 굵기 막대, 색, <b>직선 자동 보정</b>, ★ 즐겨찾기(5개)가 있어요.`, `Tap the selected pen <b>once more</b> for settings: pen type (marker · ballpoint · pencil · fountain · brush), width slider, color, <b>auto straight line</b>, ★ favorites (5).`),
-      L(`${hpIc('tDash')} <b>실선·점선</b>: 실선일 때 누르면 점선, 점선일 때 한 번 더 누르면 점선 모양(긴 점선 · 작은 점)을 골라요.`, `${hpIc('tDash')} <b>Solid · dashed</b>: tap for dashed; tap again while dashed to pick the dash style.`),
+      L(`고른 펜을 <b>한 번 더 누르면</b> 설정창이 떠요. 펜 종류(사인펜 · 볼펜 · 연필 · 만년필 · 붓펜), 펜마다 펜 끝에 그 펜으로 그은 선이 미리 보여요. 선 모양(실선 · 점선 · 작은 점), 굵기 막대, 색, <b>직선 자동 보정</b>, ★ 즐겨찾기(5개)가 있어요.`, `Tap the selected pen <b>once more</b> for settings: pen type (marker · ballpoint · pencil · fountain · brush), width slider, color, <b>auto straight line</b>, ★ favorites (5).`),
+      L(`${hpIc('tDash')} <b>실선·점선</b>: 누를 때마다 실선 ↔ 점선이 바뀌고, 빠르게 두 번 누르면 점선 모양(점선 · 작은 점)을 골라요. 펜 설정창에서도 실선 · 점선 · 작은 점을 고를 수 있어요.`, `${hpIc('tDash')} <b>Solid · dashed</b>: tap for dashed; tap again while dashed to pick the dash style.`),
       L(`${hpIc('tHi')} <b>형광펜</b>을 한 번 더 누르면 설정창: <b>직선 형광펜</b>, <b>직선 자동 보정</b>(거의 곧으면 펜을 뗄 때 반듯하게), <b>글자 크기에 맞춰 두께 조절</b>(교재 위에서 대는 곳 글자 높이에 맞춤), ★ 즐겨찾기(5개).`, `Tap ${hpIc('tHi')} <b>Highlighter</b> again for settings: straight highlighter, auto straight, fit to text size, ★ favorites (5).`),
       L(`${hpIc('tEraser')} <b>지우개</b>를 한 번 더 누르면 그림으로 '선 전체 지우기' · '누른 곳만 지우기'를 골라요. 누른 곳만 지우기는 크기 막대로 크기를 정해요(펜 굵기를 따라가지 않아요). <b>형광펜만 지우기 · 테이프만 지우기</b> 스위치와 <b>손글씨 모두 지우기</b>(되돌리기 가능)도 있어요.`, `Tap ${hpIc('tEraser')} <b>Eraser</b> again to pick stroke / area eraser by picture, set the area size, highlighter-only / tape-only, and erase all handwriting (undoable).`),
       L(`지우개 크기는 <b>'누른 곳만 지우기'</b>에만 적용돼요. S펜 버튼으로 지울 때는 펜이 굵으면 지우개도 커지고, 가늘면 작아져요. <b>'선 전체 지우기'</b>는 늘 작은 지우개예요.`, `Eraser size applies to <b>erase where you touch</b> only; with the S Pen button it follows the pen width. <b>Whole-stroke erasing</b> always uses a small eraser.`),
@@ -11729,9 +11737,9 @@ function helpGuide(){
       L(`해설 PDF도 넣어 두었다면 노트 위쪽 ${hpT('해설 보기')}로 그 문제의 풀이를 찾아 잘라 넣을 수 있어요.`, `If you added the solutions PDF, use ${hpT('해설 보기')} at the top to find and insert the solution.`)
     ], L('교재는 누를 때만 열어서 읽기 때문에 많이 넣어도 앱이 느려지지 않아요.', 'Books are only read when you open them, so adding many does not slow the app down.')),
     sec(icOf('tDup'), L('쪽 넘기기 · 복제 · 배경', 'Pages · Duplicate · Background'), [
-      L(`툴바 <b>자물쇠(손가락 잠금)</b>: 잠겨 있으면 확대·축소 없이 손가락 하나로도 쪽을 넘기고 밀어요. 풀면 손가락 한·두·세 개로 밀고, 두·세 손가락을 벌리면 확대(최대 3배), 모으면 축소. 손바닥은 늘 무시하고, 펜은 늘 쓰기만 해요. 자물쇠 버튼을 툴바에서 빼면 늘 잠금이에요.`, `Toolbar <b>lock</b>: locked = no zoom, one finger turns/scrolls pages. Unlocked = 1–3 fingers pan, pinch with 2–3 fingers to zoom (up to 3×). Palms are ignored; the pen only writes.`),
+      L(`툴바 <b>자물쇠(손가락 잠금)</b> — 손가락 하나는 언제나 반응하지 않아요(쓰다가 손가락이 먼저 닿아도 화면이 안 흔들려요). <b>두 손가락</b>으로 밀면 쪽을 넘기고, 잠금을 풀면 <b>세 손가락</b>을 벌리거나 모아 확대·축소해요(넘기는 중에는 안 돼요). 손바닥과 펜을 쓰는 중의 손가락은 무시해요. 넘기는 방향(가로·세로)은 툴바 설정에서 골라요. 자물쇠 버튼을 툴바에서 빼면 늘 잠금이에요.`, `One finger never moves the page. Two fingers turn pages; three fingers zoom when unlocked.`),
       L(`위쪽 ${hpT('쪽 복제')}를 누르면 지금 쪽이 똑같이 바로 뒤에 하나 더 생겨요. 같은 그림으로 조건만 바꿔 설명할 때 좋아요.`, `Tap ${hpT('쪽 복제')} at the top to put an identical copy right after this page — handy for explaining the same figure with different conditions.`),
-      L(`${hpT('모아 보기')}를 누르면 노트 옆에 쪽 미리보기 창이 붙어요. 지금 쪽은 테두리, 위에 '지금/전체'. 쪽마다 <b>책갈피</b>, 🔖로 책갈피 쪽만 보기, <b>선택</b>으로 여러 쪽 복사·삭제, <b>⋮</b>로 페이지 추가 · 복사 · 잘라내기 · 붙여넣기 · 삭제 · 공유 · 파일로 저장, 맨 끝 <b>+</b>로 새 쪽. 끌어서 순서도 바꿔요.`, `${hpT('모아 보기')} opens a side panel of page thumbnails with bookmarks, select, ⋮ menu (add · copy · cut · paste · delete · share · save), and + for a new page.`),
+      L(`${hpT('모아 보기')}를 누르면 노트 옆에 쪽 미리보기 창이 붙어요. 지금 쪽은 테두리, 위에 '지금/전체'. 쪽마다 <b>책갈피</b>, 🔖로 책갈피 쪽만 보기, <b>선택</b>으로 여러 쪽 복사·삭제, <b>⋮</b>로 페이지 추가 · 복사 · 잘라내기 · 붙여넣기 · 삭제 · 공유 · 파일로 저장, 맨 끝 <b>+</b>로 새 쪽. 끌어서 순서도 바꿔요. 이 창은 그 노트 안에서만 쓰여요 — 책장으로 나가거나 다른 노트를 열면 저절로 닫혀요.`, `${hpT('모아 보기')} opens a side panel of page thumbnails with bookmarks, select, ⋮ menu (add · copy · cut · paste · delete · share · save), and + for a new page. It closes by itself when you leave the note.`),
       L(`툴바 ${hpIc('fMore')} <b>더보기</b>에서 배경(격자 · 줄노트 · 점 · 무지), 격자 크기, 배경색을 바꿔요.`, `In ${hpIc('fMore')} <b>More</b> on the toolbar, change the background (grid, lined, dots, blank), grid size and color.`)
     ]),
     sec(icOf('tbGrip'), L('툴바 옮기기 · 정리하기', 'Moving and arranging the toolbar'), [
@@ -13686,6 +13694,128 @@ async function unitPre(){ if(unitRun) return; unitRun = 1; let cut = false;
 setTimeout(unitPre, 25000);
 { const fl = finishLasso; finishLasso = function(){ const r = fl.apply(this, arguments); try{ if(selQuiet()){ let n = 0; try{ n = +localStorage.getItem('mn2-quiethint') || 0; }catch(_){} if(n < 3){ toast(T('손글씨를 잡았어요 · 끌면 옮겨지고, 잡은 것 위를 꾹 누르면 복사·잘라내기 메뉴가 떠요'), 3200); try{ localStorage.setItem('mn2-quiethint', n + 1); }catch(_){} } } }catch(_){} return r; }; }
 
+
+/* =====================  11.78  탭에서 써 보고 고친 것들  ===================== */
+
+/* ---------- 1) 손가락: 한 손가락 반응 없음 · 두 손가락 쪽 넘기기 · 세 손가락 확대(잠금 풀렸을 때만) · 넘기는 중엔 확대 안 됨 ---------- */
+function gReset78(){ const G = gesture, W = $('wrap'); try{ if(turnSt) turnHide(); }catch(_){} W.style.transform = ''; W.style.transformOrigin = ''; $('swipeHint').style.display = 'none'; if(G) G.done = true; }
+const spread78 = pts => { const cx = pts.reduce((a, q) => a + q.x, 0)/pts.length, cy = pts.reduce((a, q) => a + q.y, 0)/pts.length; return pts.reduce((a, q) => a + Math.hypot(q.x - cx, q.y - cy), 0)/pts.length; };
+const spread078 = pts => { const cx = pts.reduce((a, q) => a + q.x0, 0)/pts.length, cy = pts.reduce((a, q) => a + q.y0, 0)/pts.length; return pts.reduce((a, q) => a + Math.hypot(q.x0 - cx, q.y0 - cy), 0)/pts.length; };
+gestureMove = function(){
+  const G = gesture; if(!G || G.done) return;
+  const all = [...touches.entries()]; if(!G.mode) G.ids = all.map(a => a[0]);   // 동작이 정해지기 전에는 닿은 손가락을 다시 셈 (세 번째 손가락이 조금 늦게 닿아도 됨)
+  const pts = all.filter(a => G.ids.includes(a[0])).map(a => a[1]); if(pts.length < 2) return;
+  const n = pts.length, dx = pts.reduce((a, q) => a + q.x - q.x0, 0)/n, dy = pts.reduce((a, q) => a + q.y - q.y0, 0)/n, W = $('wrap'), side = !$('ov').classList.contains('hidden');
+  if(!G.mode){
+    const mv = Math.hypot(dx, dy);
+    if(n >= 3 && !fingerLock && !side){ const s0 = spread078(pts), s1 = spread78(pts); if(Math.abs(s1 - s0) > 16 && Math.abs(s1 - s0) > mv*0.5){ const r = W.getBoundingClientRect(); G.mode = 'zoom'; G.Z0 = Z; G.s0 = Math.max(1, s0); G.fx = pts.reduce((a, q) => a + q.x0, 0)/n - r.left; G.fy = pts.reduce((a, q) => a + q.y0, 0)/n - r.top; } }
+    if(!G.mode){ if(mv < 12) return;
+      const horizDir = pageDir !== 'v', along = horizDir ? Math.abs(dx) >= Math.abs(dy) : Math.abs(dy) >= Math.abs(dx);
+      if(Z > 1) G.mode = 'zpan';
+      else if(W.classList.contains('scr') && Math.abs(dy) > Math.abs(dx)) G.mode = 'scroll';   // 쪽이 화면보다 길 때 위아래로 밀면 쪽 안에서만 움직임
+      else if(along) G.mode = 'turn';
+      else return;
+      G.horiz = horizDir; } }
+  if(G.mode === 'zoom'){ const zt = Math.max(1, Math.min(3, G.Z0*spread78(pts)/G.s0)); G.zt = zt; G.zdx = dx; G.zdy = dy; W.style.transformOrigin = `${G.fx}px ${G.fy}px`; W.style.transform = `translate(${dx}px, ${dy}px) scale(${zt/G.Z0})`; return; }
+  if(G.mode === 'zpan'){ if(G.sl0 == null){ G.sl0 = W.scrollLeft; G.st0 = W.scrollTop; } W.scrollLeft = G.sl0 - dx; W.scrollTop = G.st0 - dy; vsbUpdate(); return; }
+  if(G.mode === 'scroll'){ if(G.st0 == null) G.st0 = W.scrollTop; const now = performance.now(); if(G.ty != null && now > G.tt) G.vy = 0.7*(G.vy || 0) + 0.3*(dy - G.ty)/(now - G.tt); G.ty = dy; G.tt = now;
+    const want = G.st0 - dy, max = W.scrollHeight - W.clientHeight; W.scrollTop = Math.max(0, Math.min(max, want)); vsbUpdate(); G.over = pageDir === 'v' ? (want < -40 ? -1 : want > max + 40 ? 1 : 0) : 0; return; }   // 위아래 넘기기를 고른 때만 끝에서 다음 쪽으로
+  G.dx = dx; G.dy = dy; const d0 = G.horiz ? dx : dy, d = Math.abs(d0) < 12 ? 0 : d0;
+  if(d && turnShow(d, G.horiz)){ $('swipeHint').style.display = 'none'; return; }
+  turnHide(); W.style.transform = d ? (G.horiz ? `translateX(${d*0.4}px)` : `translateY(${d*0.4}px)`) : '';
+};
+/* 넘기던 화면이 툴바를 덮지 않게 (넘어오는 쪽 그림을 툴바 아래로) */
+{ const ts = turnShow; turnShow = function(d, horiz){ const r = ts(d, horiz); if(turnSt && turnSt.c && turnSt.c.style.zIndex !== '4') turnSt.c.style.zIndex = '4'; return r; }; }
+/* 쪽 넘기기 방향 다시 보이게 (가로가 기본) */
+{ const sd = $('segDir'); if(sd){ sd.style.display = ''; const h = sd.previousElementSibling; if(h && h.tagName === 'H5'){ h.style.display = ''; h.textContent = T('쪽 넘기기 방향 (두 손가락)'); }
+    sd.querySelectorAll('button').forEach(b => b.textContent = b.dataset.d === 'v' ? T('세로 넘기기') : T('가로 넘기기')); } }
+lockApply = (f => function(){ f(); const b = $('tLock'); if(b) b.title = fingerLock ? T('손가락 잠금 · 두 손가락: 쪽 넘기기 · 확대 안 됨') : T('잠금 풀림 · 두 손가락: 쪽 넘기기 · 세 손가락: 확대·축소'); })(lockApply);
+$('tLock').onclick = () => { closePop(); closeFlys(); fingerLock = !fingerLock; SS76('mn2-flock', fingerLock); lockApply();
+  toast(fingerLock ? T('손가락 잠금 · 한 손가락: 반응 없음 · 두 손가락: 쪽 넘기기 · 확대·축소는 안 돼요') : T('잠금 풀림 · 한 손가락: 반응 없음 · 두 손가락: 쪽 넘기기 · 세 손가락: 벌리면 확대, 모으면 축소'), 3600); };
+lockApply();
+
+/* ---------- 2) 점선 버튼: 한 번 누르면 실선↔점선, 빠르게 두 번 누르면 점선 모양 고르기 ---------- */
+{ const b = $('tDash'); let lastT = 0;
+  b.onclick = () => { closePop(); closeFlys(); const now = Date.now();
+    if(now - lastT < 380){ lastT = 0; setDash(true); markDash(); const f = $('flyDash'); f.classList.remove('hidden'); placeNear(f, b); return; }
+    lastT = now; setDash(!penDash); toast(penDash ? (dashKind === 2 ? T('작은 점으로 써져요 · 빠르게 두 번 누르면 모양 고르기') : T('점선으로 써져요 · 빠르게 두 번 누르면 모양 고르기')) : T('실선으로 써져요'), 1500); };
+  b.title = T('누르면 실선 ↔ 점선 · 빠르게 두 번 누르면 점선 모양'); }
+
+/* ---------- 3) 펜 설정창: 펜 끝에서 나오는 선 미리보기 · 선 모양(실선 · 점선 · 작은 점) ---------- */
+function tipPrev(cv, pt){ const x = cv.getContext('2d'), W = cv.width, H = cv.height; x.clearRect(0, 0, W, H); const pts = [];
+  for(let j = 0; j <= 30; j++){ const t = j/30; pts.push([4 + t*(W - 8), H/2 + Math.sin(t*Math.PI*2.2)*H*0.28, 0.35 + 0.5*Math.sin(t*Math.PI)]); }
+  const w = Math.max(1.2, Math.min(H*0.28, sizes.pen*1.4)); drawStroke(x, {k: 'p', c: color, w, p: pts, ...(pt !== 's' ? {pt} : {}), ...(penDash ? {d: dashKind} : {})}); }
+{ const pf = pop76Fill; pop76Fill = function(t){ pf(t); if(t !== 'pen') return; const K = $('p76Kinds');
+    K.querySelectorAll('[data-pk2]').forEach(b => { if(b.querySelector('canvas')) return; const cv = document.createElement('canvas'); cv.width = 120; cv.height = 34; cv.className = 'tipCv'; b.insertBefore(cv, b.firstChild); tipPrev(cv, b.dataset.pk2); });
+    let ls = $('p76Line'); if(!ls){ ls = document.createElement('div'); ls.id = 'p76Line'; ls.className = 'p76Line'; K.after(ls); }
+    ls.style.display = '';
+    const cur = penDash ? 'd' + dashKind : 's';
+    ls.innerHTML = [['s', '실선', '0'], ['d1', '점선', '7 6'], ['d2', '작은 점', '0.01 6']].map(([k, n, da]) => `<button data-ls="${k}" class="${cur === k ? 'on' : ''}"><svg viewBox="0 0 70 12" aria-hidden="true"><path d="M5 6h60" stroke="${color}" stroke-width="${k === 'd2' ? 3 : 2.6}" stroke-linecap="round" stroke-dasharray="${da}" fill="none"/></svg><small>${esc(T(n))}</small></button>`).join('');
+    ls.querySelectorAll('[data-ls]').forEach(b => b.onclick = () => { const k = b.dataset.ls; if(k === 's') setDash(false); else { dashKind = +k.slice(1); try{ localStorage.setItem('mn2-dashk', String(dashKind)); }catch(_){} setDash(true); } markDash(); pop76Fill('pen'); drawPopPrev(); }); };
+  const op = openPop; openPop = function(t, a){ op(t, a); const ls = $('p76Line'); if(ls && t !== 'pen') ls.style.display = 'none'; }; }
+
+/* ---------- 4) 책장 설정: 체크가 꺼진 쪽의 '띄울 과목' 줄은 숨김 ---------- */
+{ const dop = decorOpen; decorOpen = function(pg){ const r = dop(pg); const box = $('sjPick'); if(!box || pg) return r; const ch = [...box.children], L = $('ftLesson'), B = $('ftBook');
+    const onL = !L || L.checked, onB = !B || B.checked; if(ch[0]) ch[0].style.display = onL ? '' : 'none'; if(ch[1]) ch[1].style.display = onL ? '' : 'none'; if(ch[2]) ch[2].style.display = onB ? '' : 'none'; if(ch[3]) ch[3].style.display = onB ? '' : 'none';
+    box.style.display = onL || onB ? '' : 'none'; return r; }; }
+
+/* ---------- 5) 모아 보기 옆 창: 노트를 남은 폭에 맞춰 줄이기 · 꾹 눌러 끌어 옮기기 · 사이에 새 쪽 · 지금 쪽 미리보기 바로 반영 · 책갈피 리본 ---------- */
+let ovVS = 1;
+pos = function(e){ const r = inkRect || (inkRect = inkC.getBoundingClientRect()); return [(e.clientX - r.left)/ovVS/scale, ((e.clientY - r.top)/ovVS + VYd/dpr)/scale]; };
+function ovFit(){ const W = $('wrap'), ov = $('ov'), open = !ov.classList.contains('hidden') && ov.classList.contains('side76'); inkRect = null;
+  if(!open){ ovVS = 1; W.style.scale = ''; W.style.transformOrigin = ''; return; }
+  W.style.scale = ''; const wr = W.getBoundingClientRect(), orr = ov.getBoundingClientRect(), room = wr.right - orr.right - 8;
+  ovVS = Math.max(0.4, Math.min(1, room / Math.max(1, wr.width))); W.style.transformOrigin = '100% 0'; W.style.scale = String(ovVS); inkRect = null; }
+const RIB = on => `<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M4 2h12v20l-6-5-6 5z" fill="${on ? '#ef4444' : 'none'}" stroke="${on ? '#ef4444' : '#64748b'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+{ const oo = openOverview; openOverview = function(){ const r = oo.apply(this, arguments); try{
+      const g = $('ovGrid');
+      g.querySelectorAll('.thumb[data-i] .bm').forEach(b => { const on = b.classList.contains('on'); b.innerHTML = RIB(on); });
+      const bb = $('ovBmB'); if(bb) bb.innerHTML = RIB(ovBmOnly) + `<small>${T('책갈피만')}</small>`;
+      if(!ovBmOnly && !ovSel) g.querySelectorAll('.thumb[data-i]').forEach(b => { const i = +b.dataset.i; if(b.querySelector('.ins2')) return; const s = document.createElement('button'); s.className = 'ins2'; s.textContent = '+'; s.title = TT`${i+1}쪽 뒤에 새 쪽`; b.appendChild(s);
+        s.onclick = e => { e.stopPropagation(); const at = i, np = {id: uid6(), bg: pages[at].bg === 'blank' && pages[at].shapes.some(q => q.pdf) ? (pages[0].bg || 'grid') : pages[at].bg, shapes: [], strokes: []}, keep = pages[cur];
+          pages.splice(at + 1, 0, np); note.pages = pages.map(p => p.id); cur = pages.indexOf(keep); dirty.add(np.id); touch(); toast(TT`${at+1}쪽 뒤에 새 쪽을 넣었어요`, 1400); openOverview(); }; });
+      g.querySelectorAll('.thumb[data-i]').forEach(b => b.addEventListener('pointerdown', e => sideDown(e, b, +b.dataset.i), true));
+    }catch(_){} setTimeout(ovFit, 0); return r; }; }
+{ const oc = $('ovClose').onclick; $('ovClose').onclick = e => { oc(e); ovFit(); setTimeout(() => { try{ layout(); }catch(_){} }, 0); }; }
+addEventListener('resize', () => setTimeout(ovFit, 80));
+/* 꾹 눌러 끌면 쪽이 그림자처럼 따라오고, 다른 쪽들이 비켜나며 자리가 바뀜 */
+let sideDrag = null;
+function sideDown(e, b, i){ if(e.target.closest('.bm,.dots,.ins2') || ovSel) return; e.stopImmediatePropagation();
+  const D = sideDrag = {b, i, id: e.pointerId, x0: e.clientX, y0: e.clientY, lift: false};
+  D.t = setTimeout(() => { if(sideDrag !== D) return; D.lift = true; const r = b.getBoundingClientRect(), c = b.cloneNode(true); c.querySelectorAll('.bm,.dots,.ins2').forEach(x => x.remove());
+    c.className = 'thumb ovFloat'; const cv = b.querySelector('canvas'), cc = c.querySelector('canvas'); cc.getContext('2d').drawImage(cv, 0, 0);
+    Object.assign(c.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px'}); D.dx = e.clientX - r.left; D.dy = e.clientY - r.top; document.body.appendChild(c); D.c = c; b.classList.add('ghost'); try{ navigator.vibrate && navigator.vibrate(15); }catch(_){} }, 350); }
+window.addEventListener('pointermove', e => { const D = sideDrag; if(!D || e.pointerId !== D.id) return;
+  if(!D.lift){ if(Math.hypot(e.clientX - D.x0, e.clientY - D.y0) > 10){ clearTimeout(D.t); sideDrag = null; } return; }
+  e.preventDefault(); D.c.style.left = (e.clientX - D.dx) + 'px'; D.c.style.top = (e.clientY - D.dy) + 'px';
+  const g = $('ovGrid'), ts = [...g.querySelectorAll('.thumb[data-i]')].filter(t => t !== D.b);
+  let best = null, bd = 1e9, after = false; ts.forEach(t => { const r = t.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2, d = Math.hypot(e.clientX - cx, (e.clientY - cy)*1.2); if(d < bd){ bd = d; best = t; after = (e.clientY > cy + r.height*0.25) || (Math.abs(e.clientY - cy) <= r.height*0.25 && e.clientX > cx); } });
+  if(best){ const ref = after ? best.nextSibling : best; if(ref !== D.b && ref !== D.b.nextSibling) g.insertBefore(D.b, ref); }   // 자리를 비켜 주며 바로 바뀜
+  const gr = g.getBoundingClientRect(); if(e.clientY > gr.bottom - 50) g.scrollTop += 12; else if(e.clientY < gr.top + 50) g.scrollTop -= 12; }, {capture: true, passive: false});
+function sideUp(e){ const D = sideDrag; if(!D || e.pointerId !== D.id) return; clearTimeout(D.t); sideDrag = null; if(!D.lift) return;
+  ovJust = true; setTimeout(() => ovJust = false, 400); D.c.remove(); D.b.classList.remove('ghost');
+  const order = [...$('ovGrid').querySelectorAll('.thumb[data-i]')].map(t => +t.dataset.i), to = order.indexOf(D.i);
+  if(to >= 0 && to !== D.i && !ovBmOnly){ const keep = pages[cur], [pg] = pages.splice(D.i, 1); pages.splice(to, 0, pg); note.pages = pages.map(p => p.id); cur = pages.indexOf(keep); touch(); toast(TT`${to+1}쪽 자리로 옮겼어요`, 1300); }
+  openOverview(); }
+window.addEventListener('pointerup', sideUp, true); window.addEventListener('pointercancel', sideUp, true);
+document.addEventListener('touchmove', e => { if(sideDrag && sideDrag.lift) e.preventDefault(); }, {passive: false});
+/* 지금 쪽 미리보기: 펜을 떼고 잠깐 쉴 때만 다시 그림 (쓰는 동안은 안 그려서 필기 속도 그대로) */
+let ovThumbT = 0;
+function ovThumbLater(){ if($('ov').classList.contains('hidden')) return; clearTimeout(ovThumbT); ovThumbT = setTimeout(() => { if(Date.now() - busyT < 450 || stroke){ ovThumbLater(); return; }
+    const b = document.querySelector(`#ovGrid .thumb[data-i="${cur}"] canvas`); if(!b) return; const ar = LW / Math.max(LH, 300), w = b.width, h = b.height; b.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); b.getContext('2d').clearRect(0, 0, w, h); drawPageInto(b, pages[cur], w / LW, LW, h * LW / w); }, 520); }
+{ const tc = touch; touch = function(){ const r = tc.apply(this, arguments); ovThumbLater(); return r; }; }
+
+/* ---------- 6) 위 한 줄 글씨 조금 크게 (노트 크기는 그대로) ---------- */
+
+/* ---------- 7) 도움말 손가락 설명 ---------- */
+
+
+/* 11.80: 모아 보기 옆 창은 그 노트 안에서만 — 책장으로 나가거나 다른 노트를 열면 저절로 닫고 노트 크기도 원래대로 */
+function ovShut80(){ try{ const ov = $('ov'); if(!ov) return; ovMoving = false; ovPick = -1; ovSel = null; try{ if(sideDrag) clearTimeout(sideDrag.t); sideDrag = null; }catch(_){}
+    document.querySelectorAll('.ovFloat').forEach(g => g.remove());
+    ov.classList.add('hidden'); ov.style.left = ''; ovFit(); }catch(_){} }
+{ const on80 = openNote; openNote = function(){ ovShut80(); return on80.apply(this, arguments); };
+  const cn80 = closeNote; closeNote = async function(){ const r = await cn80.apply(this, arguments); if($('ed').classList.contains('hidden')) ovShut80(); return r; }; }
 
 start();
 }
