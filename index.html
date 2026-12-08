@@ -1293,7 +1293,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.81';
+const APP_VER = '11.82';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -7776,7 +7776,7 @@ const g75 = {
 function scnLay(E, p, A, rot){ const ttl = T(typeof E.n === 'function' ? E.n(p) : E.n), fm = E.f ? (typeof E.f === 'function' ? E.f(p) : E.f) : '', un = (t, a, b) => [...String(t)].reduce((w, ch) => w + (/[\u3131-\uD7A3]/.test(ch) ? a : b), 0);
   const long = !!fm && (E.fl || un(ttl, 1, 0.55) + un(fm, 0.84, 0.47) > 25), top = -A + (E.d ? 0.19 : 0.13) + (long ? 0.065 : 0), sy = rot ? 0.125 : 0.075, bot = A - (E.sl ? sy + 0.065 : rot ? 0.08 : 0.04); return {A, ttl, fm, long, top, bot, sy, cy: (top + bot)/2, H: (bot - top)/2}; }
 function scnFig(type, name, TAB, o){
-  FIG[type] = Object.assign({n: name, w: 230, wbg: 1, lws: 1, big: 1.2, tab: TAB, tip: '주황 점을 끌면 그림이 움직여요 · 설정 ▾에서 ▶ 움직여 보기',
+  FIG[type] = Object.assign({n: name, w: 230, wbg: 1, lws: 1, big: 1.2, tab: TAB, tip: '아래 주황 막대를 끌면 그림이 그려져요(움직여요) · 설정 ▾에서 ▶ 움직여 보기',
     scn: p => TAB[p.k],
     init: q => { const k = (q && TAB[q.k]) ? q.k : Object.keys(TAB)[0], E = TAB[k]; return Object.assign({k, t: q && q.t != null && E.sl ? q.t : E.sl ? E.sl[2] : 0}, E.p ? JSON.parse(JSON.stringify(E.p)) : {}); },
     fit: p => (TAB[p.k] || {}).a || 0.72,
@@ -7826,29 +7826,40 @@ const fr75 = {
   get(kind, txt){ const key = kind + '|' + (txt || ''); if(fr75.cache[key]) return fr75.cache[key]; let C = []; try{ C = fr75.shape(kind, txt); }catch(_){ C = []; } if(!C.length) return {C: [], bb: [0, 0, 1, 1]};
     const all = C.flat(), x0 = Math.min(...all.map(q => q[0])), x1 = Math.max(...all.map(q => q[0])), y0 = Math.min(...all.map(q => q[1])), y1 = Math.max(...all.map(q => q[1]));
     return fr75.cache[key] = {C: C.map(q => ({pts: q, X: fr75.dft(q)})), bb: [x0, y0, x1, y1]}; },
-  draw(U, p, G, kind, col){ const D = fr75.get(kind, p.txt), [x0, y0, x1, y1] = D.bb, sc = Math.min(1.7/(x1 - x0 || 1), 2*G.H*0.92/(y1 - y0 || 1)), mx = (x0 + x1)/2, my = (y0 + y1)/2, M = q => [(q[0] - mx)*sc, G.cy + (q[1] - my)*sc], n = Math.round(p.t);
+  draw(U, p, G, kind, col){ const D = fr75.get(kind, p.txt), [x0, y0, x1, y1] = D.bb, sc = Math.min(1.7/(x1 - x0 || 1), 2*G.H*0.92/(y1 - y0 || 1)), mx = (x0 + x1)/2, my = (y0 + y1)/2, M = q => [(q[0] - mx)*sc, G.cy + (q[1] - my)*sc], n = Math.round(p.n || 12);
+    /* 11.82: 아래 막대 = 그려진 만큼(0~100%). 막대를 끌면 원들이 돌면서 곡선을 따라 그려요. 원 개수는 설정 ▾ */
+    const fr = clamp(p.t, 0, 1), tot = D.C.reduce((a, c) => a + c.pts.length, 0); let left = fr >= 1 ? Infinity : fr*tot;
     D.C.forEach(c => { U.path(c.pts.map(M), {z: 1, c: C75.LG, w: 1, rm: 1, nos: 0}); if(G.lite) return; const N = c.pts.length, K = Math.min(n, N), Q = [], st = Math.max(1, Math.floor(N/200));
-      for(let m = 0; m <= N; m += st){ let x = 0, y = 0; for(let j = 0; j < K; j++){ const e = c.X[j], a = 2*Math.PI*e.f*m/N + e.ph; x += e.amp*Math.cos(a); y += e.amp*Math.sin(a); } Q.push(M([x, y])); }
-      U.path(Q, {z: 1, c: col, w: 2.4}); }); }
+      const at = m => { let x = 0, y = 0; for(let j = 0; j < K; j++){ const e = c.X[j], a = 2*Math.PI*e.f*m/N + e.ph; x += e.amp*Math.cos(a); y += e.amp*Math.sin(a); } return [x, y]; };
+      if(left <= 0) return; const end = Math.min(N, left), part = end < N; left -= N;
+      for(let m = 0; m < end; m += st) Q.push(M(at(m))); Q.push(M(at(end)));
+      if(Q.length > 1) U.path(Q, {c: col, w: 2.4});
+      if(part){ let x = 0, y = 0, cnt = 0; const ord = c.X.slice(0, K).sort((u, v) => (u.f === 0 ? -1 : v.f === 0 ? 1 : 0));
+        ord.forEach(e => { const a = 2*Math.PI*e.f*end/N + e.ph, nx = x + e.amp*Math.cos(a), ny = y + e.amp*Math.sin(a), A0 = M([x, y]), B0 = M([nx, ny]), r = e.amp*sc;
+          if(e.f !== 0 && r > 0.006 && cnt < 40){ cnt++; U.circ(A0[0], A0[1], r, {c: C75.GR, w: 0.8, rm: 1}); U.line(A0[0], A0[1], B0[0], B0[1], {c: C75.GR, w: 1, rm: 1}); } x = nx; y = ny; });
+        const T0 = M([x, y]); U.dot(T0[0], T0[1], 3.6, col); } }); }
 };
 /* ---------- 수학 아트 (학원 대시보드의 수학 아트를 쪽 위에 올리는 그림으로) ---------- */
 const ART = {};
-[['heart', '푸리에 급수로 그린 하트', C75.PK, '크기와 빠르기가 다른 원을 겹칠수록 하트에 가까워져요'], ['star', '푸리에 급수로 그린 별', C75.YE, '뾰족한 꼭짓점도 원을 여러 개 겹치면 그릴 수 있어요'], ['inf', '푸리에 급수로 그린 무한대(∞)', C75.SK, '렘니스케이트 곡선을 원들의 회전으로 다시 그려요'],
+[['heart', '푸리에 급수로 그린 하트', C75.PK, '막대를 끌면 원들이 돌면서 하트를 그려요 · 원 개수는 설정 ▾'], ['star', '푸리에 급수로 그린 별', C75.YE, '뾰족한 꼭짓점도 원을 여러 개 겹치면 그릴 수 있어요'], ['inf', '푸리에 급수로 그린 무한대(∞)', C75.SK, '렘니스케이트 곡선을 원들의 회전으로 다시 그려요'],
  ['text', p => `푸리에 급수로 쓴 '${p.txt || '수학'}'`, C75.OR, '글자의 테두리를 원들이 따라 그려요 · 설정 ▾에서 글자 바꾸기'], ['pi', '푸리에 급수로 그린 π', C75.BL, '원주율 기호 π도 원들의 회전만으로 그릴 수 있어요'], ['korea', '푸리에 급수로 그린 한반도', C75.GN, '제주도·울릉도·독도까지, 원들이 우리나라 모양을 따라 그려요']].forEach(([k, n, col, d]) => {
-  ART[k] = {n, d, f: 'f(t) = Σ cₙ · e^(2πi·nt)', a: k === 'korea' ? 0.95 : 0.7, sl: [1, k === 'text' || k === 'korea' ? 80 : 50, k === 'text' || k === 'korea' ? 40 : 12, 1, v => '원 ' + Math.round(v) + '개'], p: k === 'text' ? {txt: '수학'} : null,
+  ART[k] = {n, d, f: 'f(t) = Σ cₙ · e^(2πi·nt)', a: k === 'korea' ? 0.95 : 0.7, sl: [0, 1, 0.4, 0.005, v => Math.round(v*100) + '%'], p: k === 'text' ? {txt: '수학', n: 40} : {n: k === 'korea' ? 40 : 12},
     draw(U, p, G){ fr75.draw(U, p, G, k, col); },
-    opt: k === 'text' ? (p => [{t: T('글자 바꾸기'), f: async () => { const v = await dialog({title: T('그릴 글자 (짧게)'), input: p.txt || '수학'}); if(v){ p.txt = String(v).slice(0, 8); try{ renderBg(); renderInk(); touch(); }catch(_){} } }}]) : null}; });
+    opt: p => (k === 'text' ? [{t: T('글자 바꾸기'), f: async () => { const v = await dialog({title: T('그릴 글자 (짧게)'), input: p.txt || '수학'}); if(v){ p.txt = String(v).slice(0, 8); try{ renderBg(); renderInk(); touch(); }catch(_){} } }}] : []).concat((k === 'text' || k === 'korea' ? [5, 12, 25, 40, 80] : [3, 6, 12, 25, 50]).map(v => ({t: ((p.n || 12) === v ? '✓ ' : '') + T('원') + ' ' + v + T('개'), f: () => { p.n = v; }})))}; });
 ART.butterfly = {n: '나비 곡선', d: '식 하나로 그려지는 나비 모양 곡선이에요 (템플 페이, 1989)', f: 'r = e^(sin θ) − 2cos 4θ + sin⁵((2θ − π)/24)', sl: [0, 1, 1, 0.01, v => Math.round(v*100) + '%'],
   draw(U, p, G){ const sc = G.H/3.6, r = t => Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.pow(Math.sin((2*t - Math.PI)/24), 5); g75.par(U, t => r(t)*Math.sin(t)*sc, t => G.cy + 0.35*sc - r(t)*Math.cos(t)*sc, 0, 24*Math.PI*Math.max(0.01, p.t), G.lite ? 200 : 2400, {c: C75.PU, w: 1.3}); }};
 ART.times = {n: '곱셈표 원', d: '원 위의 점 n을 n × (곱하는 수) 번 점과 이으면 하트·꽃 모양이 생겨요', f: p => 'n → n × ' + g75.f1(p.t), sl: [2, 60, 2, 0.1, v => '× ' + g75.f1(v)],
   draw(U, p, G){ const N = 200, R = G.H*0.97, P = i => [R*Math.cos(2*Math.PI*i/N - Math.PI/2), G.cy + R*Math.sin(2*Math.PI*i/N - Math.PI/2)]; U.circ(0, G.cy, R, {c: C75.GR, w: 1.4});
     if(G.lite) return; const c = U.ctx, k = U.k; c.save(); c.lineWidth = 0.7; c.strokeStyle = C75.BL; c.globalAlpha = 0.55; c.beginPath(); for(let i = 0; i < N; i++){ const a = P(i), b = P(i*p.t % N); c.moveTo(a[0]*k, a[1]*k); c.lineTo(b[0]*k, b[1]*k); } c.stroke(); c.restore(); }};
-ART.spiro = {n: '스피로그래프', d: '큰 원 안에서 작은 톱니바퀴가 굴러가며 그리는 곡선이에요', f: 'x = (R − r)cos t + d cos((R − r)t/r)', sl: [1, 19, 7, 1, v => 'r = ' + Math.round(v) + '/20 R'],
-  draw(U, p, G){ const R = G.H*0.97, q = Math.round(p.t), r = R*q/20, d = r*0.85, g = (a, b) => b ? g(b, a % b) : a, turns = q/g(20, q); U.circ(0, G.cy, R, {c: C75.LG, w: 1.2, rm: 1});
-    g75.par(U, t => (R - r)*Math.cos(t) + d*Math.cos((R - r)/r*t), t => G.cy + (R - r)*Math.sin(t) - d*Math.sin((R - r)/r*t), 0, 2*Math.PI*turns, G.lite ? 120 : Math.min(3000, 160*turns), {c: C75.RD, w: 1.4});
-    U.circ(R - r, G.cy, r, {c: C75.GR, w: 1.1, d: 1, rm: 1}); U.dot(R - r + d, G.cy, 3.4, C75.RD); }};
-ART.rose = {n: '장미 곡선', d: 'k가 홀수면 꽃잎 k장, 짝수면 2k장이 생겨요', f: p => 'r = cos ' + Math.round(p.t) + 'θ', sl: [1, 9, 4, 1, v => 'k = ' + Math.round(v) + ' → 꽃잎 ' + (Math.round(v) % 2 ? Math.round(v) : 2*Math.round(v)) + '장'],
-  draw(U, p, G){ const k = Math.round(p.t), R = G.H*0.97; U.circ(0, G.cy, R, {c: C75.LG, w: 1, rm: 1}); g75.par(U, t => R*Math.cos(k*t)*Math.cos(t), t => G.cy - R*Math.cos(k*t)*Math.sin(t), 0, 2*Math.PI, 700, {c: C75.PK, w: 2, f: C75.PK, fa: 0.12}); }};
+ART.spiro = {n: '스피로그래프', d: '막대를 끌면 작은 톱니바퀴가 굴러가며 곡선을 그려요 · 톱니 크기는 설정 ▾', f: 'x = (R − r)cos t + d cos((R − r)t/r)', p: {q: 7}, sl: [0, 1, 0.4, 0.005, v => Math.round(v*100) + '%'],
+  opt: p => [3, 7, 9, 11, 13, 17].map(v => ({t: ((p.q || 7) === v ? '✓ ' : '') + 'r = ' + v + '/20 R', f: () => { p.q = v; }})),
+  draw(U, p, G){ const R = G.H*0.97, q = Math.round(p.q || 7), fr = clamp(p.t, 0, 1), r = R*q/20, d = r*0.85, g = (a, b) => b ? g(b, a % b) : a, turns = q/g(20, q); U.circ(0, G.cy, R, {c: C75.LG, w: 1.2, rm: 1});
+    g75.par(U, t => (R - r)*Math.cos(t) + d*Math.cos((R - r)/r*t), t => G.cy + (R - r)*Math.sin(t) - d*Math.sin((R - r)/r*t), 0, 2*Math.PI*turns*Math.max(0.002, fr), G.lite ? 120 : Math.max(8, Math.round(Math.min(3000, 160*turns)*fr)), {c: C75.RD, w: 1.4});
+    { const t = 2*Math.PI*turns*(fr >= 1 ? 0 : fr), cx = (R - r)*Math.cos(t), cy = G.cy + (R - r)*Math.sin(t); U.circ(cx, cy, r, {c: C75.GR, w: 1.1, d: 1, rm: 1}); U.dot(cx + d*Math.cos((R - r)/r*t), cy - d*Math.sin((R - r)/r*t), 3.4, C75.RD); } }};
+ART.rose = {n: '장미 곡선', d: '막대를 끌면 꽃잎이 한 장씩 그려져요 · k는 설정 ▾ (홀수면 k장, 짝수면 2k장)', f: p => 'r = cos ' + Math.round(p.kk || 4) + 'θ', p: {kk: 4}, sl: [0, 1, 0.4, 0.005, v => Math.round(v*100) + '%'],
+  opt: p => [2, 3, 4, 5, 6, 7].map(v => ({t: ((p.kk || 4) === v ? '✓ ' : '') + 'k = ' + v + ' → ' + T('꽃잎') + ' ' + (v % 2 ? v : 2*v) + T('장'), f: () => { p.kk = v; }})),
+  draw(U, p, G){ const k = Math.round(p.kk || 4), R = G.H*0.97, fr = clamp(p.t, 0, 1), te = 2*Math.PI*Math.max(0.002, fr); U.circ(0, G.cy, R, {c: C75.LG, w: 1, rm: 1}); g75.par(U, t => R*Math.cos(k*t)*Math.cos(t), t => G.cy - R*Math.cos(k*t)*Math.sin(t), 0, te, Math.max(8, Math.round(700*fr)), fr >= 1 ? {c: C75.PK, w: 2, f: C75.PK, fa: 0.12} : {c: C75.PK, w: 2});
+    if(fr < 1){ U.line(0, G.cy, R*Math.cos(k*te)*Math.cos(te), G.cy - R*Math.cos(k*te)*Math.sin(te), {c: C75.GR, w: 1, rm: 1}); U.dot(R*Math.cos(k*te)*Math.cos(te), G.cy - R*Math.cos(k*te)*Math.sin(te), 3.6, C75.PK); } }};
 ART.cycloid = {n: '사이클로이드', d: '굴러가는 바퀴에 붙은 점이 그리는 곡선이에요', f: 'x = r(θ − sin θ),  y = r(1 − cos θ)', a: 0.5, sl: [0, 4*Math.PI, 2.2*Math.PI, 0.02, v => 'θ = ' + g75.f2(v/Math.PI) + 'π'],
   draw(U, p, G){ const r = Math.min(G.H*0.8, 1.8/(4*Math.PI + 2)), x0 = -0.9 + r, y0 = G.bot - 0.03, X = t => x0 + r*(t - Math.sin(t)), Y = t => y0 - r*(1 - Math.cos(t)); U.line(-0.97, y0, 0.97, y0, {c: C75.GR, w: 1.5});
     g75.par(U, X, Y, 0, 4*Math.PI, 200, {c: C75.LG, w: 1.2, d: 1, rm: 1}); if(p.t > 0.01) g75.par(U, X, Y, 0, p.t, 160, {c: C75.RD, w: 2.4});
@@ -7875,9 +7886,10 @@ ART.koch = {n: '코흐 눈송이', d: '변을 셋으로 나눠 가운데에 뿔�
 ART.phyllo = {n: '황금각과 해바라기', d: '씨앗을 137.5°씩 돌려 놓으면 빈틈없이 촘촘해요 · 각을 조금만 바꿔 보세요', f: '황금각 = 360° × (1 − 1/φ) ≈ 137.5°', sl: [130, 145, 137.5, 0.1, v => g75.f1(v) + '°'],
   draw(U, p, G){ const n = 600, R = G.H*0.97, cc = R/Math.sqrt(n); U.circ(0, G.cy, R + 0.01, {c: C75.LG, w: 1, rm: 1}); if(G.lite) return; const c = U.ctx, k = U.k; c.save();
     for(let i = 1; i <= n; i++){ const a = i*p.t*Math.PI/180, r = cc*Math.sqrt(i); c.fillStyle = `hsl(${38 + i*0.03},80%,${42 + 22*i/n}%)`; c.beginPath(); c.arc(r*Math.cos(a)*k, (G.cy + r*Math.sin(a))*k, (1.2 + 1.6*i/n)*U.fs, 0, 7); c.fill(); } c.restore(); }};
-ART.lissajous = {n: '리사주 곡선', d: '가로·세로로 다른 빠르기로 흔들리는 점이 그리는 곡선이에요 · 설정 ▾에서 a : b 바꾸기', f: p => 'x = sin(' + p.a + 't + δ),  y = sin(' + p.b + 't)', p: {a: 3, b: 2}, sl: [0, Math.PI, Math.PI/2, 0.01, v => 'δ = ' + g75.f2(v/Math.PI) + 'π'],
-  draw(U, p, G){ const R = G.H*0.95, W = Math.min(0.9, R*1.3); U.path([[-W, G.cy - R], [W, G.cy - R], [W, G.cy + R], [-W, G.cy + R]], {z: 1, c: C75.LG, w: 1, rm: 1}); g75.par(U, t => W*Math.sin(p.a*t + p.t), t => G.cy - R*Math.sin(p.b*t), 0, 2*Math.PI, 900, {c: C75.BL, w: 1.8}); },
-  opt: p => [[1, 1], [1, 2], [3, 2], [3, 4], [5, 4], [5, 6]].map(([a, b]) => ({t: (p.a === a && p.b === b ? '✓ ' : '') + 'a : b = ' + a + ' : ' + b, f: () => { p.a = a; p.b = b; }}))};
+ART.lissajous = {n: '리사주 곡선', d: '가로·세로로 다른 빠르기로 흔들리는 점이 그리는 곡선이에요 · 막대를 끌면 그려져요 · 설정 ▾에서 a : b, δ 바꾸기', f: p => 'x = sin(' + p.a + 't + ' + ((p.dl == null ? 0.5 : p.dl) ? (p.dl == null ? 0.5 : p.dl) + 'π' : '0') + '),  y = sin(' + p.b + 't)', p: {a: 3, b: 2, dl: 0.5}, sl: [0, 1, 0.4, 0.005, v => Math.round(v*100) + '%'],
+  draw(U, p, G){ const R = G.H*0.95, W = Math.min(0.9, R*1.3); U.path([[-W, G.cy - R], [W, G.cy - R], [W, G.cy + R], [-W, G.cy + R]], {z: 1, c: C75.LG, w: 1, rm: 1}); const fr = clamp(p.t, 0, 1), dl = (p.dl == null ? 0.5 : p.dl)*Math.PI, te = 2*Math.PI*Math.max(0.002, fr), X = t => W*Math.sin(p.a*t + dl), Y = t => G.cy - R*Math.sin(p.b*t); g75.par(U, X, Y, 0, te, Math.max(8, Math.round(900*fr)), {c: C75.BL, w: 1.8});
+    if(fr < 1){ U.line(X(te), G.cy - R, X(te), G.cy + R, {c: C75.LG, w: 1, d: 1, rm: 1}); U.line(-W, Y(te), W, Y(te), {c: C75.LG, w: 1, d: 1, rm: 1}); U.dot(X(te), Y(te), 3.6, C75.BL); } },
+  opt: p => [[1, 1], [1, 2], [3, 2], [3, 4], [5, 4], [5, 6]].map(([a, b]) => ({t: (p.a === a && p.b === b ? '✓ ' : '') + 'a : b = ' + a + ' : ' + b, f: () => { p.a = a; p.b = b; }})).concat([0, 0.25, 0.5, 0.75].map(v => ({t: ((p.dl == null ? 0.5 : p.dl) === v ? '✓ ' : '') + 'δ = ' + (v ? v + 'π' : '0'), f: () => { p.dl = v; }})))};
 const mb75 = {cache: {}, img(key, cx, cy, wd, W, H, it){ const id = [key, W, H, it].join('|'); if(mb75.cache[id]) return mb75.cache[id]; const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), im = x.createImageData(W, H), D = im.data, sc = wd/W;
     for(let j = 0; j < H; j++) for(let i = 0; i < W; i++){ const a = cx + (i - W/2)*sc, b = cy + (j - H/2)*sc; let zx = 0, zy = 0, n = 0; while(n < it && zx*zx + zy*zy < 16){ const t = zx*zx - zy*zy + a; zy = 2*zx*zy + b; zx = t; n++; }
       const o = (j*W + i)*4; if(n >= it){ D[o] = 15; D[o + 1] = 23; D[o + 2] = 42; } else { const m = n + 1 - Math.log(Math.log(Math.hypot(zx, zy)))/Math.LN2, u = Math.sqrt(Math.max(0, m)/it), h = 220 - 200*u, l = 96 - 62*u, q = l/100, s = 0.8, c2 = (1 - Math.abs(2*q - 1))*s, hp = h/60, x2 = c2*(1 - Math.abs(hp % 2 - 1)), mm = q - c2/2; let r = 0, g = 0, bl = 0; if(hp < 1){ r = c2; g = x2; } else if(hp < 2){ r = x2; g = c2; } else if(hp < 3){ g = c2; bl = x2; } else if(hp < 4){ g = x2; bl = c2; } else { r = x2; bl = c2; }
@@ -11715,7 +11727,7 @@ function helpGuide(){
       L(`맨 위 <b>수학 · 국어 · 영어 · 기타</b> 버튼으로 과목을 바꿔요. 처음에는 수학이고, 바꾼 과목은 다음에도 그대로 열려요. (국어 · 영어 · 기타는 아직 비어 있어요)`, `The <b>Math · Korean · English · Other</b> buttons at the very top switch the subject. Math is the default and your choice is remembered. (The other subjects are still empty.)`),
       L(`그 아래 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs below.`),
       L(`<b>초등부 도구 12가지</b>는 모두 직접 만져 보는 놀이예요. 쌓기나무는 칸을 눌러 쌓고, 시계는 바늘을 돌리고, 분수는 칸을 눌러 색칠하고, 칠교 · 펜토미노는 조각을 끌어 맞춰요. 맞추면 <b>★ 표시</b>가 나와요.`, `All <b>12 elementary tools</b> are hands-on: tap to stack cubes, turn the clock hands, tap cells to shade fractions, drag tangram and pentomino pieces. A <b>★</b> appears when you get it right.`),
-      L(`<b>움직이는 그림 / 수학 아트</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')}에는 아래 <b>주황 막대</b>를 끌면 움직이는 그림이 들어 있어요(푸리에 그림, 프랙털, 파동, 렌즈, 행성 운동 등). 설정 ▾의 <b>▶ 움직여 보기</b>를 누르면 저절로 움직여요.`, `<b>Moving figures / Math art</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')} hold figures that move when you drag the <b>orange bar</b> (Fourier drawings, fractals, waves, lenses, orbits and more). <b>▶ Play</b> in Settings ▾ animates them.`),
+      L(`<b>움직이는 그림 / 수학 아트</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')}에는 아래 <b>주황 막대</b>를 끌면 움직이는 그림이 들어 있어요(푸리에 그림, 프랙털, 파동, 렌즈, 행성 운동 등). 설정 ▾의 <b>▶ 움직여 보기</b>를 누르면 저절로 움직여요. 푸리에 그림·스피로그래프·장미 곡선·리사주 곡선은 막대가 <b>그려진 만큼(0~100%)</b>이라, 막대를 끌면 곡선이 따라 그려져요. 원 개수·k 같은 값은 설정 ▾에서 골라요.`, `<b>Moving figures / Math art</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')} hold figures that move when you drag the <b>orange bar</b> (Fourier drawings, fractals, waves, lenses, orbits and more). <b>▶ Play</b> in Settings ▾ animates them.`),
       L(`<b>이차곡선</b>에는 자취 그림이 더 들어갔고 식이 늘 보여요. <b>도형의 극한 근사</b>와 <b>공간벡터 · 거리</b>(점과 평면 사이의 거리, 꼬인 위치의 두 직선 사이의 거리 등)도 새로 있어요.`, `<b>Conics</b> has more locus figures with the equation always shown; <b>limit approximations of figures</b> and <b>space vectors · distance</b> (point–plane, skew lines and more) are new.`),
       L(`<b>구분구적법</b>은 그림 아래 <b>주황 막대</b>로 조각 수를 바로 바꿔요. 부피 그림은 교과서처럼 <b>x축을 따라 눕힌 입체</b>를 x축에 수직으로 잘라요. <b>정규분포</b>는 표가 작아졌고 신뢰구간은 분수 모양으로 나와요.`, `<b>Riemann sums</b>: change the number of pieces with the <b>orange bar</b> under the figure. Volume figures lie along the <b>x-axis</b> and are sliced perpendicular to it, like textbooks. The <b>normal distribution</b> table is smaller and the confidence interval is shown as a fraction.`),
       L(`<b>활동지</b>(절댓값 / 근의 분리 · 그래프 그리기)는 화면의 3분의 2쯤 크기로 왼쪽 위에, <b>고른 채로</b> 떠요. 바로 주황 점을 끌거나 옮길 수 있어요. 가로 · 세로 두 가지 모양이 있고, 근의 분리는 앞장이 이 쪽, 뒷장이 다음 쪽에 들어가요.`, `<b>Worksheets</b> (absolute value / root location · graph drawing) open at about two-thirds of the screen in the top left, <b>already selected</b>, so you can drag the orange dots or move them right away. They come in landscape and portrait layouts; the root-location sheet puts its second page on the next page.`),
