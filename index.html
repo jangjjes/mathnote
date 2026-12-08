@@ -263,6 +263,7 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 .dcGuide{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:6px 0 4px}.dcGuide div{display:flex;gap:8px;align-items:center;font-size:12.5px;line-height:1.35;color:#5b5047}.dcGuide canvas{flex:none;background:#f6efe6;border-radius:8px}.dcGuide b{display:block;color:#3a2a1c;font-size:13px}
 @media(max-width:600px){.dcGuide{grid-template-columns:1fr}}
 #libFrame .fw .fp{aspect-ratio:16/9}
+#libFrame .fw{width:80%;margin:0 auto}   /* 11.85: 액자를 16:9 그대로 20% 작게 */
 #lib.hasTower:not(.plain) #shelf{padding-left:120px}@media(min-width:1000px){#lib.hasTower:not(.plain) #shelf{padding-left:150px}}   /* 11.14: 책장 왼쪽 한 줄 = 높은 캣타워 자리 */
 @media(min-width:1000px){#lib.hasRoom:not(.plain) #libBody{grid-template-columns:420px minmax(0,1fr)}}   /* 11.12: 액자 16:9 — 높이는 그대로, 가로를 넓힘 (책장 카드는 안 가림) */
 #lib.ballDrag,#lib.ballDrag *{touch-action:none!important}
@@ -319,7 +320,17 @@ html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드
 .tmBarW{height:6px;background:#eef1f5;border-radius:3px;overflow:hidden;margin-bottom:8px}#tmBar{display:block;height:100%;background:var(--acc);width:100%}.tmRow{display:flex;gap:6px;margin-top:6px}.tmRow button{flex:1;min-height:36px;padding:0;font-size:14px}
 #tmBox.low #tmT{color:#dc2626}
 #tmCv{display:block;width:200px;height:130px;margin:2px auto 0}#tmCv.hidden{display:none}#tmBox.shp #tmT{font-size:30px;margin:0}#tmBox.shp .tmBarW{display:none}
-.tmShape{display:flex;gap:4px;margin-bottom:6px}.tmShape button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 0;font-size:12px;color:#6b6b70}.tmShape button.on{background:var(--accSoft);border-color:var(--acc);color:var(--accInk);font-weight:700}#tmBox.done{animation:tmFlash .5s 6}@keyframes tmFlash{50%{background:#fee2e2}}
+.tmShape{display:flex;gap:4px;margin-bottom:6px}.tmShape button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 0;font-size:12px;color:#6b6b70}.tmShape button.on{background:var(--accSoft);border-color:var(--acc);color:var(--accInk);font-weight:700}#tmBox.done{animation:tmFlash .5s 6}
+/* 11.85: 타이머 — 깔끔한 흰색 디자인 */
+#tmBox{width:232px;border-radius:20px;padding:12px 14px 14px;border-color:#e5e7eb;box-shadow:0 6px 20px #0002}
+#tmBox .tmHead b{color:#6b7280;font-weight:700}#tmClose{width:28px;height:28px;min-height:0;border-radius:50%;border:none;background:#f3f4f6;color:#6b7280;font-size:12px;padding:0}
+#tmT{font-size:48px;letter-spacing:-1px;color:#111}#tmBox.pie #tmT{display:none}#tmBox.shp #tmT{font-size:34px}
+.tmBarW{height:14px;border-radius:7px;background:#f1f2f4;margin:6px 0 10px}#tmBar{border-radius:7px;background:linear-gradient(90deg,#fb923c,#ea580c)}#tmBox.low #tmBar{background:#dc2626}
+#tmCv{width:210px;height:136px}
+.tmShape{background:#f3f4f6;padding:3px;border-radius:12px;gap:4px;margin:8px 0}.tmShape button{border:none;background:transparent;border-radius:9px;color:#6b7280;padding:6px 0;min-height:0}.tmShape button.on{background:#fff;color:#111;border:none;box-shadow:0 1px 3px #0002}
+#tmBox .tmRow button{border:none;background:#f3f4f6;color:#374151;border-radius:999px;min-height:34px}#tmBox .tmRow button.on{background:#fff1e6;color:#c2410c;font-weight:700}
+#tmBox .tmCtl{justify-content:center;align-items:center;gap:8px;margin-top:10px}#tmBox .tmCtl button{flex:none;width:42px;height:42px;border-radius:50%;font-size:15px}#tmBox .tmCtl #tmGo{width:56px;height:56px;background:#ea580c;color:#fff;font-size:20px}
+@keyframes tmFlash{50%{background:#fee2e2}}
 .stTop{display:flex;gap:8px;margin-bottom:10px}.stTop div{flex:1;background:#f6f7f9;border-radius:12px;padding:8px;text-align:center}.stTop b{display:block;font-size:24px}.stTop span{font-size:12px;color:var(--mut)}
 .stNav{display:flex;justify-content:space-between;align-items:center;margin:6px 0}.stNav button{min-height:34px;min-width:40px}.stGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.stGrid em{font-style:normal;font-size:12px;color:var(--mut);text-align:center}
 .stGrid b{aspect-ratio:1;border-radius:8px;font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f3f4f6}.stGrid b small{font-size:9px;opacity:.85}.stGrid b.lv1{background:#dcfce7}.stGrid b.lv2{background:#86efac}.stGrid b.lv3{background:#22c55e;color:#fff}.stGrid b.lv4{background:#15803d;color:#fff}.stGrid b.today{outline:2px solid var(--acc)}
@@ -477,7 +488,7 @@ button.round:active{background:#ececf0}
 .lsTabs button{flex:1;border:0!important;background:none!important;border-radius:9px!important;font-weight:600;color:#636366}
 .lsTabs button.on{background:#fff!important;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #lsMH,#lsEL{display:contents}
-#lsEmpty{display:none;grid-column:1/-1;text-align:center;color:#8a8a8f;font-size:14px;padding:26px 8px 30px}#flyLesson.sjOff>:not(.lsSj):not(#lsEmpty){display:none!important}#flyLesson.sjOff #lsEmpty{display:block}   /* 11.67: 과목 버튼 — 수학이 아니면 빈 창 */
+#lsEmpty{display:none;grid-column:1/-1;text-align:center;color:#8a8a8f;font-size:14px;padding:26px 8px 30px}#flyLesson.sjOff>:not(.lsSj):not(#lsEmpty):not(#lsMine){display:none!important}#flyLesson.sjOff #lsEmpty{display:block}   /* 11.67: 과목 버튼 — 수학이 아니면 빈 창 */
 #flyLesson button.two small{display:block;font-size:10.5px;font-weight:500;color:#8a8a8f;line-height:1.1;margin-top:1px}
 #lsMH.hidden,#lsEL.hidden{display:none}
 #flyShapes .hint,#flyLesson .hint{grid-column:1/-1;margin:4px 2px 0;font-size:12px;color:var(--mut)}
@@ -898,7 +909,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 #top #noteName{flex:0 1 auto!important;min-width:0!important;max-width:none!important;text-align:left;margin-left:2px;padding-left:4px!important}
 #top #back{margin-right:4px!important}
 #top #back{font-size:20px!important;padding:5px 40px 5px 18px!important;min-height:44px;max-height:46px;gap:8px;min-width:190px!important;background:#ffe8d4!important;color:#c2410c!important;border:1px solid #fdc9a0!important;box-shadow:none!important}#top #back:active{background:#ffd9b8!important}   /* 11.52: 가로로 길게 · 옅은 오렌지 */#top #back svg{width:26px!important;height:26px!important}#top.tf1 #back{font-size:18px!important;padding:5px 24px 5px 12px!important;min-width:150px!important}#top.tf2 #back{font-size:16px!important;padding:5px 14px 5px 8px!important;min-height:40px;min-width:0!important}   /* 11.50: 책장 가기 버튼 약 2배 */
-.featOff{opacity:.36!important;filter:grayscale(1)}
+.featOff{display:none!important}   /* 11.85: 책장 설정에서 끄면 버튼이 아예 안 보이게 */
 .ftList{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .ftRowW{display:flex;align-items:stretch;gap:8px}.ftRowW .ftRow{flex:1;min-width:0}.ftSj{display:flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:46%}.ftSj button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:13.5px;font-weight:600;color:#6b6b70}.ftSj button.on{background:var(--accSoft);border-color:var(--acc);color:var(--accInk)}.ftSj.off{opacity:.38;pointer-events:none}
 .ftRow{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
@@ -994,6 +1005,61 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 #ovBmB{display:flex;align-items:center;gap:4px}#ovBmB svg{width:14px;height:17px}#ovBmB small{font-size:12px}
 #ov.side76 .thumb .ins2{position:absolute;right:-13px;top:calc(50% - 13px);width:24px;height:24px;min-height:0;padding:0;border-radius:50%;background:var(--acc,#f97316);color:#fff;border:2px solid #fff;font-size:16px;line-height:1;font-weight:700;box-shadow:0 2px 6px #0003;z-index:2}
 #ov.side76 #ovGrid{overflow-x:visible}#ov.side76 .thumb.ghost{opacity:.3}
+
+/* 11.85: 교재 단원 — 제목 칸 너비 고정 · 묶음 · 넓은 이름 칸 */
+#pvTot{flex:none;width:150px;display:flex;align-items:baseline;gap:6px;overflow:hidden;white-space:nowrap}
+#pvTot b{flex:none;font-weight:500}
+#pvTot i{font-style:normal;color:#c2410c;font-weight:600;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:640px){#pvTot{width:96px}}
+#pvUnits .uTick.hasSet i{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #2563eb}
+#xCard .uaT{display:flex;align-items:baseline;gap:8px}
+#xCard .uaT small{font-size:13px;font-weight:500;color:var(--mut)}
+.uaBtns,.umList,.usList{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow:auto}
+.uaBtns button,.umGo,.usGo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:48px;justify-content:center}
+.uaBtns button b,.umGo b,.usGo b{font-size:15.5px;font-weight:600;color:#0f172a;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uaBtns button small,.umGo small,.usGo small{font-size:12.5px;color:var(--mut)}
+.uaBtns button.dim b{color:#94a3b8}
+.uaBtns button.red b{color:#dc2626}
+.umRow,.usRow{display:flex;gap:8px;align-items:stretch}
+.umGo,.usGo{flex:1;min-width:0}
+.umRow.on .umGo{border-color:#f97316;background:#fff7ed}
+.umMore,.usNm,.usDel{flex:none;min-width:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px}
+.umMore{font-size:20px;line-height:1}
+.usDel{color:#dc2626;font-size:20px}
+#xCard input.uqIn{font-size:18px;padding:13px 14px;margin:4px 0 2px}
+#xCard .unRow input.unN{flex:1 1 auto;min-width:0;width:auto;font-size:16px}
+#xCard .unRow input.unP{flex:0 0 76px;width:76px;text-align:center}
+.unPg{flex:none;color:var(--mut);font-size:14px}
+.unRow .unDel{flex:none;min-width:44px}
+.usTop{justify-content:flex-start;margin:0 0 8px}
+.uoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}
+.uoIt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1.5px solid var(--line);border-radius:12px;background:#f8fafc;opacity:.55}
+.uoIt b{font-size:16px}.uoIt small{font-size:12px;color:var(--mut)}
+.uoIt.on{opacity:1;border-color:#2563eb;background:#eff6ff}
+
+/* 11.85: 기출 넣기 */
+#bookAddV.ex > .bkStep,#bookAddV.ex #addDelBtn{display:none}
+#bookAddV:not(.ex) #exSteps{display:none}
+.exChips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.exChips + .bkOwn{margin-top:10px}
+.exChips button{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1px solid #e2e2e8;background:#f7f7f9;font-size:14.5px}
+.exChips button.on{background:var(--accSoft);border-color:var(--acc);color:var(--accInk);font-weight:700}
+.exChips button i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#d1d1d6;color:#fff;font-size:12px;font-weight:700}
+#bookItems.exL .bkAns{display:none}
+.bkLvBar button{white-space:nowrap}
+
+/* 11.86: 내 도구 */
+#lsMine{display:contents}
+#lsMine .myNew{color:var(--accInk);border-style:dashed}
+.myGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:48vh;overflow:auto;padding:2px}
+.myIt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:54px;justify-content:center}
+.myIt b{font-size:15px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-all}
+.myIt small{font-size:12px;color:var(--mut)}
+.myGrid.ed .myIt{border-style:dashed;border-color:#f97316;background:#fff7ed}
+.myAddRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.myAddRow button{flex:1;min-width:120px;min-height:44px;border:1px dashed #cbd5e1;border-radius:12px;background:#f8fafc;font-size:14.5px}
+#xCard .redT{color:#dc2626}
+.myPg{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 </head>
@@ -1050,10 +1116,10 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
     <span id="saveState"></span>
     <button id="tAns" class="langBtn topBook topAns hidden" title="정답지의 답을 교재 위에 파란색으로 (다시 누르면 사라짐)" aria-label="정답"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></svg><span>정답</span></button>
     <button id="tSol" class="langBtn topBook topSol hidden" title="해설 PDF에서 이 쪽 문제의 풀이 보기" aria-label="해설"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg><span>해설</span></button>
-    <button id="overview" class="langBtn topBook topOv" title="모든 페이지 모아 보기 (순서 바꾸기·지우기)" aria-label="모아 보기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>모아 보기</span></button>
+    <button id="overview" class="langBtn topBook topOv" title="모든 페이지 모아 보기 (순서 바꾸기·지우기)" aria-label="모아 보기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4" width="5" height="4.2" rx="1"/><rect x="3.5" y="9.9" width="5" height="4.2" rx="1"/><rect x="3.5" y="15.8" width="5" height="4.2" rx="1"/><rect x="10.5" y="4" width="10" height="16" rx="1.6"/></svg><span>모아 보기</span></button>
     <button id="tDup" class="langBtn topBook" title="지금 페이지 바로 뒤에 빈 페이지 또는 복제 페이지 넣기" aria-label="페이지 추가"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M12 11v6M9 14h6" stroke-linecap="round"/></svg><span>페이지 추가</span></button>
     <button id="tBook" class="langBtn topBook" title="교재에서 문제 꺼내기" aria-label="교재 불러오기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 5.5A2 2 0 017 3.5h12v14H7a2 2 0 00-2 2z"/><path d="M5 19.5A2 2 0 007 21.5h12v-4"/><path d="M8.5 3.5v14" stroke-width="1.4"/><path d="M11 8h5.5M11 11h4" stroke-linecap="round"/></svg><span>교재 불러오기</span></button>
-    <button id="tLesson" class="langBtn topBook topLesson" title="수업에 쓰는 도형·그림 모음" aria-label="수업 도구"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.5 6.5a3.6 3.6 0 014.9-3.3l-2.3 2.3.5 1.9 1.9.5 2.3-2.3a3.6 3.6 0 01-4.6 4.6L7 20.4a1.6 1.6 0 01-2.3-2.3l10-10a3.6 3.6 0 01-.2-1.6z" stroke-linejoin="round"/><path d="M4 4l5.2 5.2M3 6.2L6.2 3l2 2L5 8.2z" stroke-linejoin="round"/><path d="M13.5 15l5 5a1.4 1.4 0 002-2l-5-5" stroke-linejoin="round"/></svg><span>수업 도구</span></button>
+    <button id="tLesson" class="langBtn topBook topLesson" title="수업에 쓰는 도형·그림 모음" aria-label="수업 도구"><svg viewBox="0 0 24 24" width="19" height="19" fill="none"><rect x="2.5" y="4.5" width="17.5" height="12.5" rx="1.2" style="fill:#2f8f63!important" stroke="#a16207" stroke-width="1.1"/><g transform="rotate(-40 17 16)"><rect x="12.5" y="14.6" width="9" height="2.8" rx=".9" style="fill:#ffffff!important" stroke="#64748b" stroke-width=".8"/></g></svg><span>수업 도구</span></button>
   </header>
   <nav id="tb" aria-label="도구">
     <button id="tbGrip" class="ic" title="툴바 옮기기 (잡고 끌기)" aria-label="툴바 옮기기"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g></svg></button>
@@ -1098,7 +1164,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <button data-grp="conic">이차곡선</button><button data-grp="inverse">역함수·합성함수</button>
   <p class="hint gvHint">누르면 개형을 골라 넣어요 · 넣은 뒤에도 손잡이로 조정</p></div>
   <button id="insImg" style="display:none">사진·그림</button><button id="insPdf" style="display:none">PDF</button></div>
-<div id="flyLesson" class="fly hidden"><div class="lsTabs lsSj"><button data-lsj="ma" class="on">수학</button><button data-lsj="ko">국어</button><button data-lsj="en">영어</button><button data-lsj="et">기타</button></div><div id="lsEmpty">아직 이 과목의 수업 도구는 없어요</div><div id="lsFav" class="hidden"></div><div class="lsTabs"><button data-lt="mh" class="on">중고등부</button><button data-lt="el">초등부</button></div>
+<div id="flyLesson" class="fly hidden"><div class="lsTabs lsSj"><button data-lsj="ma" class="on">수학</button><button data-lsj="ko">국어</button><button data-lsj="en">영어</button><button data-lsj="et">기타</button></div><div id="lsEmpty">아직 이 과목의 수업 도구는 없어요</div><div id="lsFav" class="hidden"></div><div id="lsMine"></div><div class="lsTabs"><button data-lt="mh" class="on">중고등부</button><button data-lt="el">초등부</button></div>
   <div id="lsMH">
   <h5>도형</h5><button data-grp="polygon">평면도형</button><button data-grp="solid">입체도형</button>
   <button data-ch="tric">삼각형의 오심</button><button data-grp="sim">닮음 도형</button>
@@ -1121,7 +1187,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 <div id="recBar" class="hidden"><span class="dot"></span><span id="recLbl">녹음 중</span><b id="recTime">0:00</b><button id="recStopBtn">멈추기</button></div>
 <div id="playBar" class="hidden"><button id="plPlay">▶</button><button id="plBack">−10</button><input type="range" id="plRange" min="0" max="1000" value="0" step="100"><button id="plFwd">+10</button><span id="plTime">0:00</span><button id="plSpeed">1×</button><button id="plExport">파일로 보내기</button><button id="plClose" aria-label="닫기">✕</button></div>
 <div id="xBox" class="hidden"><div id="xCard"></div></div>
-<div id="tmBox" class="hidden"><div class="tmHead"><b>타이머</b><button id="tmClose" aria-label="닫기">✕</button></div><canvas id="tmCv" width="400" height="260" class="hidden"></canvas><div id="tmT">3:00</div><div class="tmBarW"><i id="tmBar"></i></div><div class="tmShape"><button data-tsh="bar">막대</button><button data-tsh="pie">둥근 시계</button><button data-tsh="sand">모래시계</button></div><div class="tmRow"><button data-m="1">1분</button><button data-m="3">3분</button><button data-m="5">5분</button><button data-m="10">10분</button></div><div class="tmRow"><button data-d="-1">−1</button><button id="tmGo">▶</button><button id="tmReset">↺</button><button data-d="1">+1</button></div></div>
+<div id="tmBox" class="hidden"><div class="tmHead"><b>타이머</b><button id="tmClose" aria-label="닫기">✕</button></div><canvas id="tmCv" width="400" height="260" class="hidden"></canvas><div id="tmT">3:00</div><div class="tmBarW"><i id="tmBar"></i></div><div class="tmShape"><button data-tsh="bar">막대</button><button data-tsh="pie">둥근 시계</button><button data-tsh="sand">모래시계</button></div><div class="tmRow"><button data-m="1">1분</button><button data-m="3">3분</button><button data-m="5">5분</button><button data-m="10">10분</button></div><div class="tmRow tmCtl"><button data-d="-1">−1</button><button id="tmReset">↺</button><button id="tmGo">▶</button><button data-d="1">+1</button></div></div>
 <input type="file" id="scanFile" accept="image/*" capture="environment" class="hidden">
 <div id="flyMore" class="fly hidden"><h5>화면 방향</h5><div id="segOri" class="oriRow"><button data-o="land"><span class="oriBox l"></span><b>가로</b></button><button data-o="port"><span class="oriBox p"></span><b>세로</b></button></div><button id="setBtn" class="wide" style="display:none">설정</button><button id="pdfBtn" class="wide" style="display:none">PDF로 내보내기</button><button id="printBtn" class="wide">인쇄하기</button><button id="recListBtn" class="wide" style="display:none">녹음 다시 보기</button><h5>이 페이지 배경</h5>
   <div id="bgPanel" class="bgPanel"></div>
@@ -1158,12 +1224,13 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 <div id="flySel" class="fly hidden"><h5>고르는 모양</h5><button data-sm="free" class="wide">자유 올가미</button><button data-sm="rect" class="wide">직사각형</button></div>
 <div id="lvPop" class="fly hidden"><h5 id="lvTitle">굵기</h5><input type="range" id="lvRange"><div class="lvPrev"><span id="lvVal"></span><span id="lvSvg"></span></div></div>
 <div id="bookBox" class="hidden"><div id="bookCard">
-<div id="bookList"><div class="bkHead"><h3 id="bookLTitle">교재</h3><div class="bkSjBar"><button data-sj="ma">수학</button><button data-sj="ko">국어</button><button data-sj="en">영어</button><button data-sj="et">기타</button></div></div><div class="bkLvBar"><button data-lv="h">고등부</button><button data-lv="m">중등부</button><button data-lv="p">초등부</button><button data-lv="g">일반</button></div><p id="bookLSub" class="bkSub"></p><div id="bookItems"></div><div class="bkBtns"><button id="bookAddBottom" class="go">+ 교재 추가</button><button id="bookBack0" class="hidden">← 교재 목록</button><button id="bookCancel">닫기</button></div></div>
-<div id="bookAddV" class="hidden"><div class="bkHead"><h3>교재 추가</h3><div class="bkSjBar"><button data-sj="ma">수학</button><button data-sj="ko">국어</button><button data-sj="en">영어</button><button data-sj="et">기타</button></div><button id="addDelBtn" class="bkDelMode">목록 편집</button></div><div class="bkLvBar"><button data-lv="h">고등부</button><button data-lv="m">중등부</button><button data-lv="p">초등부</button><button data-lv="g">일반</button></div>
+<div id="bookList"><div class="bkHead"><h3 id="bookLTitle">교재</h3><div class="bkSjBar"><button data-sj="ma">수학</button><button data-sj="ko">국어</button><button data-sj="en">영어</button><button data-sj="et">기타</button></div></div><div class="bkLvBar"><button data-lv="h">고등부</button><button data-lv="m">중등부</button><button data-lv="p">초등부</button><button data-lv="g">일반</button><button data-lv="x">기출</button></div><p id="bookLSub" class="bkSub"></p><div id="bookItems"></div><div class="bkBtns"><button id="bookAddBottom" class="go">+ 교재 추가</button><button id="bookBack0" class="hidden">← 교재 목록</button><button id="bookCancel">닫기</button></div></div>
+<div id="bookAddV" class="hidden"><div class="bkHead"><h3>교재 추가</h3><div class="bkSjBar"><button data-sj="ma">수학</button><button data-sj="ko">국어</button><button data-sj="en">영어</button><button data-sj="et">기타</button></div><button id="addDelBtn" class="bkDelMode">목록 편집</button></div><div class="bkLvBar"><button data-lv="h">고등부</button><button data-lv="m">중등부</button><button data-lv="p">초등부</button><button data-lv="g">일반</button><button data-lv="x">기출</button></div>
 <div class="bkStep"><p class="bkSubT"><b>1</b>교재 이름</p><div id="addBrands" class="bkChips"></div>
 <div class="bkOwn"><input id="addBrandIn" type="text" autocomplete="off" placeholder="목록에 없는 교재 이름"><button id="addBrandAdd" class="bkAddB">+ 추가</button><input type="checkbox" id="addBrandKeep" checked hidden></div></div>
 <div class="bkStep"><p class="bkSubT"><b>2</b>교과과정</p><div id="addCourses" class="bkChips"></div>
 <div class="bkOwn"><input id="addCourseIn" type="text" autocomplete="off" placeholder="학교 이름 등 직접 추가 (예: 한성여고 2학년)"><button id="addCourseAdd" class="bkAddB">+ 추가</button><input type="checkbox" id="addCourseKeep" checked hidden></div></div>
+<div id="exSteps"></div>
 <p id="addDelHelp" class="bkHelp hidden">빼고 싶은 이름을 누르면 <b>목록에서만 뺄지</b>, <b>넣어 둔 교재 PDF까지 지울지</b> 고를 수 있어요.<br>교재 PDF를 지워도 <b>노트에 이미 불러온 쪽은 지워지지 않고 그대로 남아요.</b><br>또 여기서 지우는 건 앱 안에 복사해 둔 사본이라, <b>태블릿에 저장된 원래 PDF 파일(다운로드 폴더 등)은 지워지지 않아요.</b> 안심하고 지워도 돼요.</p>
 <div class="bkBtns" style="margin-top:14px"><button id="addPick" class="go"><b>3</b> PDF 고르기</button><button id="addBack">← 내 교재</button></div></div>
 <div id="bookPick" class="hidden"><div class="bkHead"><h3 id="bookName"></h3><button id="bookAnsGo" class="bkAnsGo hidden">해설 보기</button><div class="bkTabs"><button data-bt="num">번호로</button><button data-bt="page">쪽 보면서</button></div></div>
@@ -1294,7 +1361,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.84';
+const APP_VER = '11.87';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1936,7 +2003,9 @@ function runFrame(){
   fns.forEach(f => { try{ f(); }catch(_){} });
 }
 let inkRect = null;   // 캔버스 위치는 펜을 댈 때·화면이 바뀔 때만 다시 잼
-let oriMode = 'land'; try{ oriMode = localStorage.getItem('mn2-ori') || (localStorage.getItem('mn2-pageH') ? 'port' : 'land'); }catch(_){}   /* 11.00: 화면 방향 — 처음 설치는 가로 */
+/* 11.85: 처음 쓰는 사람의 기본 화면은 세로 (전부터 쓰던 기기는 지금 방향 그대로) */
+let oriMode = 'land'; const FRESH85 = (() => { try{ return !localStorage.getItem('mn2-ord75') && !localStorage.getItem('mn2-ori') && !localStorage.getItem('mn2-pageH') && !localStorage.getItem('mn2-order2'); }catch(_){ return false; } })();
+try{ const o0 = localStorage.getItem('mn2-ori'); oriMode = o0 || (FRESH85 ? 'port' : (localStorage.getItem('mn2-pageH') ? 'port' : 'land')); if(!o0) localStorage.setItem('mn2-ori', oriMode); }catch(_){}   /* 11.00: 화면 방향 — 처음 설치는 가로 */
 let note = null, pages = [], cur = 0, scale = 1, LH = 800, dpr = 1, Z = 1, zoomOn = false; zoomOn = true; try{ zoomOn = localStorage.getItem('mn2-zoom') !== '0'; }catch(_){}   /* 10.90: 기본은 켜짐, 고른 건 계속 유지 */
 let tool = 'pen', color = '#111111';
 const sizes = {pen:2.5, hi:22, eraser:28};
@@ -2069,7 +2138,7 @@ function layout(){
   else { if(h >= w){ ph = h / s0; try{ localStorage.setItem('mn2-pageH', String(Math.round(ph))); }catch(_){} }
   else if(!ph){ const L = Math.max(screen.width, screen.height), S = Math.min(screen.width, screen.height); ph = LW*Math.max(1.2, (L - 60)/Math.max(200, S - 80)); }
   LH = Math.max(h / s0, ph); }
-  { const mis = oriMode === 'land' ? h > w : w > h; if(mis && !layout.mis) { toast(T(oriMode === 'land' ? '화면을 가로로 돌려 주세요.' : '화면을 세로로 돌려 주세요.') + '\n' + T('방향은 툴바 설정에서 바꿀 수 있어요.') + '\n' + T('방향을 바꾸시면 배경과 칸 설정을 다시 맞춰 주셔야 해요.'), 5000); $('toast').style.whiteSpace = 'pre-line'; } layout.mis = mis; try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock(oriMode === 'land' ? 'landscape' : 'portrait').catch(() => {}); }catch(_){} } const Hc = Math.round(LH*scale), scr = Hc > h + 2 || Z > 1, Wc = Math.round(wF*Z), hscr = wF > w + 2;
+  { const mis = oriMode === 'land' ? h > w : w > h; if(mis && !layout.mis && matchMedia('(pointer:coarse)').matches) {   /* 11.85: 돌릴 수 없는 PC에서는 돌려 달라는 안내를 띄우지 않음 */ toast(T(oriMode === 'land' ? '화면을 가로로 돌려 주세요.' : '화면을 세로로 돌려 주세요.') + '\n' + T('방향은 툴바 설정에서 바꿀 수 있어요.') + '\n' + T('방향을 바꾸시면 배경과 칸 설정을 다시 맞춰 주셔야 해요.'), 5000); $('toast').style.whiteSpace = 'pre-line'; } layout.mis = mis; try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock(oriMode === 'land' ? 'landscape' : 'portrait').catch(() => {}); }catch(_){} } const Hc = Math.round(LH*scale), scr = Hc > h + 2 || Z > 1, Wc = Math.round(wF*Z), hscr = wF > w + 2;
   const Hv = scr ? Math.min(Hc, Math.max(1, h)) : Hc; PGH = Math.round(Hc*dpr); { const sp = $('pgSp'); if(sp){ sp.style.height = Hc + 'px'; sp.style.width = (Z > 1 || hscr) ? Wc + 'px' : ''; } }
   [bgC, inkC, liveC, predC].forEach(c => { c.width = Math.round(Wc*dpr); c.height = Math.round(Hv*dpr); c.style.height = Hv + 'px'; c.style.width = (Z > 1 || hscr) ? Wc + 'px' : '100%'; }); inkRect = null; $('wrap').classList.toggle('hscr', hscr);
   $('wrap').classList.toggle('scr', scr); $('wrap').classList.toggle('zm', Z > 1); zoomChipSync(); if(!scr) $('wrap').scrollTop = 0; sbBuilt = ''; vsbUpdate();
@@ -2757,7 +2826,7 @@ function drawConicExtras(ctx, s, w, h){
     ctx.restore(); }
 }
 function drawAsym(ctx, s, w, h){
-  if(s.pair && !s._pairing) drawAsym(ctx, {...s, inv: !s.inv, _pairing: true, noax: true, nasy: true, tg: null}, w, h);   // 역함수 짝: y=x 대칭인 곡선을 같이
+  if(s.pair && !s._pairing) drawAsym(ctx, {...s, inv: !s.inv, _pairing: true, noax: true, nasy: true, tg: null, c: s.c2 || s.c}, w, h);   /* 11.87: 짝 곡선은 색을 따로 (c2) */   // 역함수 짝: y=x 대칭인 곡선을 같이
   const V = VARIANTS[s.t][(s.v||0) % VARIANTS[s.t].length], A = ASYM[s.t], [p0, q0] = asymAP(s), [p, q] = cT(s, [p0, q0]);
   const invT = () => { if(s.inv){ const ao = s.axo || [0, 0], X0 = ao[0]*w, Y0 = -ao[1]*h; ctx.translate(X0, Y0); ctx.transform(0, -1, -1, 0, 0, 0); ctx.translate(-X0, -Y0); } };   // y=x 대칭 (역함수)
   // 점근선 (점선): 좌표축과 같은 길이 (x축 -w-6 ~ w+14, y축 h+6 ~ -h-14)
@@ -2767,7 +2836,7 @@ function drawAsym(ctx, s, w, h){
   drawConicExtras(ctx, s, w, h);
   const AL = asymLines(s, w, h), line = l => l.forEach(([X, Y], i) => i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y));
   if(s.pcs && !s._pairing){ AL.forEach((l, i) => { ctx.beginPath(); ctx.strokeStyle = s.pcs[i] || s.c; line(l); ctx.stroke(); }); }   // 10.14: 갈래마다 따로 칠한 색
-  else { ctx.beginPath(); AL.forEach(line); ctx.stroke(); }
+  else { if(s._pairing && s.c) ctx.strokeStyle = s.c;   /* 11.87 */ ctx.beginPath(); AL.forEach(line); ctx.stroke(); }
   ctx.restore();
   if(!s.noax) drawMiniAxes(ctx, s, w, h);
   if(CONIC[s.t] && s.t !== 'parab' && !s.ng && !s._pairing){ const X = conicExtras(s, w, h); if(X && X.ax){   // 11.37: 주축(쌍곡선)·장축(타원) — 좌표축 위에 겹쳐도 보이게 맨 나중에
@@ -4776,6 +4845,9 @@ function paintAt(x, y){
         if(AL.length > 1){ let bi = -1, bd = 1e9; AL.forEach((l, i) => { const d = geomDist([l], x, y); if(d < bd){ bd = d; bi = i; } });
           const pcs = (sh.pcs || []).slice(); while(pcs.length < AL.length) pcs.push(null);
           if(bi >= 0 && (pcs[bi] || sh.c) !== paintColor){ freezeGuides(sh); pcs[bi] = paintColor; sh.pcs = pcs; changed = true; } }
+        else if(sh.pair){   /* 11.87: 역함수 짝 — 건드린 곡선만 색 바꾸기 */
+          const own = geomOf({...sh, pair: false, noax: true}).lines, oth = geomOf({...sh, inv: !sh.inv, _pairing: true, noax: true}).lines, two = geomDist(oth, x, y) < geomDist(own, x, y);
+          if(two){ if((sh.c2 || sh.c) !== paintColor){ freezeGuides(sh); sh.c2 = paintColor; changed = true; } } else if(sh.c !== paintColor){ freezeGuides(sh); if(!sh.c2) sh.c2 = sh.c; sh.c = paintColor; changed = true; } }
         else if(sh.c !== paintColor){ freezeGuides(sh); sh.c = paintColor; changed = true; } }
       else if(G.asy.length && geomDist(G.asy.map(toW), x, y) < RR){   // 10.14: 점근선도 건드린 선 하나만 (가로·세로 따로)
         const AW = G.asy.map(toW); let bi = -1, bd = 1e9; AW.forEach((l, i) => { const d = geomDist([l], x, y); if(d < bd){ bd = d; bi = i; } });
@@ -5657,16 +5729,16 @@ const FP = {
   stk22: {title: '쌓기나무 (바닥 2×2) 고르기', items: () => STK.s22.map((H, i) => [TT`모양 ${i + 1}`, 'stack', {H, g: 's22'}])},
   stk23: {title: '쌓기나무 (바닥 2×3) 고르기', items: () => STK.s23.map((H, i) => [TT`모양 ${i + 1}`, 'stack', {H, g: 's23'}])},
   stk33: {title: '쌓기나무 (바닥 3×3) 고르기', items: () => STK.s33.map((H, i) => [TT`모양 ${i + 1}`, 'stack', {H, g: 's33'}])},
-  oddEven: {title: '기함수, 우함수 고르기', items: () => [['우함수 · 기함수의 정적분 (활동지)', 'oddEvenWS'], ['함수 · 미분', null]].concat(FP_IT(ART, 'art', ['quad', 'secant', 'tangent']), FP_IT(GEO, 'geo', ['fff']))},   /* 11.84: 개념 그림의 함수·미분 네 그림을 여기로 */   /* 11.64: 두 그림을 한 장으로 */
+  oddEven: {title: '기함수, 우함수 고르기', items: () => [['우함수 · 기함수의 정적분 (활동지)', 'oddEvenWS', oriMode === 'land' ? undefined : {vt: 1}], ['함수 · 미분', null]].concat(FP_IT(ART, 'art', ['quad', 'secant', 'tangent']), FP_IT(GEO, 'geo', ['fff']))},   /* 11.84: 개념 그림의 함수·미분 네 그림을 여기로 */   /* 11.64: 두 그림을 한 장으로 */
   cubR: {title: '다항함수의 비율 고르기', items: () => [['3차']].concat(CUBR2_T.slice(1, 3).map(([nm, k]) => [nm, 'cubR2', {k}]), [['4차']], CUBR2_T.slice(3).map(([nm, k]) => [nm, 'cubR2', {k}]), [['n차']], [['xᵖ(x − 4)^q 의 극점 (p : q)', 'polyPQ']]).map(r => r.length === 1 ? [r[0], null] : r)},   /* 11.64 */   /* 11.39: x축 대신 움직이는 가로선 */
   memoP: {title: '메모지 고르기', note: '오른쪽 위 접힌 귀퉁이를 펜으로 톡 → 접기 · 접힌 작은 네모를 톡 → 펴기', items: [['사각', 'memo', {sh: 'sq'}], ['말풍선', 'memo', {sh: 'bubble'}], ['테이프 붙인 메모', 'memo', {sh: 'tape'}], ['하트', 'memo', {sh: 'heart'}], ['둥근 메모', 'memo', {sh: 'round'}], ['구름', 'memo', {sh: 'cloud'}], ['동그라미', 'memo', {sh: 'circ'}]]},   /* 10.74 */
   tapeP: {title: '가리개 고르기', items: [['노랑', '#f4d35e'], ['회색', '#cfd8e3'], ['하늘', '#a5d8ff'], ['분홍', '#ffc9de'], ['연두', '#b2f2bb']].map(([n, c]) => [n, 'tape', {tc: c}, null, null, () => tapeStart(c)])},   /* 10.72: 고르면 가리개 붙이기 모드 (도형처럼 바로 넣지 않음) */
   fnT: {title: '합성함수 그래프 고르기', items: () => CMP_EXS.map((E, i) => ['수업 예시 ' + (i + 1) + ': ' + E.nm, 'compF', {ex: i + 1}]).concat([['합성함수 h(x) = f(g(x))', 'compF']])},
   wsP: {title: '절댓값 / 근의 분리 고르기', note: '활동지', items: () => { const two = (nm, o) => [nm, 'rsWS', Object.assign({pg: 0}, o), null, undefined, () => wsTwo('rsWS', o)];   /* 11.67: 활동지를 한 메뉴로 */
-    const LND = oriMode === 'land';   /* 11.73: 툴바(화면) 방향이 가로면 가로 버전만, 세로면 세로 버전만 */
-    return [['절댓값', null], ['절댓값 그래프 활동지 (가로)', 'absWS'], ['절댓값 그래프 활동지 (세로)', 'absWS', {vt: 1}], ['절댓값 그래프 활용지 · |x − a|의 합 (가로)', 'absSum'], ['절댓값 그래프 활용지 · |x − a|의 합 (세로)', 'absSum', {vt: 1}],
-      ['근의 분리', null], two('근의 분리 활동지 (가로 · ①~⑤ / 다음 쪽 ⑥~⑨)', {}), two('근의 분리 활동지 (세로 · ①~⑤ / 다음 쪽 ⑥~⑨)', {vt: 1}), ['복이차방정식의 근의 종류', 'q4ws'],
-      ['그래프 그리기', null], ['그래프 그리기 (좌표축 8개)', 'grDraw']].filter(r => !(typeof r[0] === 'string' && r[0].includes(LND ? '(세로' : '(가로'))); }},
+    const V = oriMode === 'land' ? undefined : {vt: 1};   /* 11.85: 활동지는 지금 화면 방향(툴바 설정)에 맞는 것 하나만 — 가로·세로를 따로 고르지 않음 */
+    return [['절댓값', null], ['절댓값 그래프 활동지', 'absWS', V], ['절댓값 그래프 활용지 · |x − a|의 합', 'absSum', V],
+      ['근의 분리', null], two('근의 분리 활동지 (①~⑤ / 다음 쪽 ⑥~⑨)', V || {}), ['복이차방정식의 근의 종류', 'q4ws', V],
+      ['그래프 그리기', null], ['그래프 그리기 (좌표축 8개)', 'grDraw', V]]; }},
   limApx: {title: '도형의 극한 근사 고르기', items: [['부채꼴 속 선분 (sin θ ≈ θ, 1 − cos θ ≈ θ²/2)', 'limApx', {k: 'sec'}], ['이등변삼각형과 내접원 (r ≈ θ/2)', 'limApx', {k: 'iso'}], ['활꼴의 넓이 (≈ θ³/12)', 'limApx', {k: 'seg'}], ['사분원 끝 조각에 내접하는 원 (r ≈ θ²/4)', 'limApx', {k: 'qc'}], ['호와 현의 길이 (호 − 현 ≈ θ³/24)', 'limApx', {k: 'ch'}]]},   /* 11.59 */
   grT: {title: '그래프 이론 고르기', items: [['근의 합이 일정 (삼차함수와 직선)', 'cubSum', {n: 3}], ['근의 합이 일정 (사차함수와 직선)', 'cubSum', {n: 4}], ['거리곱 (이차함수)', 'dprod', {n: 2}], ['거리곱 (삼차함수)', 'dprod', {n: 3}]]},
   conP: {title: '이차곡선 고르기', items: () => CON_MENU.map(r => r[0] === 'parRefl' ? [LOCUS_NM.parRefl[0], 'parRefl', null, null, undefined, undefined, LOCUS_NM.parRefl[1]] : r.length === 1 ? [r[0], null] : [LOCUS[r[0]].n, 'locus', {k: r[0], m: r[1] || 0}, null, undefined, undefined, r[2]]).concat([['원과 직선', null]], FP_IT(GEO, 'geo', ['circLine']))},   /* 11.43: 포물선 · 타원 · 쌍곡선 (정의 먼저) */
@@ -5750,6 +5822,8 @@ let gOrder = G_DEFAULT.slice();
 try{ let o = JSON.parse(localStorage.getItem('mn2-order2')); if(!Array.isArray(o)){ o = JSON.parse(localStorage.getItem('mn2-order')); if(Array.isArray(o)) o = gExpand(o); }
   if(Array.isArray(o)){ o = o.filter((g, i) => G_DEFAULT.includes(g) && o.indexOf(g) === i); G_DEFAULT.forEach((g, k) => { if(!o.includes(g)){ const at = k ? o.indexOf(G_DEFAULT[k - 1]) + 1 : 0; o.splice(at > 0 ? at : o.length, 0, g); } }); gOrder = o; } }catch(_){}   /* 11.47: 새 버튼은 원래 자리(지우개 옆)에 */
 try{ if(!localStorage.getItem('mn2-clr49')){ const o = gOrder.filter(g => g !== 'clear'), at = o.indexOf('redo'); o.splice(at >= 0 ? at + 1 : o.length, 0, 'clear'); gOrder = o; localStorage.setItem('mn2-clr49','1'); localStorage.setItem('mn2-order2', JSON.stringify(gOrder)); } }catch(_){}   /* 11.49: 한 번만 전체 지우기를 다시 실행 바로 다음으로 옮김 */
+/* 11.85: 처음 쓰는 사람의 툴바 — 펜 · 실선·점선 · 형광펜 · 지우개 · 색 · 굵기 · 그래프 · 올가미 · 색 바꾸기 · 되돌리기 · 다시 실행만 (나머지는 툴바 설정에서 켬) */
+try{ if(FRESH85 && !localStorage.getItem('mn2-new85')){ gOrder = G_DEFAULT.slice(); gOff = ['cap', 'clear', 'import', 'lock', 'tape', 'laser', 'shauto']; localStorage.setItem('mn2-new85', '1'); localStorage.setItem('mn2-ord75', '1'); localStorage.setItem('mn2-clr49', '1'); localStorage.setItem('mn2-order2', JSON.stringify(gOrder)); localStorage.setItem('mn2-hide2', JSON.stringify(gOff)); } }catch(_){}
 try{ if(!localStorage.getItem('mn2-ord75')){ gOrder = G_DEFAULT.slice(); localStorage.setItem('mn2-ord75','1'); localStorage.setItem('mn2-order2', JSON.stringify(gOrder)); } }catch(_){}   // 10.75: 한 번만 새 기본 순서로 맞춤 (숨긴 버튼은 그대로)
 const saveOrder = () => { try{ localStorage.setItem('mn2-order2', JSON.stringify(gOrder)); localStorage.setItem('mn2-hide2', JSON.stringify(gOff)); }catch(_){} };
 function applyOrder(){
@@ -5907,7 +5981,7 @@ function pickColor(c){
   if(tool === 'hi' && !selSet){ setHiColor(c); return; }
   if(tool === 'paint' && !selSet){ setPaintColor(c); return; }
   color = c; try{ $('tPen').style.setProperty('--pc', c); }catch(_){} document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x.dataset.c===c));
-  if(selSet){ snap(); cowSel(); selSet.strokes.forEach(st => { if(st.k !== 'e') st.c = (st.k === 'h' && c === '#111111') ? '#facc15' : c; }); if(selSet.vecFocus && selSet.shapes[0]){ selSet.shapes[0].vc = c; } else if(selSet.tanFocus != null && selSet.shapes[0]){ selSet.shapes[0].tc = c; } else selSet.shapes.forEach(sh => { freezeGuides(sh); sh.c = c; delete sh.pcs; delete sh.ec; }); renderBg(); renderInk(); touch(); toast(selSet.vecFocus ? T('벡터 색을 바꿨어요') : selSet.tanFocus != null ? T('접선 색을 바꿨어요') : T('고른 선의 색을 바꿨어요')); }
+  if(selSet){ snap(); cowSel(); selSet.strokes.forEach(st => { if(st.k !== 'e') st.c = (st.k === 'h' && c === '#111111') ? '#facc15' : c; }); if(selSet.vecFocus && selSet.shapes[0]){ selSet.shapes[0].vc = c; } else if(selSet.tanFocus != null && selSet.shapes[0]){ selSet.shapes[0].tc = c; } else selSet.shapes.forEach(sh => { freezeGuides(sh); sh.c = c; delete sh.pcs; delete sh.ec; delete sh.c2; }); renderBg(); renderInk(); touch(); toast(selSet.vecFocus ? T('벡터 색을 바꿨어요') : selSet.tanFocus != null ? T('접선 색을 바꿨어요') : T('고른 선의 색을 바꿨어요')); }
   else if(sel){ snap(); sel.c = color; renderBg(); touch(); }
   else if(tool==='eraser' || tool==='sel' || tool==='shape') setTool('pen');
   updateDots();
@@ -5971,7 +6045,7 @@ document.querySelectorAll('#segCols button').forEach(b => b.onclick = () => { co
 document.querySelectorAll('#segLv button').forEach(b => b.onclick = () => { const n = +b.dataset.n; if(n === penLv.length) return; penLv = PEN_LV_DEFAULT[n].slice(); savePenLv(); renderSet(); layout(); });
 document.querySelectorAll('#segOri button').forEach(b => b.onclick = async () => { const o = b.dataset.o; if(o === oriMode) return;
   const r = await dialog({title: T(o === 'land' ? '가로 모드로 바꿀까요?' : '세로 모드로 바꿀까요?'), text: T('가로·세로를 바꾸면 페이지 크기와 확대 비율이 달라져요. 바꾼 뒤에 배경과 칸 설정을 다시 맞춰 주세요.'), ok: T('바꾸기')}); if(!r) return;
-  oriMode = o; try{ localStorage.setItem('mn2-ori', o); }catch(_){} layout.mis = false; layout(); renderSet(); toast(T('배경과 칸 설정을 다시 맞춰 주세요'), 3000); });
+  oriMode = o; try{ localStorage.setItem('mn2-ori', o); }catch(_){} layout.mis = false; layout(); renderSet(); toast(T('배경과 칸 설정을 다시 맞춰 주세요') + '\n' + T('전에 써 둔 노트는 그대로 있어요. 다만 지금 방향에서는 작게 보일 수 있어요.'), 5000); $('toast').style.whiteSpace = 'pre-line'; });
 document.querySelectorAll('#segZoom button').forEach(b => b.onclick = () => { zoomOn = b.dataset.z === '1'; try{ localStorage.setItem('mn2-zoom', zoomOn ? '1' : '0'); }catch(_){} if(!zoomOn && Z !== 1){ Z = 1; layout(); } renderSet(); if(zoomOn) toast(T('두 손가락을 벌리면 확대, 모으면 축소돼요'), 2600); });
 document.querySelectorAll('#segDir button').forEach(b => b.onclick = () => { pageDir = b.dataset.d; try{ localStorage.setItem('mn2-pagedir', pageDir); }catch(_){} renderSet(); });
 $('setBtn').onclick = () => { closeFlys(); renderSet(); $('setBox').classList.remove('hidden'); };
@@ -6100,10 +6174,11 @@ const LVDEF0 = {
   h: {B: ['쎈', '쎈B', 'RPM', '마플시너지', '블랙라벨', '고쟁이', '자이스토리'], C: [T('공수1'), T('공수2'), T('대수'), T('미적1'), T('미적2'), T('확통'), T('기하')], k: ''},
   m: {B: ['쎈', 'RPM', '개념원리', '체크체크', '일품', '에이급', '블랙라벨', '최상위수학'], C: [T('중1-1'), T('중1-2'), T('중2-1'), T('중2-2'), T('중3-1'), T('중3-2')], k: '-m'},
   p: {B: ['디딤돌', '쎈', '최상위수학', '개념플러스유형'], C: ['3-1', '3-2', '4-1', '4-2', '5-1', '5-2', '6-1', '6-2'], k: '-p'},
-  g: {B: [], C: [], k: '-g'}
+  g: {B: [], C: [], k: '-g'},
+  x: {B: [], C: [], k: '-x'}   /* 11.85: 기출 */
 };
 let bkLv = 'h', bkSj = 'ma'; try{ const v = localStorage.getItem('mn2-bklv'); if(LVDEF0[v]) bkLv = v; const sj = localStorage.getItem('mn2-sj-book'); if(['ko', 'en', 'et'].includes(sj)) bkSj = sj; }catch(_){}
-const SJ_C = {h: ['고1', '고2', '고3'], m: ['중1', '중2', '중3'], p: ['3학년', '4학년', '5학년', '6학년'], g: []};
+const SJ_C = {h: ['고1', '고2', '고3'], m: ['중1', '중2', '중3'], p: ['3학년', '4학년', '5학년', '6학년'], g: [], x: []};
 const LVDEF = new Proxy({}, {get: (_, lv) => bkSj === 'ma' ? (LVDEF0[lv] || LVDEF0.h) : {B: [], C: SJ_C[lv] || [], k: '-' + bkSj + '-' + lv}});
 let BRANDS, COURSES0, COURSES, brandX, courseX, brandH, courseH;   // 지금 고른 부(고등·중등)의 목록
 const lsArr = k => { try{ const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; }catch(_){ return []; } };
@@ -6131,7 +6206,7 @@ async function bookDel(bk){
 }
 // 책장: 내 교재 관리 (넣기·지우기)
 async function bookManage(){
-  await loadBooks(); bookFromLib = true; bkRe = bookManage; markLv(); const LB = lvBooks();
+  await loadBooks(); bookFromLib = true; bkRe = bookManage; markLv(); const LB = lvBooks(); $('bookItems').classList.toggle('exL', bkLv === 'x');
   $('bookLTitle').textContent = TT`내 교재${books.length ? ` (${books.length})` : ''}`; $('bookLSub').textContent = LB.length ? T('노트 안 오른쪽 위 \'교재 불러오기\'로 필요한 쪽을 불러올 수 있어요') : ''; $('bookBack0').classList.add('hidden'); $('bookCard').classList.add('wide');
   // 교재 하나 = 한 줄 (과정은 옆으로 이어서)
   const nBr = myBrands().length;   // 10.18: 교재가 많으면 두 줄(2열)로, 창도 넓게 → 스크롤 없이 한눈에
@@ -6144,12 +6219,13 @@ async function bookManage(){
     if(await dialog(qa ? {title:T('빠른정답 PDF'), text:TT`${bk.brand} ${bk.course}에 넣어 둔 빠른정답 PDF를 지울까요?\n· 다른 파일로 바꾸려면 지운 뒤 '+ 빠른정답'으로 다시 넣어 주세요.\n· 태블릿에 저장된 원래 파일은 지워지지 않아요.`, ok:T('빠른정답 지우기'), danger:true}
                        : {title:T('해설 PDF'), text:TT`${bk.brand} ${bk.course}에 넣어 둔 해설 PDF를 지울까요?\n· 다른 해설로 바꾸려면 지운 뒤 '+ 해설'로 다시 넣어 주세요.\n· 태블릿에 저장된 원래 파일은 지워지지 않아요.`, ok:T('해설 지우기'), danger:true})){
       await kv.del((qa ? 'mn2-bookqa-' : 'mn2-bookans-') + bk.id); await ansForget(bk.id, k); delete bk[k]; if(k === 'ans') delete bk.ansOk; await saveBooks(); ansDrop(bk.id); ansOvl = null; toast(qa ? T('빠른정답 PDF를 지웠어요') : T('해설 PDF를 지웠어요'), 2000); bookManage(); } });
+  $('bookAddBottom').textContent = bkLv === 'x' ? T('+ 기출 추가') : T('+ 교재 추가'); if(bkLv === 'x' && !LB.length) $('bookItems').innerHTML = TT`<p class="bkEmpty">아직 넣은 기출이 없어요.<br>시험 · 시행 연도 · 학년 · 과목 · 학교 이름을 고르고 PDF를 넣어 두면,<br>노트에서 같은 순서로 찾아 바로 불러올 수 있어요.</p>`;
   $('bookAddBottom').onclick = () => { addDel = false; $('bookCard').classList.remove('wide', 'many'); $('bookCard').classList.add('addv'); bookAddView(); };
   bookShow('list'); $('bookAddBottom').classList.remove('hidden');
 }
 let addBrand = '', addCourse = '';
 function bookAddView(){
-  bkRe = bookAddView; markLv(); loadX();
+  bkRe = bookAddView; markLv(); loadX(); exAddDraw();
   addBrand = ''; addCourse = ''; $('addBrandIn').value = ''; $('addCourseIn').value = ''; markAddDel(); COURSES = COURSES0.filter(c => !courseH.includes(c)).concat(courseX);
   const chips = (id, inp, list, custom, get, set, del) => {
     $(id).innerHTML = list.map(x => `<button data-v="${esc(x)}">${esc(x)}<span class="cx" data-x="1">−</span></button>`).join('');
@@ -6183,6 +6259,8 @@ $('addDelBtn').onclick = () => { addDel = !addDel; markAddDel(); };
 $('addBack').onclick = () => { addDel = false; bookManage(); };
 // 파일 창은 누른 순간 바로 열어야 함 (기다렸다 열면 안드로이드에서 안 열리는 경우가 있음)
 $('addPick').onclick = () => {
+  if(bkLv === 'x'){ exPick(); return; }
+  exPend = null;
   if(!addBrand){ toast(T('교재 이름을 고르거나 적어 주세요'), 2200); return; }
   if(!addCourse){ toast(T('교과과정을 고르거나 적어 주세요'), 2200); return; }
   if($('addBrandIn').value.trim() && $('addBrandKeep').checked){ brandH = brandH.filter(x => x !== addBrand); if(!BRANDS.includes(addBrand) && !brandX.includes(addBrand)) brandX.push(addBrand); }
@@ -6192,6 +6270,7 @@ $('addPick').onclick = () => {
 };
 // 노트 안: 교재 → 과정 → 번호 (넣어 둔 교재만)
 async function bookOpenList(){
+  if(bkLv === 'x'){ bkRe = bookOpenList; markLv(); return bookOpenEx([]); } $('bookItems').classList.remove('exL');
   $('bookCard').classList.remove('many'); await loadBooks(); bookBrand = null; bookFromLib = false; $('bookCard').classList.add('wide'); bkRe = bookOpenList; markLv();
   $('bookLTitle').textContent = T('교재'); $('bookBack0').classList.add('hidden'); $('bookAddBottom').classList.toggle('hidden', !bookFromLib);
   const bs = myBrands();
@@ -6203,13 +6282,56 @@ async function bookOpenList(){
 }
 function bookOpenCourses(brand){
   bookBrand = brand; bkRe = bookOpenList;
+  $('bookBack0').textContent = T('← 교재 목록');
   $('bookLTitle').textContent = brand; $('bookLSub').textContent = T('교과과정을 고르세요'); $('bookBack0').classList.remove('hidden'); $('bookAddBottom').classList.add('hidden');
   $('bookItems').innerHTML = `<div class="bkGrid">${myCourses(brand).map(c => { const bk = bookOf(brand, c); return `<button data-c="${esc(c)}" class="has">${esc(c || brand)}<small>${(bk.pages || '') + T('쪽')}</small></button>`; }).join('')}</div>`;
   $('bookItems').querySelectorAll('[data-c]').forEach(el => el.onclick = () => bookOpenPick(bookOf(brand, el.dataset.c)));
   bookShow('list');
 }
-$('bookBack0').onclick = () => bookOpenList();
+$('bookBack0').onclick = () => { if(bkLv === 'x' && exPath.length){ bookOpenEx(exPath.slice(0, -1), true); return; } bookOpenList(); };
 let bookAddFor = null;
+
+/* ---------- 11.85: 기출 — 시험 → 시행 연도 → 학년 → 과목 → 학교 이름 ---------- */
+const EX_K = ['exam', 'year', 'grade', 'subj', 'school'], EX_T = {exam: '시험', year: '시행 연도', grade: '학년', subj: '과목', school: '학교 이름'};
+const EX_EXAM = ['1학기 중간', '1학기 기말', '2학기 중간', '2학기 기말'], EX_GRADE = ['중1', '중2', '중3', '고1', '고2', '고3'];
+const EX_SUBJ0 = {ma: ['수학', '공통수학1', '공통수학2', '대수', '미적분Ⅰ', '확률과 통계', '미적분Ⅱ', '기하'], ko: ['국어'], en: ['영어'], et: []};
+let exSel = {exam: '', year: '', grade: '', subj: '', school: ''}, exPend = null, exPath = [];
+const exGet = k => lsArr('mn2-ex-' + k), exPut = (k, a) => { try{ localStorage.setItem('mn2-ex-' + k, JSON.stringify(a)); }catch(_){} };
+function exAddDraw(){ const on = bkLv === 'x', V = $('bookAddV'); V.classList.toggle('ex', on); { const h = V.querySelector('.bkHead h3'); if(h) h.textContent = on ? T('기출 추가') : T('교재 추가'); } $('addPick').innerHTML = on ? `<b>6</b> ${T('PDF 고르기')}` : `<b>3</b> ${T('PDF 고르기')}`; const box = $('exSteps'); if(!on){ box.innerHTML = ''; return; }
+  const Y = new Date().getFullYear(), years = [...new Set([...Array(6)].map((_, i) => String(Y - i)).concat(exSel.year && /^\d{4}$/.test(exSel.year) ? [exSel.year] : []))].sort((a, b) => b - a);
+  const subjX = exGet('subj-' + bkSj), subjs = [...new Set((EX_SUBJ0[bkSj] || []).concat(subjX))], schools = exGet('school');
+  const chips = (k, list, xs) => `<div class="exChips" data-k="${k}">${list.map(v => `<button data-v="${esc(v)}" class="${exSel[k] === v ? 'on' : ''}">${esc(v)}${xs && xs.includes(v) ? '<i data-x="1" title="' + T('목록에서 빼기') + '">×</i>' : ''}</button>`).join('')}</div>`;
+  box.innerHTML = `<div class="bkStep"><p class="bkSubT"><b>1</b>${T('시험')}</p>${chips('exam', EX_EXAM)}</div>
+<div class="bkStep"><p class="bkSubT"><b>2</b>${T('시행 연도')}</p>${chips('year', years)}<div class="bkOwn"><input id="exYearIn" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="${T('다른 연도 (예: 2019)')}"></div></div>
+<div class="bkStep"><p class="bkSubT"><b>3</b>${T('학년')}</p>${chips('grade', EX_GRADE)}</div>
+<div class="bkStep"><p class="bkSubT"><b>4</b>${T('과목')}</p>${chips('subj', subjs, subjX)}<div class="bkOwn"><input id="exSubjIn" type="text" maxlength="20" autocomplete="off" placeholder="${T('목록에 없는 과목')}"><button id="exSubjAdd" class="bkAddB">${T('+ 추가')}</button></div></div>
+<div class="bkStep"><p class="bkSubT"><b>5</b>${T('학교 이름')}</p>${schools.length ? chips('school', schools, schools) : ''}<div class="bkOwn"><input id="exSchoolIn" type="text" maxlength="24" autocomplete="off" placeholder="${T('학교 이름 (한 번 적으면 다음부터 골라요)')}"><button id="exSchoolAdd" class="bkAddB">${T('+ 추가')}</button></div></div>`;
+  box.querySelectorAll('.exChips button').forEach(b => b.onclick = e => { const k = b.parentNode.dataset.k, v = b.dataset.v;
+    if(e.target.dataset.x){ const key = k === 'subj' ? 'subj-' + bkSj : k; exPut(key, exGet(key).filter(q => q !== v)); if(exSel[k] === v) exSel[k] = ''; exAddDraw(); return; }
+    exSel[k] = exSel[k] === v ? '' : v; if(k === 'year') $('exYearIn').value = ''; b.parentNode.querySelectorAll('button').forEach(q => q.classList.toggle('on', q.dataset.v === exSel[k])); });
+  $('exYearIn').oninput = () => { const v = $('exYearIn').value.replace(/\D/g, '').slice(0, 4); $('exYearIn').value = v; if(v.length === 4){ exSel.year = v; box.querySelectorAll('[data-k="year"] button').forEach(q => q.classList.toggle('on', q.dataset.v === v)); } };
+  const add = (inp, k, key) => { const v = $(inp).value.trim(); if(!v){ $(inp).focus(); toast(T('이름을 먼저 적어 주세요')); return; } const a = exGet(key); if(!a.includes(v) && !(k === 'subj' && (EX_SUBJ0[bkSj] || []).includes(v))) exPut(key, a.concat(v)); exSel[k] = v; exAddDraw(); };
+  $('exSubjAdd').onclick = () => add('exSubjIn', 'subj', 'subj-' + bkSj); $('exSchoolAdd').onclick = () => add('exSchoolIn', 'school', 'school');
+  $('exSubjIn').onkeydown = e => { if(e.key === 'Enter') add('exSubjIn', 'subj', 'subj-' + bkSj); }; $('exSchoolIn').onkeydown = e => { if(e.key === 'Enter') add('exSchoolIn', 'school', 'school'); }; }
+function exPick(){ const sc = $('exSchoolIn').value.trim(), sb = $('exSubjIn').value.trim(); if(sc) exSel.school = sc; if(sb) exSel.subj = sb;
+  for(const k of EX_K) if(!exSel[k]){ toast(TT`${T(EX_T[k])}을(를) 골라 주세요`, 2400); return; }
+  if(!/^\d{4}$/.test(exSel.year)){ toast(T('시행 연도는 네 자리 숫자로 적어 주세요 (예: 2024)'), 2600); return; }
+  { const a = exGet('school'); if(!a.includes(exSel.school)) exPut('school', a.concat(exSel.school)); const key = 'subj-' + bkSj, b = exGet(key); if(!b.includes(exSel.subj) && !(EX_SUBJ0[bkSj] || []).includes(exSel.subj)) exPut(key, b.concat(exSel.subj)); }
+  exPend = {...exSel}; bookBrand = `${exSel.year} ${exSel.exam}`; bookAddFor = `${exSel.grade} ${exSel.subj} · ${exSel.school}`; $('bookFile').value = ''; $('bookFile').click(); }
+const exOrd = (k, v) => k === 'exam' ? EX_EXAM.indexOf(v) : k === 'grade' ? EX_GRADE.indexOf(v) : k === 'year' ? -(+v || 0) : 0;
+async function bookOpenEx(path, noSkip){ await loadBooks(); exPath = path.slice(); bookBrand = null; bookFromLib = false; const C = $('bookCard'); C.classList.remove('many'); C.classList.add('wide'); $('bookItems').classList.remove('exL');
+  let L = lvBooks().filter(b => b.ex && path.every((v, i) => b.ex[EX_K[i]] === v)); $('bookAddBottom').classList.add('hidden');
+  if(!path.length && !L.length){ $('bookLTitle').textContent = T('기출'); $('bookLSub').textContent = ''; $('bookBack0').classList.add('hidden'); $('bookItems').innerHTML = TT`<p class="bkEmpty">아직 넣은 기출이 없어요.<br>책장 오른쪽 위 <b>교재</b> 버튼 → <b>기출</b>에서 기출 PDF를 먼저 넣어 주세요.</p>`; bookShow('list'); return; }
+  let k = EX_K[path.length], vals = k ? [...new Set(L.map(b => b.ex[k]))] : [];
+  while(!noSkip && k && vals.length === 1 && path.length){ path = path.concat(vals[0]); exPath = path.slice(); k = EX_K[path.length]; vals = k ? [...new Set(L.map(b => b.ex[k]))] : []; }   // 고를 것이 하나뿐인 단계는 건너뜀
+  if(!k){ if(L.length === 1){ bookOpenPick(L[0]); return; } }
+  $('bookLTitle').textContent = path.length ? path.join(' · ') : T('기출'); $('bookBack0').classList.toggle('hidden', !path.length); $('bookBack0').textContent = T('← 앞 단계');
+  if(!k){ $('bookLSub').textContent = T('파일을 고르세요'); $('bookItems').innerHTML = `<div class="bkGrid">${L.map(b => `<button data-id="${b.id}" class="has">${esc(b.ex.school)}<small>${(b.pages || '') + T('쪽')}</small></button>`).join('')}</div>`; $('bookItems').querySelectorAll('[data-id]').forEach(el => el.onclick = () => bookOpenPick(books.find(b => b.id === el.dataset.id))); bookShow('list'); return; }
+  vals.sort((a, b) => exOrd(k, a) - exOrd(k, b) || String(a).localeCompare(String(b)));
+  $('bookLSub').textContent = TT`${T(EX_T[k])}을(를) 고르세요`;
+  $('bookItems').innerHTML = `<div class="bkGrid">${vals.map(v => { const n = L.filter(b => b.ex[k] === v).length; return `<button data-v="${esc(v)}" class="has">${esc(v)}<small>${TT`${n}개`}</small></button>`; }).join('')}</div>`;
+  $('bookItems').querySelectorAll('[data-v]').forEach(el => el.onclick = () => bookOpenEx(path.concat(el.dataset.v)));
+  bookShow('list'); }
 async function bookPdf(bk){
   if(bookDocId === bk.id && bookDoc) return bookDoc;
   const L = await loadPdfJs(), buf = await kv.get('mn2-bookpdf-' + bk.id); if(!buf) throw new Error('nofile');
@@ -6251,7 +6373,7 @@ $('bookFile').onchange = async e => {
   let L; try{ L = await loadPdfJs(); }catch(_){ toast(T('PDF 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요'), 4000); bookManage(); return; }
   try{
     const buf = await f.arrayBuffer(), doc = await L.getDocument(pdfOpts(new Uint8Array(buf.slice(0)))).promise;
-    const idx = {}, bk = {id: uid6(), brand, course, lv: bkLv, ...(bkSj !== 'ma' ? {sj: bkSj} : {}), name: brand + ' ' + course, n: 0, lo: 0, hi: 0, pages: doc.numPages};
+    const idx = {}, bk = {id: uid6(), brand, course, lv: bkLv, ...(bkSj !== 'ma' ? {sj: bkSj} : {}), ...(bkLv === 'x' && exPend ? {ex: exPend} : {}), name: brand + ' ' + course, n: 0, lo: 0, hi: 0, pages: doc.numPages};
     if(!await kv.set('mn2-bookpdf-' + bk.id, buf) || !await kv.set('mn2-bookidx-' + bk.id, idx)){ toast(T('기기 저장 공간이 부족해요'), 4000); bookManage(); return; }
     await loadBooks(); books = books.filter(x => !(x.brand === brand && x.course === course && (x.lv || 'h') === bkLv && (x.sj || 'ma') === bkSj)); books.push(bk); await saveBooks(); bookDoc = doc; bookDocId = bk.id;
     bookFree(); toast(TT`${bk.brand} ${bk.course} (${bk.pages}쪽)를 넣었어요`, 3000); bookManage();
@@ -7640,6 +7762,7 @@ function placeFree(s, ext){ ext = ext || 1; const pg = P(), w = s.w*ext, h = s.h
   for(let n = 0; n < 14; n++){ if(pg.shapes.some(q => q !== s && !(q.t === 'img' && q.bk) && !q.host && Math.abs((q.x - q.w) - (s.x - w)) < 36 && Math.abs((q.y - q.h) - (s.y - h)) < 36)){ if(s.y + h + 48 <= PB - 8) s.y += 48; s.x += 48; } else break; }   // 왼쪽 위 모서리가 겹치면 비켜서
   if(s.y + h > PB - 8) s.y = Math.max(h + 8, PB - 8 - h); if(s.x + w > LW - 8) s.x = Math.max(w + 8, LW - 8 - w);
 }
+const INS_SMALL = new Set(['memo', 'tape', 'mtape', 'stk', 'gtbl']);
 function insertFig(t, opt){
   const F = FIG[t]; if(!F) return; closeFlys(); snap();
   const p = F.init(opt), a = F.fit ? F.fit(p) : F.a || 0.75; let w = (F.w || 170)*(F.big || 1)*insK(), h = w*a; const hmax = (LH - 230)/2; if(h > hmax){ w *= hmax/h; h = hmax; }
@@ -7647,7 +7770,11 @@ function insertFig(t, opt){
   if(INS && INS.fw){ w = LW/2*INS.fw; h = w*a; const hm = (LH - 150)/2; if(h > hm){ w *= hm/h; h = hm; } }   /* 11.42: 활동지·그래프 이론·합성함수는 정해진 크기로 */
   let fitXY = null; if(INS && INS.fit){ const Wr = $('wrap'), pad = 10, vw = Math.min(LW, Wr.clientWidth/scale), vh = Wr.clientHeight/scale, vl = Wr.scrollLeft/scale, vt = Wr.scrollTop/scale;   /* 11.52: 화면 크기에 맞춰 크게, 왼쪽 위에 붙여서 */
     const fk = typeof INS.fit === 'number' ? INS.fit : 1; w = (vw - 2*pad)/2*fk; h = w*a; const hm = (vh - 2*pad)/2*(a > 1 ? 1 : fk);   /* 11.67: 세로 활동지는 화면 높이까지 */ if(h > hm){ w *= hm/h; h = hm; } fitXY = [vl + pad + w, vt + pad + h]; }   /* 11.65: fit이 숫자면 화면의 그 비율만큼만 */
-  const s = {t, x: fitXY ? fitXY[0] : INS ? (INS.left ? 24 + w : LW/2) : 95 + w, y: fitXY ? fitXY[1] : INS ? 110 + h : 135 + h, w, h, w0: w, c: F.c || (color === '#111111' ? '#111111' : color), f:false, lw: 2.5, p}; if(INS && INS.rw) s.w0 = INS.rw/(INS.ts || 1);   /* 11.67: 글씨가 활동지 크기를 따라 같이 커지고 작아지게 */ else if(INS && INS.ts) s.w0 = s.w/INS.ts;   /* 11.65: 글씨 배율 */ if(fitXY){ if(P().shapes.some(q => q.t !== 'memo' && Math.abs(q.x - s.x) < s.w + q.w && Math.abs(q.y - s.y) < s.h + q.h)) placeFree(s);   /* 11.65: 큰 그림이 다른 그림을 덮지 않게 */ } else if(!INS || P().shapes.some(q => Math.abs(q.x - s.x) < s.w && Math.abs(q.y - s.y) < s.h)) placeFree(s);   /* 겹치면 빈 곳으로 */
+  /* 11.85: 도형·그래프 그림과 활동지는 처음에 그림의 가로가 화면 가로의 60%가 되게 (가로·세로 화면 모두) — 메모지·가리개·스티커·표처럼 원래 작은 것은 그대로 */
+  let ts85 = 0; if(!INS_SMALL.has(t)){ const Wr = $('wrap'), pad = 10, vw = Math.min(LW, Wr.clientWidth/scale), vh = Wr.clientHeight/scale, vl = Wr.scrollLeft/scale, vt = Wr.scrollTop/scale, w1 = w; w = vw*0.6/2; h = w*a; const hm = (vh - 2*pad)/2*0.94; if(h > hm){ w *= hm/h; h = hm; }
+    if(!(INS && (INS.rw || INS.ts))) ts85 = clamp(Math.sqrt(w/Math.max(40, w1)), 1, 1.45);   /* 글씨는 그림보다 덜 커지게 */
+    fitXY = [Math.max(vl + pad + w, vl + vw/2), vt + pad + h + (INS && INS.fit ? 0 : 56)]; }
+  const s = {t, x: fitXY ? fitXY[0] : INS ? (INS.left ? 24 + w : LW/2) : 95 + w, y: fitXY ? fitXY[1] : INS ? 110 + h : 135 + h, w, h, w0: w, c: F.c || (color === '#111111' ? '#111111' : color), f:false, lw: 2.5, p}; if(ts85) s.w0 = s.w/ts85; if(INS && INS.rw) s.w0 = INS.rw/(INS.ts || 1);   /* 11.67: 글씨가 활동지 크기를 따라 같이 커지고 작아지게 */ else if(INS && INS.ts) s.w0 = s.w/INS.ts;   /* 11.65: 글씨 배율 */ if(fitXY){ if(P().shapes.some(q => q.t !== 'memo' && Math.abs(q.x - s.x) < s.w + q.w && Math.abs(q.y - s.y) < s.h + q.h)) placeFree(s);   /* 11.65: 큰 그림이 다른 그림을 덮지 않게 */ } else if(!INS || P().shapes.some(q => Math.abs(q.x - s.x) < s.w && Math.abs(q.y - s.y) < s.h)) placeFree(s);   /* 겹치면 빈 곳으로 */
   P().shapes.push(s); setTool('sel'); autoSel = true; selSet = {strokes:[], shapes:[s], riders:[]}; selBox(); renderBg(); renderInk(); touch();
   if(F.tip) toast(T(F.tip), 2400);
 }
@@ -9738,9 +9865,9 @@ function axes2(U, x0, x1, y0, y1, X, Y, lab){ U.arrow(X(x0), Y(0), X(x1), Y(0), 
   if(lab !== false){ U.text('x', X(x1), Y(0) + 0.055, {m: 1, s: 12, nq: 1}); U.text('y', X(0) + 0.055, Y(y1) + 0.02, {m: 1, s: 12, nq: 1}); U.text('O', X(0) - 0.045, Y(0) + 0.055, {m: 1, s: 12, nq: 1}); } }
 function curvePts(f, a, b, X, Y, n){ const P = []; n = n || 120; for(let i = 0; i <= n; i++){ const x = a + (b-a)*i/n; P.push([X(x), Y(f(x))]); } return P; }
 /* 11.64: 우함수(왼쪽 위)·기함수(오른쪽 위)를 한 장에 — 나머지는 필기할 빈 곳, 화면에 맞춰 크게 */
-FIG.oddEvenWS = {ins: {fw: 0.96, fit: 0.68, rw: 529, ts: 1.15}, n:'우함수 · 기함수의 정적분 (활동지)', w: 300, a: 0.62, wbg: 1, lws: 1, big: 1.3, tip: '주황 점으로 적분 구간 a 바꾸기 · 그래프 아래와 옆 빈 곳에 풀이를 써요',
-  init: () => ({a: 1.4}),
-  g(s){ const A = figA(s), sx = 0.125, sy = 0.085; return {A, sx, sy, cx: [-0.5, 0.5], cy: -A + 0.32}; },
+FIG.oddEvenWS = {ins: {fw: 0.96, fit: 0.68, rw: 529, ts: 1.15}, insP: p => p.vt ? {fit: 0.68, rw: 388, ts: 1.5} : {fw: 0.96, fit: 0.68, rw: 529, ts: 1.15}, fit: p => p.vt ? 1.42 : 0.62, n:'우함수 · 기함수의 정적분 (활동지)', w: 300, a: 0.62, wbg: 1, lws: 1, big: 1.3, tip: '주황 점으로 적분 구간 a 바꾸기 · 그래프 아래와 옆 빈 곳에 풀이를 써요',
+  init: o => ({a: 1.4, vt: o && o.vt ? 1 : 0}),   /* 11.85: 세로 버전 — 좌우 배치 그대로, 그래프 아래로 풀이 자리가 길게 */
+  g(s){ const A = figA(s), V = A > 1, sx = V ? 0.168 : 0.125, sy = V ? 0.118 : 0.085; return {A, V, sx, sy, cx: [-0.5, 0.5], cy: -A + (V ? 0.5 : 0.32)}; },
   draw(U, s, p){ const G = this.g(s), {A, sx, sy} = G, a = clamp(p.a || 1.4, 0.3, 2.3);
     U.path([[-0.985, -A + 0.015], [0.985, -A + 0.015], [0.985, A - 0.015], [-0.985, A - 0.015]], {z: 1, c: '#cbd5e1', w: 1, rm: 1, nos: 0}); U.line(0, -A + 0.04, 0, A - 0.04, {c: '#e2e8f0', w: 1, d: 1, rm: 1});
     [1, 0].forEach((even, j) => { const cx = G.cx[j], X = x => cx + x*sx, Y = y => G.cy - y*sy, f = even ? (x => 0.45*x*x + 0.3) : (x => 0.32*x*x*x - 0.9*x);
@@ -9752,7 +9879,8 @@ FIG.oddEvenWS = {ins: {fw: 0.96, fit: 0.68, rw: 529, ts: 1.15}, n:'우함수 · 
       U.line(X(-a), Y(-1.9), X(-a), Y(1.9), {d: 2, w: 1, a: 0.6}); U.line(X(a), Y(-1.9), X(a), Y(1.9), {d: 2, w: 1, a: 0.6});
       U.text('−a', X(-a) - 0.03, Y(0) + 0.05, {m: 1, s: 12, nq: 1, bg: '#ffffff', fix: 1}); U.text('a', X(a) + 0.025, Y(0) + 0.05, {m: 1, s: 12, nq: 1, bg: '#ffffff', fix: 1});
       U.text(even ? T('우함수: y축 대칭') : T('기함수: 원점 대칭'), cx - 0.46, -A + 0.07, {s: 13, nq: 1, al: 'left', b: 1, fix: 1});
-      U.eq(even ? '\\int_{-a}^{a} f(x)dx = 2\\int_{0}^{a} f(x)dx' : '\\int_{-a}^{a} f(x)dx = 0', cx + 0.46, -A + 0.075, {s: 11.5, al: 'right'}); }); },
+      if(G.V) U.eq(even ? '\\int_{-a}^{a} f(x)dx = 2\\int_{0}^{a} f(x)dx' : '\\int_{-a}^{a} f(x)dx = 0', cx - 0.46, -A + 0.18, {s: 14, al: 'left'});
+      else U.eq(even ? '\\int_{-a}^{a} f(x)dx = 2\\int_{0}^{a} f(x)dx' : '\\int_{-a}^{a} f(x)dx = 0', cx + 0.46, -A + 0.075, {s: 12.5, al: 'right'}); }); },
   hd(s, p){ const G = this.g(s); return [{id: 'a', x: G.cx[0] + (p.a || 1.4)*G.sx, y: G.cy, c: '#f97316', dir: [1, 0]}, {id: 'b', x: G.cx[1] + (p.a || 1.4)*G.sx, y: G.cy, c: '#f97316', dir: [1, 0]}]; },   /* 11.65: 오른쪽(기함수)에도 조정 점 */
   drag(s, id, x, y, p){ const G = this.g(s); p.a = clamp(Math.round((x - G.cx[id === 'b' ? 1 : 0])/G.sx*20)/20, 0.3, 2.3); }
 };
@@ -10689,7 +10817,7 @@ FIG.absWS = {ins: {fw: 0.96, fit: 0.68}, insP: p => p.vt ? {fit: 0.68, rw: 388, 
       (fnList || []).forEach(([fn, a, b, cc]) => plPath(U, P.X, P.Y, bx, fn, a, b, {c: cc || FIGC[0], w: 2})); };
     const ab = t => [t, R], W = V ? 0.8 : 0.48, ph = V ? 0.5 : 0.38, RH = (2*A - 0.06)/4, MAP = {'0,0': [0, 0], '1,0': [0, 1], '2,0': [1, 1], '1,1': [0, 2], '2,1': [1, 2]}, cols = V ? [-0.97, 0.03] : [-0.98, -0.49, 0], rows = V ? [0, 1, 2, 3].map(i => -A + 0.03 + i*RH) : [-A + 0.03, 0.02];   /* 11.52: 오른쪽 넷째 칸에 연습용 빈 좌표평면 2개 */
     const cell = (ci, ri, parts, note, list) => { const m2 = V ? MAP[ci + ',' + ri] : [ci, ri], x0 = cols[m2[0]], y0 = rows[m2[1]]; figRich(U, s, parts, x0, y0 + 0.035, 19, 'left', JF);   /* 11.53: 함수식 크게 */
-      if(note) U.text(note, x0, y0 + 0.1, {s: 10, al: 'left', fix: 1, nq: 1, ff: JF, c: '#475569'});
+      if(note) U.text(note, x0, y0 + 0.105, {s: 11, al: 'left', fix: 1, nq: 1, ff: JF, c: '#475569'});
       plane([x0 + 0.03, y0 + 0.15, x0 + W - 0.02, y0 + 0.15 + ph], list); };
     const n = t => [t, null, 1];
     cell(0, 0, [['y = f(x)']], null, [[f, -3.5, 3.5, U.base]]);
@@ -10726,18 +10854,25 @@ FIG.absSum = {ins: {fw: 0.96, fit: 0.68}, insP: p => p.vt ? {fit: 0.68, rw: 388,
   opt(s, p){ return [{t: (p.hide ? '✓ ' : '') + T('그래프 숨기기 (빈 격자만)'), f: () => { p.hide = p.hide ? 0 : 1; }}]; }
 };
 /* 11.67: 그래프 그리기 활동지 — 좌표축만 8개 (위 y = (x−1)ⁿ, 아래 y = −(x−1)ⁿ, 오른쪽은 연습) */
-FIG.grDraw = {ins: {fit: 0.68, rw: 590, ts: 1.4}, n:'그래프 그리기 (활동지)', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '빈 좌표축에 그래프를 직접 그려 보세요',
-  init: () => ({}),
-  draw(U, s, p){ const A = figA(s), c = '#475569', cw = 0.485, rows = [-A + 0.03, 0.02], T1 = ['y = (x − 1)', 'y = (x − 1)²', 'y = (x − 1)³'], T2 = ['y = −(x − 1)', 'y = −(x − 1)²', 'y = −(x − 1)³'];
-    rows.forEach((y0, ri) => { for(let ci = 0; ci < 4; ci++){ const x0 = -0.97 + ci*cw, pr = ci === 3, bx = [x0 + 0.03, y0 + 0.11, x0 + cw - 0.05, y0 + 0.55], xr = pr ? [-1, 4] : [-1.5, 3.5], X = x => bx[0] + (x - xr[0])/(xr[1] - xr[0])*(bx[2] - bx[0]), ya = (bx[1] + bx[3])/2, xa = X(0);
-      if(pr) U.text(T('연습'), x0, y0 + 0.04, {s: 13, al: 'left', fix: 1, nq: 1, b: 1, c: '#64748b'}); else U.text((ri ? T2 : T1)[ci], x0, y0 + 0.04, {s: 15, al: 'left', fix: 1, nq: 1, b: 1});
+FIG.grDraw = {ins: {fit: 0.68, rw: 590, ts: 1.4}, insP: p => p.vt ? {fit: 0.68, rw: 388, ts: 1.5} : {fit: 0.68, rw: 590, ts: 1.4}, fit: p => p.vt ? 1.42 : 0.62, n:'그래프 그리기 (활동지)', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '빈 좌표축에 그래프를 직접 그려 보세요',
+  init: o => ({vt: o && o.vt ? 1 : 0}),   /* 11.85: 세로 버전 — 왼쪽 줄은 +, 오른쪽 줄은 −, 맨 아래는 연습 두 칸 */
+  draw(U, s, p){ const A = figA(s), V = !!p.vt, c = '#475569', T1 = ['y = (x-1)', 'y = (x-1)^2', 'y = (x-1)^3'], T2 = ['y = -(x-1)', 'y = -(x-1)^2', 'y = -(x-1)^3'];
+    const cell = (x0, y0, cw, chh, lab, pr) => { const bx = [x0 + 0.04, y0 + 0.12, x0 + cw - 0.07, y0 + chh - 0.04], xr = pr ? [-1, 4] : [-1.5, 3.5], X = x => bx[0] + (x - xr[0])/(xr[1] - xr[0])*(bx[2] - bx[0]), ya = (bx[1] + bx[3])/2, xa = X(0);
+      if(pr) U.text(T('연습'), x0, y0 + 0.04, {s: 13, al: 'left', fix: 1, nq: 1, b: 1, c: '#64748b'}); else U.eq(lab, x0, y0 + 0.045, {s: 15.5, al: 'left'});   /* 11.86 */
       U.arrow(bx[0], ya, bx[2] + 0.014, ya, {c, w: 1.1, hs: 0.18}); U.arrow(xa, bx[3], xa, bx[1] - 0.014, {c, w: 1.1, hs: 0.18});
-      U.text('x', bx[2] + 0.016, ya + 0.032, {m: 1, s: 11, c, fix: 1}); U.text('y', xa + 0.026, bx[1] - 0.008, {m: 1, s: 11, c, fix: 1}); U.text('O', xa - 0.02, ya + 0.032, {s: 10, c, fix: 1}); } }); }
+      U.text('x', bx[2] + 0.016, ya + 0.032, {m: 1, s: 11, c, fix: 1}); U.text('y', xa + 0.026, bx[1] - 0.008, {m: 1, s: 11, c, fix: 1}); U.text('O', xa - 0.02, ya + 0.032, {s: 10, c, fix: 1}); };
+    if(V){ const rh = (2*A - 0.06)/4; U.line(0, -A + 0.05, 0, A - 0.05, {c: '#e2e8f0', w: 1, d: 1, rm: 1}); for(let ri = 0; ri < 4; ri++) for(let ci = 0; ci < 2; ci++) cell(-0.95 + ci*0.99, -A + 0.03 + ri*rh, 0.97, rh, (ci ? T2 : T1)[ri], ri === 3); }
+    else { const cw = 0.485; [-A + 0.03, 0.02].forEach((y0, ri) => { for(let ci = 0; ci < 4; ci++) cell(-0.97 + ci*cw, y0, cw + 0.02, 0.59, (ri ? T2 : T1)[ci], ci === 3); }); } }
 };
-FIG.q4ws = {ins: {fit: 0.68, rw: 543, ts: 1.15}, n:'복이차방정식의 근의 종류', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '식 아래 빈 곳에 풀이를 써 보세요',
-  init: () => ({}),
-  draw(U, s, p){ const A = figA(s), xs = [-0.95, -0.3, 0.35], ys = [-A + 0.08, 0.04];
-    Q4R.forEach((C, i) => { const x = xs[i % 3], y = ys[i < 3 ? 0 : 1]; U.text('①②③④⑤⑥'[i] + '  ' + C.eq, x, y, {s: 13, al: 'left', fix: 1}); }); }
+FIG.q4ws = {ins: {fit: 0.68, rw: 543, ts: 1.15}, insP: p => p.vt ? {fit: 0.68, rw: 388, ts: 1.5} : {fit: 0.68, rw: 543, ts: 1.15}, fit: p => p.vt ? 1.42 : 0.62, n:'복이차방정식의 근의 종류', w: 420, a: 0.62, wbg: 1, lws: 1, big: 1.2, tip: '식 아래 빈 곳에 풀이를 써 보세요',
+  init: o => ({vt: o && o.vt ? 1 : 0}),   /* 11.85: 세로 버전 — 두 칸씩 세 줄 */
+  draw(U, s, p){ const A = figA(s), V = !!p.vt, L = {c: '#e2e8f0', w: 1, d: 1, rm: 1};
+    /* 11.86: 활동지 글씨 — 식은 수식 글씨(지수는 진짜 위첨자)로, 더 크게 */
+    const E = (C, i, x, y) => { U.text('①②③④⑤⑥'[i], x + 0.022, y, {s: 17, nq: 1, fix: 1}); U.eq(C.eq.replace(/⁴/g, '^4').replace(/²/g, '^2').replace(/−/g, '-'), x + 0.085, y, {s: 15.5, al: 'left'}); };
+    if(V){ const rh = 2*A/3; U.line(0, -A + 0.04, 0, A - 0.04, L); U.line(-0.96, -A + rh, 0.96, -A + rh, L); U.line(-0.96, -A + 2*rh, 0.96, -A + 2*rh, L);
+      Q4R.forEach((C, i) => E(C, i, i % 2 ? 0.05 : -0.94, -A + 0.09 + (i >> 1)*rh)); return; }
+    const xs = [-0.95, -0.3, 0.35], ys = [-A + 0.08, 0.04];
+    Q4R.forEach((C, i) => E(C, i, xs[i % 3], ys[i < 3 ? 0 : 1])); }
 };
 /* 11.40: 근의 분리 활동지 — 그래프·글씨를 작게, 옆·아래에 필기 칸. 1쪽 ①②③ / ④ + ⑤(비슷한 그래프 3개), 2쪽 ⑥⑦ / ⑧⑨ */
 const RSWS5 = [[-1, -2.5], [0.5, -3], [1.5, -3.5]];
@@ -11483,19 +11618,19 @@ function memoTap(x, y){ const Lr = P().shapes; for(let i = Lr.length - 1; i >= 0
 /* ── 타이머 ── */
 const tm = {left: 180000, total: 180000, run: false, end: 0, id: 0, shape: 'bar'}; try{ const v = localStorage.getItem('mn2-tmshape'); if(['bar', 'pie', 'sand'].includes(v)) tm.shape = v; }catch(_){}
 /* 11.64: 타이머 모양 — 막대 · 둥근 시계 · 모래시계 */
-function tmDraw(fr, low){ const cv = $('tmCv'), x = cv.getContext('2d'), W = cv.width, H = cv.height, col = low ? '#dc2626' : '#f97316'; x.clearRect(0, 0, W, H); fr = Math.max(0, Math.min(1, fr));
-  if(tm.shape === 'pie'){ const cx = W/2, cy = H/2, r = H/2 - 14; x.fillStyle = '#fff7ed'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.fillStyle = col; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, r, -Math.PI/2, -Math.PI/2 + 2*Math.PI*fr); x.closePath(); x.fill();
-    x.strokeStyle = '#7c2d12'; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); x.lineWidth = 3; for(let i = 0; i < 12; i++){ const a = i*Math.PI/6; x.beginPath(); x.moveTo(cx + Math.cos(a)*(r - 10), cy + Math.sin(a)*(r - 10)); x.lineTo(cx + Math.cos(a)*(r - 3), cy + Math.sin(a)*(r - 3)); x.stroke(); }
-    x.fillStyle = '#7c2d12'; x.beginPath(); x.arc(cx, cy, 6, 0, 7); x.fill(); return; }
-  const cx = W/2, top = 22, bot = H - 22, mid = H/2, hw = 62, nk = 7, hh = mid - top - 6;   /* 모래시계: 위 모래가 줄고 아래에 쌓임 */
-  const glass = () => { x.beginPath(); x.moveTo(cx - hw, top); x.lineTo(cx + hw, top); x.quadraticCurveTo(cx + hw, mid - 26, cx + nk, mid); x.quadraticCurveTo(cx + hw, mid + 26, cx + hw, bot); x.lineTo(cx - hw, bot); x.quadraticCurveTo(cx - hw, mid + 26, cx - nk, mid); x.quadraticCurveTo(cx - hw, mid - 26, cx - hw, top); x.closePath(); };
-  x.save(); glass(); x.fillStyle = '#fffaf3'; x.fill(); x.clip(); x.fillStyle = col;
-  const uh = hh*Math.sqrt(fr); x.fillRect(cx - hw, mid - uh - 2, 2*hw, uh + 2);   /* 위쪽 남은 모래 */
-  const lh = hh*(1 - Math.sqrt(fr))*0.92 + (fr < 1 ? 4 : 0); x.beginPath(); x.moveTo(cx - hw, bot); x.lineTo(cx + hw, bot); x.lineTo(cx + hw, bot - lh*0.55); x.quadraticCurveTo(cx, bot - lh*1.5, cx - hw, bot - lh*0.55); x.closePath(); x.fill();   /* 아래 쌓인 모래 */
-  if(tm.run && fr > 0){ x.fillRect(cx - 1.5, mid, 3, bot - mid); } x.restore();
-  x.strokeStyle = '#7c2d12'; x.lineWidth = 5; x.lineJoin = 'round'; glass(); x.stroke(); x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx - hw - 10, top - 4); x.lineTo(cx + hw + 10, top - 4); x.moveTo(cx - hw - 10, bot + 4); x.lineTo(cx + hw + 10, bot + 4); x.stroke(); }
-function tmShapeMark(){ const b = $('tmBox'); b.classList.toggle('shp', tm.shape !== 'bar'); $('tmCv').classList.toggle('hidden', tm.shape === 'bar'); b.querySelectorAll('[data-tsh]').forEach(q => q.classList.toggle('on', q.dataset.tsh === tm.shape)); }
-function tmShow(){ const b = $('tmBox'), ms = tm.run ? Math.max(0, tm.end - Date.now()) : tm.left, s = Math.ceil(ms/1000); $('tmT').textContent = `${Math.floor(s/60)}:${String(s % 60).padStart(2, '0')}`; $('tmGo').textContent = tm.run ? '❚❚' : '▶';
+function tmDraw(fr, low){ const cv = $('tmCv'), x = cv.getContext('2d'), W = cv.width, H = cv.height, col = low ? '#dc2626' : '#ea580c'; x.clearRect(0, 0, W, H); fr = clamp(fr, 0, 1);   /* 11.85: 깔끔한 흰색 디자인 */
+  if(tm.shape === 'pie'){ const cx = W/2, cy = H/2, r = Math.min(W, H)/2 - 16; x.lineWidth = 20; x.lineCap = 'round'; x.strokeStyle = '#f1f2f4'; x.beginPath(); x.arc(cx, cy, r, 0, 2*Math.PI); x.stroke();
+    if(fr > 0.002){ x.strokeStyle = col; x.beginPath(); x.arc(cx, cy, r, -Math.PI/2, -Math.PI/2 + 2*Math.PI*fr); x.stroke(); }
+    const ms = tm.run ? Math.max(0, tm.end - Date.now()) : tm.left, sc = Math.ceil(ms/1000), t = `${Math.floor(sc/60)}:${String(sc % 60).padStart(2, '0')}`;
+    x.fillStyle = low ? '#dc2626' : '#111111'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 ${t.length > 4 ? 62 : 72}px system-ui, sans-serif`; x.fillText(t, cx, cy - 4); x.font = '400 20px "Noto Sans KR", system-ui, sans-serif'; x.fillStyle = '#9ca3af'; x.fillText(T('남은 시간'), cx, cy + 44); return; }
+  const cx = W/2, top = 24, bot = H - 24, mid = H/2, hw = 62, hh = mid - top - 6, glass = (y0, y1) => { x.beginPath(); x.moveTo(cx - hw, y0); x.bezierCurveTo(cx - hw, y0 + (mid - y0)*0.62, cx - 8, mid - (mid - y0)*0.2, cx, mid); x.bezierCurveTo(cx + 8, mid - (mid - y0)*0.2, cx + hw, y0 + (mid - y0)*0.62, cx + hw, y0); x.closePath(); };
+  [[top + 6, 1], [bot - 6, -1]].forEach(([y0]) => { glass(y0); x.fillStyle = '#f8fafc'; x.fill(); x.strokeStyle = '#cbd5e1'; x.lineWidth = 3; x.stroke(); });
+  x.save(); glass(top + 6); x.clip(); x.fillStyle = col; const uh = hh*Math.sqrt(fr); x.fillRect(cx - hw, mid - uh, 2*hw, uh); x.restore();   /* 위쪽 남은 모래 */
+  x.save(); glass(bot - 6); x.clip(); x.fillStyle = low ? '#f87171' : '#fb923c'; const lh = hh*(1 - Math.sqrt(fr))*0.9 + (fr < 1 ? 5 : 0); x.beginPath(); x.moveTo(cx - hw, bot); x.lineTo(cx + hw, bot); x.lineTo(cx + hw, bot - 6 - lh*0.5); x.quadraticCurveTo(cx, bot - 6 - lh*1.5, cx - hw, bot - 6 - lh*0.5); x.closePath(); x.fill(); x.restore();   /* 아래 쌓인 모래 */
+  if(tm.run && fr > 0){ x.strokeStyle = col; x.lineWidth = 3; x.setLineDash([5, 7]); x.beginPath(); x.moveTo(cx, mid); x.lineTo(cx, bot - 8); x.stroke(); x.setLineDash([]); }
+  x.fillStyle = '#374151'; [top - 6, bot - 4].forEach(y => { x.beginPath(); if(x.roundRect) x.roundRect(cx - hw - 12, y, 2*hw + 24, 10, 5); else x.rect(cx - hw - 12, y, 2*hw + 24, 10); x.fill(); }); }
+function tmShapeMark(){ const b = $('tmBox'); b.classList.toggle('shp', tm.shape !== 'bar'); b.classList.toggle('pie', tm.shape === 'pie'); $('tmCv').classList.toggle('hidden', tm.shape === 'bar'); b.querySelectorAll('[data-tsh]').forEach(q => q.classList.toggle('on', q.dataset.tsh === tm.shape)); }
+function tmShow(){ const b = $('tmBox'), ms = tm.run ? Math.max(0, tm.end - Date.now()) : tm.left, s = Math.ceil(ms/1000); $('tmT').textContent = `${Math.floor(s/60)}:${String(s % 60).padStart(2, '0')}`; $('tmGo').textContent = tm.run ? '❚❚' : '▶'; b.querySelectorAll('[data-m]').forEach(q => q.classList.toggle('on', !tm.run && Math.abs(tm.total - (+q.dataset.m)*60000) < 500));
   $('tmBar').style.width = (100*ms/Math.max(1, tm.total)) + '%'; b.classList.toggle('low', tm.run && ms <= 10000); if(tm.shape !== 'bar') tmDraw(ms/Math.max(1, tm.total), tm.run && ms <= 10000); }
 function tmTick(){ if(!tm.run) return; const ms = tm.end - Date.now(); if(ms <= 0){ tm.run = false; tm.left = 0; tmShow(); tmBeep(); $('tmBox').classList.add('done'); setTimeout(() => $('tmBox').classList.remove('done'), 4000); return; } tmShow(); tm.id = setTimeout(tmTick, 250); }
 function tmBeep(){ try{ const A = new (window.AudioContext || window.webkitAudioContext)(); [0, 0.35, 0.7].forEach(t => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = 880; o.connect(g); g.connect(A.destination); g.gain.setValueAtTime(0.0001, A.currentTime + t); g.gain.exponentialRampToValueAtTime(0.3, A.currentTime + t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, A.currentTime + t + 0.25); o.start(A.currentTime + t); o.stop(A.currentTime + t + 0.3); }); setTimeout(() => A.close(), 1500); }catch(_){} try{ navigator.vibrate && navigator.vibrate([200, 120, 200]); }catch(_){} }
@@ -11505,7 +11640,13 @@ $('tmReset').onclick = () => tmSet(tm.total);
 $('tmClose').onclick = () => { clearTimeout(tm.id); tm.run = false; $('tmBox').classList.add('hidden'); };
 document.querySelectorAll('#tmBox [data-m]').forEach(b => b.onclick = () => tmSet(+b.dataset.m*60000));
 document.querySelectorAll('#tmBox [data-d]').forEach(b => b.onclick = () => { const d = +b.dataset.d*60000; if(tm.run){ tm.end = Math.max(Date.now(), tm.end + d); tm.total = Math.max(tm.total + d, 1000); } else { tm.left = Math.max(0, tm.left + d); tm.total = Math.max(tm.left, 1000); } tmShow(); });
-$('lsTimer').onclick = () => { closeFlys(); $('tmBox').classList.remove('hidden'); tmShapeMark(); tmShow(); };
+/* 11.85: 타이머를 누르면 모양을 먼저 고르고 띄움 */
+{ const sv = d => '<svg viewBox="0 0 120 62" aria-hidden="true">' + d + '</svg>', open = sh => { tm.shape = sh; try{ localStorage.setItem('mn2-tmshape', sh); }catch(_){} closeFlys(); $('varPick').classList.add('hidden'); $('tmBox').classList.remove('hidden'); tmShapeMark(); tmShow(); };
+  FP.tmP = {title: '타이머 모양 고르기', items: [
+    ['막대', null, null, null, sv('<text x="60" y="26" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">3:00</text><rect x="16" y="38" width="88" height="10" rx="5" fill="#f1f2f4"/><rect x="16" y="38" width="62" height="10" rx="5" fill="#ea580c"/>'), () => open('bar')],
+    ['둥근 시계', null, null, null, sv('<circle cx="60" cy="31" r="23" fill="none" stroke="#f1f2f4" stroke-width="6"/><path d="M60 8A23 23 0 1 1 38.1 23.9" fill="none" stroke="#ea580c" stroke-width="6" stroke-linecap="round"/><text x="60" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">3:00</text>'), () => open('pie')],
+    ['모래시계', null, null, null, sv('<rect x="42" y="4" width="36" height="4" rx="2" fill="#374151"/><rect x="42" y="54" width="36" height="4" rx="2" fill="#374151"/><path d="M46 8C46 22 58 26 60 31C62 26 74 22 74 8z" fill="#ea580c"/><path d="M46 54C46 40 58 36 60 31C62 36 74 40 74 54z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><path d="M50 54C52 48 56 46 60 46C64 46 68 48 70 54z" fill="#fb923c"/>'), () => open('sand')]]};
+  $('lsTimer').onclick = () => { const b = $('lsTimer'); closeFlys(); openChoice('tmP', b); }; }
 document.querySelectorAll('#tmBox [data-tsh]').forEach(b => b.onclick = () => { tm.shape = b.dataset.tsh; try{ localStorage.setItem('mn2-tmshape', tm.shape); }catch(_){} tmShapeMark(); tmShow(); });
 { const b = $('tmBox'); let d = null; b.querySelector('.tmHead').addEventListener('pointerdown', e => { if(e.target.closest('button')) return; const r = b.getBoundingClientRect(); d = {dx: e.clientX - r.left, dy: e.clientY - r.top}; try{ b.setPointerCapture(e.pointerId); }catch(_){} });
   b.addEventListener('pointermove', e => { if(!d) return; b.style.left = clamp(e.clientX - d.dx, 4, innerWidth - b.offsetWidth - 4) + 'px'; b.style.top = clamp(e.clientY - d.dy, 4, innerHeight - b.offsetHeight - 4) + 'px'; b.style.right = 'auto'; });
@@ -11833,6 +11974,9 @@ function helpGuide(){
       L(`그 아래 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs below.`),
       L(`<b>초등부 도구</b>는 모두 직접 만져 보는 놀이예요. <b>쌓기나무</b>(초등부 탭 맨 아래)는 오른쪽 위 칸을 눌러 쌓고(10층까지), + − 로 가로·세로 칸을 10칸까지 늘리고, 쌓기 / 빼기 단추로 올리고 내려요. 보라 점으로 돌려 보면 위 · 앞 · 옆 면의 색이 달라서 어느 쪽에서 본 모양인지 알 수 있어요. <b>겉넓이와 부피</b>는 그림 하나에서 위 단추로 부피 ↔ 겉넓이를 바꾸고 아래 + − 로 가로·세로·높이를 바꿔요. 시계는 바늘을 돌리고, 분수는 칸을 눌러 색칠하고, 칠교 · 펜토미노는 조각을 끌어 맞춰요. 맞추면 <b>★ 표시</b>가 나와요.`, `All <b>12 elementary tools</b> are hands-on: tap to stack cubes, turn the clock hands, tap cells to shade fractions, drag tangram and pentomino pieces. A <b>★</b> appears when you get it right.`),
       L(`<b>움직이는 그림</b>: ${hpT('수학 아트')} · ${hpT('과학')}에는 아래 <b>주황 막대</b>를 끌면 움직이는 그림이 들어 있어요(푸리에 그림, 프랙털, 파동, 렌즈, 행성 운동 등). 설정 ▾의 <b>▶ 움직여 보기</b>를 누르면 저절로 움직여요. 푸리에 그림·스피로그래프·장미 곡선·리사주 곡선은 막대가 <b>그려진 만큼(0~100%)</b>이라, 막대를 끌면 곡선이 따라 그려져요. 원 개수·k 같은 값은 설정 ▾에서 골라요.`, `<b>Moving figures / Math art</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')} hold figures that move when you drag the <b>orange bar</b> (Fourier drawings, fractals, waves, lenses, orbits and more). <b>▶ Play</b> in Settings ▾ animates them.`),
+      L(`<b>11.87에서 바뀐 것</b>: 그래프의 <b>역함수 · 합성함수</b>에서 두 곡선이 같이 나오는 그림(지수·로그, 이차·무리)은 <b>색 바꾸기</b>로 문지른 곡선만 색이 바뀌어요. 두 곡선 색을 따로 정할 수 있어요(올가미로 고른 뒤 색을 누르면 둘 다 같은 색이 돼요).`, `<b>New in 11.87</b>: in the inverse-function pairs (exp·log, quadratic·root) the recolor tool changes only the curve you rub, so the two curves can have different colors.`),
+      L(`<b>11.86에서 바뀐 것</b>: 수업 도구 맨 위에 <b>내 도구</b>가 생겼어요. <b>＋ 메뉴 만들기</b>로 메뉴를 만들어 이름을 붙이고, 그 안에 내 활동지를 <b>PDF 넣기 · 사진 넣기 · 카메라로 찍기</b>로 넣어 둬요(제목을 꼭 적어야 들어가요). 메뉴를 누르면 제목이 단추로 쭉 뜨고, 누르면 노트에 화면 가로의 60% 크기로 들어가요(작은 사진은 흐려지지 않게 두 배까지만 키워요). 여러 쪽 PDF는 넣을 쪽을 골라요. <b>편집</b>을 누르면 이름 바꾸기 · 지우기를 할 수 있어요. 내 도구는 이 기기에만 저장돼요. <b>활동지</b>의 식은 수식 글씨로 더 크게 나오고 지수는 위첨자로 보여요.`, `<b>New in 11.86</b>: <b>My tools</b> at the top of the lesson tools — make your own menus and add your worksheets by <b>PDF, photo or camera</b> (a title is required). Tap a title to put it on the page at 60% of the screen width. Stored on this device only. Worksheet formulas are larger with real superscripts.`),
+      L(`<b>11.85에서 바뀐 것</b>: 처음 쓰는 분의 화면이 간단해졌어요 — 화면은 <b>세로</b>, 툴바에는 펜 · 선 · 형광펜 · 지우개 · 색 · 굵기 · 그래프 · 올가미 · 색 바꾸기 · 되돌리기만 있고, 나머지 단추는 <b>툴바 설정</b>에서 켜요(전부터 쓰던 기기는 그대로예요). 수업 도구의 그림과 활동지는 처음에 <b>화면 가로의 60%</b> 크기로 떠요(메모지 · 가리개 · 스티커 · 표는 그대로). <b>활동지</b>는 지금 화면 방향에 맞는 것 하나만 보이고, 우함수·기함수 / 복이차방정식 / 그래프 그리기에도 세로용이 생겼어요. <b>타이머</b>는 모양을 먼저 고르고, 흰색으로 깔끔해졌어요. <b>교재</b>: 쪽 막대 옆 단원 이름 칸의 너비가 고정됐고, <b>단원 ▾</b> 목록에서 단원을 길게 누르거나 ⋯ 을 누르면 <b>지금 고른 쪽을 묶음으로 저장</b>(대표 유형 · 숙제처럼 이름을 붙여 여러 개) · 저장한 묶음 보기 · 이름 바꾸기 · 지우기가 나와요. 묶음을 열면 쪽 목록에서 넣을 것만 골라 노트에 넣어요. 교재 창에 <b>기출</b> 갈래가 생겼어요 — 시험 → 시행 연도 → 학년 → 과목 → 학교 이름 순서로 넣고, 같은 순서로 찾아요. <b>책장</b>: 꾸미지 않았으면 액자만 있는 깔끔한 책장이고, 동물을 넣으면 TV · 청소기 · 실내 자전거 · 옷걸이가 생겨요(자전거 안장과 TV 다이에 올라가고, TV 위는 고양이만). 책장 설정에서 교재 · 수업 도구를 끄면 노트 안의 그 단추도 사라져요. 액자가 조금 작아졌고, 모아 보기 · 수업 도구 아이콘이 바뀌었어요.`, `<b>New in 11.85</b>: a simpler start for new users — portrait screen and a short toolbar (pen, line, highlighter, eraser, colors, sizes, graph, lasso, recolor, undo/redo); turn on the rest in <b>Toolbar settings</b> (existing devices keep their setup). Lesson figures and worksheets first appear at <b>60% of the screen width</b>. <b>Worksheets</b> show only the version for the current screen direction. The <b>timer</b> asks for a shape first and has a clean white look. <b>Textbooks</b>: long-press a unit (or tap ⋯) in the <b>Units</b> list to save the selected pages as a named set, open saved sets, rename or delete. A new <b>Past exams</b> tab files PDFs by exam → year → grade → subject → school. <b>Shelf</b>: plain with just the frame until you add a pet; pets bring a TV, vacuum, exercise bike and coat rack.`),
       L(`<b>11.84에서 바뀐 것</b>: 수업 도구 메뉴를 정리했어요 — <b>집합과 명제</b>(집합 + 대응도), <b>확률과 통계</b>(정규분포 + 확률), <b>표 만들기</b>, 이차곡선 옆 <b>삼각함수</b>(단위원과 사인 · 코사인 · 탄젠트, 곡선은 4π까지, 점 P를 끌어요), <b>미적분 Ⅰ, Ⅱ</b>(그래프 이론이 첫 자리), <b>공간좌표 · 공간벡터</b>(한 버튼). 개념 그림 메뉴는 없애고 그림을 나눠 옮겼어요: 함수·미분 네 그림은 <b>기함수, 우함수</b>, 원과 직선의 위치 관계는 <b>이차곡선</b>, 벡터 세 그림은 <b>공간좌표 · 공간벡터</b>. <b>수학 아트</b>는 메모지 아래에 있어요. 삼각함수의 합성 그림과 수식 도장 단추는 뺐어요. <b>평면의 방정식(절편 모양)</b>은 세 축 위의 주황 점을 끌면 평면과 식이 같이 바뀌어요. 법선벡터 화살표를 길쭉하고 깔끔하게 그렸어요. <b>초등부</b>: 글씨체를 다른 수업 도구와 같게 맞추고 조금 키웠어요, + − 단추 모양을 모두 같게, 쌓기나무는 그림 하나로 합치고(10칸 · 10층, 면마다 다른 색, 돌려 보기), 겉넓이와 부피도 그림 하나로, 각과 직각은 글이 겹치지 않게 정리했어요.`, `<b>New in 11.84</b>: tidier class-tool menu (Sets, Probability & statistics, Trig functions, Calculus I·II, 3D coordinates · vectors); the concept-figure menu was split into the other menus; the intercept-form plane lets you drag all three intercepts; cleaner normal vectors; elementary figures share the same font and buttons, with one merged block-stacking figure (10 × 10 × 10, face colors, rotation) and one volume / surface-area figure.`),
       L(`<b>11.83에서 바뀐 것</b>: 캡처한 그림을 고르면 아래 버튼 줄의 삭제 옆에 <b>저장하기</b>가 있어요(따로 뜨던 창은 없앰). <b>표 넣기</b>는 칸 판에서 왼쪽 위부터 대각선으로 끌어 줄·칸 수를 정해요(20칸까지). <b>구분구적법 부피</b>는 입체를 똑바로 세운 그림(꼭짓점이 위)이고, y = √x · sin x 밑면은 x축 위쪽에 보여요. <b>도형의 극한 근사</b> 새 장면에도 오른쪽 <b>확대 그림</b>이 붙었어요. 공간벡터에 <b>벡터의 외적</b>이 새로 있고, 공간 그림의 좌표축은 x 왼쪽 아래 · y 오른쪽 · z 위예요. 책장의 <b>폴더 목록</b>은 더 크게 뜨고(10개까지 한눈에) 오른쪽 ≡ 를 끌어 순서를 바꿔요. 쪽이 늘어났을 때 옆에 생기는 <b>손바닥 막대</b>가 커졌어요. 툴바는 앱을 새로 켜도 마지막에 쓰던 도구·색 그대로 시작해요.`, `<b>New in 11.83</b>: a <b>Save</b> button next to Delete for captured images; drag diagonally on a grid to size a table (up to 20); upright solids in the volume figure; zoomed insets in the new limit figures; a <b>cross product</b> figure; a bigger folder list you can reorder; a bigger scroll handle; the toolbar keeps the last tool and color.`),
       L(`<b>이차곡선</b>에는 자취 그림이 더 들어갔고 식이 늘 보여요. <b>도형의 극한 근사</b>와 <b>공간벡터 · 거리</b>(점과 평면 사이의 거리, 꼬인 위치의 두 직선 사이의 거리 등)도 새로 있어요.`, `<b>Conics</b> has more locus figures with the equation always shown; <b>limit approximations of figures</b> and <b>space vectors · distance</b> (point–plane, skew lines and more) are new.`),
@@ -12104,9 +12248,10 @@ Object.assign(DOG_C, {poodle: {n: '푸들', b: '#D9A066', d: '#A8713D', l: '#E8B
 let room = {shelf: 'oak', props: [], cats: [], dogs: [], still: false};   /* 11.36: 처음 설치하면 빈 책장 + 액자 하나 (꾸미기는 액자를 눌러서) */
 try{ const v = JSON.parse(localStorage.getItem('mn2-room')); if(v && typeof v === 'object') room = Object.assign(room, v); }catch(_){}
 room.props = [];   /* 11.64: 소품은 모두 뺌 */   /* 11.36: 처음 설치는 소품 없이 */
-const roomSave = () => { try{ localStorage.setItem('mn2-room', JSON.stringify(room)); }catch(_){} };
+const roomSave = () => { try{ localStorage.setItem('mn2-room', JSON.stringify(room)); }catch(_){} try{ const L = $('lib'), b = roomBare(); if(L && L.classList.contains('plain') !== b){ L.classList.toggle('plain', b); setTimeout(() => { try{ renderLib(); }catch(_){} try{ if(!b){ roomLayout(true); roomPets(); } }catch(_){} }, 0); } }catch(_){} };
 let frameSrc = null, frameOff = false; kv.get('mn2-frame').then(v => { if(v){ frameSrc = v; libFrameRender(); } }).catch(() => {}); kv.get('mn2-frame-off').then(v => { if(v) frameOff = true; }).catch(() => {});
-function shelfApply(){ try{ $('lib').classList.toggle('plain', !!room.plain); }catch(_){} const c = SHELF_C[room.shelf] || SHELF_C.oak, r = document.documentElement.style; r.setProperty('--shelfB', c[0]); r.setProperty('--shelfH', c[1]); r.setProperty('--wall', c[2]); }
+const roomBare = () => !!room.plain || !((room.cats || []).length || (room.dogs || []).length || (room.props || []).length);   /* 11.85: 꾸미기를 안 한 책장은 액자만 있는 민자 */
+function shelfApply(){ try{ $('lib').classList.toggle('plain', roomBare()); }catch(_){} const c = SHELF_C[room.shelf] || SHELF_C.oak, r = document.documentElement.style; r.setProperty('--shelfB', c[0]); r.setProperty('--shelfH', c[1]); r.setProperty('--wall', c[2]); }
 shelfApply();
 
 /* ── 그림 (캔버스) ── */
@@ -12599,10 +12744,16 @@ function roomLayout(force){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBod
   cv.style.top = '0px'; cv.style.height = lr.height + 'px'; cv.style.left = '0px'; cv.style.width = lr.width + 'px';
   const w = lr.width, h = lr.height, d = Math.min(2, devicePixelRatio || 1, Math.sqrt(3.2e6/Math.max(1, lr.width*lr.height)));   /* 10.95: 해상도 높은 태블릿에서도 가볍게 */ cv.width = Math.round(w*d); cv.height = Math.round(h*d);
   R.W = w; R.H = h; R.fb = tower ? fb : 0; R.FL = h - 14; R.CT = R.FL - 40; R.x0 = side; R.tower = tower;
-  R.dh = room.dogs.length && roomy ? {x: w - 58} : null; const cw = Math.min(400, (w - side)*0.5) - (R.dh ? 60 : 0); R.cx1 = w - 14 - (R.dh ? 170 : 0); R.cx0 = R.cx1 - cw; R.jar = R.cx0 + 18; R.jarX = 34*(strip < 120 ? .82 : 1) + 4; R.wandX = R.jarX; R.k = strip < 120 ? .82 : w - side > 700 ? 1.1 : .95;
+  R.dh = room.dogs.length && roomy ? {x: w - 58} : null; const cw = Math.min(400, (w - side)*0.5) - (R.dh ? 60 : 0); R.cx1 = w - 14 - (R.dh ? 170 : 0); const k85 = strip < 120 ? .82 : w - side > 700 ? 1.1 : .95, bike85 = (room.cats.length || room.dogs.length) && (room.props || []).filter(q => PROP_W[q]).length <= 3 && cw - 98*k85 >= 196 && w - side > 560 ? 98*k85 : 0;   /* 11.85: 자전거 자리만큼 장식장을 조금 좁힘 */ R.cx0 = R.cx1 - cw + bike85; R.jar = R.cx0 + 18; R.jarX = 34*(strip < 120 ? .82 : 1) + 4; R.wandX = R.jarX; R.k = strip < 120 ? .82 : w - side > 700 ? 1.1 : .95;
   const tcol = innerWidth >= 1000 ? 150 : 120; R.tx = tower ? Math.round(side + tcol/2 + 2) : side + 44; R.sx = tower ? Math.round(((R.fx0 ?? 14) + (R.fx1 ?? side - 10))/2) : null;   /* 11.14: 높은 캣타워(책장 왼쪽 줄) · 짧은 캣타워(액자 가운데 아래) */   /* 11.13: 캣타워를 오른쪽 책장 옆에 붙임 */
   const nc = Math.max(1, room.cats.length); R.sc = []; const nsc = Math.min(4, room.cats.length), scg = nsc > 2 ? 40 : 48; for(let i = 0; i < nsc; i++) R.sc.push({x: tower ? Math.round(side + tcol + 24 + i*scg) : side + 120 + i*(nsc > 2 ? 46 : 58)});   /* 11.39: 고양이 수만큼 스크래처 */
   R.cush = Math.max(tower ? side + 180 : side + 120 + nc*58 + 70, R.cx0 - 62);
+  /* 11.85: 동물이 있으면 가구가 생김 — 장식장(TV 다이) 위 TV · 세워 두는 무선 청소기 · 실내 자전거 · 맨 오른쪽 옷걸이 */
+  R.fur = null; if(room.cats.length || room.dogs.length){ const k = R.k, F = R.fur = {}, cwd = R.cx1 - R.cx0;
+    F.rack = {x: w - 24, h: 128*k};
+    if(cwd >= 190 && (tower || !room.cats.length)) F.tv = {x: R.cx1 - 62*k, w: 88*k, h: 52*k, y: R.CT - 9*k};
+    if(R.cx0 - side > 200){ F.vac = {x: R.cx0 - 15*k}; R.cush = Math.min(R.cush, R.cx0 - 62 - 30*k); }
+    if(bike85){ const bx = Math.round(R.cx0 - (F.vac ? 32*k : 10*k) - 44*k); F.bike = {x: bx, sx: bx - 17*k, sy: R.FL - 50*k}; R.cush = Math.min(R.cush, bx - 40*k - 46); } }
   { const tw = 80*R.k, x0 = tower ? R.sx + 36 : side + 120 + nc*58 + 120; R.tri = room.cats.length && (!tower || x0 + tw < R.tx - 64) ? {x0, w: tw, h: 28*R.k} : null; }   /* 삼각 스크래쳐는 캣타워 왼쪽 */   /* 10.98: 삼각 스크래쳐 (바닥) */
   R.lv = []; R.ac = []; R.st = [];
   /* 11.07: 강아지 벽 계단은 없앰 */   /* 10.95: 아래에 몰리지 않고 높이 전체에 고르게 */
@@ -12614,7 +12765,7 @@ function roomLayout(force){ const cv = R.cv, sw = $('shelfWrap'), lb = $('libBod
     const tp = (R.fb != null && R.fb < hY - 60) ? R.fb : hY - 120*k; R.pom = Object.assign(R.pom, {x: SX - 43*k, y: Math.max(tp + 30, hY + 27 - 46*k), top: tp, base: hY + 27, lv: 'h', frameHang: 1, arm: 0, seat: SX - 84*k, sflip: -1});   /* 11.17: 높은 타워와 같은 거리·높이 (앉은 자리에서 41 옆, 46 위) */   /* 11.16: 숨숨집 왼쪽에 길게 — 왼쪽 해먹에 앉아 침 */   /* 11.15: 높은 타워처럼 — 숨숨집 옆 빈 자리에 앉아 머리 위 방울을 침 */   /* 액자 밑 방울 — 숨숨집 앞에서 펀치 */
     const old = R.poms || [], o2 = old[1] || {amp: 0, ph: 0, taps: []}; R.poms = [R.pom, Object.assign(o2, {x: TX - 58*k, top: obsY + 10, y: punchY - 46*k, base: punchY, lv: R.lv.length - 1, obs: 1, arm: 0, col: '#F29BB0', frameHang: 0})]; }   /* 전망대 밑 방울 — 아래 칸에서 펀치, 해먹에서 구경 */
   else { R.hX = R.cx1 - 34; R.hY = R.CT; }
-  R.pets.forEach(a => { a.k = R.k; pclr(a, 1); a.lean = 0; if(a.lv === 'k'){ const C = cubbyBox(); a.x = C.x; a.y = C.top; return; } if(a.lv === 'r'){ if(R.dh){ a.x = R.dh.x; a.y = R.FL - 81; } else { a.lv = 'f'; a.y = R.FL; } return; } if(a.lv === 'n' && R.rows[a.row] && (a.kind === 'c' ? tower : R.dh)){ a.y = rowY(a.row) + (a.dy || 0); return; } if(a.kind === 'd'){ a.lv = 'f'; a.y = R.FL; if(a.pose === 'dhouse' && !R.dh) a.pose = 'lie'; a.x = Math.max(12, Math.min(w - 12, a.x)); return; } if(a.lv === 'n' || String(a.lv)[0] === 'a' || a.lv === 'h' || typeof a.lv === 'number'){ if(tower){ const T = R.lv[R.lv.length - 1]; a.lv = R.lv.length; a.x = T.x; a.y = T.y; } else { a.lv = 'f'; a.y = R.FL; } } else if(a.lv === 'c'){ a.y = R.CT; a.x = Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, a.x)); } else { a.lv = 'f'; a.y = R.FL; } a.x = Math.max(12, Math.min(w - 12, a.x)); if(a.pose === 'house') a.pose = 'sit'; });
+  R.pets.forEach(a => { a.k = R.k; pclr(a, 1); a.lean = 0; if(a.lv === 'k'){ if(a.pk){ a.pk = null; a.lv = 'f'; a.y = R.FL; return; } const C = cubbyBox(); a.x = C.x; a.y = C.top; return; } if(a.lv === 'r'){ if(R.dh){ a.x = R.dh.x; a.y = R.FL - 81; } else { a.lv = 'f'; a.y = R.FL; } return; } if(a.lv === 'n' && R.rows[a.row] && (a.kind === 'c' ? tower : R.dh)){ a.y = rowY(a.row) + (a.dy || 0); return; } if(a.kind === 'd'){ a.lv = 'f'; a.y = R.FL; if(a.pose === 'dhouse' && !R.dh) a.pose = 'lie'; a.x = Math.max(12, Math.min(w - 12, a.x)); return; } if(a.lv === 'n' || String(a.lv)[0] === 'a' || a.lv === 'h' || typeof a.lv === 'number'){ if(tower){ const T = R.lv[R.lv.length - 1]; a.lv = R.lv.length; a.x = T.x; a.y = T.y; } else { a.lv = 'f'; a.y = R.FL; } } else if(a.lv === 'c'){ a.y = R.CT; a.x = Math.max(R.cx0 + 20, Math.min(R.cx1 - 20, a.x)); } else { a.lv = 'f'; a.y = R.FL; } a.x = Math.max(12, Math.min(w - 12, a.x)); if(a.pose === 'house') a.pose = 'sit'; });
   R.basket = room.dogs.length ? {x: R.dh ? R.dh.x - 64 : Math.min(R.W - 40, R.cush + 66), y: R.FL} : null;   /* 10.99: 강아지 집 앞 공 바구니 */
   { const k = R.k; R.bowls = []; const one = !(room.cats.length && room.dogs.length);   /* 11.39: 한 종류만이면 마리 수만큼 밥·물그릇 */
     if(room.cats.length){ const n = one ? Math.min(4, room.cats.length) : 1, gap = 26*k, pw = 58*k; let x = R.tri ? R.tri.x0 + R.tri.w + 30*k : (R.sc.length ? R.sc[R.sc.length - 1].x + 44*k : R.x0 + 60); if(R.tower && x + (n - 1)*pw + 40*k > R.tx - 30) x = Math.max(R.x0 + 30, R.tx - 30 - 40*k - (n - 1)*pw); for(let i = 0; i < n; i++) R.bowls.push({kind: 'c', x: x + i*pw, w: 0, pi: i}, {kind: 'c', x: x + i*pw + gap, w: 1, pi: i}); }
@@ -12658,10 +12809,22 @@ function tNear(y){ let best = 1, bd = 1e9; R.lv.forEach((L, k) => { if(k === R.l
 function acNear(y){ let best = 0, bd = 1e9; R.ac.forEach((A, k) => { const d = Math.abs(A.y - y); if(d < bd){ bd = d; best = k; } }); return best; }
 function toFloor(a){ walkTo(a, 0); }
 /* 11.22: 2단 선반(간식 통·낚싯대) 꼭대기 — 고양이가 폴짝 올라가 쉬었다가 내려옴 */
-function cubbyVisit(a, sec){ if(a.kind !== 'c') return false; const C = cubbyBox(), k = a.k; a._tx = C.x1 + 40*k; toFloor(a); a._tx = null; pgo(a, C.x1 + 34*k, R.FL); ppo(a, 'crouch', .35, () => { a.flip = 1; });
+function cubbyVisit(a, sec){ if(a.kind !== 'c') return false; a.pk = null; const C = cubbyBox(), k = a.k; a._tx = C.x1 + 40*k; toFloor(a); a._tx = null; pgo(a, C.x1 + 34*k, R.FL); ppo(a, 'crouch', .35, () => { a.flip = 1; });
   a.q.push({m: 1, x: C.x + 3*k, y: C.top, j: 1, top: 1}); plv(a, 'k'); const r = Math.random(); ppo(a, r < .4 ? 'sit' : r < .7 ? 'lie' : 'groom', sec || 5); if(Math.random() < .5) ppo(a, 'sit', 1.5);
   a.q.push({m: 1, x: C.x1 + 38*k, y: R.FL, j: 1, top: 1}); plv(a, 'f'); return true; }
-function offCubby(a){ const C = cubbyBox(); a.q.push({m: 1, x: C.x1 + 38*a.k, y: R.FL, j: 1, top: 1}); plv(a, 'f'); }
+function offCubby(a){ if(a.pk){ const P = a.pk; a.q.push({m: 1, x: P.fx, y: R.FL, j: 1, top: 1}); a.q.push({lv: 'f'}); a.pk = null; return; } const C = cubbyBox(); a.q.push({m: 1, x: C.x1 + 38*a.k, y: R.FL, j: 1, top: 1}); plv(a, 'f'); }
+/* 11.85: 가구에 올라가 쉬기 — 자전거 안장(고양이·강아지) · TV 다이(강아지; 고양이는 원래 올라감) · TV 위(고양이만) */
+function furVisit(a, want){ const F = R.fur; if(!F) return false; const k = a.k, cat = a.kind === 'c', S = [];
+  if(F.bike) S.push({id: 'bike', x: F.bike.sx, y: F.bike.sy, fx: F.bike.x + 52*k});
+  if(F.tv && cat) S.push({id: 'tv', x: F.tv.x, y: F.tv.y - F.tv.h, fx: R.cx0 - 26*k, ex: R.cx0 - 26*k});
+  if(!cat && R.cx1 - R.cx0 > 120) S.push({id: 'std', x: R.cx0 + 34*k, y: R.CT, fx: R.cx0 - 30*k});
+  const free = S.filter(P => (!want || P.id === want) && !R.pets.some(o => o !== a && o.pk && o.pk.id === P.id && (o.lv === 'k' || o.q.some(q => q.lv === 'k')))); if(!free.length) return false; const P = free[Math.floor(Math.random()*free.length)];
+  if(cat){ a._tx = P.fx; toFloor(a); a._tx = null; } else dFloor(a);
+  pgo(a, P.ex != null ? P.ex : P.fx, R.FL); ppo(a, cat ? 'crouch' : 'sit', .35, () => { a.flip = P.x < a.x ? -1 : 1; });
+  if(P.id === 'tv'){ a.q.push({m: 1, x: R.cx0 + 30*k, y: R.CT, j: 1, top: 1}); pgo(a, P.x - 46*k, R.CT); ppo(a, 'crouch', .3); }
+  a.q.push({m: 1, x: P.x, y: P.y, j: 1, top: 1, f(){ a.pk = P; }}); a.q.push({lv: 'k', f(){ a.pk = P; }}); a.pk = P;
+  const r = Math.random(); ppo(a, cat ? (P.id === 'bike' ? (r < .6 ? 'sit' : 'groom') : r < .45 ? 'sit' : r < .8 ? 'loaf' : 'groom') : (P.id === 'bike' ? 'sit' : r < .5 ? 'lie' : 'sit'), 7 + Math.random()*9);
+  a.q.push({m: 1, x: P.fx, y: R.FL, j: 1, top: 1}); a.q.push({lv: 'f', f(){ a.pk = null; }}); return true; }
 /* 10.99: 강아지 집 지붕에 올라가 앉기 */
 function toRoof(a, sec){ if(!R.dh) return false; toFloor(a); pgo(a, R.dh.x - 58, R.FL); pgo(a, R.dh.x, R.FL - 81); plv(a, 'r'); ppo(a, Math.random() < .5 ? 'purr' : 'sit', sec || 15 + Math.random()*15, () => { a.flip = Math.random() < .5 ? 1 : -1; }); return true; }
 /* 10.99: 캣타워 꼭대기에서 액자 아래 틀에 매달렸다가 내려옴 */
@@ -12723,7 +12886,7 @@ function stepNear(y){ let best = 0, bd = 1e9; R.st.forEach((S, k) => { const d =
 /* 강아지 길: 바닥 – 지그재그 계단 s0..sm – 책장 선반 */
 /* 11.07: 강아지 계단 없앰 — 고양이처럼 책장 선반을 사선으로 오르내림 */
 function dFloor(a){ let v = qlv(a); if(a.pose === 'dhouse' && !a.q.length){ a.pose = 'sit'; a.x = R.dh ? R.dh.x - 50 : a.x; }
-  if(v === 'f') return; if(v === 'n'){ rowsToFloor(a, a._tx != null ? a._tx : qx(a)); return; } a._tx = null; pgo(a, a.x, R.FL); plv(a, 'f'); }
+  if(v === 'f') return; if(v === 'k' && a.pk){ offCubby(a); return; } if(v === 'n'){ rowsToFloor(a, a._tx != null ? a._tx : qx(a)); return; } a._tx = null; pgo(a, a.x, R.FL); plv(a, 'f'); }
 function lowRow(){ let b = null, by = -1; R.rows.forEach((_, i) => { if(!rowOk(i)) return; const y = rowY(i); if(y != null && y < R.FL - 30 && y > R.FL - 320 && y > by){ by = y; b = i; } }); return b; }   /* 11.14: 맨 아래 선반이 조금 높아도 강아지가 뛰어오름 */
 function dRow(a){ if(!R.tower && !R.dh) return false; const v = qlv(a), ok = R.rows.map((_, i) => i).filter(rowOk); if(!ok.length) return false; const i = ok[Math.floor(Math.random()*ok.length)];
   if(v === 'n'){ rowHops(a, qrow(a), i); if(qrow(a) === i){ const x = rowSpot(i, a.x); if(x != null){ pgo(a, x, rowY(i), i, 0); } } return true; }
@@ -12813,6 +12976,7 @@ function roomIdle(){ const now = Date.now(); roomMicro(); petMeet(); if(now >= (
   if(cs.length >= 2 && Math.random() < .18){ catPlay(); return; }
   if(cs.length){ const a = cs[Math.floor(Math.random()*cs.length)]; let r = Math.random(); const band = v => v < .9 ? 0 : v < .92 ? 1 : v < .95 ? 2 : v < .97 ? 3 : v < .975 ? 4 : v < .985 ? 5 : 6;   /* 11.11: 대부분 캣타워·책장 위에서 놀기 */ if(band(r) === a.lastBand) r = Math.random(); a.lastBand = band(r);
     if(a.pose === 'house'){ outHouse(a); R.tower ? toTower(a, Math.max(1, nT() - 1)) : pgo(a, R.hX - 50, R.CT); }
+    else if(Math.random() < .09 && furVisit(a)){}   /* 11.85 */
     else if(Math.random() < .07 && cubbyVisit(a, 5 + Math.random()*7)){}   /* 11.22: 가끔 2단 선반 위에 올라가 쉬기 */
     else if(r < .9 && qlv(a) === 'n' && Math.random() < .7 && rowRoam(a)){}
     else if(r < .9 && toNoteShelf(a)){ ppo(a, ['sit', 'purr', 'sit', 'stretch'][Math.floor(Math.random()*4)], 6 + Math.random()*8); }
@@ -12837,6 +13001,7 @@ function dogAct(a){ const r = Math.random(), L = R.x0 + 50, Rr = Math.max(L + 60
   if(a.pose === 'dhouse'){ a.pose = 'sit'; a.x = R.dh ? R.dh.x - 50 : a.x; }
   if(qlv(a) === 'n' && Math.random() < .8 && rowRoam(a)) return;
   if(qlv(a) === 'n' && Math.random() < .9){ const x = rowSpot(a.row, a.x); if(x != null) pgo(a, x, rowY(a.row), a.row, 0); ppo(a, Math.random() < .5 ? 'lie' : 'sit', 8); return; }
+  if(!R.dogFirst && Math.random() < .12 && furVisit(a)) return;   /* 11.85 */
   if(R.dh && (R.dogFirst || r < .92) && dRow(a)){ R.dogFirst = false; ppo(a, 'sniff', 1.4); ppo(a, Math.random() < .5 ? 'lie' : 'sit', 25); return; }
   dFloor(a);
   if(r < .94){ pgo(a, rx(), R.FL); ppo(a, Math.random() < .5 ? 'lie' : 'sit', 8); return; }
@@ -12987,7 +13152,7 @@ function roomStatic(X){
   const c = SHELF_C[room.shelf] || SHELF_C.oak, FL = R.FL;
   X.fillStyle = lg2(0, FL, 0, R.H, '#C99A6B', '#A77A4E'); X.fillRect(0, FL, R.W, R.H - FL); X.strokeStyle = 'rgba(90,60,35,.18)'; X.lineWidth = 1; for(let x = 40; x < R.W; x += 90){ X.beginPath(); X.moveTo(x, FL); X.lineTo(x - 6, R.H); X.stroke(); }
   X.fillStyle = 'rgba(255,255,255,.9)'; X.fillRect(0, FL - 6, R.W, 6); X.fillStyle = 'rgba(0,0,0,.07)'; X.fillRect(0, FL, R.W, 2);
-  R.sc.forEach(drawWallScratch); if(R.tri) drawTriScratch();
+  if(R.fur && R.fur.rack) drawRack(); R.sc.forEach(drawWallScratch); if(R.tri) drawTriScratch();
   const cx0 = R.cx0, cw = R.cx1 - R.cx0, CT = R.CT; if(room.props.length || room.cats.length || room.dogs.length){ X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(cx0 + cw/2, FL + 1, cw/2 + 4, 4, 0, 0, 7); X.fill();
   X.fillStyle = lg2(0, CT, 0, FL, shd(c[0], -.05), shd(c[0], -.2)); rr2(cx0, CT + 6, cw, FL - CT - 8, 3); X.fill(); X.fillStyle = shd(c[0], -.28); X.fillRect(cx0 + 6, FL - 3, 5, 3); X.fillRect(R.cx1 - 11, FL - 3, 5, 3);
   X.strokeStyle = shd(c[0], -.3); X.lineWidth = 1; X.beginPath(); X.moveTo(cx0 + cw/2, CT + 10); X.lineTo(cx0 + cw/2, FL - 6); X.stroke(); X.fillStyle = shd(c[1], -.1); X.beginPath(); X.arc(cx0 + cw/2 - 7, CT + 22, 1.8, 0, 7); X.arc(cx0 + cw/2 + 7, CT + 22, 1.8, 0, 7); X.fill();
@@ -12995,12 +13160,50 @@ function roomStatic(X){
   if(R.tower){ drawTower(); R.lv.forEach(L => { if(L.bub) drawBubble(L.x, L.y, 0); }); drawBubble(R.sx - 62*R.k, R.hY + 18, 0); } else if(room.cats.length){ const post = R.tx; X.fillStyle = '#7A5233'; rr2(post - 22, FL - 80, 44, 7, 2); X.fill(); X.fillStyle = '#E4CC9C'; X.fillRect(post - 8, FL - 73, 16, 67); X.strokeStyle = '#B99A68'; X.lineWidth = 1.4; for(let y = FL - 70; y < FL - 8; y += 3.5){ X.beginPath(); X.moveTo(post - 8, y); X.lineTo(post + 8, y + 1.5); X.stroke(); } X.fillStyle = '#8E603C'; rr2(post - 24, FL - 8, 48, 8, 2); X.fill(); }
   if(dogs().length){ const n = Math.min(4, dogs().length) - 1; X.fillStyle = '#C7A3AA'; X.beginPath(); X.ellipse(R.cush - n*22, FL - 3, 40 + n*24, 9, 0, 0, 7); X.fill(); X.fillStyle = '#E9CDD2'; X.beginPath(); X.ellipse(R.cush - n*22, FL - 6, 32 + n*24, 6, 0, 0, 7); X.fill(); }
   if(room.cats.length || room.dogs.length) drawCubby();   /* 11.36: 동물이 없으면 간식장도 없음 */
+  if(R.fur){ if(R.fur.tv) drawTV(); if(R.fur.vac) drawVac(); if(R.fur.bike) drawBike(); }
   if(R.dh){ R.st.forEach(drawStep); drawDogHouse(); }
-  const houseOnShelf = cats().length && !R.tower, slots = room.props.filter(k => PROP_W[k]), x1 = (houseOnShelf ? R.hX - 40 : R.cx1 - 14), xs = R.jar + 30; let x = xs; const gap = slots.length ? Math.max(6, (x1 - xs - slots.reduce((s, k) => s + PROP_W[k], 0))/(slots.length + 1)) : 0;
+  const houseOnShelf = cats().length && !R.tower, slots = room.props.filter(k => PROP_W[k]), x1 = (houseOnShelf ? R.hX - 40 : R.cx1 - 14) - (R.fur && R.fur.tv ? R.fur.tv.w + 2 : 0), xs = R.jar + (R.fur && R.fur.tv ? 4 : 30); let x = xs; const gap = slots.length ? Math.max(6, (x1 - xs - slots.reduce((s, k) => s + PROP_W[k], 0))/(slots.length + 1)) : 0;
   slots.forEach(k => { x += gap; if(x + PROP_W[k] <= x1 + 6) drawProp(k, x + PROP_W[k]/2, CT); x += PROP_W[k]; });
   const hs = R.tower ? 1.5 : 1; if(cats().length || R.tower){ X.save(); X.translate(R.hX, R.hY); X.scale(hs, hs); drawHouse(0, 0); X.restore(); }
   (R.bowls || []).forEach(drawBowl);
 }
+/* 11.85: 가구 그림 (배경 캔버스에 한 번만 그림) */
+function drawRack(){ const X = RX, k = R.k, x = R.fur.rack.x, FL = R.FL, h = R.fur.rack.h, top = FL - h;
+  X.fillStyle = 'rgba(0,0,0,.1)'; X.beginPath(); X.ellipse(x, FL + 1, 17*k, 3, 0, 0, 7); X.fill();
+  X.strokeStyle = '#8A6240'; X.lineCap = 'round'; X.lineWidth = 3.2*k; X.beginPath(); X.moveTo(x, FL - 6*k); X.lineTo(x, top); X.stroke();
+  X.lineWidth = 2.8*k; X.beginPath(); X.moveTo(x - 15*k, FL - 1); X.lineTo(x, FL - 12*k); X.lineTo(x + 15*k, FL - 1); X.stroke();
+  X.lineWidth = 2.4*k; [-1, 1].forEach(d => { X.beginPath(); X.moveTo(x, top + 14*k); X.quadraticCurveTo(x + d*9*k, top + 12*k, x + d*12*k, top + 4*k); X.stroke(); X.beginPath(); X.moveTo(x, top + 30*k); X.quadraticCurveTo(x + d*8*k, top + 28*k, x + d*10*k, top + 21*k); X.stroke(); });
+  X.fillStyle = '#8A6240'; X.beginPath(); X.arc(x, top - 1*k, 3*k, 0, 7); X.fill();
+  /* 걸어 둔 겉옷과 모자 */
+  X.fillStyle = '#7C93B8'; X.beginPath(); X.moveTo(x - 12*k, top + 6*k); X.quadraticCurveTo(x - 20*k, top + 30*k, x - 17*k, top + 66*k); X.lineTo(x - 4*k, top + 68*k); X.quadraticCurveTo(x - 3*k, top + 30*k, x - 9*k, top + 5*k); X.closePath(); X.fill();
+  X.fillStyle = 'rgba(255,255,255,.22)'; X.beginPath(); X.moveTo(x - 12*k, top + 12*k); X.quadraticCurveTo(x - 16*k, top + 36*k, x - 14*k, top + 62*k); X.lineTo(x - 11*k, top + 62*k); X.quadraticCurveTo(x - 13*k, top + 36*k, x - 10*k, top + 12*k); X.closePath(); X.fill();
+  X.fillStyle = '#D9A441'; X.beginPath(); X.ellipse(x + 12*k, top + 5*k, 9*k, 2.6*k, -.25, 0, 7); X.fill(); X.beginPath(); X.ellipse(x + 12.5*k, top + 2*k, 5*k, 4.2*k, -.25, Math.PI, 0); X.fill();
+  X.lineCap = 'butt'; }
+function drawTV(){ const X = RX, k = R.k, T = R.fur.tv, x = T.x, w = T.w, h = T.h, by = T.y, CT = R.CT;
+  X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(x, CT, 22*k, 2.4*k, 0, 0, 7); X.fill();
+  X.fillStyle = '#2B2F36'; rr2(x - 17*k, CT - 3*k, 34*k, 3*k, 1.5*k); X.fill(); X.fillRect(x - 2.5*k, by - 1, 5*k, CT - by - 2*k);
+  X.fillStyle = '#1E2228'; rr2(x - w/2, by - h, w, h, 4*k); X.fill();
+  X.fillStyle = lg2(x - w/2, by - h, x + w/2, by, '#3A4656', '#222B36'); rr2(x - w/2 + 3*k, by - h + 3*k, w - 6*k, h - 7*k, 2*k); X.fill();
+  X.save(); rr2(x - w/2 + 3*k, by - h + 3*k, w - 6*k, h - 7*k, 2*k); X.clip(); X.fillStyle = 'rgba(255,255,255,.07)'; X.beginPath(); X.moveTo(x - w*.3, by - h); X.lineTo(x - w*.02, by - h); X.lineTo(x - w*.3, by); X.lineTo(x - w*.58, by); X.closePath(); X.fill(); X.restore();
+  X.fillStyle = '#5FD08A'; X.beginPath(); X.arc(x + w/2 - 7*k, by - 2.2*k, 1*k, 0, 7); X.fill(); }
+function drawVac(){ const X = RX, k = R.k, x = R.fur.vac.x, FL = R.FL;   /* 세워 두는 무선 청소기 (충전 거치대) */
+  X.fillStyle = 'rgba(0,0,0,.1)'; X.beginPath(); X.ellipse(x, FL + 1, 13*k, 2.6, 0, 0, 7); X.fill();
+  X.fillStyle = '#D8DCE2'; rr2(x - 12*k, FL - 4*k, 24*k, 4*k, 2*k); X.fill(); X.fillStyle = '#C3C8D0'; X.fillRect(x + 5*k, FL - 86*k, 3*k, 83*k);
+  X.fillStyle = '#B9BEC7'; rr2(x - 7*k, FL - 9*k, 16*k, 5.5*k, 2*k); X.fill();
+  X.strokeStyle = '#9AA1AC'; X.lineWidth = 3.2*k; X.lineCap = 'round'; X.beginPath(); X.moveTo(x - 1*k, FL - 9*k); X.lineTo(x - 1*k, FL - 62*k); X.stroke(); X.lineCap = 'butt';
+  X.fillStyle = '#5E7FA8'; rr2(x - 7*k, FL - 84*k, 12*k, 24*k, 5*k); X.fill(); X.fillStyle = 'rgba(255,255,255,.3)'; rr2(x - 5*k, FL - 81*k, 3*k, 17*k, 1.5*k); X.fill();
+  X.fillStyle = '#3F4A5A'; rr2(x - 8*k, FL - 92*k, 14*k, 9*k, 3*k); X.fill();
+  X.strokeStyle = '#3F4A5A'; X.lineWidth = 2.6*k; X.lineCap = 'round'; X.beginPath(); X.moveTo(x - 6*k, FL - 90*k); X.quadraticCurveTo(x - 15*k, FL - 88*k, x - 11*k, FL - 76*k); X.stroke(); X.lineCap = 'butt'; }
+function drawBike(){ const X = RX, k = R.k, B = R.fur.bike, x = B.x, FL = R.FL, c = '#3E4755', fx = x + 20*k, fy = FL - 17*k;   /* 실내 자전거 */
+  X.fillStyle = 'rgba(0,0,0,.1)'; X.beginPath(); X.ellipse(x, FL + 1, 40*k, 3, 0, 0, 7); X.fill();
+  X.strokeStyle = c; X.lineCap = 'round'; X.lineJoin = 'round'; X.lineWidth = 3.4*k; X.beginPath(); X.moveTo(x - 34*k, FL - 2*k); X.lineTo(x + 36*k, FL - 2*k); X.stroke();
+  X.lineWidth = 4*k; X.beginPath(); X.moveTo(x - 34*k, FL - 2*k); X.lineTo(x - 34*k, FL - 1); X.moveTo(x + 36*k, FL - 2*k); X.lineTo(x + 36*k, FL - 1); X.stroke();
+  X.fillStyle = '#E9ECF1'; X.beginPath(); X.arc(fx, fy, 15*k, 0, 7); X.fill(); X.strokeStyle = '#C24D4D'; X.lineWidth = 3*k; X.beginPath(); X.arc(fx, fy, 13.5*k, 0, 7); X.stroke(); X.fillStyle = c; X.beginPath(); X.arc(fx, fy, 3.2*k, 0, 7); X.fill();
+  X.strokeStyle = c; X.lineWidth = 3.6*k; X.beginPath(); X.moveTo(x - 20*k, FL - 3*k); X.lineTo(x - 4*k, FL - 22*k); X.lineTo(fx, fy); X.moveTo(x - 4*k, FL - 22*k); X.lineTo(x - 15*k, FL - 44*k); X.moveTo(x - 4*k, FL - 22*k); X.lineTo(x + 14*k, FL - 40*k); X.lineTo(x + 20*k, FL - 58*k); X.stroke();
+  X.lineWidth = 3*k; X.beginPath(); X.moveTo(x + 13*k, FL - 60*k); X.lineTo(x + 27*k, FL - 57*k); X.stroke();
+  X.fillStyle = '#23282F'; X.beginPath(); X.moveTo(x - 27*k, FL - 50*k); X.quadraticCurveTo(x - 17*k, FL - 53*k, x - 6*k, FL - 49*k); X.quadraticCurveTo(x - 8*k, FL - 44*k, x - 16*k, FL - 44.5*k); X.quadraticCurveTo(x - 25*k, FL - 45*k, x - 27*k, FL - 50*k); X.fill();
+  X.strokeStyle = '#8B93A1'; X.lineWidth = 2.4*k; X.beginPath(); X.moveTo(x - 4*k, FL - 22*k); X.lineTo(x + 3*k, FL - 12*k); X.stroke(); X.fillStyle = '#23282F'; rr2(x - 1*k, FL - 12.5*k, 9*k, 3*k, 1.2*k); X.fill();
+  X.lineCap = 'butt'; X.lineJoin = 'miter'; }
 function drawBowl(B){ const X = RX, k = R.k, big = B.kind === 'd', w = (big ? 30 : 24)*k, h = (big ? 11 : 8)*k, gy = R.FL, cx = B.x;   /* 11.36: 밥그릇은 사료가 짙게, 물그릇은 반투명 하늘색 */
   X.fillStyle = 'rgba(0,0,0,.1)'; X.beginPath(); X.ellipse(cx, gy, w*.62, 3, 0, 0, 7); X.fill();
   const col = big ? (B.w ? '#5B8FD6' : '#D9544A') : (B.w ? '#7FB8E6' : '#F29BB5'); X.fillStyle = col; X.beginPath(); X.moveTo(cx - w/2, gy - h); X.lineTo(cx + w/2, gy - h); X.lineTo(cx + w*.38, gy); X.lineTo(cx - w*.38, gy); X.closePath(); X.fill();
@@ -13032,7 +13235,7 @@ function roomDraw(){ const cv = R.cv, X0 = cv.getContext('2d'), d = cv.width/R.W
   if(R.tower) R.lv.forEach(L => { if(L.bub) drawBubble(L.x, L.y, 1); });
   drawWand(); const b = R.ball; if(R.basket) drawBasket(); if(dogs().length && !b.inB && (!b.held || b.held === 'hand')){ X.fillStyle = 'rgba(0,0,0,.15)'; X.beginPath(); X.ellipse(b.x, FL, 6*Math.max(.3, 1 - (FL - b.y)/150), 1.8, 0, 0, 7); X.fill(); X.fillStyle = b.col || '#E0503F'; X.beginPath(); X.arc(b.x, b.y, 6.5, 0, 7); X.fill(); X.strokeStyle = '#fff'; X.lineWidth = 1.3; X.beginPath(); X.arc(b.x, b.y, 6.5, -.6, .9); X.stroke(); X.fillStyle = 'rgba(255,255,255,.5)'; X.beginPath(); X.arc(b.x - 2, b.y - 2.5, 1.6, 0, 7); X.fill(); }
   R.hearts.forEach(h => { X.globalAlpha = Math.max(0, 1 - h.t/1.2); X.fillStyle = '#e0607a'; X.font = '16px sans-serif'; X.textAlign = 'center'; X.fillText('♥', h.x, h.y - h.t*26); }); X.globalAlpha = 1; }
-function roomTick(ts){ requestAnimationFrame(roomTick); if(!R.cv || R.cv.style.display === 'none' || room.plain) return;
+function roomTick(ts){ requestAnimationFrame(roomTick); if(!R.cv || R.cv.style.display === 'none' || roomBare()) return;
   const libOn = !$('lib').classList.contains('hidden') && !document.hidden, busy = Date.now() - busyT < 1200 && Date.now() - R.tPtr > 1200 && !R.drag, onShelf = R.pets.some(a => a.lv === 'n');
   if(!libOn) return; if(!R.last){ R.last = ts; roomDraw(); return; } const dt0 = (ts - R.last)/1000, need = room.still ? 1 : busy ? (onShelf ? 1/30 : 1) : roomBusy() ? 1/30 : 1/8; if(dt0 < need) return; R.last = ts; const dt = Math.min(.15, dt0);
   if(busy && onShelf) R.pets.forEach(a => { if(a.lv === 'n' && !a.hop){ const y = rowY(a.row); if(y != null) a.y = y + (a.dy || 0); } });
@@ -13759,6 +13962,60 @@ function elemPanel(at){
 /* ---------- 4) 표 넣기를 수업 도구에도 ---------- */
 { const mp = document.querySelector('#lsMH [data-ch="statP"]'); if(mp && !$('lsTable')){ const b = document.createElement('button'); b.id = 'lsTable'; b.textContent = T('표 만들기'); mp.after(b); b.onclick = () => { closeFlys(); tablePick(); }; } }
 
+/* ---------- 11.86: 내 도구 — 수업 도구에 내 메뉴를 만들고 내 활동지(PDF · 사진 · 카메라)를 넣어 두고 꺼내 쓰기 ---------- */
+let myTools = null;
+async function myLoad(){ if(myTools) return myTools; let v = null; try{ v = await kv.get('mn2-mytools'); }catch(_){} myTools = Array.isArray(v) ? v : []; return myTools; }
+function mySave(){ return kv.set('mn2-mytools', myTools); }
+async function myDraw(){ const box = $('lsMine'); if(!box) return; const L = await myLoad();
+  box.innerHTML = `<h5>${T('내 도구')}</h5>` + L.map(m => `<button data-my="${m.id}">${esc(m.n)}</button>`).join('') + `<button id="myNew" class="myNew">${T('＋ 메뉴 만들기')}</button>`;
+  box.querySelectorAll('[data-my]').forEach(b => b.onclick = () => { closeFlys(); myOpen(b.dataset.my); });
+  $('myNew').onclick = async () => { closeFlys(); const nm = await unitAsk(T('내 도구 메뉴 만들기'), T('메뉴 이름을 써 주세요 (예: 내 활동지, 1학기 프린트)'), ''); if(nm == null) return; const L2 = await myLoad(), m = {id: uid6(), n: nm.slice(0, 20), items: []}; L2.push(m); await mySave(); myDraw(); myOpen(m.id); }; }
+let myCur = null, myEdit = false;
+{ const mk = (id, acc, cap, multi) => { let i = $(id); if(!i){ i = document.createElement('input'); i.type = 'file'; i.id = id; i.accept = acc; i.hidden = true; if(cap) i.setAttribute('capture', 'environment'); if(multi) i.multiple = true; document.body.appendChild(i); } return i; };
+  mk('myPdfIn', 'application/pdf').onchange = e => myAddPdf(e.target.files && e.target.files[0]);
+  mk('myImgIn', 'image/*', 0, 1).onchange = e => myAddImgs([...(e.target.files || [])], false);
+  mk('myCamIn', 'image/*', 1).onchange = e => myAddImgs([...(e.target.files || [])], true); }
+async function myOpen(id){ const L = await myLoad(), m = L.find(q => q.id === id); if(!m){ xClose(); return; } myCur = id;
+  const c = xOpen(`<h3 class="uaT">${esc(m.n)}<small>${T('내 도구')}</small></h3><p class="xHint">${myEdit ? T('고칠 것을 눌러 주세요 — 이름 바꾸기 · 지우기') : m.items.length ? T('누르면 노트에 들어가요') : T('아직 비어 있어요. 아래에서 PDF나 사진을 넣어 주세요.')}</p><div class="myGrid ${myEdit ? 'ed' : ''}">${m.items.map(o => `<button class="myIt" data-it="${o.id}"><b>${esc(o.n)}</b><small>${o.k === 'pdf' ? 'PDF' + (o.pages > 1 ? ' · ' + TT`${o.pages}쪽` : '') : T('사진')}</small></button>`).join('')}</div>
+<div class="myAddRow"><button id="myPdf">${T('＋ PDF 넣기')}</button><button id="myImg">${T('＋ 사진 넣기')}</button><button id="myCam">${T('＋ 카메라로 찍기')}</button></div>
+<div class="xBtns">${myEdit ? `<button id="myMn">${T('메뉴 이름 바꾸기')}</button><button id="myMd" class="redT">${T('메뉴 지우기')}</button>` : ''}<button id="myEd" class="${myEdit ? 'pri' : ''}">${myEdit ? T('편집 끝') : T('편집')}</button><button id="myX">${T('닫기')}</button></div>`, true);
+  $('myX').onclick = () => { myEdit = false; xClose(); }; $('myEd').onclick = () => { myEdit = !myEdit; myOpen(id); };
+  $('myPdf').onclick = () => { $('myPdfIn').value = ''; $('myPdfIn').click(); }; $('myImg').onclick = () => { $('myImgIn').value = ''; $('myImgIn').click(); }; $('myCam').onclick = () => { $('myCamIn').value = ''; $('myCamIn').click(); };
+  if(myEdit){ $('myMn').onclick = async () => { const nm = await unitAsk(T('메뉴 이름 바꾸기'), '', m.n); if(nm != null){ m.n = nm.slice(0, 20); await mySave(); myDraw(); } myOpen(id); };
+    $('myMd').onclick = async () => { xClose(); if(await dialog({title: T('메뉴 지우기'), text: TT`'${m.n}' 메뉴와 그 안에 넣어 둔 ${m.items.length}개를 지울까요?\n노트에 이미 넣은 것은 그대로 남아요.`, ok: T('지우기'), danger: true})){ for(const o of m.items){ try{ await kv.del('mn2-myt-' + o.id); }catch(_){} } myTools = L.filter(q => q !== m); await mySave(); myEdit = false; myDraw(); return; } myOpen(id); }; }
+  c.querySelectorAll('.myIt').forEach(b => b.onclick = async () => { const o = m.items.find(q => q.id === b.dataset.it); if(!o) return;
+    if(!myEdit){ myUse(m, o); return; }
+    const a = await dialog({title: o.n, options: [{v: 'n', t: T('이름 바꾸기')}, {v: 'd', t: T('지우기')}], ok: T('확인')}); 
+    if(a === 'n'){ const nm = await unitAsk(T('이름 바꾸기'), '', o.n); if(nm != null){ o.n = nm; await mySave(); } }
+    else if(a === 'd'){ m.items = m.items.filter(q => q !== o); try{ await kv.del('mn2-myt-' + o.id); }catch(_){} await mySave(); }
+    myOpen(id); }); }
+async function myAddPdf(file){ const L = await myLoad(), m = L.find(q => q.id === myCur); if(!file || !m) return;
+  { const head = new Uint8Array(await file.slice(0, 5).arrayBuffer()); if(String.fromCharCode(...head) !== '%PDF-'){ toast(T('PDF 파일이 아니에요'), 3000); return; } }
+  toast(T('PDF를 여는 중…'), 1500); let pages = 1; const buf = await file.arrayBuffer();
+  try{ const P = await loadPdfJs(), doc = await P.getDocument(pdfOpts(new Uint8Array(buf.slice(0)))).promise; pages = doc.numPages; try{ doc.destroy(); }catch(_){} }catch(_){ toast(T('PDF를 열지 못했어요'), 3500); return; }
+  const nm = await unitAsk(T('제목을 적어 주세요'), T('제목을 적어야 들어가요 · 목록에 보일 이름이에요'), ''); if(nm == null){ myOpen(m.id); toast(T('제목을 적지 않아서 넣지 않았어요'), 2200); return; }   /* 제목은 꼭 직접 적음 (파일 이름을 대신 쓰지 않음) */
+  const o = {id: uid6(), n: nm, k: 'pdf', pages}; if(!await kv.set('mn2-myt-' + o.id, buf)){ toast(T('기기 저장 공간이 부족해요'), 4000); myOpen(m.id); return; }
+  m.items.push(o); await mySave(); myOpen(m.id); toast(TT`'${nm}'을(를) 넣었어요`, 1800); }
+async function myAddImgs(files, cam){ const L = await myLoad(), m = L.find(q => q.id === myCur); if(!files.length || !m) return; let n = 0, skip = 0;
+  for(const file of files){ let r; try{ r = await shrinkImage(file, 2200); }catch(_){ toast(T('사진을 열지 못했어요'), 3000); continue; }
+    const nm = await unitAsk(files.length > 1 ? TT`제목을 적어 주세요 (${files.indexOf(file) + 1}/${files.length})` : T('제목을 적어 주세요'), T('제목을 적어야 들어가요 · 목록에 보일 이름이에요'), ''); if(nm == null){ skip++; continue; }
+    const o = {id: uid6(), n: nm, k: 'img', w: r.w, h: r.h}; if(!await kv.set('mn2-myt-' + o.id, r.src)){ toast(T('기기 저장 공간이 부족해요'), 4000); break; } m.items.push(o); n++; }
+  await mySave(); myOpen(m.id); if(n) toast(TT`${n}개를 넣었어요`, 1600); else if(skip) toast(T('제목을 적지 않아서 넣지 않았어요'), 2200); }
+/* 노트에 넣기: 가로가 화면 가로의 60% (작은 사진은 흐려지지 않게 원래 크기의 두 배까지만) */
+function myPlace(src, iw, ih, cap){ imgOf(src); snap(); const Wr = $('wrap'), pad = 10, vw = Math.min(LW, Wr.clientWidth/scale), vh = Wr.clientHeight/scale, vl = Wr.scrollLeft/scale, vt = Wr.scrollTop/scale, a = ih/iw;
+  let w = vw*0.6/2; if(cap) w = Math.min(w, iw*2/scale/2); let h = w*a; const hm = (vh - 2*pad)/2*0.94; if(h > hm){ w *= hm/h; h = hm; }
+  const s = {t: 'img', src, x: Math.max(vl + pad + w, vl + vw/2), y: vt + pad + h + 56, w, h, c: '#111111', f: false, lw: 0}; if(s.y + h > LH - 8) s.y = Math.max(h + 8, LH - 8 - h);
+  P().shapes.push(s); setTool('sel'); autoSel = true; selSet = {strokes: [], shapes: [s], riders: []}; selBox(); renderBg(); renderInk(); touch(); }
+async function myUse(m, o){ let data = null; try{ data = await kv.get('mn2-myt-' + o.id); }catch(_){} if(!data){ toast(T('파일을 찾지 못했어요. 지우고 다시 넣어 주세요'), 3500); return; }
+  if(o.k === 'img'){ xClose(); const im = new Image(); im.onload = () => myPlace(data, im.naturalWidth, im.naturalHeight, true); im.src = data; return; }
+  const put = async p => { xClose(); toast(T('불러오는 중…'), 1200); try{ const L = await loadPdfJs(), doc = await L.getDocument(pdfOpts(new Uint8Array(data.slice(0)))).promise, page = await doc.getPage(p), vp = page.getViewport({scale: 1}), cv = document.createElement('canvas');
+      await renderPageSafe(page, Math.min(3, 1800/vp.width), cv); const c2 = document.createElement('canvas'); c2.width = cv.width; c2.height = cv.height; const x = c2.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c2.width, c2.height); x.drawImage(cv, 0, 0);
+      const src = c2.toDataURL('image/jpeg', 0.9); try{ doc.destroy(); }catch(_){} myPlace(src, c2.width, c2.height, false); }catch(e){ toast(T('PDF 쪽을 그리지 못했어요'), 3500); } };
+  if((o.pages || 1) <= 1){ put(1); return; }
+  const c = xOpen(`<h3 class="uaT">${esc(o.n)}<small>${TT`${o.pages}쪽`}</small></h3><p class="xHint">${T('넣을 쪽을 눌러 주세요')}</p><div class="uoGrid myPg">${[...Array(o.pages)].map((_, i) => `<button class="uoIt on" data-p="${i + 1}"><b>${i + 1}${T('쪽')}</b></button>`).join('')}</div><div class="xBtns"><button id="myBk">${T('← 목록')}</button></div>`, true);
+  $('myBk').onclick = () => myOpen(m.id); c.querySelectorAll('[data-p]').forEach(b => b.onclick = () => put(+b.dataset.p)); }
+myDraw();
+
 /* ---------- 5) 교재 단원 책갈피: 쪽 막대 위 눈금 · 단원 목록 · 직접 표시 ---------- */
 const UNIT_K = 'mn2-units-';
 let unitCache = {};
@@ -13767,27 +14024,62 @@ function unitList(u){ const del = new Set(u.del || []), m = new Map(); (u.auto |
 async function unitSave(id, u){ unitCache[id] = u; try{ await kv.set(UNIT_K + id, u); }catch(_){} }
 { const bar = document.querySelector('#bkPagePane .pvBar'); if(bar && !$('pvUnits')){ const strip = document.createElement('div'); strip.id = 'pvUnits'; const rg = $('pvRange'), w = document.createElement('span'); w.id = 'pvRangeW'; rg.before(w); w.appendChild(rg); w.appendChild(strip);
     const btn = document.createElement('button'); btn.id = 'pvUnitBtn'; btn.textContent = T('단원 ▾'); bar.appendChild(btn); btn.onclick = () => unitMenu(btn); } }
-async function unitStrip(){ const bk = bookCur, s = $('pvUnits'); if(!bk || !s) return; const N = +$('pvRange').max || 1, L = unitList(await unitsOf(bk.id));
-  s.innerHTML = L.map(u => `<button class="uTick ${u.p <= pvPage && !L.some(o => o.p > u.p && o.p <= pvPage) ? 'on' : ''}" data-up="${u.p}" style="left:${N > 1 ? (u.p - 1)/(N - 1)*100 : 0}%" title="${esc(u.n)} · ${u.p}"><i></i><span>${esc(u.n)}</span></button>`).join('');
+async function unitStrip(){ const bk = bookCur, s = $('pvUnits'); if(!bk || !s) return; const N = +$('pvRange').max || 1, U85 = await unitsOf(bk.id), L = unitList(U85);
+  s.innerHTML = L.map(u => `<button class="uTick ${u.p <= pvPage && !L.some(o => o.p > u.p && o.p <= pvPage) ? 'on' : ''} ${setsOf(U85, u.p).length ? 'hasSet' : ''}" data-up="${u.p}" style="left:${N > 1 ? (u.p - 1)/(N - 1)*100 : 0}%" title="${esc(u.n)} · ${u.p}"><i></i><span>${esc(u.n)}</span></button>`).join('');
   s.classList.toggle('empty', !L.length);
   document.querySelector('#bkPagePane .pvBar').classList.toggle('hasU', !!L.length);
   { const w = s.clientWidth || 400; let minGap = 1e9; for(let i = 1; i < L.length; i++) minGap = Math.min(minGap, (L[i].p - L[i-1].p)/Math.max(1, N - 1)*w); s.classList.toggle('dense', minGap < 95); }
-  s.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { pvShow(+b.dataset.up); toast(b.title.split(' · ')[0], 1400); });
-  const curU = L.filter(u => u.p <= pvPage).pop(); $('pvTot').textContent = '/ ' + N + (curU ? ' · ' + curU.n : ''); }
+  s.querySelectorAll('[data-up]').forEach(b => { let lt = null, held = false; const x = L.find(o => o.p === +b.dataset.up);
+    b.onpointerdown = () => { held = false; clearTimeout(lt); lt = setTimeout(() => { held = true; unitAct(x); }, 520); }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => clearTimeout(lt); b.oncontextmenu = e => e.preventDefault();
+    b.onclick = () => { if(held){ held = false; return; } pvShow(+b.dataset.up); toast(b.title.split(' · ')[0], 1400); }; });
+  const curU = L.filter(u => u.p <= pvPage).pop(), tot = $('pvTot'); tot.innerHTML = '<b>/ ' + N + '</b>' + (curU ? '<i>' + esc(curU.n) + '</i>' : ''); tot.title = curU ? curU.n : ''; }
+/* 11.85: 단원마다 문제 묶음 (고른 쪽·잘라낸 자리만 기억) */
+function setsOf(u, p){ return ((u && u.sets) || {})[p] || []; }
+async function unitAct(x){ const bk = bookCur; if(!bk || !x) return; const u = await unitsOf(bk.id), S = setsOf(u, x.p), n = pvSel.length;
+  const c = xOpen(`<h3 class="uaT">${esc(x.n)}<small>${x.p}${T('쪽')}</small></h3><div class="uaBtns"><button id="uaSave" class="${n ? '' : 'dim'}"><b>${T('지금 고른 것을 묶음으로 저장')}</b><small>${n ? TT`고른 것 ${n}개` : T('먼저 쪽을 눌러 골라 주세요')}</small></button><button id="uaSets" class="${S.length ? '' : 'dim'}"><b>${T('저장한 묶음 보기')}</b><small>${S.length ? TT`${S.length}개` : T('아직 없어요')}</small></button><button id="uaName"><b>${T('단원 이름 바꾸기')}</b></button><button id="uaDel" class="red"><b>${T('단원 표시 지우기')}</b></button></div><div class="xBtns"><button id="uaX">${T('닫기')}</button></div>`);
+  $('uaX').onclick = xClose;
+  $('uaSave').onclick = async () => { if(!pvSel.length){ toast(T('먼저 쪽을 눌러 골라 주세요'), 2200); return; } const nm = await unitAsk(T('묶음 이름'), T('예: 대표 유형, 숙제, 틀린 문제'), ''); if(nm == null) return;
+    u.sets = u.sets || {}; const arr = u.sets[x.p] = u.sets[x.p] || []; arr.push({id: uid6(), n: nm, it: pvSel.map(q => ({p: q.p, r: q.r.map(v => Math.round(v*1e4)/1e4), ...(q.whole ? {w: 1} : {})})).sort((a, b) => a.p - b.p)}); await unitSave(bk.id, u); unitStrip(); toast(TT`'${nm}' 묶음을 저장했어요`, 1800); unitSets(x); };
+  $('uaSets').onclick = () => { if(!S.length){ toast(T('아직 저장한 묶음이 없어요'), 2000); return; } unitSets(x); };
+  $('uaName').onclick = async () => { const nm = await unitAsk(T('단원 이름 바꾸기'), '', x.n); if(nm == null) return; u.man = (u.man || []).filter(a => a.p !== x.p).concat({p: x.p, n: nm}); u.del = (u.del || []).filter(q => q !== x.p); await unitSave(bk.id, u); unitStrip(); toast(T('이름을 바꿨어요'), 1400); };
+  $('uaDel').onclick = async () => { xClose(); if(!await dialog({title: T('단원 표시 지우기'), text: TT`'${x.n}' 표시를 지울까요?` + (S.length ? '\n' + TT`이 단원에 저장한 묶음 ${S.length}개도 같이 지워져요.` : ''), ok: T('지우기'), danger: true})) return;
+    u.man = (u.man || []).filter(a => a.p !== x.p); if((u.auto || []).some(a => a.p === x.p)) u.del = [...new Set((u.del || []).concat(x.p))]; if(u.sets) delete u.sets[x.p]; await unitSave(bk.id, u); unitStrip(); toast(T('지웠어요'), 1200); }; }
+/* 이름 적는 창 — 칸을 넓고 크게 */
+function unitAsk(title, hint, val){ return new Promise(res => { const c = xOpen(`<h3>${esc(title)}</h3>${hint ? `<p class="xHint">${esc(hint)}</p>` : ''}<input id="uqIn" class="uqIn" type="text" maxlength="40" autocomplete="off"><div class="xBtns"><button id="uqX">${T('취소')}</button><button id="uqOk" class="pri">${T('저장')}</button></div>`); const i = $('uqIn'); i.value = val || ''; setTimeout(() => { try{ i.focus(); i.select(); }catch(_){} }, 60);
+    const ok = () => { const v = i.value.trim().slice(0, 40); if(!v){ i.focus(); return; } xClose(); res(v); }; $('uqOk').onclick = ok; i.onkeydown = e => { if(e.key === 'Enter') ok(); }; $('uqX').onclick = () => { xClose(); res(null); }; }); }
+async function unitSets(x){ const bk = bookCur; if(!bk) return; const u = await unitsOf(bk.id), S = setsOf(u, x.p);
+  if(!S.length){ xClose(); return; }
+  const c = xOpen(`<h3 class="uaT">${esc(x.n)}<small>${T('저장한 묶음')}</small></h3><div class="usList">${S.map((q, i) => `<div class="usRow" data-i="${i}"><button class="usGo"><b>${esc(q.n)}</b><small>${TT`${q.it.length}개`} · ${[...new Set(q.it.map(o => o.p))].slice(0, 6).join(', ')}${new Set(q.it.map(o => o.p)).size > 6 ? ' …' : ''}${T('쪽')}</small></button><button class="usNm">${T('이름')}</button><button class="usDel" title="${T('지우기')}">×</button></div>`).join('')}</div><div class="xBtns"><button id="usX">${T('닫기')}</button></div>`);
+  $('usX').onclick = xClose;
+  c.querySelectorAll('.usRow').forEach(row => { const q = S[+row.dataset.i];
+    row.querySelector('.usGo').onclick = () => unitSetOpen(x, q);
+    row.querySelector('.usNm').onclick = async () => { const nm = await unitAsk(T('묶음 이름 바꾸기'), '', q.n); if(nm != null){ q.n = nm; await unitSave(bk.id, u); } unitSets(x); };
+    row.querySelector('.usDel').onclick = async () => { xClose(); if(await dialog({title: T('묶음 지우기'), text: TT`'${q.n}' 묶음을 지울까요?\n교재와 노트는 그대로예요.`, ok: T('지우기'), danger: true})){ u.sets[x.p] = S.filter(o => o !== q); if(!u.sets[x.p].length) delete u.sets[x.p]; await unitSave(bk.id, u); unitStrip(); } unitSets(x); }; }); }
+function unitSetOpen(x, q){ const on = q.it.map(() => true);
+  const c = xOpen(`<h3 class="uaT">${esc(q.n)}<small>${esc(x.n)}</small></h3><p class="xHint">${T('넣을 것만 남기고 눌러서 빼 주세요.')}</p><div class="xBtns usTop"><button id="uoAll">${T('모두 고르기')}</button><button id="uoNone">${T('모두 빼기')}</button></div><div class="uoGrid">${q.it.map((o, i) => `<button class="uoIt on" data-i="${i}"><b>${o.p}${T('쪽')}</b><small>${o.w ? T('쪽 전체') : T('잘라낸 부분')}</small></button>`).join('')}</div><div class="xBtns"><button id="uoBack">${T('← 묶음 목록')}</button><button id="uoSee">${T('고른 채로 쪽 보기')}</button><button id="uoGo" class="pri"></button></div>`, true);
+  const sync = () => { c.querySelectorAll('.uoIt').forEach(b => b.classList.toggle('on', on[+b.dataset.i])); const n = on.filter(Boolean).length; $('uoGo').textContent = n ? TT`${n}개 노트에 넣기` : T('노트에 넣기'); };
+  c.querySelectorAll('.uoIt').forEach(b => b.onclick = () => { on[+b.dataset.i] = !on[+b.dataset.i]; sync(); });
+  $('uoAll').onclick = () => { on.fill(true); sync(); }; $('uoNone').onclick = () => { on.fill(false); sync(); }; $('uoBack').onclick = () => unitSets(x);
+  const take = () => { const it = q.it.filter((_, i) => on[i]); if(!it.length){ toast(T('넣을 것을 하나 이상 골라 주세요'), 2200); return false; }
+    pvSel = it.slice(0, BOOK_MAX).map((o, i) => o.w ? {p: o.p, r: [0, 0, 1, 1], whole: true, key: o.p + ':whole'} : {p: o.p, r: o.r.slice(), own: true, key: o.p + ':own' + Date.now() + i, lab: TT`${o.p}쪽`});
+    if(it.length > BOOK_MAX) toast(TT`한 번에 ${BOOK_MAX}개까지만 넣어요 · 앞의 ${BOOK_MAX}개를 골랐어요`, 3200); xClose(); return true; };
+  $('uoSee').onclick = () => { if(take()) pvShow(pvSel[0].p); };
+  $('uoGo').onclick = () => { if(take()) $('bookGo').click(); }; sync(); }
 { const ps = pvShow; pvShow = async function(p){ const r = await ps(p); try{ await unitStrip(); }catch(_){} return r; }; }
-async function unitMenu(anchor){ const bk = bookCur; if(!bk) return; const u = await unitsOf(bk.id), L = unitList(u), r = anchor.getBoundingClientRect();
-  popMenu(Math.max(8, Math.min(r.left, innerWidth - 320)), r.bottom, [...L.map(x => ({t: `${x.n}  ·  ${x.p}${LANG === 'ko' ? '쪽' : ''}`, f: () => pvShow(x.p)})),
-    {t: T('＋ 지금 쪽을 단원 시작으로 표시'), f: () => unitAdd(pvPage)},
-    ...(L.length ? [{t: T('단원 고치기 · 지우기'), f: unitEdit}] : []),
-    ...(u.auto == null ? [{t: u.scan ? T('스캔본이라 자동으로 못 찾아요 · 직접 표시해 주세요') : T('단원 자동 찾기는 쉬는 틈에 해요 (아직 안 함)'), f: () => {}}] : [])]); }
-async function unitAdd(p){ const bk = bookCur; if(!bk) return; const n = await dialog({title: TT`${p}쪽을 단원 시작으로`, text: T('단원 이름을 써 주세요 (예: 5. 명제)'), input: '', ok: T('표시')}); if(n == null || !String(n).trim()) return;
+async function unitMenu(anchor){ const bk = bookCur; if(!bk) return; const u = await unitsOf(bk.id), L = unitList(u);
+  const c = xOpen(`<h3>${T('단원')}</h3>${L.length ? `<p class="xHint">${T('누르면 그 쪽으로 가요 · 길게 누르거나 ⋯ 을 누르면 묶음 저장·이름 바꾸기·지우기')}</p>` : ''}<div class="umList">${L.map((x, i) => `<div class="umRow ${x.p <= pvPage && !L.some(o => o.p > x.p && o.p <= pvPage) ? 'on' : ''}" data-i="${i}"><button class="umGo"><b>${esc(x.n)}</b><small>${x.p}${T('쪽')}${setsOf(u, x.p).length ? ' · ' + TT`묶음 ${setsOf(u, x.p).length}개` : ''}</small></button><button class="umMore" aria-label="${T('더 보기')}">⋯</button></div>`).join('') || `<p class="bkEmpty">${u.auto == null ? (u.scan ? T('스캔본이라 자동으로 못 찾아요 · 직접 표시해 주세요') : T('단원 자동 찾기는 쉬는 틈에 해요 (아직 안 함)')) : T('아직 표시한 단원이 없어요.')}</p>`}</div><div class="xBtns"><button id="umAdd">${TT`＋ 지금 쪽(${pvPage}쪽)을 단원 시작으로`}</button>${L.length ? `<button id="umEd">${T('한꺼번에 고치기')}</button>` : ''}<button id="umX">${T('닫기')}</button></div>`, true);
+  $('umX').onclick = xClose; $('umAdd').onclick = () => { xClose(); unitAdd(pvPage); }; if($('umEd')) $('umEd').onclick = unitEdit;
+  c.querySelectorAll('.umRow').forEach(row => { const x = L[+row.dataset.i], go = row.querySelector('.umGo'); let lt = null, held = false;
+    go.onpointerdown = () => { held = false; clearTimeout(lt); lt = setTimeout(() => { held = true; unitAct(x); }, 520); }; go.onpointerup = go.onpointerleave = go.onpointercancel = () => clearTimeout(lt); go.oncontextmenu = e => e.preventDefault();
+    go.onclick = () => { if(held){ held = false; return; } xClose(); pvShow(x.p); }; row.querySelector('.umMore').onclick = () => unitAct(x); }); }
+async function unitAdd(p){ const bk = bookCur; if(!bk) return; const n = await unitAsk(TT`${p}쪽을 단원 시작으로`, T('단원 이름을 써 주세요 (예: 5. 명제)'), ''); if(n == null) return;
   const u = await unitsOf(bk.id); u.man = (u.man || []).filter(a => a.p !== p).concat({p, n: String(n).trim().slice(0, 40)}); u.del = (u.del || []).filter(x => x !== p); await unitSave(bk.id, u); unitStrip(); toast(T('단원을 표시했어요'), 1400); }
 async function unitEdit(){ const bk = bookCur; if(!bk) return; const u = await unitsOf(bk.id), L = unitList(u);
-  const c = xOpen(`<h3>${T('단원 고치기 · 지우기')}</h3><div class="unEd">${L.map((x, i) => `<div class="unRow" data-i="${i}"><input value="${esc(x.n)}" maxlength="40"><input type="number" min="1" value="${x.p}" class="unP"><button class="unDel" title="${T('지우기')}">×</button></div>`).join('')}</div><div class="xBtns"><button id="unX">${T('취소')}</button><button id="unOk" class="pri">${T('저장')}</button></div>`);
+  const c = xOpen(`<h3>${T('단원 고치기 · 지우기')}</h3><div class="unEd">${L.map((x, i) => `<div class="unRow" data-i="${i}" data-p0="${x.p}"><input class="unN" type="text" value="${esc(x.n)}" maxlength="40" placeholder="${T('단원 이름')}"><input type="number" min="1" value="${x.p}" class="unP"><span class="unPg">${T('쪽')}</span><button class="unDel" title="${T('지우기')}">×</button></div>`).join('')}</div><div class="xBtns"><button id="unX">${T('취소')}</button><button id="unOk" class="pri">${T('저장')}</button></div>`, true);
   c.querySelectorAll('.unDel').forEach(b => b.onclick = () => b.parentNode.classList.toggle('gone'));
   $('unX').onclick = xClose;
-  $('unOk').onclick = async () => { const man = [], del = new Set((u.auto || []).map(a => a.p)); c.querySelectorAll('.unRow').forEach(row => { if(row.classList.contains('gone')) return; const n = row.querySelector('input').value.trim(), p = +row.querySelector('.unP').value | 0; if(n && p > 0) man.push({p, n}); });
-    u.man = man; u.del = [...del]; await unitSave(bk.id, u); xClose(); unitStrip(); toast(T('저장했어요'), 1200); }; }
+  $('unOk').onclick = async () => { const man = [], del = new Set((u.auto || []).map(a => a.p)); const sets = {}; c.querySelectorAll('.unRow').forEach(row => { if(row.classList.contains('gone')) return; const n = row.querySelector('input').value.trim(), p = +row.querySelector('.unP').value | 0; if(n && p > 0){ man.push({p, n}); const old = setsOf(u, +row.dataset.p0); if(old.length) sets[p] = (sets[p] || []).concat(old); } });
+    u.man = man; u.del = [...del]; u.sets = sets; await unitSave(bk.id, u); xClose(); unitStrip(); toast(T('저장했어요'), 1200); }; }
 /* 자동 찾기: 손이 쉬는 틈에만, 교재 하나씩 — PDF 안 목차(책갈피)가 있으면 그걸 쓰고, 없으면 큰 글씨의 단원 제목을 찾음. 스캔본은 건너뜀 */
 const UNIT_RE = /^\s*(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]|[IVX]{1,4}|0?\d{1,2}|제\s*\d+\s*장|\d+\s*단원|CHAPTER\s*\d+|Chapter\s*\d+|PART\s*\d+|Part\s*\d+)\s*[.．\-·:]?\s*[가-힣A-Za-z]/;
 async function unitScanBook(bk, alive){
