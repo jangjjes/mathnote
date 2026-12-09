@@ -1060,6 +1060,23 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 .myAddRow button{flex:1;min-width:120px;min-height:44px;border:1px dashed #cbd5e1;border-radius:12px;background:#f8fafc;font-size:14.5px}
 #xCard .redT{color:#dc2626}
 .myPg{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+
+/* 11.88: 내 수업 도구 — 미리 보기 · 메뉴 목록 */
+.myGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;max-height:56vh}
+.myIt{align-items:stretch;padding:8px;gap:6px;min-height:0}
+.myIt img,.myIt .myPh{width:100%;aspect-ratio:1/1.1;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #e5e7eb;background:#f8fafc;display:block}
+.myPh{display:flex!important;align-items:center;justify-content:center;color:#94a3b8;font-weight:700;font-size:15px}
+.myIt b{font-size:14px;text-align:center;align-self:center}
+.myIt small{align-self:center}
+.myFolders{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.myFd{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid #f5d48a;border-radius:12px;background:#fff8e6;font-size:14.5px}
+.myFd i{font-style:normal;color:#b45309}.myFd b{font-weight:600}.myFd small{color:var(--mut)}
+.meIt{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.meIt img,.meIt .myPh{flex:none;width:44px;height:48px;aspect-ratio:auto;object-fit:cover;object-position:top;border-radius:6px;border:1px solid #e5e7eb;font-size:11px}
+.meIt span{min-width:0;display:flex;flex-direction:column}
+.meIt b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meIt small{font-size:12px;color:var(--mut)}
+#xCard .myS,#xCard .myI{max-height:30vh}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 </head>
@@ -1361,7 +1378,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.87';
+const APP_VER = '11.89';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -4001,6 +4018,7 @@ let evBtnMode = false;
 ['pointerdown','pointermove','pointerup'].forEach(t => window.addEventListener(t, e => { if(e.pointerType === 'pen'){ lastPenT = Date.now(); if(e.buttons & 32) evBtnMode = true; } }, true));
 const touches = new Map(); let gesture = null;
 function cancelTouchStroke(){
+  if(lasso && lasso.touch){ lasso = null; activeId = null; try{ clearTimeout(lpPasteT); }catch(_){} try{ clearLive(); }catch(_){} renderInk(); }   /* 11.89: 손가락 올가미를 시작했다가 두 손가락 넘기기가 되면 파란 점선 조각이 남던 것 */
   if(stroke && stroke.touch){ const i = P().strokes.lastIndexOf(stroke); if(i >= 0) P().strokes.splice(i,1); undoStack.pop(); updateUR(); stroke = null; activeId = null; renderInk(); }
 }
 function gestureMove(){
@@ -4183,7 +4201,7 @@ $('wrap').addEventListener('pointerdown', e => {
     // 3) 그래프를 넣은 직후 빈 곳에 펜을 대면 바로 펜으로
     {
       if(e.pointerType === 'touch' && penSeen) return;   // 손바닥 무시
-      lasso = [[x,y]]; if(tapPick && (tapPick.th || tapPick.h)) lasso.tap = tapPick; activeId = e.pointerId; try{ inkC.setPointerCapture(e.pointerId); }catch(_){}
+      lasso = [[x,y]]; lasso.touch = e.pointerType === 'touch'; if(tapPick && (tapPick.th || tapPick.h)) lasso.tap = tapPick; activeId = e.pointerId; try{ inkC.setPointerCapture(e.pointerId); }catch(_){}
       // 빈 곳을 꾹 누르면 '붙여넣기' 말풍선
       clearTimeout(lpPasteT);
       if(clip || sysHasImage()){ const L = lasso, cx0 = e.clientX, cy0 = e.clientY; lpPasteT = setTimeout(() => { if(lasso === L && lasso.every(q => Math.hypot(q[0]-x, q[1]-y) < 10/scale)){ lasso = null; activeId = null; renderInk(); showPasteBub(x, y); } }, 550); }
@@ -7334,7 +7352,7 @@ function evictImgs(){ clearTimeout(imgEvT); imgEvT = setTimeout(() => { if(!note
 /* 11.59: 바로 앞뒤 쪽 그림을 미리 불러 둠 — 넘기자마자 교재 그림까지 같이 보이게 */
 function preloadNear(){ clearTimeout(preloadNear.t); preloadNear.t = setTimeout(() => { if(!note) return; [cur + 1, cur - 1, cur + 2].forEach(k => { const pg = pages[k]; if(pg) pg.shapes.forEach(s => { if(s.t === 'img' && s.src && !imgCache[s.src]){ const im = new Image(); imgCache[s.src] = im; im.onload = () => { if(note && pages[cur] && pages[cur].shapes.some(q => q.src === s.src)) renderBg(); }; im.src = s.src; try{ im.decode && im.decode().catch(() => {}); }catch(_){} } }); }); }, 120); }
 function go(i, dir){
-  hidePasteBub(); cur = Math.max(0, Math.min(pages.length-1, i)); sel = null; selSet = null; renderAll(); evictImgs(); pageFit(); preloadNear();
+  hidePasteBub(); cur = Math.max(0, Math.min(pages.length-1, i)); sel = null; selSet = null; if(lasso){ lasso = null; activeId = null; try{ clearLive(); }catch(_){} }   /* 11.89: 쪽을 넘기면 그리던 올가미 조각을 지움 */ renderAll(); evictImgs(); pageFit(); preloadNear();
   if(dir && !turnNoAnim && $('wrap').animate) $('wrap').animate([{transform:`translateX(${dir*60}px)`, opacity:.25},{transform:'none', opacity:1}], {duration:200, easing:'ease-out'});
 }
 function newPageAfter(){
@@ -11974,6 +11992,8 @@ function helpGuide(){
       L(`그 아래 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs below.`),
       L(`<b>초등부 도구</b>는 모두 직접 만져 보는 놀이예요. <b>쌓기나무</b>(초등부 탭 맨 아래)는 오른쪽 위 칸을 눌러 쌓고(10층까지), + − 로 가로·세로 칸을 10칸까지 늘리고, 쌓기 / 빼기 단추로 올리고 내려요. 보라 점으로 돌려 보면 위 · 앞 · 옆 면의 색이 달라서 어느 쪽에서 본 모양인지 알 수 있어요. <b>겉넓이와 부피</b>는 그림 하나에서 위 단추로 부피 ↔ 겉넓이를 바꾸고 아래 + − 로 가로·세로·높이를 바꿔요. 시계는 바늘을 돌리고, 분수는 칸을 눌러 색칠하고, 칠교 · 펜토미노는 조각을 끌어 맞춰요. 맞추면 <b>★ 표시</b>가 나와요.`, `All <b>12 elementary tools</b> are hands-on: tap to stack cubes, turn the clock hands, tap cells to shade fractions, drag tangram and pentomino pieces. A <b>★</b> appears when you get it right.`),
       L(`<b>움직이는 그림</b>: ${hpT('수학 아트')} · ${hpT('과학')}에는 아래 <b>주황 막대</b>를 끌면 움직이는 그림이 들어 있어요(푸리에 그림, 프랙털, 파동, 렌즈, 행성 운동 등). 설정 ▾의 <b>▶ 움직여 보기</b>를 누르면 저절로 움직여요. 푸리에 그림·스피로그래프·장미 곡선·리사주 곡선은 막대가 <b>그려진 만큼(0~100%)</b>이라, 막대를 끌면 곡선이 따라 그려져요. 원 개수·k 같은 값은 설정 ▾에서 골라요.`, `<b>Moving figures / Math art</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')} hold figures that move when you drag the <b>orange bar</b> (Fourier drawings, fractals, waves, lenses, orbits and more). <b>▶ Play</b> in Settings ▾ animates them.`),
+      L(`<b>11.89에서 바뀐 것</b>: 올가미를 고른 채 두 손가락으로 쪽을 넘기면 화면에 파란 점선 조각이 남던 것을 고쳤어요.`, `<b>New in 11.89</b>: fixed small blue dashed marks left on the page when turning pages with two fingers while the lasso tool is selected.`),
+      L(`<b>11.88에서 바뀐 것</b>: <b>내 수업 도구</b>(이름이 바뀌었어요)를 다시 만들었어요. 수업 도구 맨 위의 <b>메뉴 목록</b>에서 메뉴를 추가 · 이름 바꾸기 · 지우기 하고, 메뉴를 누르면 그 안에 <b>하위 폴더</b>와 활동지(PDF · 사진 · 카메라)를 넣고 고치고 지워요. 만들어 둔 메뉴 단추를 누르면 넣어 둔 것이 <b>미리 보기 그림</b>으로 떠서, 누르면 바로 노트에 들어가요(관리 단추로 그 메뉴를 고치러 가요). <b>책장 고양이</b>는 물고기 놀이를 한 뒤 캣타워를 타고 액자 오른쪽 아래 선반까지 올라가서, 그림 옆으로 뛰어 붙어 타고 올라가요.`, `<b>New in 11.88</b>: <b>My lesson tools</b> rebuilt — a <b>Menu list</b> to add, rename and delete menus, sub-folders and worksheets; tapping a menu shows <b>thumbnails</b> you tap to insert. After the fish toy, the shelf cat climbs the tower to the shelf by the frame, jumps to the picture's side and climbs up.`),
       L(`<b>11.87에서 바뀐 것</b>: 그래프의 <b>역함수 · 합성함수</b>에서 두 곡선이 같이 나오는 그림(지수·로그, 이차·무리)은 <b>색 바꾸기</b>로 문지른 곡선만 색이 바뀌어요. 두 곡선 색을 따로 정할 수 있어요(올가미로 고른 뒤 색을 누르면 둘 다 같은 색이 돼요).`, `<b>New in 11.87</b>: in the inverse-function pairs (exp·log, quadratic·root) the recolor tool changes only the curve you rub, so the two curves can have different colors.`),
       L(`<b>11.86에서 바뀐 것</b>: 수업 도구 맨 위에 <b>내 도구</b>가 생겼어요. <b>＋ 메뉴 만들기</b>로 메뉴를 만들어 이름을 붙이고, 그 안에 내 활동지를 <b>PDF 넣기 · 사진 넣기 · 카메라로 찍기</b>로 넣어 둬요(제목을 꼭 적어야 들어가요). 메뉴를 누르면 제목이 단추로 쭉 뜨고, 누르면 노트에 화면 가로의 60% 크기로 들어가요(작은 사진은 흐려지지 않게 두 배까지만 키워요). 여러 쪽 PDF는 넣을 쪽을 골라요. <b>편집</b>을 누르면 이름 바꾸기 · 지우기를 할 수 있어요. 내 도구는 이 기기에만 저장돼요. <b>활동지</b>의 식은 수식 글씨로 더 크게 나오고 지수는 위첨자로 보여요.`, `<b>New in 11.86</b>: <b>My tools</b> at the top of the lesson tools — make your own menus and add your worksheets by <b>PDF, photo or camera</b> (a title is required). Tap a title to put it on the page at 60% of the screen width. Stored on this device only. Worksheet formulas are larger with real superscripts.`),
       L(`<b>11.85에서 바뀐 것</b>: 처음 쓰는 분의 화면이 간단해졌어요 — 화면은 <b>세로</b>, 툴바에는 펜 · 선 · 형광펜 · 지우개 · 색 · 굵기 · 그래프 · 올가미 · 색 바꾸기 · 되돌리기만 있고, 나머지 단추는 <b>툴바 설정</b>에서 켜요(전부터 쓰던 기기는 그대로예요). 수업 도구의 그림과 활동지는 처음에 <b>화면 가로의 60%</b> 크기로 떠요(메모지 · 가리개 · 스티커 · 표는 그대로). <b>활동지</b>는 지금 화면 방향에 맞는 것 하나만 보이고, 우함수·기함수 / 복이차방정식 / 그래프 그리기에도 세로용이 생겼어요. <b>타이머</b>는 모양을 먼저 고르고, 흰색으로 깔끔해졌어요. <b>교재</b>: 쪽 막대 옆 단원 이름 칸의 너비가 고정됐고, <b>단원 ▾</b> 목록에서 단원을 길게 누르거나 ⋯ 을 누르면 <b>지금 고른 쪽을 묶음으로 저장</b>(대표 유형 · 숙제처럼 이름을 붙여 여러 개) · 저장한 묶음 보기 · 이름 바꾸기 · 지우기가 나와요. 묶음을 열면 쪽 목록에서 넣을 것만 골라 노트에 넣어요. 교재 창에 <b>기출</b> 갈래가 생겼어요 — 시험 → 시행 연도 → 학년 → 과목 → 학교 이름 순서로 넣고, 같은 순서로 찾아요. <b>책장</b>: 꾸미지 않았으면 액자만 있는 깔끔한 책장이고, 동물을 넣으면 TV · 청소기 · 실내 자전거 · 옷걸이가 생겨요(자전거 안장과 TV 다이에 올라가고, TV 위는 고양이만). 책장 설정에서 교재 · 수업 도구를 끄면 노트 안의 그 단추도 사라져요. 액자가 조금 작아졌고, 모아 보기 · 수업 도구 아이콘이 바뀌었어요.`, `<b>New in 11.85</b>: a simpler start for new users — portrait screen and a short toolbar (pen, line, highlighter, eraser, colors, sizes, graph, lasso, recolor, undo/redo); turn on the rest in <b>Toolbar settings</b> (existing devices keep their setup). Lesson figures and worksheets first appear at <b>60% of the screen width</b>. <b>Worksheets</b> show only the version for the current screen direction. The <b>timer</b> asks for a shape first and has a clean white look. <b>Textbooks</b>: long-press a unit (or tap ⋯) in the <b>Units</b> list to save the selected pages as a named set, open saved sets, rename or delete. A new <b>Past exams</b> tab files PDFs by exam → year → grade → subject → school. <b>Shelf</b>: plain with just the frame until you add a pet; pets bring a TV, vacuum, exercise bike and coat rack.`),
@@ -12840,6 +12860,18 @@ function hangFrame(a, short){ if(!R.tower || !R.fb || !R.kb) return false; toHou
   a.q.push({m: 1, x: fx0 + 30 + Math.random()*w*.5, y: ft, top: 1}); ppo(a, Math.random() < .5 ? 'sit' : 'stretch', 1 + Math.random()); a.q.push({m: 1, x: fx0 + 30 + w*(.5 + Math.random()*.5), y: ft, top: 1}); ppo(a, 'sit', .6);
   let best = 1, bd = 1e9; R.lv.forEach((L, q) => { if(L.bub) return; const d = Math.abs(L.y - ft) + (L.y < ft - 150 ? 999 : 0); if(d < bd){ bd = d; best = q + 1; } }); const N = nodeAt(best);
   a.q.push({m: 1, x: fx1 - 18*k, y: ft, top: 1}); a.q.push({m: 1, x: N.x, y: N.y, j: 1, top: 1}); plv(a, best); ppo(a, 'sit', 4); return true; }
+/* 11.88: 물고기 놀이 뒤 — 높은 캣타워를 타고 액자 오른쪽 아래의 마지막 선반까지 올라가 → 그림 오른쪽 옆으로 폴짝 뛰어 붙어 → 타고 올라가 위 테두리를 걷다가 캣타워로 */
+function sideClimb(a){ if(!R.tower || !R.fb || !R.kb) return false; const k = a.k, fx0 = R.fx0 != null ? R.fx0 : (R.fx1 || R.x0) - 160, fx1 = R.fx1 || R.x0, ft = R.ft != null ? R.ft : R.fb - 160; if(R.fb - ft < 60) return false;
+  const yb = R.fb + 22*k, yt = ft + 30*k, ym = (yb + yt)/2; let bi = -1, by = 1e9, ci = -1, cd = 1e9;
+  R.lv.forEach((L, q) => { if(L.bub || L.punch || L.obs) return; if(L.y >= R.fb - 24 && L.y < by){ by = L.y; bi = q; } const d = Math.abs(L.y - yb); if(d < cd){ cd = d; ci = q; } });   // 액자 아래쪽에 있는 선반 가운데 가장 높은 것 (= 액자 오른쪽 아래의 마지막 선반)
+  if(bi < 0 || by - yb > 230*k) bi = ci; if(bi < 0) return false; const N = nodeAt(bi + 1); if(Math.abs(N.y - yb) > 260*k) return false;
+  walkTo(a, bi + 1); a.q.forEach(q => { if(q.m && !q.j && !q.wp) q.wp = 'run'; }); ppo(a, 'crouch', .45, () => { a.flip = 1; });
+  a.q.push({m: 1, x: fx1 - 2*k, y: Math.min(yb, Math.max(yt + 20*k, N.y - 30*k)), j: 1}); plv(a, 'h'); ppo(a, 'cling', .5);
+  a.q.push({fc: ym}); ppo(a, 'cling', .3); a.q.push({fc: yt}); ppo(a, 'cling', .3);
+  a.q.push({m: 1, x: fx1 - 22*k, y: ft, j: 1, top: 1}); ppo(a, 'sit', .8); const w = fx1 - fx0 - 60;
+  a.q.push({m: 1, x: fx0 + 30 + Math.random()*w*.5, y: ft, top: 1}); ppo(a, Math.random() < .5 ? 'sit' : 'stretch', 1 + Math.random()); a.q.push({m: 1, x: fx0 + 30 + w*(.5 + Math.random()*.5), y: ft, top: 1}); ppo(a, 'sit', .6);
+  let best = 1, bd = 1e9; R.lv.forEach((L, q) => { if(L.bub) return; const d = Math.abs(L.y - ft) + (L.y < ft - 150 ? 999 : 0); if(d < bd){ bd = d; best = q + 1; } }); const N2 = nodeAt(best);
+  a.q.push({m: 1, x: fx1 - 18*k, y: ft, top: 1}); a.q.push({m: 1, x: N2.x, y: N2.y, j: 1, top: 1}); plv(a, best); ppo(a, 'sit', 4); return true; }
 /* 11.36: 방울 놀이 뒤 — 숨숨집에서 액자 가운데로 뛰어 붙어 네 발로 기어올라 액자 위로 → 위 테두리 걷다가 높은 캣타워로 */
 function climbFrame(a){ if(!R.tower || !R.fb || !R.kb) return false; toHouseTop(a); const k = a.k, fx0 = R.fx0 != null ? R.fx0 : (R.fx1 || R.x0) - 160, fx1 = R.fx1 || R.x0, hx = (fx0 + fx1)/2, ft = R.ft != null ? R.ft : R.fb - 160;
   if(R.fb - ft < 60) return false;
@@ -13057,7 +13089,7 @@ function pomHit0(P0){ const P = P0 && P0.top ? P0 : R.pom, now = Date.now(); P.a
   const cs = cats().slice(); if(!cs.length) return; const cm = new Map(cs.map(a => [a, pomCost(a, P)])); cs.sort((a, b) => cm.get(a) - cm.get(b));   /* 11.21: 실제로 가는 길 시간으로 — 먼저 도착하는 고양이가 치고 늦게 오는 고양이가 구경 */   /* 10.97: 선반·집에 있던 고양이도 내려와서 반응 */ const a = cs[0];
   pclr(a); if(P.lv === 'h') toHouseTop(a, 1); else if(P.lv) walkTo(a, P.lv); else toFloor(a); const by = P.base ?? R.FL, sx = P.seat ?? P.x + 41*a.k, fl = P.sflip || 1; if(bored){ pgo(a, P.lv ? sx : sx + 30, by); ppo(a, 'sit', 3, () => { a.flip = fl; }); return; }
   if(P.seat != null) a.q.push({m: 1, x: sx, y: by, j: 1}); else pgo(a, sx, by); ppo(a, P.lv ? 'sit' : 'hunt', P.lv ? .4 : 1, () => { a.flip = fl; a.x = sx; }); ppo(a, 'punch', 7.5, () => { a.flip = fl; a.x = sx; }); ppo(a, 'face', 1.4); ppo(a, 'sit', .4, () => { WCH.forEach(b => { if(b.q[0] && b.q[0].p === 'watch') b.q.shift(); }); });   /* 11.42: 더 오래 놀고, 끝나면 구경하던 고양이도 바로 제 할 일로 */   /* 11.40: 노는 시간 두 배 */
-  if(P.frameHang && R.kb){ a.q.push({m: 1, x: R.sx - 10*a.k, y: R.hY, j: 1}); climbFrame(a) || hangFrame(a, 1); }   /* 11.21: 방울 놀이 뒤 액자 밑에 매달려 오른쪽으로 → 높은 캣타워 */
+  if(P.frameHang && R.kb){ if(!sideClimb(a)){ a.q.push({m: 1, x: R.sx - 10*a.k, y: R.hY, j: 1}); climbFrame(a) || hangFrame(a, 1); } }   /* 11.88: 물고기 놀이 뒤에는 캣타워로 올라가 액자 옆으로 뛰어 붙어 타고 올라감 */   /* 11.21: 방울 놀이 뒤 액자 밑에 매달려 오른쪽으로 → 높은 캣타워 */
   else if(P.obs){ toNoteShelf(a) || toFloor(a); ppo(a, 'sit', 4); }   /* 11.42: 왼쪽 선반에서 꼭대기로 뛰어오르기 없앰 */   /* 전망대에 올라갔다가 책장으로 */
   const WT = 24, toward = b => () => { b.flip = P.x > b.x ? -1 : 1; }, WCH = cs.slice(1), last = cs.length > 1 ? cs[cs.length - 1] : null, triEnd = () => { if(last && R.tri){ const x = R.tri.x0 + R.tri.w*.62; toFloor(last); last.q.forEach(q => { if(q.m && !q.j && !q.wp) q.wp = 'run'; }); pgo(last, x, R.FL); ppo(last, 'scratchT', 2.6, () => { last.flip = 1; last.x = x; }); pgo(last, R.tri.x0 + R.tri.w + 26*R.k, R.FL); ppo(last, 'sit', .5); } };   /* 맨 마지막에 온 고양이는 끝나고 삼각 스크래처를 긁고 지나감 */   /* 11.40: 구경도 두 배 · 3~4마리일 때 자리 나누기 */
   if(P.frameHang && R.kb){   /* 물고기: 2·3등은 브릿지에서 (겹치지 않게), 4등은 스크래처 밑에서 구경하다 끝나면 한 번 긁기 */
@@ -13962,58 +13994,86 @@ function elemPanel(at){
 /* ---------- 4) 표 넣기를 수업 도구에도 ---------- */
 { const mp = document.querySelector('#lsMH [data-ch="statP"]'); if(mp && !$('lsTable')){ const b = document.createElement('button'); b.id = 'lsTable'; b.textContent = T('표 만들기'); mp.after(b); b.onclick = () => { closeFlys(); tablePick(); }; } }
 
-/* ---------- 11.86: 내 도구 — 수업 도구에 내 메뉴를 만들고 내 활동지(PDF · 사진 · 카메라)를 넣어 두고 꺼내 쓰기 ---------- */
+/* ---------- 11.88: 내 수업 도구 — 메뉴 · 하위 폴더를 만들어 내 활동지(PDF · 사진 · 카메라)를 넣어 두고, 미리 보기 그림을 눌러 꺼내 쓰기 ---------- */
 let myTools = null;
-async function myLoad(){ if(myTools) return myTools; let v = null; try{ v = await kv.get('mn2-mytools'); }catch(_){} myTools = Array.isArray(v) ? v : []; return myTools; }
+async function myLoad(){ if(myTools) return myTools; let v = null; try{ v = await kv.get('mn2-mytools'); }catch(_){} myTools = Array.isArray(v) ? v : []; myTools.forEach(m => { m.items = m.items || []; m.subs = m.subs || []; m.subs.forEach(q => q.items = q.items || []); }); return myTools; }
 function mySave(){ return kv.set('mn2-mytools', myTools); }
+const myCount = m => m.items.length + (m.subs || []).reduce((a, q) => a + q.items.length, 0);
 async function myDraw(){ const box = $('lsMine'); if(!box) return; const L = await myLoad();
-  box.innerHTML = `<h5>${T('내 도구')}</h5>` + L.map(m => `<button data-my="${m.id}">${esc(m.n)}</button>`).join('') + `<button id="myNew" class="myNew">${T('＋ 메뉴 만들기')}</button>`;
+  box.innerHTML = `<h5>${T('내 수업 도구')}</h5>` + L.map(m => `<button data-my="${m.id}">${esc(m.n)}</button>`).join('') + `<button id="myNew" class="myNew">${T('메뉴 목록')}</button>`;
   box.querySelectorAll('[data-my]').forEach(b => b.onclick = () => { closeFlys(); myOpen(b.dataset.my); });
-  $('myNew').onclick = async () => { closeFlys(); const nm = await unitAsk(T('내 도구 메뉴 만들기'), T('메뉴 이름을 써 주세요 (예: 내 활동지, 1학기 프린트)'), ''); if(nm == null) return; const L2 = await myLoad(), m = {id: uid6(), n: nm.slice(0, 20), items: []}; L2.push(m); await mySave(); myDraw(); myOpen(m.id); }; }
-let myCur = null, myEdit = false;
+  $('myNew').onclick = () => { closeFlys(); myManage(); }; }
+let myCur = null;   // 지금 파일을 넣는 곳 {mid, sid}
 { const mk = (id, acc, cap, multi) => { let i = $(id); if(!i){ i = document.createElement('input'); i.type = 'file'; i.id = id; i.accept = acc; i.hidden = true; if(cap) i.setAttribute('capture', 'environment'); if(multi) i.multiple = true; document.body.appendChild(i); } return i; };
   mk('myPdfIn', 'application/pdf').onchange = e => myAddPdf(e.target.files && e.target.files[0]);
-  mk('myImgIn', 'image/*', 0, 1).onchange = e => myAddImgs([...(e.target.files || [])], false);
-  mk('myCamIn', 'image/*', 1).onchange = e => myAddImgs([...(e.target.files || [])], true); }
-async function myOpen(id){ const L = await myLoad(), m = L.find(q => q.id === id); if(!m){ xClose(); return; } myCur = id;
-  const c = xOpen(`<h3 class="uaT">${esc(m.n)}<small>${T('내 도구')}</small></h3><p class="xHint">${myEdit ? T('고칠 것을 눌러 주세요 — 이름 바꾸기 · 지우기') : m.items.length ? T('누르면 노트에 들어가요') : T('아직 비어 있어요. 아래에서 PDF나 사진을 넣어 주세요.')}</p><div class="myGrid ${myEdit ? 'ed' : ''}">${m.items.map(o => `<button class="myIt" data-it="${o.id}"><b>${esc(o.n)}</b><small>${o.k === 'pdf' ? 'PDF' + (o.pages > 1 ? ' · ' + TT`${o.pages}쪽` : '') : T('사진')}</small></button>`).join('')}</div>
+  mk('myImgIn', 'image/*', 0, 1).onchange = e => myAddImgs([...(e.target.files || [])]);
+  mk('myCamIn', 'image/*', 1).onchange = e => myAddImgs([...(e.target.files || [])]); }
+const myBox = (L, mid, sid) => { const m = L.find(q => q.id === mid); if(!m) return [null, null]; return [m, sid ? (m.subs.find(q => q.id === sid) || null) : null]; };
+const myThumb = o => o.th ? `<img src="${o.th}" alt="">` : `<span class="myPh">${o.k === 'pdf' ? 'PDF' : T('사진')}</span>`;
+/* 쓰기: 메뉴를 누르면 넣어 둔 것이 미리 보기 그림으로 — 누르면 바로 노트에 */
+async function myOpen(mid, sid){ const L = await myLoad(), [m, sub] = myBox(L, mid, sid); if(!m){ xClose(); return; } const C = sub || m;
+  const c = xOpen(`<h3 class="uaT">${esc(sub ? sub.n : m.n)}<small>${sub ? esc(m.n) : T('내 수업 도구')}</small></h3>
+${!sub && m.subs.length ? `<div class="myFolders">${m.subs.map(q => `<button class="myFd" data-sub="${q.id}"><i>▸</i><b>${esc(q.n)}</b><small>${q.items.length}</small></button>`).join('')}</div>` : ''}
+${C.items.length ? `<div class="myGrid">${C.items.map(o => `<button class="myIt" data-it="${o.id}">${myThumb(o)}<b>${esc(o.n)}</b>${o.k === 'pdf' && o.pages > 1 ? `<small>${TT`${o.pages}쪽`}</small>` : ''}</button>`).join('')}</div>` : (!sub && m.subs.length ? '' : `<p class="bkEmpty">${T('아직 비어 있어요. 아래 관리에서 PDF나 사진을 넣어 주세요.')}</p>`)}
+<div class="xBtns">${sub ? `<button id="myUp">← ${esc(m.n)}</button>` : ''}<button id="myMg">${T('관리')}</button><button id="myX">${T('닫기')}</button></div>`, true);
+  $('myX').onclick = xClose; $('myMg').onclick = () => myEditBox(mid, sid); if(sub) $('myUp').onclick = () => myOpen(mid);
+  c.querySelectorAll('.myFd').forEach(b => b.onclick = () => myOpen(mid, b.dataset.sub));
+  c.querySelectorAll('.myIt').forEach(b => b.onclick = () => { const o = C.items.find(q => q.id === b.dataset.it); if(o) myUse(o, () => myOpen(mid, sid)); }); }
+/* 메뉴 목록: 메뉴 추가 · 이름 고치기 · 지우기 · 안으로 들어가기 */
+async function myManage(){ const L = await myLoad();
+  const c = xOpen(`<h3 class="uaT">${T('메뉴 목록')}<small>${T('내 수업 도구')}</small></h3><p class="xHint">${L.length ? T('메뉴를 누르면 안에 하위 폴더와 활동지를 넣고 고칠 수 있어요') : T('아직 메뉴가 없어요. 아래에서 메뉴를 먼저 만들어 주세요.')}</p><div class="usList">${L.map((m, i) => `<div class="usRow" data-i="${i}"><button class="usGo"><b>${esc(m.n)}</b><small>${[m.subs.length ? TT`하위 폴더 ${m.subs.length}개` : '', TT`활동지 ${myCount(m)}개`].filter(Boolean).join(' · ')}</small></button><button class="usNm">${T('이름')}</button><button class="usDel" title="${T('지우기')}">×</button></div>`).join('')}</div><div class="xBtns"><button id="mgAdd" class="pri">${T('＋ 메뉴 추가')}</button><button id="mgX">${T('닫기')}</button></div>`, true);
+  $('mgX').onclick = xClose;
+  $('mgAdd').onclick = async () => { const nm = await unitAsk(T('메뉴 추가'), T('메뉴 이름을 써 주세요 (예: 연습, 1학기 프린트)'), ''); if(nm != null){ const m = {id: uid6(), n: nm.slice(0, 20), items: [], subs: []}; L.push(m); await mySave(); myDraw(); myEditBox(m.id); return; } myManage(); };
+  c.querySelectorAll('.usRow').forEach(row => { const m = L[+row.dataset.i];
+    row.querySelector('.usGo').onclick = () => myEditBox(m.id);
+    row.querySelector('.usNm').onclick = async () => { const nm = await unitAsk(T('메뉴 이름 바꾸기'), '', m.n); if(nm != null){ m.n = nm.slice(0, 20); await mySave(); myDraw(); } myManage(); };
+    row.querySelector('.usDel').onclick = async () => { xClose(); if(await dialog({title: T('메뉴 지우기'), text: TT`'${m.n}' 메뉴와 그 안에 넣어 둔 ${myCount(m)}개를 지울까요?\n노트에 이미 넣은 것은 그대로 남아요.`, ok: T('지우기'), danger: true})){ for(const o of m.items.concat(...m.subs.map(q => q.items))){ try{ await kv.del('mn2-myt-' + o.id); }catch(_){} } myTools = L.filter(q => q !== m); await mySave(); myDraw(); } myManage(); }; }); }
+/* 메뉴(또는 하위 폴더) 안 고치기: 하위 폴더 · 내용물 추가 · 이름 고치기 · 지우기 */
+async function myEditBox(mid, sid){ const L = await myLoad(), [m, sub] = myBox(L, mid, sid); if(!m){ myManage(); return; } const C = sub || m; myCur = {mid, sid: sub ? sub.id : null};
+  const c = xOpen(`<h3 class="uaT">${esc(sub ? sub.n : m.n)}<small>${sub ? esc(m.n) + ' · ' + T('하위 폴더') : T('메뉴')}</small></h3>
+${sub ? '' : `<h5>${T('하위 폴더')}</h5><div class="usList myS">${m.subs.map((q, i) => `<div class="usRow" data-s="${i}"><button class="usGo"><b>▸ ${esc(q.n)}</b><small>${TT`활동지 ${q.items.length}개`}</small></button><button class="usNm">${T('이름')}</button><button class="usDel" title="${T('지우기')}">×</button></div>`).join('')}</div><div class="myAddRow"><button id="meSub">${T('＋ 하위 폴더 추가')}</button></div>`}
+<h5>${T('넣어 둔 활동지')}</h5><div class="usList myI">${C.items.map((o, i) => `<div class="usRow" data-o="${i}"><div class="meIt">${myThumb(o)}<span><b>${esc(o.n)}</b><small>${o.k === 'pdf' ? 'PDF' + (o.pages > 1 ? ' · ' + TT`${o.pages}쪽` : '') : T('사진')}</small></span></div><button class="usNm">${T('이름')}</button><button class="usDel" title="${T('지우기')}">×</button></div>`).join('') || `<p class="xHint">${T('아직 없어요. 아래에서 넣어 주세요.')}</p>`}</div>
 <div class="myAddRow"><button id="myPdf">${T('＋ PDF 넣기')}</button><button id="myImg">${T('＋ 사진 넣기')}</button><button id="myCam">${T('＋ 카메라로 찍기')}</button></div>
-<div class="xBtns">${myEdit ? `<button id="myMn">${T('메뉴 이름 바꾸기')}</button><button id="myMd" class="redT">${T('메뉴 지우기')}</button>` : ''}<button id="myEd" class="${myEdit ? 'pri' : ''}">${myEdit ? T('편집 끝') : T('편집')}</button><button id="myX">${T('닫기')}</button></div>`, true);
-  $('myX').onclick = () => { myEdit = false; xClose(); }; $('myEd').onclick = () => { myEdit = !myEdit; myOpen(id); };
+<div class="xBtns"><button id="meBk">${sub ? '← ' + esc(m.n) : T('← 메뉴 목록')}</button><button id="meX">${T('닫기')}</button></div>`, true);
+  $('meX').onclick = xClose; $('meBk').onclick = () => sub ? myEditBox(mid) : myManage();
   $('myPdf').onclick = () => { $('myPdfIn').value = ''; $('myPdfIn').click(); }; $('myImg').onclick = () => { $('myImgIn').value = ''; $('myImgIn').click(); }; $('myCam').onclick = () => { $('myCamIn').value = ''; $('myCamIn').click(); };
-  if(myEdit){ $('myMn').onclick = async () => { const nm = await unitAsk(T('메뉴 이름 바꾸기'), '', m.n); if(nm != null){ m.n = nm.slice(0, 20); await mySave(); myDraw(); } myOpen(id); };
-    $('myMd').onclick = async () => { xClose(); if(await dialog({title: T('메뉴 지우기'), text: TT`'${m.n}' 메뉴와 그 안에 넣어 둔 ${m.items.length}개를 지울까요?\n노트에 이미 넣은 것은 그대로 남아요.`, ok: T('지우기'), danger: true})){ for(const o of m.items){ try{ await kv.del('mn2-myt-' + o.id); }catch(_){} } myTools = L.filter(q => q !== m); await mySave(); myEdit = false; myDraw(); return; } myOpen(id); }; }
-  c.querySelectorAll('.myIt').forEach(b => b.onclick = async () => { const o = m.items.find(q => q.id === b.dataset.it); if(!o) return;
-    if(!myEdit){ myUse(m, o); return; }
-    const a = await dialog({title: o.n, options: [{v: 'n', t: T('이름 바꾸기')}, {v: 'd', t: T('지우기')}], ok: T('확인')}); 
-    if(a === 'n'){ const nm = await unitAsk(T('이름 바꾸기'), '', o.n); if(nm != null){ o.n = nm; await mySave(); } }
-    else if(a === 'd'){ m.items = m.items.filter(q => q !== o); try{ await kv.del('mn2-myt-' + o.id); }catch(_){} await mySave(); }
-    myOpen(id); }); }
-async function myAddPdf(file){ const L = await myLoad(), m = L.find(q => q.id === myCur); if(!file || !m) return;
+  if(!sub){ $('meSub').onclick = async () => { const nm = await unitAsk(T('하위 폴더 추가'), T('폴더 이름을 써 주세요'), ''); if(nm != null){ m.subs.push({id: uid6(), n: nm.slice(0, 20), items: []}); await mySave(); } myEditBox(mid); };
+    c.querySelectorAll('[data-s]').forEach(row => { const q = m.subs[+row.dataset.s];
+      row.querySelector('.usGo').onclick = () => myEditBox(mid, q.id);
+      row.querySelector('.usNm').onclick = async () => { const nm = await unitAsk(T('폴더 이름 바꾸기'), '', q.n); if(nm != null){ q.n = nm.slice(0, 20); await mySave(); } myEditBox(mid); };
+      row.querySelector('.usDel').onclick = async () => { xClose(); if(await dialog({title: T('하위 폴더 지우기'), text: TT`'${q.n}' 폴더와 그 안의 ${q.items.length}개를 지울까요?\n노트에 이미 넣은 것은 그대로 남아요.`, ok: T('지우기'), danger: true})){ for(const o of q.items){ try{ await kv.del('mn2-myt-' + o.id); }catch(_){} } m.subs = m.subs.filter(x => x !== q); await mySave(); } myEditBox(mid); }; }); }
+  c.querySelectorAll('[data-o]').forEach(row => { const o = C.items[+row.dataset.o];
+    row.querySelector('.usNm').onclick = async () => { const nm = await unitAsk(T('이름 바꾸기'), '', o.n); if(nm != null){ o.n = nm; await mySave(); } myEditBox(mid, sid); };
+    row.querySelector('.usDel').onclick = async () => { xClose(); if(await dialog({title: T('지우기'), text: TT`'${o.n}'을(를) 지울까요?\n노트에 이미 넣은 것은 그대로 남아요.`, ok: T('지우기'), danger: true})){ C.items = C.items.filter(x => x !== o); try{ await kv.del('mn2-myt-' + o.id); }catch(_){} await mySave(); } myEditBox(mid, sid); }; }); }
+const myBack = () => myCur ? myEditBox(myCur.mid, myCur.sid) : myManage();
+function mySmall(src, iw, ih){ const k = Math.min(1, 300/iw), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(iw*k)); c.height = Math.max(1, Math.round(Math.min(ih*k, c.width*1.45))); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); return new Promise(res => { const im = new Image(); im.onload = () => { x.drawImage(im, 0, 0, c.width, ih*k); res(c.toDataURL('image/jpeg', 0.72)); }; im.onerror = () => res(null); im.src = src; }); }
+async function myAddPdf(file){ const L = await myLoad(), [m, sub] = myCur ? myBox(L, myCur.mid, myCur.sid) : [null, null], C = sub || m; if(!file || !C) return;
   { const head = new Uint8Array(await file.slice(0, 5).arrayBuffer()); if(String.fromCharCode(...head) !== '%PDF-'){ toast(T('PDF 파일이 아니에요'), 3000); return; } }
-  toast(T('PDF를 여는 중…'), 1500); let pages = 1; const buf = await file.arrayBuffer();
-  try{ const P = await loadPdfJs(), doc = await P.getDocument(pdfOpts(new Uint8Array(buf.slice(0)))).promise; pages = doc.numPages; try{ doc.destroy(); }catch(_){} }catch(_){ toast(T('PDF를 열지 못했어요'), 3500); return; }
-  const nm = await unitAsk(T('제목을 적어 주세요'), T('제목을 적어야 들어가요 · 목록에 보일 이름이에요'), ''); if(nm == null){ myOpen(m.id); toast(T('제목을 적지 않아서 넣지 않았어요'), 2200); return; }   /* 제목은 꼭 직접 적음 (파일 이름을 대신 쓰지 않음) */
-  const o = {id: uid6(), n: nm, k: 'pdf', pages}; if(!await kv.set('mn2-myt-' + o.id, buf)){ toast(T('기기 저장 공간이 부족해요'), 4000); myOpen(m.id); return; }
-  m.items.push(o); await mySave(); myOpen(m.id); toast(TT`'${nm}'을(를) 넣었어요`, 1800); }
-async function myAddImgs(files, cam){ const L = await myLoad(), m = L.find(q => q.id === myCur); if(!files.length || !m) return; let n = 0, skip = 0;
+  toast(T('PDF를 여는 중…'), 1500); let pages = 1, th = null; const buf = await file.arrayBuffer();
+  try{ const P = await loadPdfJs(), doc = await P.getDocument(pdfOpts(new Uint8Array(buf.slice(0)))).promise; pages = doc.numPages;
+    try{ const page = await doc.getPage(1), vp = page.getViewport({scale: 1}), cv = document.createElement('canvas'); await renderPageSafe(page, 300/vp.width, cv); const c2 = document.createElement('canvas'); c2.width = cv.width; c2.height = Math.min(cv.height, Math.round(cv.width*1.45)); const x = c2.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c2.width, c2.height); x.drawImage(cv, 0, 0); th = c2.toDataURL('image/jpeg', 0.72); }catch(_){}
+    try{ doc.destroy(); }catch(_){} }catch(_){ toast(T('PDF를 열지 못했어요'), 3500); return; }
+  const nm = await unitAsk(T('제목을 적어 주세요'), T('제목을 적어야 들어가요 · 목록에 보일 이름이에요'), ''); if(nm == null){ myBack(); toast(T('제목을 적지 않아서 넣지 않았어요'), 2200); return; }   /* 제목은 꼭 직접 적음 (파일 이름을 대신 쓰지 않음) */
+  const o = {id: uid6(), n: nm, k: 'pdf', pages, ...(th ? {th} : {})}; if(!await kv.set('mn2-myt-' + o.id, buf)){ toast(T('기기 저장 공간이 부족해요'), 4000); myBack(); return; }
+  C.items.push(o); await mySave(); myBack(); toast(TT`'${nm}'을(를) 넣었어요`, 1800); }
+async function myAddImgs(files){ const L = await myLoad(), [m, sub] = myCur ? myBox(L, myCur.mid, myCur.sid) : [null, null], C = sub || m; if(!files.length || !C) return; let n = 0, skip = 0;
   for(const file of files){ let r; try{ r = await shrinkImage(file, 2200); }catch(_){ toast(T('사진을 열지 못했어요'), 3000); continue; }
     const nm = await unitAsk(files.length > 1 ? TT`제목을 적어 주세요 (${files.indexOf(file) + 1}/${files.length})` : T('제목을 적어 주세요'), T('제목을 적어야 들어가요 · 목록에 보일 이름이에요'), ''); if(nm == null){ skip++; continue; }
-    const o = {id: uid6(), n: nm, k: 'img', w: r.w, h: r.h}; if(!await kv.set('mn2-myt-' + o.id, r.src)){ toast(T('기기 저장 공간이 부족해요'), 4000); break; } m.items.push(o); n++; }
-  await mySave(); myOpen(m.id); if(n) toast(TT`${n}개를 넣었어요`, 1600); else if(skip) toast(T('제목을 적지 않아서 넣지 않았어요'), 2200); }
+    const th = await mySmall(r.src, r.w, r.h), o = {id: uid6(), n: nm, k: 'img', w: r.w, h: r.h, ...(th ? {th} : {})}; if(!await kv.set('mn2-myt-' + o.id, r.src)){ toast(T('기기 저장 공간이 부족해요'), 4000); break; } C.items.push(o); n++; }
+  await mySave(); myBack(); if(n) toast(TT`${n}개를 넣었어요`, 1600); else if(skip) toast(T('제목을 적지 않아서 넣지 않았어요'), 2200); }
 /* 노트에 넣기: 가로가 화면 가로의 60% (작은 사진은 흐려지지 않게 원래 크기의 두 배까지만) */
 function myPlace(src, iw, ih, cap){ imgOf(src); snap(); const Wr = $('wrap'), pad = 10, vw = Math.min(LW, Wr.clientWidth/scale), vh = Wr.clientHeight/scale, vl = Wr.scrollLeft/scale, vt = Wr.scrollTop/scale, a = ih/iw;
   let w = vw*0.6/2; if(cap) w = Math.min(w, iw*2/scale/2); let h = w*a; const hm = (vh - 2*pad)/2*0.94; if(h > hm){ w *= hm/h; h = hm; }
   const s = {t: 'img', src, x: Math.max(vl + pad + w, vl + vw/2), y: vt + pad + h + 56, w, h, c: '#111111', f: false, lw: 0}; if(s.y + h > LH - 8) s.y = Math.max(h + 8, LH - 8 - h);
   P().shapes.push(s); setTool('sel'); autoSel = true; selSet = {strokes: [], shapes: [s], riders: []}; selBox(); renderBg(); renderInk(); touch(); }
-async function myUse(m, o){ let data = null; try{ data = await kv.get('mn2-myt-' + o.id); }catch(_){} if(!data){ toast(T('파일을 찾지 못했어요. 지우고 다시 넣어 주세요'), 3500); return; }
+async function myUse(o, back){ let data = null; try{ data = await kv.get('mn2-myt-' + o.id); }catch(_){} if(!data){ toast(T('파일을 찾지 못했어요. 지우고 다시 넣어 주세요'), 3500); return; }
   if(o.k === 'img'){ xClose(); const im = new Image(); im.onload = () => myPlace(data, im.naturalWidth, im.naturalHeight, true); im.src = data; return; }
   const put = async p => { xClose(); toast(T('불러오는 중…'), 1200); try{ const L = await loadPdfJs(), doc = await L.getDocument(pdfOpts(new Uint8Array(data.slice(0)))).promise, page = await doc.getPage(p), vp = page.getViewport({scale: 1}), cv = document.createElement('canvas');
       await renderPageSafe(page, Math.min(3, 1800/vp.width), cv); const c2 = document.createElement('canvas'); c2.width = cv.width; c2.height = cv.height; const x = c2.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c2.width, c2.height); x.drawImage(cv, 0, 0);
       const src = c2.toDataURL('image/jpeg', 0.9); try{ doc.destroy(); }catch(_){} myPlace(src, c2.width, c2.height, false); }catch(e){ toast(T('PDF 쪽을 그리지 못했어요'), 3500); } };
   if((o.pages || 1) <= 1){ put(1); return; }
   const c = xOpen(`<h3 class="uaT">${esc(o.n)}<small>${TT`${o.pages}쪽`}</small></h3><p class="xHint">${T('넣을 쪽을 눌러 주세요')}</p><div class="uoGrid myPg">${[...Array(o.pages)].map((_, i) => `<button class="uoIt on" data-p="${i + 1}"><b>${i + 1}${T('쪽')}</b></button>`).join('')}</div><div class="xBtns"><button id="myBk">${T('← 목록')}</button></div>`, true);
-  $('myBk').onclick = () => myOpen(m.id); c.querySelectorAll('[data-p]').forEach(b => b.onclick = () => put(+b.dataset.p)); }
+  $('myBk').onclick = back; c.querySelectorAll('[data-p]').forEach(b => b.onclick = () => put(+b.dataset.p)); }
 myDraw();
 
 /* ---------- 5) 교재 단원 책갈피: 쪽 막대 위 눈금 · 단원 목록 · 직접 표시 ---------- */
