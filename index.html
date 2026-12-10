@@ -1190,7 +1190,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
     <div data-g="cap" class="tg solo"><button id="tCap" class="ic" title="캡처하기 (네모로 끌어서 잘라 복사)" aria-label="캡처하기"><svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>
     <div data-g="tape" class="tg solo"><button id="tTape" class="ic" title="테이프 (펜으로 그어 붙이기 · 한 번 더 누르면 무늬)" aria-label="테이프"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5" transform="rotate(-12 12 12)"/><path d="M7 9.5l2 5.6M11 8.6l2 5.6M15 7.8l2 5.6" transform="rotate(-12 12 12)" opacity=".55"/></svg></button></div>
     <div data-g="laser" class="tg solo"><button id="tLaser" class="ic" title="레이저 포인터 (한 번 더 누르면 색)" aria-label="레이저 포인터"><svg viewBox="0 0 24 24"><path d="M4 20l8.5-8.5"/><circle cx="15.5" cy="8.5" r="2.6" fill="#ef4444" stroke="#ef4444"/><path d="M15.5 2.8v1.4M21.2 8.5h-1.4M19.5 4.5l-1 1M19.5 12.5l-1-1" stroke="#ef4444"/></svg></button></div>
-    <div data-g="shauto" class="tg solo"><button id="tShAuto" class="ic" title="도형 자동 변환" aria-label="도형 자동 변환"><svg viewBox="0 0 24 24"><path d="M4 15c1-4 3.5-6 6-6s3 3 5.5 3S19 10 20 8" stroke-dasharray="2 2.4"/><rect x="5" y="13" width="8" height="7" rx=".5"/><circle cx="17" cy="16.5" r="3.5"/></svg></button></div>
+    <div data-g="shauto" class="tg solo" style="display:none!important"><button id="tShAuto" class="ic" title="도형 자동 변환" aria-label="도형 자동 변환"><svg viewBox="0 0 24 24"><path d="M4 15c1-4 3.5-6 6-6s3 3 5.5 3S19 10 20 8" stroke-dasharray="2 2.4"/><rect x="5" y="13" width="8" height="7" rx=".5"/><circle cx="17" cy="16.5" r="3.5"/></svg></button></div>
     <div data-g="lock" class="tg solo"><button id="tLock" class="ic" title="손가락 잠금" aria-label="손가락 잠금"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg></button></div>
     <div data-g="colors" class="tg cols" aria-label="색">
     </div>
@@ -1418,7 +1418,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.95';
+const APP_VER = '11.96';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -4367,7 +4367,7 @@ $('wrap').addEventListener('pointermove', e => {
       stroke.lineAt = [x, y]; stroke.p[1] = lineEnd(stroke.p[0], [x, y, stroke.p[1][2]]); renderInk(); return;
     }
     if(!stroke._raw) for(const ev of evs){ const [x,y] = pos(ev); stroke.p.push([Math.round(x*10)/10, Math.round(y*10)/10, Math.round((ev.pressure||.5)*100)/100]); }
-    { const [x,y] = pos(e); if(Math.hypot(x-hold.x, y-hold.y) > 4) holdArm(x, y); }
+    { const [x,y] = pos(e); if(Math.hypot(x-hold.x, y-hold.y) > Math.max(4, 7/scale)) holdArm(x, y); }   /* 11.96: 멈춤 범위를 화면 기준 7px로 (손떨림에도 멈춘 것으로) */
     if(stroke._raw){ if(stroke._rawN !== stroke.p.length) penNow(e); } else if(stroke.k === 'p' && !stroke.d && stroke.pt !== 'c'){ penVel(stroke, e); penNow(e); } else { frame('live', drawLive); drawPred(e); }
   }
 });
@@ -5888,7 +5888,7 @@ document.querySelectorAll('button[data-dock]').forEach(b => b.onclick = () => se
 /* 툴바 순서 바꾸기 (더보기는 항상 맨 끝) */
 // 10.14: 묶음 대신 버튼 하나하나를 따로 넣고 빼고 옮김 (펜·올가미·색 바꾸기 등)
 const G_NAMES = {pen:T('펜'), dash:T('실선·점선'), hi:T('형광펜'), eraser:T('지우개'), clear:T('전체 지우기'), sel:T('올가미'), paint:T('색 바꾸기'), cap:T('캡처하기'), colors:T('색'), sizes:T('굵기'), insert:T('그래프'), import:T('사진·PDF 가져오기'), undo:T('되돌리기'), redo:T('다시 실행'), rec:T('녹음'), tape:T('테이프'), laser:T('레이저 포인터'), shauto:T('도형 자동 변환'), lock:T('손가락 잠금')};
-const G_DEFAULT = ['pen','dash','hi','eraser','colors','sizes','insert','sel','paint','cap','undo','redo','clear','import','lock','tape','laser','shauto'];   /* 11.76: 새 버튼은 맨 뒤 (되돌리기 자리는 그대로) */   /* 11.55: 녹음·녹화 버튼 뺌 (탭 기본 화면 녹화 사용) · 11.49: 전체 지우기는 되돌리기·다시 실행 다음 */   // 10.75: 원장님이 쓰는 순서
+const G_DEFAULT = ['pen','dash','hi','eraser','colors','sizes','insert','sel','paint','cap','undo','redo','clear','import','lock','tape','laser'];   /* 11.96: 도형 자동 변환 단추는 없앰 (펜에 늘 켜짐) */   /* 11.76: 새 버튼은 맨 뒤 (되돌리기 자리는 그대로) */   /* 11.55: 녹음·녹화 버튼 뺌 (탭 기본 화면 녹화 사용) · 11.49: 전체 지우기는 되돌리기·다시 실행 다음 */   // 10.75: 원장님이 쓰는 순서
 const G_OLD = {tools:['pen','dash','hi','eraser'], select:['sel','paint','cap'], history:['undo','redo']};   // 예전(묶음) 설정을 버튼 단위로 풀기
 const gExpand = a => a.flatMap(g => G_OLD[g] || [g]);
 let gOff = [];
@@ -12028,6 +12028,7 @@ function helpGuide(){
       L(`그 아래 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs below.`),
       L(`<b>초등부 도구</b>는 모두 직접 만져 보는 놀이예요. <b>쌓기나무</b>(초등부 탭 맨 아래)는 오른쪽 위 칸을 눌러 쌓고(10층까지), + − 로 가로·세로 칸을 10칸까지 늘리고, 쌓기 / 빼기 단추로 올리고 내려요. 보라 점으로 돌려 보면 위 · 앞 · 옆 면의 색이 달라서 어느 쪽에서 본 모양인지 알 수 있어요. <b>겉넓이와 부피</b>는 그림 하나에서 위 단추로 부피 ↔ 겉넓이를 바꾸고 아래 + − 로 가로·세로·높이를 바꿔요. 시계는 바늘을 돌리고, 분수는 칸을 눌러 색칠하고, 칠교 · 펜토미노는 조각을 끌어 맞춰요. 맞추면 <b>★ 표시</b>가 나와요.`, `All <b>12 elementary tools</b> are hands-on: tap to stack cubes, turn the clock hands, tap cells to shade fractions, drag tangram and pentomino pieces. A <b>★</b> appears when you get it right.`),
       L(`<b>움직이는 그림</b>: ${hpT('수학 아트')} · ${hpT('과학')}에는 아래 <b>주황 막대</b>를 끌면 움직이는 그림이 들어 있어요(푸리에 그림, 프랙털, 파동, 렌즈, 행성 운동 등). 설정 ▾의 <b>▶ 움직여 보기</b>를 누르면 저절로 움직여요. 푸리에 그림·스피로그래프·장미 곡선·리사주 곡선은 막대가 <b>그려진 만큼(0~100%)</b>이라, 막대를 끌면 곡선이 따라 그려져요. 원 개수·k 같은 값은 설정 ▾에서 골라요.`, `<b>Moving figures / Math art</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')} hold figures that move when you drag the <b>orange bar</b> (Fourier drawings, fractals, waves, lenses, orbits and more). <b>▶ Play</b> in Settings ▾ animates them.`),
+      L(`<b>11.96에서 바뀐 것</b>: ① <b>도형 자동 변환</b>이 원래대로 펜에 늘 켜져 있어요. 동그라미나 세모·네모를 크게 그리고 끝에서 펜을 잠깐 멈추면 반듯한 도형이 돼요. 툴바의 도형 자동 변환 단추는 없앴어요. ② 펜을 멈췄다고 알아보는 범위를 넓혔어요. 손이 살짝 떨려도 멈춘 것으로 보고, 끝에서 멈추면 직선이 되는 것도 더 잘 돼요.`, `<b>New in 11.96</b>: shape recognition is always on for the pen (toolbar button removed); pausing at the end is detected more reliably.`),
       L(`<b>11.95에서 바뀐 것</b>: ① 책장에서 노트를 열면 새 노트든 예전 노트든 처음엔 늘 <b>펜</b>으로 시작해요(색·굵기는 마지막에 쓰던 그대로). ② <b>레이저 포인터</b> 단추를 한 번 더 누르면 색과 함께 <b>종류</b>(남기기 · 꼬리 · 점만)와 <b>굵기</b>(가늘게 · 보통 · 굵게)를 고를 수 있어요. '꼬리'는 예전처럼 따라오며 사라지는 방식이에요.`, `<b>New in 11.95</b>: notes always open with the pen; laser pointer now has kinds (keep, tail, dot) and widths.`),
       L(`<b>11.94에서 바뀐 것</b>: ① 아이패드에서 두 손가락으로 쪽이 넘어가지 않던 것을 고쳤어요. ② <b>한 손가락으로도 쪽을 넘겨요</b> — 손가락을 대기만 하면 화면은 그대로고, 옆으로 빠르게 쓸어야 넘어가요. 그 사이 펜이 닿으면 넘기기는 바로 취소돼요. ③ <b>두 손가락을 벌리면 확대, 모으면 축소</b>돼요(처음부터 켜져 있어요. 툴바의 손가락 잠금을 켜면 확대가 안 돼요). ④ <b>레이저 포인터</b>는 그은 선이 남아 있다가, 펜을 꾹 눌렀다 떼면 한꺼번에 사라져요. 사라진 것은 <b>뒤로</b> 단추 한 번에 전부 다시 나와요. ⑤ <b>쌓기나무</b>에 위 · 앞 · 뒤 · 왼쪽 · 오른쪽에서 본 모양이 모두 보여요. ⑥ 올가미로 잡은 것을 <b>활동지로</b> 단추로 <b>내 수업 활동지</b>에 그림 한 장으로 넣어요(제목은 꼭 적어야 해요). 손글씨만 잡았을 때는 잡은 것 위를 꾹 누르면 단추가 떠요.`, `<b>New in 11.94</b>: iPad two-finger turning fixed; one-finger page turn; pinch to zoom; laser lines stay until you press and hold, and undo brings them back; stacking cubes show all five views; save a lasso selection to My worksheets.`),
       L(`<b>11.93에서 바뀐 것</b>: 노트 제목이 짧을 때(예: '연습') 위쪽 단추 글씨가 작아지고 두 줄로 꺾이던 것을 고쳤어요.`, `<b>New in 11.93</b>: fixed the top buttons shrinking and wrapping to two lines when the note title is short.`),
@@ -13638,7 +13639,7 @@ gestureEnd = function(){
 window.addEventListener('pointermove', e => { if(e.pointerType === 'pen') lastPenT = Date.now(); }, true);
 
 /* ---------- 2) 새 툴바 버튼: 테이프 · 레이저 포인터 · 도형 자동 변환 · 손가락 잠금 ---------- */
-let shapeAuto = LS76('mn2-shauto', false), laserC = LS76('mn2-laserc', '#ef4444');
+let shapeAuto = true,   /* 11.96: 원래 펜 기능 — 늘 켜짐 */ laserC = LS76('mn2-laserc', '#ef4444');
 function shAutoMark(){ const b = $('tShAuto'); if(b){ b.classList.toggle('on', shapeAuto); b.title = shapeAuto ? T('도형 자동 변환 켜짐 · 크게 그리고 끝에서 펜을 잠깐 멈추면 반듯한 도형') : T('도형 자동 변환 꺼짐'); } }
 $('tShAuto').onclick = () => { closePop(); closeFlys(); shapeAuto = !shapeAuto; SS76('mn2-shauto', shapeAuto); shAutoMark(); toast(shapeAuto ? T('도형 자동 변환을 켰어요 · 크게 그리고 끝에서 펜을 잠깐 멈추면 반듯한 원·다각형이 돼요') : T('도형 자동 변환을 껐어요'), 2600); };
 $('tLock').onclick = () => { closePop(); closeFlys(); fingerLock = !fingerLock; SS76('mn2-flock', fingerLock); lockApply(); toast(fingerLock ? T('손가락 잠금 · 확대·축소 없이 손가락으로 쪽만 넘겨요') : T('잠금 풀림 · 두 손가락으로 벌리면 확대, 모으면 축소'), 2400); };
