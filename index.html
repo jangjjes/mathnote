@@ -1356,7 +1356,7 @@ if(I18N_ALL.en) Object.assign(I18N_ALL.en.lit, {   // 10.47: 아이패드 백업
   '지금 백업하기':'Back up now','백업할 때가 됐어요':'Time to back up','마지막 백업: 아직 없음':'Last backup: none yet',
   '마지막 백업: 오늘':'Last backup: today',
   '돌리기 ':'Turn ', '기울이기 ':'Tilt ', '가로 ':'Width ', '세로 ':'Depth ', '높이 ':'Height ', '정육면체로 (원점에)':'Back to a unit cube (at origin)',
-  '법선벡터 n은 평면 위의 모든 직선과 수직':'Normal vector n is perpendicular to every line in the plane', '위에서 본 모양':'Top view', '앞에서 본 모양':'Front view', '옆에서 본 모양':'Side view',
+  '법선벡터 n은 평면 위의 모든 직선과 수직':'Normal vector n is perpendicular to every line in the plane', '위에서 본 모양':'Top view', '앞에서 본 모양':'Front view', '옆에서 본 모양':'Side view', '뒤에서 본 모양':'Back view', '왼쪽에서 본 모양':'Left view', '오른쪽에서 본 모양':'Right view',
   '위에서 보기':'View from top', '앞에서 보기':'View from front', '옆에서 보기':'View from side', '비스듬히 보기':'Angled view', '다른 모양으로 바꾸기':'Change the shape', '입체':'Solids', '쌓기나무':'Stacked cubes',
   '평면의 법선벡터':'Normal vector of a plane', '평면을 뚫는 직선':'Line through a plane', '좌표 공간의 직육면체':'Cuboid in coordinate space',
   '그래프만 추가':'Add graph only', '점근선 같이 넣기 ✓':'With asymptotes ✓', '점근선 빼고 넣기':'Without asymptotes', '같은 좌표축에 곡선만 넣었어요 · 주황 + 로 옮기기':'Added a curve on the same axes · drag the orange + to move it',
@@ -1418,7 +1418,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.93';
+const APP_VER = '11.94';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -4016,7 +4016,7 @@ const histRep = (k, v) => { if(k === 'src' && typeof v === 'string'){ let id = s
 const histRev = (k, v) => (k === 'src' && typeof v === 'string' && v[0] === '#') ? srcById[+v.slice(1)] : v;
 function histOf(){ const p = P(); return {i:p.id, bg:p.bg, shapes:JSON.stringify(p.shapes, histRep), strokes:p.strokes.slice()}; }
 function restoreHist(h){ pages[cur] = {id:h.i, bg:h.bg, shapes:JSON.parse(h.shapes, histRev), strokes:h.strokes.slice()}; }
-function snap(){ undoStack.push(histOf()); if(undoStack.length > 20) undoStack.shift(); redoStack = []; updateUR(); }
+function snap(){ try{ snapT94 = Date.now(); }catch(_){} undoStack.push(histOf()); if(undoStack.length > 20) undoStack.shift(); redoStack = []; updateUR(); }
 // 고른 선을 바꾸기 전에 복사본으로 바꿔 끼움 (예전 기록이 함께 바뀌지 않도록)
 function cowSel(){ if(!selSet) return; const arr = P().strokes; selSet.strokes = selSet.strokes.map(st => { const c = {...st, p: st.p.map(q => q.slice())}; const i = arr.indexOf(st); if(i >= 0) arr[i] = c; return c; }); }
 function stepHistory(from, to){
@@ -4030,7 +4030,7 @@ function updateUR(){
   const id = pages[cur] && pages[cur].id, has = a => a.some(x => x.i === id);
   $('undo').classList.toggle('dim', !has(undoStack)); $('redo').classList.toggle('dim', !has(redoStack));
 }
-$('undo').onclick = () => { closeFlys(); if(!stepHistory(undoStack, redoStack)) toast(T('더 되돌릴 게 없어요')); };
+$('undo').onclick = () => { closeFlys(); try{ if(laserUndo94()) return; }catch(_){} if(!stepHistory(undoStack, redoStack)) toast(T('더 되돌릴 게 없어요')); };
 $('redo').onclick = () => { closeFlys(); if(!stepHistory(redoStack, undoStack)) toast(T('다시 실행할 게 없어요')); };
 
 /* ----- 입력 (S펜 · 손가락) ----- */
@@ -4128,7 +4128,7 @@ function turnShow(d, horiz){
 }
 function turnHide(){ if(turnSt){ try{ turnSt.c.remove(); }catch(_){} turnSt = null; } }
 function turnEnd(d, horiz){
-  const T0 = turnSt, W = $('wrap'), L = horiz ? T0.r.width : T0.r.height, go1 = Math.abs(T0.v || 0) > Math.max(70, L*0.25) && Math.sign(T0.v) === -T0.dir;
+  const T0 = turnSt, W = $('wrap'), L = horiz ? T0.r.width : T0.r.height, go1 = Math.abs(T0.v || 0) > Math.max(70, Math.min(L*0.25, 160)) && Math.sign(T0.v) === -T0.dir;   /* 11.94: 넓은 가로 화면에서도 너무 멀리 밀지 않아도 넘어감 */
   const to = go1 ? -T0.dir*L : 0, tr = v => horiz ? `translateX(${v}px)` : `translateY(${v}px)`, ms = 170;
   const done = () => { W.style.transition = ''; T0.c.style.transition = ''; W.style.transform = ''; turnHide();
     if(go1){ turnNoAnim = true; try{ if(T0.dir > 0) nextPage(true); else prevPage(); }finally{ turnNoAnim = false; } } };
@@ -8533,7 +8533,7 @@ const el75 = {
   star(U, x, y, t){ U.text('★ ' + t, x, y, {s: 15, nq: 1, c: '#d97706', fix: 1}); },
   cell(U, x, y, c, col, a){ U.path([[x, y], [x + c, y], [x + c, y + c], [x, y + c]], {z: 1, w: 1, f: col, fa: a == null ? 1 : a, rm: 1}); }
 };
-FIG.ecube = {n: '쌓기나무', w: 235, a: 0.8, wbg: 1, rot: 2, rc: false, pitR: [0.08, Math.PI/2], tip: '오른쪽 위 칸을 누르면 한 층씩 쌓여요 (10층까지) · + − 로 가로·세로 칸 수 (10칸까지) · 쌓기 / 빼기 단추 · 보라 점으로 돌려 보기 — 위·앞·옆 면은 색이 달라요',
+FIG.ecube = {n: '쌓기나무', w: 235, a: 0.8, wbg: 1, rot: 2, rc: false, pitR: [0.08, Math.PI/2], tip: '오른쪽 위 칸을 누르면 한 층씩 쌓여요 (10층까지) · + − 로 가로·세로 칸 수 (10칸까지) · 쌓기 / 빼기 단추 · 보라 점으로 돌려 보기 — 위·앞·뒤·왼쪽·오른쪽에서 본 모양이 모두 보이고, 면마다 색이 달라요',
   init: o => ({H: o && o.H ? o.H.map(r => r.slice()) : [[3, 2, 1], [2, 1, 1], [1, 1, 0]], yaw: -0.6, pit: 0.5, sub: 0}),
   lay(p){ const H = p.H, D = H.length, W = H[0].length, c = Math.min(0.1, 0.5/Math.max(W, D)), gx = 0.52 - W*c/2, gy = -0.62, by = gy + D*c + 0.15; return {H, D, W, c, gx, gy, by}; },
   draw(U, s, p){ const {H, D, W, c, gx, gy, by} = this.lay(p), M = Math.max(1, ...H.map(r => Math.max(...r))), A = figA(s), yw = p.yaw == null ? -0.6 : p.yaw, pt = clamp(p.pit == null ? 0.5 : p.pit, 0, Math.PI/2), cw = Math.cos(yw), sw = Math.sin(yw), cp = Math.cos(pt), sp = Math.sin(pt);
@@ -8550,8 +8550,9 @@ FIG.ecube = {n: '쌓기나무', w: 235, a: 0.8, wbg: 1, rot: 2, rc: false, pitR:
     el75.btn(U, 0.2, by, '−'); U.text('가로 ' + W, 0.27, by - 0.095, {s: 12.5, nq: 1, fix: 1}); el75.btn(U, 0.34, by, '+'); el75.btn(U, 0.7, by, '−'); U.text('세로 ' + D, 0.77, by - 0.095, {s: 12.5, nq: 1, fix: 1}); el75.btn(U, 0.84, by, '+');
     el75.pill(U, 0.36, by + 0.13, 0.15, '쌓기', !p.sub); el75.pill(U, 0.68, by + 0.13, 0.15, '빼기', !!p.sub);
     const fr = [], sd = []; for(let x = 0; x < W; x++) fr.push(Math.max(...H.map(r => r[x]))); for(let y = 0; y < D; y++) sd.push(Math.max(...H[y]));
-    const vb = A - 0.17, room = vb - (by + 0.2) - 0.03, q = Math.max(0.012, Math.min(0.045, room/M, 0.36/Math.max(W, D)));
-    [[fr, 0.28, '앞에서 본 모양', C.front], [sd.slice().reverse(), 0.76, '옆에서 본 모양', C.right]].forEach(([arr, xc, nm, col]) => { const x0 = xc - arr.length*q/2; arr.forEach((h, i) => { for(let z = 0; z < h; z++){ const x = x0 + i*q, y = vb - (z + 1)*q; U.path([[x, y], [x + q, y], [x + q, y + q], [x, y + q]], {z: 1, w: 1, c: '#334155', f: col, fa: 1, rm: 1}); } }); U.line(x0 - 0.015, vb, x0 + arr.length*q + 0.015, vb, {w: 1.3, rm: 1}); U.text(nm, xc, vb + 0.055, {s: 12, nq: 1, c: '#334155', fix: 1}); }); },
+    /* 11.94: 앞 · 뒤 · 왼쪽 · 오른쪽에서 본 모양 네 개 (위에서 본 모양은 위의 칸) */
+    const vbB = A - 0.17, room = vbB - (by + 0.2) - 0.03, q = Math.max(0.01, Math.min(0.04, (room - 0.1)/(2*M), 0.36/Math.max(W, D))), vbT = vbB - (M*q + 0.1);
+    [[fr, 0.28, vbT, '앞에서 본 모양', C.front], [fr.slice().reverse(), 0.76, vbT, '뒤에서 본 모양', C.back], [sd, 0.28, vbB, '왼쪽에서 본 모양', C.left], [sd.slice().reverse(), 0.76, vbB, '오른쪽에서 본 모양', C.right]].forEach(([arr, xc, vb, nm, col]) => { const x0 = xc - arr.length*q/2; arr.forEach((h, i) => { for(let z = 0; z < h; z++){ const x = x0 + i*q, y = vb - (z + 1)*q; U.path([[x, y], [x + q, y], [x + q, y + q], [x, y + q]], {z: 1, w: 1, c: '#334155', f: col, fa: 1, rm: 1}); } }); U.line(x0 - 0.015, vb, x0 + arr.length*q + 0.015, vb, {w: 1.3, rm: 1}); U.text(nm, xc, vb + 0.055, {s: 12, nq: 1, c: '#334155', fix: 1}); }); },
   hd(s, p){ const {D, W, c, gx, gy, by} = this.lay(p), O = []; for(let y = 0; y < D; y++) for(let x = 0; x < W; x++) O.push(el75.hb('c' + y + '_' + x, gx + (x + 0.5)*c, gy + (y + 0.5)*c, c*0.55)); O.push(el75.hb('w-', 0.2, by, 0.065), el75.hb('w+', 0.34, by, 0.065), el75.hb('d-', 0.7, by, 0.065), el75.hb('d+', 0.84, by, 0.065), el75.hb('add', 0.36, by + 0.13, 0.1), el75.hb('sub', 0.68, by + 0.13, 0.1)); return O; },
   press(s, id, p){ const W = p.H[0].length, D = p.H.length; if(id[0] === 'c'){ const [y, x] = id.slice(1).split('_').map(Number); p.H[y][x] = p.sub ? Math.max(0, p.H[y][x] - 1) : Math.min(10, p.H[y][x] + 1); } else if(id === 'add') p.sub = 0; else if(id === 'sub') p.sub = 1; else if(id === 'w+' && W < 10) p.H = p.H.map(r => [...r, 1]); else if(id === 'w-' && W > 1) p.H = p.H.map(r => r.slice(0, -1)); else if(id === 'd+' && D < 10) p.H.push(new Array(W).fill(1)); else if(id === 'd-' && D > 1) p.H = p.H.slice(0, -1); },
   opt(s, p){ const v = (yaw, pit) => () => { p.yaw = yaw; p.pit = pit; }, sq = (n, fn) => () => { p.H = Array.from({length: n}, (_, y) => Array.from({length: n}, (_, x) => fn(x, y, n))); };
@@ -12027,6 +12028,7 @@ function helpGuide(){
       L(`그 아래 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs below.`),
       L(`<b>초등부 도구</b>는 모두 직접 만져 보는 놀이예요. <b>쌓기나무</b>(초등부 탭 맨 아래)는 오른쪽 위 칸을 눌러 쌓고(10층까지), + − 로 가로·세로 칸을 10칸까지 늘리고, 쌓기 / 빼기 단추로 올리고 내려요. 보라 점으로 돌려 보면 위 · 앞 · 옆 면의 색이 달라서 어느 쪽에서 본 모양인지 알 수 있어요. <b>겉넓이와 부피</b>는 그림 하나에서 위 단추로 부피 ↔ 겉넓이를 바꾸고 아래 + − 로 가로·세로·높이를 바꿔요. 시계는 바늘을 돌리고, 분수는 칸을 눌러 색칠하고, 칠교 · 펜토미노는 조각을 끌어 맞춰요. 맞추면 <b>★ 표시</b>가 나와요.`, `All <b>12 elementary tools</b> are hands-on: tap to stack cubes, turn the clock hands, tap cells to shade fractions, drag tangram and pentomino pieces. A <b>★</b> appears when you get it right.`),
       L(`<b>움직이는 그림</b>: ${hpT('수학 아트')} · ${hpT('과학')}에는 아래 <b>주황 막대</b>를 끌면 움직이는 그림이 들어 있어요(푸리에 그림, 프랙털, 파동, 렌즈, 행성 운동 등). 설정 ▾의 <b>▶ 움직여 보기</b>를 누르면 저절로 움직여요. 푸리에 그림·스피로그래프·장미 곡선·리사주 곡선은 막대가 <b>그려진 만큼(0~100%)</b>이라, 막대를 끌면 곡선이 따라 그려져요. 원 개수·k 같은 값은 설정 ▾에서 골라요.`, `<b>Moving figures / Math art</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')} hold figures that move when you drag the <b>orange bar</b> (Fourier drawings, fractals, waves, lenses, orbits and more). <b>▶ Play</b> in Settings ▾ animates them.`),
+      L(`<b>11.94에서 바뀐 것</b>: ① 아이패드에서 두 손가락으로 쪽이 넘어가지 않던 것을 고쳤어요. ② <b>한 손가락으로도 쪽을 넘겨요</b> — 손가락을 대기만 하면 화면은 그대로고, 옆으로 빠르게 쓸어야 넘어가요. 그 사이 펜이 닿으면 넘기기는 바로 취소돼요. ③ <b>두 손가락을 벌리면 확대, 모으면 축소</b>돼요(처음부터 켜져 있어요. 툴바의 손가락 잠금을 켜면 확대가 안 돼요). ④ <b>레이저 포인터</b>는 그은 선이 남아 있다가, 펜을 꾹 눌렀다 떼면 한꺼번에 사라져요. 사라진 것은 <b>뒤로</b> 단추 한 번에 전부 다시 나와요. ⑤ <b>쌓기나무</b>에 위 · 앞 · 뒤 · 왼쪽 · 오른쪽에서 본 모양이 모두 보여요. ⑥ 올가미로 잡은 것을 <b>활동지로</b> 단추로 <b>내 수업 활동지</b>에 그림 한 장으로 넣어요(제목은 꼭 적어야 해요). 손글씨만 잡았을 때는 잡은 것 위를 꾹 누르면 단추가 떠요.`, `<b>New in 11.94</b>: iPad two-finger turning fixed; one-finger page turn; pinch to zoom; laser lines stay until you press and hold, and undo brings them back; stacking cubes show all five views; save a lasso selection to My worksheets.`),
       L(`<b>11.93에서 바뀐 것</b>: 노트 제목이 짧을 때(예: '연습') 위쪽 단추 글씨가 작아지고 두 줄로 꺾이던 것을 고쳤어요.`, `<b>New in 11.93</b>: fixed the top buttons shrinking and wrapping to two lines when the note title is short.`),
       L(`<b>11.92에서 바뀐 것</b>: <b>모아 보기</b> 창 위쪽의 선택 · 책갈피만 · 닫기 단추가 작아져서 한 줄에 들어가요. 세로 화면에서는 쪽 그림이 작게 <b>2열</b>로 보여서 한눈에 더 많이 보여요. 노트 위쪽의 <b>페이지 추가 · 교재 불러오기</b> 단추 글씨도 자리가 있으면 한 줄로 나와요.`, `<b>New in 11.92</b>: in <b>Overview</b>, the Select · Bookmarked · Close buttons are smaller and fit on one line. In portrait, page thumbnails are smaller and shown in <b>two columns</b>. The <b>Add page · Open book</b> labels at the top stay on one line when there is room.`),
       L(`<b>11.91에서 바뀐 것</b>: 수업 도구 맨 위의 <b>내 수업 도구</b>가 <b>내 수업 활동지</b>로 이름이 바뀌었어요(쓰는 법과 넣어 둔 것은 그대로예요). 도움말 창 맨 아래에 <b>개인정보처리방침</b> 링크가 생겼어요.`, `<b>New in 11.91</b>: <b>My lesson tools</b> at the top of Class tools is now called <b>My worksheets</b> (everything you saved is unchanged). A <b>Privacy Policy</b> link was added at the bottom of the Help window.`),
@@ -13593,10 +13595,12 @@ const SS76 = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch
    풀림: 손가락 한·두·세 개로 밀기, 두·세 손가락으로 벌리고 모으면 확대·축소
    손바닥(넓게 닿은 것)과 펜이 가까이 있을 때 닿은 손은 늘 무시, 펜은 늘 쓰기만 */
 let fingerLock = LS76('mn2-flock', true);
-function lockApply(){ if(gOff.includes('lock')) fingerLock = true; zoomOn = !fingerLock; if(fingerLock && Z !== 1){ Z = 1; try{ layout(); }catch(_){} }
+try{ if(!localStorage.getItem('mn2-z94')){ localStorage.setItem('mn2-z94', '1'); fingerLock = false; SS76('mn2-flock', false); } }catch(_){}   /* 11.94: 처음부터 두 손가락 벌리기로 확대·축소 */
+function lockApply(){ zoomOn = !fingerLock; if(fingerLock && Z !== 1){ Z = 1; try{ layout(); }catch(_){} }
   const b = $('tLock'); if(b){ b.classList.toggle('on', !fingerLock); b.title = fingerLock ? T('손가락 잠금 (확대·축소 안 됨) · 누르면 풀기') : T('손가락 잠금 풀림 (두 손가락으로 확대·축소) · 누르면 잠금');
     b.querySelector('svg').innerHTML = fingerLock ? '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>' : '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 016.6-1.6"/>'; } }
-function palmTouch(e){ const w = e.width || 0, h = e.height || 0; return Math.max(w, h) > 42 || w*h > 1300; }   // 손끝은 작고 손바닥은 넓게 닿음
+function palmTouch(e){ if(IOS) return false;   /* 11.94: 아이패드는 손끝도 넓게 알려 줘서 모든 손가락이 손바닥으로 잘못 걸렸음 → 아이패드는 기기 자체의 손바닥 막기를 씀 */
+  const w = e.width || 0, h = e.height || 0; return Math.max(w, h) > 42 || w*h > 1300; }   // 손끝은 작고 손바닥은 넓게 닿음
 gestureMove = function(){
   const G = gesture; if(!G) return;
   const all = [...touches.entries()]; if(!G.ids) G.ids = all.map(a => a[0]);
@@ -13637,7 +13641,7 @@ let shapeAuto = LS76('mn2-shauto', false), laserC = LS76('mn2-laserc', '#ef4444'
 function shAutoMark(){ const b = $('tShAuto'); if(b){ b.classList.toggle('on', shapeAuto); b.title = shapeAuto ? T('도형 자동 변환 켜짐 · 크게 그리고 끝에서 펜을 잠깐 멈추면 반듯한 도형') : T('도형 자동 변환 꺼짐'); } }
 $('tShAuto').onclick = () => { closePop(); closeFlys(); shapeAuto = !shapeAuto; SS76('mn2-shauto', shapeAuto); shAutoMark(); toast(shapeAuto ? T('도형 자동 변환을 켰어요 · 크게 그리고 끝에서 펜을 잠깐 멈추면 반듯한 원·다각형이 돼요') : T('도형 자동 변환을 껐어요'), 2600); };
 $('tLock').onclick = () => { closePop(); closeFlys(); fingerLock = !fingerLock; SS76('mn2-flock', fingerLock); lockApply(); toast(fingerLock ? T('손가락 잠금 · 확대·축소 없이 손가락으로 쪽만 넘겨요') : T('잠금 풀림 · 두 손가락으로 벌리면 확대, 모으면 축소'), 2400); };
-$('tLaser').onclick = () => { closePop(); const was = tool === 'laser'; closeFlys(); if(was){ laserPick(); return; } setTool('laser'); toast(T('레이저 포인터 · 펜으로 가리키면 빛나는 선이 잠깐 나타났다 사라져요'), 2200); };
+$('tLaser').onclick = () => { closePop(); const was = tool === 'laser'; closeFlys(); if(was){ laserPick(); return; } setTool('laser'); toast(T('레이저 포인터 · 그은 선은 남아 있어요 · 펜을 꾹 눌렀다 떼면 한꺼번에 사라지고, 뒤로 단추로 다시 나와요'), 3200); };
 $('tTape').onclick = () => { closePop(); const was = tool === 'tape' && typeof tapeKind !== 'undefined' && tapeKind === 'cover'; closeFlys(); if(was){ tapePick(); return; } tapeStart(tapeColor); };
 { const st0 = setTool; setTool = function(t){ st0(t); [['tTape', 'tape'], ['tLaser', 'laser']].forEach(([id, v]) => { const b = $(id); if(b) b.classList.toggle('on', v === t && (v !== 'tape' || typeof tapeKind === 'undefined' || tapeKind === 'cover')); }); if(t !== 'laser') laserClear(); }; }
 const TAPE_PAT = [['stripe', '빗금'], ['dot', '물방울'], ['grid', '체크'], ['plain', '민무늬']];
@@ -13672,21 +13676,26 @@ let noTape76 = false;
 
 /* 레이저 포인터: 펜으로 가리키면 빛나는 선이 1~2초 뒤 사라짐 (필기에는 남지 않음) */
 const laserCv = document.createElement('canvas'); laserCv.id = 'laserCv'; laserCv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:none';   /* 11.81: 안 쓸 때는 아예 숨김 — 화면 전체를 덮는 투명 층이 늘 떠 있으면 탭에서 쓰는 중인 선(빠른 층)이 안 보였음 */ document.body.appendChild(laserCv);
-let laserPts = [], laserRAF = 0, laserDown = null;
-function laserClear(){ laserPts = []; laserCv.style.display = 'none'; const x = laserCv.getContext('2d'); x.clearRect(0, 0, laserCv.width, laserCv.height); }
+let laserPts = [], laserRAF = 0, laserDown = null, laserLast = null, laserFade = 0, laserPg = -1, snapT94 = 0;
+function laserClear(){ if(laserPts.length && !laserFade){ laserLast = {pts: laserPts.slice(), pg: laserPg, t: Date.now()}; } laserFade = 0; laserPts = []; laserCv.style.display = 'none'; const x = laserCv.getContext('2d'); x.clearRect(0, 0, laserCv.width, laserCv.height); }
 function laserLoop(){ laserRAF = 0; const dp = window.devicePixelRatio || 1, w = Math.round(innerWidth*dp), h = Math.round(innerHeight*dp); if(laserCv.width !== w || laserCv.height !== h){ laserCv.width = w; laserCv.height = h; }
   const x = laserCv.getContext('2d'), now = Date.now(); x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, innerWidth, innerHeight);
-  laserPts = laserPts.filter(q => now - q.t < 1300); if(!laserPts.length){ laserCv.style.display = 'none'; return; }
+  if(laserPts.length && laserPg !== cur){ laserClear(); return; }   /* 11.94: 쪽을 넘기면 치움 */
+  let fa = 1; if(laserFade){ fa = 1 - (now - laserFade)/260; if(fa <= 0){ laserFade = 0; laserPts = []; } }
+  if(!laserPts.length){ laserCv.style.display = 'none'; return; }
   x.lineCap = 'round'; x.lineJoin = 'round';
   const groups = new Map(); laserPts.forEach(q => { if(!groups.has(q.s)) groups.set(q.s, []); groups.get(q.s).push(q); });
-  groups.forEach(G => { if(G.length < 2) return; const al = Math.max(0, Math.min(1, 1.6 - (now - G[G.length - 1].t)/800)); const path = () => { x.beginPath(); x.moveTo(G[0].x, G[0].y); for(let i = 1; i < G.length; i++) x.lineTo(G[i].x, G[i].y); };
+  groups.forEach(G => { if(G.length < 2) return; const al = Math.max(0, fa);   /* 11.94: 그은 선은 그대로 남음 */ const path = () => { x.beginPath(); x.moveTo(G[0].x, G[0].y); for(let i = 1; i < G.length; i++) x.lineTo(G[i].x, G[i].y); };
     x.globalAlpha = al*0.32; x.strokeStyle = laserC; x.lineWidth = 12; path(); x.stroke(); x.globalAlpha = al; x.lineWidth = 4; path(); x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 1.6; path(); x.stroke(); });
-  const L = laserPts[laserPts.length - 1]; if(laserDown){ x.globalAlpha = 1; x.fillStyle = laserC; x.beginPath(); x.arc(L.x, L.y, 7, 0, 7); x.fill(); }
+  const L = laserPts[laserPts.length - 1]; if(laserDown && L){ x.globalAlpha = 1; x.fillStyle = laserC; x.beginPath(); x.arc(L.x, L.y, 7, 0, 7); x.fill();
+    if(now - laserDown.mt > 550){ x.strokeStyle = laserC; x.lineWidth = 2.5; x.beginPath(); x.arc(L.x, L.y, 15, 0, 7); x.stroke(); } }   /* 꾹 누르고 있으면 둘레에 동그라미 — 떼면 전부 사라짐 */
+  if(!laserDown && !laserFade){ laserRAF = 0; return; }   // 가만히 있을 때는 다시 그리지 않음 (배터리)
   laserRAF = requestAnimationFrame(laserLoop); }
 const laserKick = () => { if(laserCv.style.display === 'none') laserCv.style.display = ''; if(!laserRAF) laserRAF = requestAnimationFrame(laserLoop); };
-$('wrap').addEventListener('pointerdown', e => { if(tool !== 'laser' || e.pointerType === 'touch') return; e.stopImmediatePropagation(); e.preventDefault(); laserDown = {id: e.pointerId, s: Date.now()}; laserPts.push({x: e.clientX, y: e.clientY, t: Date.now(), s: laserDown.s}); laserKick(); }, true);
-window.addEventListener('pointermove', e => { if(!laserDown || e.pointerId !== laserDown.id) return; const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; (ev.length ? ev : [e]).forEach(q => laserPts.push({x: q.clientX, y: q.clientY, t: Date.now(), s: laserDown.s})); laserKick(); }, true);
-['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, e => { if(laserDown && e.pointerId === laserDown.id){ laserDown = null; laserKick(); } }, true));
+$('wrap').addEventListener('pointerdown', e => { if(tool !== 'laser' || e.pointerType === 'touch') return; e.stopImmediatePropagation(); e.preventDefault(); if(laserFade){ laserFade = 0; laserPts = []; } laserPg = cur; laserLast = null; laserDown = {id: e.pointerId, s: Date.now(), mt: Date.now(), ax: e.clientX, ay: e.clientY}; laserPts.push({x: e.clientX, y: e.clientY, t: Date.now(), s: laserDown.s}); laserKick(); }, true);
+window.addEventListener('pointermove', e => { if(!laserDown || e.pointerId !== laserDown.id) return; if(Math.hypot(e.clientX - laserDown.ax, e.clientY - laserDown.ay) > 7){ laserDown.ax = e.clientX; laserDown.ay = e.clientY; laserDown.mt = Date.now(); } const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; (ev.length ? ev : [e]).forEach(q => laserPts.push({x: q.clientX, y: q.clientY, t: Date.now(), s: laserDown.s})); laserKick(); }, true);
+['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, e => { if(laserDown && e.pointerId === laserDown.id){ const held = t === 'pointerup' && Date.now() - laserDown.mt > 550; laserDown = null;
+  if(held){ laserLast = {pts: laserPts.slice(), pg: laserPg, t: Date.now()}; laserFade = Date.now(); } laserKick(); } }, true));   /* 11.94: 꾹 눌렀다 떼면 전체가 한꺼번에 사라짐 */
 function laserPick(){ const L = [['#ef4444', '빨강'], ['#22c55e', '초록'], ['#3b82f6', '파랑'], ['#f59e0b', '노랑'], ['#a855f7', '보라']];
   const c = xOpen(`<h3>${T('레이저 포인터 색')}</h3><div class="tpCols">${L.map(([k]) => `<button data-lc="${k}" style="background:${k}" class="${laserC === k ? 'on' : ''}"></button>`).join('')}</div><div class="xBtns"><button id="lcOk" class="pri">${T('닫기')}</button></div>`);
   c.querySelectorAll('[data-lc]').forEach(b => b.onclick = () => { laserC = b.dataset.lc; SS76('mn2-laserc', laserC); c.querySelectorAll('[data-lc]').forEach(x => x.classList.toggle('on', x === b)); }); $('lcOk').onclick = xClose; }
@@ -14228,7 +14237,7 @@ gestureMove = function(){
   const n = pts.length, dx = pts.reduce((a, q) => a + q.x - q.x0, 0)/n, dy = pts.reduce((a, q) => a + q.y - q.y0, 0)/n, W = $('wrap'), side = !$('ov').classList.contains('hidden');
   if(!G.mode){
     const mv = Math.hypot(dx, dy);
-    if(n >= 3 && !fingerLock && !side){ const s0 = spread078(pts), s1 = spread78(pts); if(Math.abs(s1 - s0) > 16 && Math.abs(s1 - s0) > mv*0.5){ const r = W.getBoundingClientRect(); G.mode = 'zoom'; G.Z0 = Z; G.s0 = Math.max(1, s0); G.fx = pts.reduce((a, q) => a + q.x0, 0)/n - r.left; G.fy = pts.reduce((a, q) => a + q.y0, 0)/n - r.top; } }
+    if(n >= 2 && !fingerLock && !side){ const s0 = spread078(pts), s1 = spread78(pts), zth = n === 2 ? 10 : 16; if(Math.abs(s1 - s0) > zth && Math.abs(s1 - s0) > mv*0.5){ const r = W.getBoundingClientRect(); G.mode = 'zoom'; G.Z0 = Z; G.s0 = Math.max(1, s0); G.fx = pts.reduce((a, q) => a + q.x0, 0)/n - r.left; G.fy = pts.reduce((a, q) => a + q.y0, 0)/n - r.top; } }
     if(!G.mode){ if(mv < 12) return;
       const horizDir = pageDir !== 'v', along = horizDir ? Math.abs(dx) >= Math.abs(dy) : Math.abs(dy) >= Math.abs(dx);
       if(Z > 1) G.mode = 'zpan';
@@ -14249,9 +14258,9 @@ gestureMove = function(){
 /* 쪽 넘기기 방향 다시 보이게 (가로가 기본) */
 { const sd = $('segDir'); if(sd){ sd.style.display = ''; const h = sd.previousElementSibling; if(h && h.tagName === 'H5'){ h.style.display = ''; h.textContent = T('쪽 넘기기 방향 (두 손가락)'); }
     sd.querySelectorAll('button').forEach(b => b.textContent = b.dataset.d === 'v' ? T('세로 넘기기') : T('가로 넘기기')); } }
-lockApply = (f => function(){ f(); const b = $('tLock'); if(b) b.title = fingerLock ? T('손가락 잠금 · 두 손가락: 쪽 넘기기 · 확대 안 됨') : T('잠금 풀림 · 두 손가락: 쪽 넘기기 · 세 손가락: 확대·축소'); })(lockApply);
+lockApply = (f => function(){ f(); const b = $('tLock'); if(b) b.title = fingerLock ? T('손가락 잠금 · 한·두 손가락: 쪽 넘기기 · 확대 안 됨') : T('잠금 풀림 · 한·두 손가락: 쪽 넘기기 · 두 손가락 벌리기: 확대'); })(lockApply);
 $('tLock').onclick = () => { closePop(); closeFlys(); fingerLock = !fingerLock; SS76('mn2-flock', fingerLock); lockApply();
-  toast(fingerLock ? T('손가락 잠금 · 한 손가락: 반응 없음 · 두 손가락: 쪽 넘기기 · 확대·축소는 안 돼요') : T('잠금 풀림 · 한 손가락: 반응 없음 · 두 손가락: 쪽 넘기기 · 세 손가락: 벌리면 확대, 모으면 축소'), 3600); };
+  toast(fingerLock ? T('손가락 잠금 · 한·두 손가락으로 쪽 넘기기 · 확대·축소는 안 돼요') : T('잠금 풀림 · 한·두 손가락으로 쪽 넘기기 · 두 손가락을 벌리면 확대, 모으면 축소'), 3600); };
 lockApply();
 
 /* ---------- 2) 점선 버튼: 한 번 누르면 실선↔점선, 빠르게 두 번 누르면 점선 모양 고르기 ---------- */
@@ -14348,6 +14357,49 @@ $('selSave').onclick = async () => { const sh = selSet && selSet.shapes[0]; if(!
   const pc83 = pickColor; pickColor = function(c){ const r = pc83.apply(this, arguments); try{ SS76('mn2-color', color); }catch(_){} return r; };
   try{ const c0 = LS76('mn2-color', null); if(typeof c0 === 'string' && /^#[0-9a-f]{6}$/i.test(c0) && c0 !== color) pc83(c0); }catch(_){}
   try{ const t0 = LS76('mn2-tool', null); if(KEEP83.includes(t0) && t0 !== tool && (!gOff || !gOff.includes(t0))) st83(t0); }catch(_){} }
+
+/* =====================  11.94  ===================== */
+/* 레이저: 사라진 것을 뒤로 한 번에 통째로 다시 (그 뒤에 쓴 게 없을 때만) */
+{ const g94 = go; go = function(){ const r = g94.apply(this, arguments); try{ if(laserPts.length && laserPg !== cur) laserClear(); }catch(_){} return r; }; }
+function laserUndo94(){ const L = laserLast; if(!L || laserPts.length || L.pg !== cur || L.t < snapT94) return false;
+  laserLast = null; laserPts = L.pts.slice(); laserPg = cur; laserFade = 0; laserKick(); return true; }
+
+/* 한 손가락 쪽 넘기기 — 손가락이 닿아도 화면은 가만히, 옆으로 빠르고 확실히 쓸었을 때만 넘어감 (펜·손바닥이 닿으면 바로 취소) */
+$('wrap').addEventListener('pointerdown', e => {
+  if(e.pointerType !== 'touch' || touches.size !== 1 || !touches.has(e.pointerId) || gesture || activeId !== null || drag || lasso || Z > 1) return;
+  if(!IOS && (e.width || 0)*(e.height || 0) > 2600) return;
+  gesture = {one: true, t0: Date.now(), ids: [e.pointerId]}; });
+window.addEventListener('pointerdown', e => { if(e.pointerType === 'pen' && gesture && gesture.one){ try{ gReset78(); }catch(_){} gesture = null; } }, true);
+function oneMove94(G){ const p = touches.get(G.ids[0]); if(!p) return; const W = $('wrap'), dx = p.x - p.x0, dy = p.y - p.y0;
+  if(!G.mode){ if(Date.now() - G.t0 > 450){ G.done = true; gesture = null; return; }   // 가만히 대고 있는 손가락은 아무 일도 안 함
+    const horiz = pageDir !== 'v', a = horiz ? dx : dy, o = horiz ? dy : dx;
+    if(W.classList.contains('scr') && Math.abs(dy) >= 22 && Math.abs(dy) > 2*Math.abs(dx)){ G.mode = 'scroll'; G.off = Math.sign(dy)*22; G.horiz = horiz; }
+    else if(Math.abs(a) >= 28 && Math.abs(a) > 2.2*Math.abs(o)){ G.mode = 'turn'; G.off = Math.sign(a)*28; G.horiz = horiz; }
+    else { if(Math.hypot(dx, dy) > 40){ G.done = true; gesture = null; } return; } }
+  if(G.mode === 'scroll'){ const yy = dy - G.off; if(G.st0 == null) G.st0 = W.scrollTop; const now = performance.now(); if(G.ty != null && now > G.tt) G.vy = 0.7*(G.vy || 0) + 0.3*(yy - G.ty)/(now - G.tt); G.ty = yy; G.tt = now;
+    const want = G.st0 - yy, max = W.scrollHeight - W.clientHeight; W.scrollTop = Math.max(0, Math.min(max, want)); vsbUpdate(); G.over = pageDir === 'v' ? (want < -40 ? -1 : want > max + 40 ? 1 : 0) : 0; return; }
+  const d = (G.horiz ? dx : dy) - G.off; G.dx = G.horiz ? d : 0; G.dy = G.horiz ? 0 : d;
+  if(d && turnShow(d, G.horiz)){ $('swipeHint').style.display = 'none'; return; }
+  turnHide(); W.style.transform = d ? (G.horiz ? `translateX(${d*0.4}px)` : `translateY(${d*0.4}px)`) : ''; }
+{ const gm = gestureMove; gestureMove = function(){ const G = gesture; if(G && G.one){ if(!G.done) oneMove94(G); return; } return gm.apply(this, arguments); }; }
+
+/* 올가미로 잡은 것을 '내 수업 활동지'에 그림 한 장으로 넣기 (제목은 꼭 적기) */
+function selImage94(){ if(!selSet) return null; const S = selSet.strokes || [], H = selSet.shapes || []; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  S.forEach(st => { const w = (st.w || 3)/2 + 2; st.p.forEach(q => { x0 = Math.min(x0, q[0] - w); y0 = Math.min(y0, q[1] - w); x1 = Math.max(x1, q[0] + w); y1 = Math.max(y1, q[1] + w); }); });
+  H.forEach(sh => { x0 = Math.min(x0, sh.x - sh.w - 4); y0 = Math.min(y0, sh.y - sh.h - 4); x1 = Math.max(x1, sh.x + sh.w + 4); y1 = Math.max(y1, sh.y + sh.h + 4); });
+  if(!(x1 > x0 && y1 > y0)) return null; const bw = x1 - x0, bh = y1 - y0, k = Math.min(3, 2400/Math.max(bw, bh)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(bw*k)); cv.height = Math.max(1, Math.round(bh*k));
+  const x = cv.getContext('2d'); x.setTransform(k, 0, 0, k, -x0*k, -y0*k); H.forEach(sh => { try{ drawShape(x, sh, false); }catch(_){} }); S.forEach(st => { try{ drawStroke(x, st); }catch(_){} });
+  return {src: cv.toDataURL('image/png'), w: cv.width, h: cv.height}; }
+async function selToMy94(){ const im = selImage94(); if(!im){ toast(T('먼저 올가미로 넣을 것을 잡아 주세요'), 2200); return; } const L = await myLoad();
+  const pick = () => new Promise(res => { const rows = []; L.forEach(m => { rows.push({mid: m.id, n: m.n}); (m.subs || []).forEach(q => rows.push({mid: m.id, sid: q.id, n: m.n + ' ▸ ' + q.n})); });
+    const c = xOpen(`<h3>${T('내 수업 활동지에 넣기')}</h3><p class="xHint">${rows.length ? T('넣을 메뉴를 골라 주세요 · 그림 한 장으로 들어가요') : T('아직 메뉴가 없어요. 메뉴를 먼저 만들어 주세요.')}</p><div class="usList">${rows.map((r, i) => `<div class="usRow"><button class="usGo" data-r="${i}"><b>${esc(r.n)}</b></button></div>`).join('')}</div><div class="xBtns"><button id="s94New">${T('＋ 새 메뉴')}</button><button id="s94X">${T('닫기')}</button></div>`, true);
+    c.querySelectorAll('[data-r]').forEach(b => b.onclick = () => res(rows[+b.dataset.r])); $('s94X').onclick = () => { xClose(); res(null); };
+    $('s94New').onclick = async () => { const nm = await unitAsk(T('메뉴 추가'), T('메뉴 이름을 써 주세요 (예: 연습, 1학기 프린트)'), ''); if(nm == null){ res(null); return; } const m = {id: uid6(), n: nm.slice(0, 20), items: [], subs: []}; L.push(m); await mySave(); myDraw(); res({mid: m.id}); }; });
+  const r = await pick(); if(!r){ xClose(); return; } const [m, sub] = myBox(L, r.mid, r.sid), C = sub || m; if(!C){ xClose(); return; }
+  const nm = await unitAsk(T('제목을 적어 주세요'), T('제목을 적어야 들어가요 · 목록에 보일 이름이에요'), ''); if(nm == null){ xClose(); toast(T('제목을 적지 않아서 넣지 않았어요'), 2200); return; }
+  xClose(); const th = await mySmall(im.src, im.w, im.h), o = {id: uid6(), n: nm, k: 'img', w: im.w, h: im.h, ...(th ? {th} : {})};
+  if(!await kv.set('mn2-myt-' + o.id, im.src)){ toast(T('기기 저장 공간이 부족해요'), 4000); return; } C.items.push(o); await mySave(); toast(TT`'${nm}'을(를) 내 수업 활동지에 넣었어요`, 2200); }
+{ const bar = $('selBar'); if(bar && !$('selMyWs')){ const b = document.createElement('button'); b.id = 'selMyWs'; b.textContent = T('활동지로'); b.title = T('내 수업 활동지에 그림 한 장으로 넣기'); const del = $('selDel'); bar.insertBefore(b, del || null); b.onclick = () => selToMy94(); } }
 
 start();
 }
