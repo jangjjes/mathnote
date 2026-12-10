@@ -1418,7 +1418,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.94';
+const APP_VER = '11.95';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -12028,6 +12028,7 @@ function helpGuide(){
       L(`그 아래 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs below.`),
       L(`<b>초등부 도구</b>는 모두 직접 만져 보는 놀이예요. <b>쌓기나무</b>(초등부 탭 맨 아래)는 오른쪽 위 칸을 눌러 쌓고(10층까지), + − 로 가로·세로 칸을 10칸까지 늘리고, 쌓기 / 빼기 단추로 올리고 내려요. 보라 점으로 돌려 보면 위 · 앞 · 옆 면의 색이 달라서 어느 쪽에서 본 모양인지 알 수 있어요. <b>겉넓이와 부피</b>는 그림 하나에서 위 단추로 부피 ↔ 겉넓이를 바꾸고 아래 + − 로 가로·세로·높이를 바꿔요. 시계는 바늘을 돌리고, 분수는 칸을 눌러 색칠하고, 칠교 · 펜토미노는 조각을 끌어 맞춰요. 맞추면 <b>★ 표시</b>가 나와요.`, `All <b>12 elementary tools</b> are hands-on: tap to stack cubes, turn the clock hands, tap cells to shade fractions, drag tangram and pentomino pieces. A <b>★</b> appears when you get it right.`),
       L(`<b>움직이는 그림</b>: ${hpT('수학 아트')} · ${hpT('과학')}에는 아래 <b>주황 막대</b>를 끌면 움직이는 그림이 들어 있어요(푸리에 그림, 프랙털, 파동, 렌즈, 행성 운동 등). 설정 ▾의 <b>▶ 움직여 보기</b>를 누르면 저절로 움직여요. 푸리에 그림·스피로그래프·장미 곡선·리사주 곡선은 막대가 <b>그려진 만큼(0~100%)</b>이라, 막대를 끌면 곡선이 따라 그려져요. 원 개수·k 같은 값은 설정 ▾에서 골라요.`, `<b>Moving figures / Math art</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')} hold figures that move when you drag the <b>orange bar</b> (Fourier drawings, fractals, waves, lenses, orbits and more). <b>▶ Play</b> in Settings ▾ animates them.`),
+      L(`<b>11.95에서 바뀐 것</b>: ① 책장에서 노트를 열면 새 노트든 예전 노트든 처음엔 늘 <b>펜</b>으로 시작해요(색·굵기는 마지막에 쓰던 그대로). ② <b>레이저 포인터</b> 단추를 한 번 더 누르면 색과 함께 <b>종류</b>(남기기 · 꼬리 · 점만)와 <b>굵기</b>(가늘게 · 보통 · 굵게)를 고를 수 있어요. '꼬리'는 예전처럼 따라오며 사라지는 방식이에요.`, `<b>New in 11.95</b>: notes always open with the pen; laser pointer now has kinds (keep, tail, dot) and widths.`),
       L(`<b>11.94에서 바뀐 것</b>: ① 아이패드에서 두 손가락으로 쪽이 넘어가지 않던 것을 고쳤어요. ② <b>한 손가락으로도 쪽을 넘겨요</b> — 손가락을 대기만 하면 화면은 그대로고, 옆으로 빠르게 쓸어야 넘어가요. 그 사이 펜이 닿으면 넘기기는 바로 취소돼요. ③ <b>두 손가락을 벌리면 확대, 모으면 축소</b>돼요(처음부터 켜져 있어요. 툴바의 손가락 잠금을 켜면 확대가 안 돼요). ④ <b>레이저 포인터</b>는 그은 선이 남아 있다가, 펜을 꾹 눌렀다 떼면 한꺼번에 사라져요. 사라진 것은 <b>뒤로</b> 단추 한 번에 전부 다시 나와요. ⑤ <b>쌓기나무</b>에 위 · 앞 · 뒤 · 왼쪽 · 오른쪽에서 본 모양이 모두 보여요. ⑥ 올가미로 잡은 것을 <b>활동지로</b> 단추로 <b>내 수업 활동지</b>에 그림 한 장으로 넣어요(제목은 꼭 적어야 해요). 손글씨만 잡았을 때는 잡은 것 위를 꾹 누르면 단추가 떠요.`, `<b>New in 11.94</b>: iPad two-finger turning fixed; one-finger page turn; pinch to zoom; laser lines stay until you press and hold, and undo brings them back; stacking cubes show all five views; save a lasso selection to My worksheets.`),
       L(`<b>11.93에서 바뀐 것</b>: 노트 제목이 짧을 때(예: '연습') 위쪽 단추 글씨가 작아지고 두 줄로 꺾이던 것을 고쳤어요.`, `<b>New in 11.93</b>: fixed the top buttons shrinking and wrapping to two lines when the note title is short.`),
       L(`<b>11.92에서 바뀐 것</b>: <b>모아 보기</b> 창 위쪽의 선택 · 책갈피만 · 닫기 단추가 작아져서 한 줄에 들어가요. 세로 화면에서는 쪽 그림이 작게 <b>2열</b>로 보여서 한눈에 더 많이 보여요. 노트 위쪽의 <b>페이지 추가 · 교재 불러오기</b> 단추 글씨도 자리가 있으면 한 줄로 나와요.`, `<b>New in 11.92</b>: in <b>Overview</b>, the Select · Bookmarked · Close buttons are smaller and fit on one line. In portrait, page thumbnails are smaller and shown in <b>two columns</b>. The <b>Add page · Open book</b> labels at the top stay on one line when there is room.`),
@@ -13676,28 +13677,35 @@ let noTape76 = false;
 
 /* 레이저 포인터: 펜으로 가리키면 빛나는 선이 1~2초 뒤 사라짐 (필기에는 남지 않음) */
 const laserCv = document.createElement('canvas'); laserCv.id = 'laserCv'; laserCv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:none';   /* 11.81: 안 쓸 때는 아예 숨김 — 화면 전체를 덮는 투명 층이 늘 떠 있으면 탭에서 쓰는 중인 선(빠른 층)이 안 보였음 */ document.body.appendChild(laserCv);
-let laserPts = [], laserRAF = 0, laserDown = null, laserLast = null, laserFade = 0, laserPg = -1, snapT94 = 0;
+let laserPts = [], laserRAF = 0, laserDown = null, laserLast = null, laserFade = 0, laserPg = -1, snapT94 = 0, laserW = LS76('mn2-laserw', 2), laserK = LS76('mn2-laserk', 'keep');   /* 11.95: 굵기(1·2·3) · 종류(keep 남기기 / tail 꼬리 / dot 점만) */
 function laserClear(){ if(laserPts.length && !laserFade){ laserLast = {pts: laserPts.slice(), pg: laserPg, t: Date.now()}; } laserFade = 0; laserPts = []; laserCv.style.display = 'none'; const x = laserCv.getContext('2d'); x.clearRect(0, 0, laserCv.width, laserCv.height); }
 function laserLoop(){ laserRAF = 0; const dp = window.devicePixelRatio || 1, w = Math.round(innerWidth*dp), h = Math.round(innerHeight*dp); if(laserCv.width !== w || laserCv.height !== h){ laserCv.width = w; laserCv.height = h; }
   const x = laserCv.getContext('2d'), now = Date.now(); x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, innerWidth, innerHeight);
   if(laserPts.length && laserPg !== cur){ laserClear(); return; }   /* 11.94: 쪽을 넘기면 치움 */
+  if(laserK === 'tail') laserPts = laserPts.filter(q => now - q.t < 1300); else if(laserK === 'dot' && !laserDown) laserPts = [];
   let fa = 1; if(laserFade){ fa = 1 - (now - laserFade)/260; if(fa <= 0){ laserFade = 0; laserPts = []; } }
   if(!laserPts.length){ laserCv.style.display = 'none'; return; }
   x.lineCap = 'round'; x.lineJoin = 'round';
   const groups = new Map(); laserPts.forEach(q => { if(!groups.has(q.s)) groups.set(q.s, []); groups.get(q.s).push(q); });
-  groups.forEach(G => { if(G.length < 2) return; const al = Math.max(0, fa);   /* 11.94: 그은 선은 그대로 남음 */ const path = () => { x.beginPath(); x.moveTo(G[0].x, G[0].y); for(let i = 1; i < G.length; i++) x.lineTo(G[i].x, G[i].y); };
-    x.globalAlpha = al*0.32; x.strokeStyle = laserC; x.lineWidth = 12; path(); x.stroke(); x.globalAlpha = al; x.lineWidth = 4; path(); x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 1.6; path(); x.stroke(); });
-  const L = laserPts[laserPts.length - 1]; if(laserDown && L){ x.globalAlpha = 1; x.fillStyle = laserC; x.beginPath(); x.arc(L.x, L.y, 7, 0, 7); x.fill();
-    if(now - laserDown.mt > 550){ x.strokeStyle = laserC; x.lineWidth = 2.5; x.beginPath(); x.arc(L.x, L.y, 15, 0, 7); x.stroke(); } }   /* 꾹 누르고 있으면 둘레에 동그라미 — 떼면 전부 사라짐 */
-  if(!laserDown && !laserFade){ laserRAF = 0; return; }   // 가만히 있을 때는 다시 그리지 않음 (배터리)
+  const wk = [0.6, 1, 1.7][(laserW || 2) - 1] || 1; if(laserK !== 'dot') groups.forEach(G => { if(G.length < 2) return; const al = laserK === 'tail' ? Math.max(0, Math.min(1, 1.6 - (now - G[G.length - 1].t)/800)) : Math.max(0, fa);   /* 11.94: 그은 선은 그대로 남음 */ const path = () => { x.beginPath(); x.moveTo(G[0].x, G[0].y); for(let i = 1; i < G.length; i++) x.lineTo(G[i].x, G[i].y); };
+    x.globalAlpha = al*0.32; x.strokeStyle = laserC; x.lineWidth = 12*wk; path(); x.stroke(); x.globalAlpha = al; x.lineWidth = 4*wk; path(); x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 1.6*wk; path(); x.stroke(); });
+  const L = laserPts[laserPts.length - 1]; if(laserDown && L){ x.globalAlpha = 1; x.fillStyle = laserC; x.beginPath(); x.arc(L.x, L.y, (laserK === 'dot' ? 9 : 7)*wk, 0, 7); x.fill(); if(laserK === 'dot'){ x.globalAlpha = 0.3; x.beginPath(); x.arc(L.x, L.y, 18*wk, 0, 7); x.fill(); x.globalAlpha = 1; }
+    if(laserK === 'keep' && now - laserDown.mt > 550){ x.strokeStyle = laserC; x.lineWidth = 2.5; x.beginPath(); x.arc(L.x, L.y, 15, 0, 7); x.stroke(); } }   /* 꾹 누르고 있으면 둘레에 동그라미 — 떼면 전부 사라짐 */
+  if(!laserDown && !laserFade && laserK !== 'tail'){ laserRAF = 0; return; }   // 가만히 있을 때는 다시 그리지 않음 (배터리)
   laserRAF = requestAnimationFrame(laserLoop); }
 const laserKick = () => { if(laserCv.style.display === 'none') laserCv.style.display = ''; if(!laserRAF) laserRAF = requestAnimationFrame(laserLoop); };
 $('wrap').addEventListener('pointerdown', e => { if(tool !== 'laser' || e.pointerType === 'touch') return; e.stopImmediatePropagation(); e.preventDefault(); if(laserFade){ laserFade = 0; laserPts = []; } laserPg = cur; laserLast = null; laserDown = {id: e.pointerId, s: Date.now(), mt: Date.now(), ax: e.clientX, ay: e.clientY}; laserPts.push({x: e.clientX, y: e.clientY, t: Date.now(), s: laserDown.s}); laserKick(); }, true);
 window.addEventListener('pointermove', e => { if(!laserDown || e.pointerId !== laserDown.id) return; if(Math.hypot(e.clientX - laserDown.ax, e.clientY - laserDown.ay) > 7){ laserDown.ax = e.clientX; laserDown.ay = e.clientY; laserDown.mt = Date.now(); } const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; (ev.length ? ev : [e]).forEach(q => laserPts.push({x: q.clientX, y: q.clientY, t: Date.now(), s: laserDown.s})); laserKick(); }, true);
-['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, e => { if(laserDown && e.pointerId === laserDown.id){ const held = t === 'pointerup' && Date.now() - laserDown.mt > 550; laserDown = null;
+['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, e => { if(laserDown && e.pointerId === laserDown.id){ const held = laserK === 'keep' && t === 'pointerup' && Date.now() - laserDown.mt > 550; laserDown = null;
   if(held){ laserLast = {pts: laserPts.slice(), pg: laserPg, t: Date.now()}; laserFade = Date.now(); } laserKick(); } }, true));   /* 11.94: 꾹 눌렀다 떼면 전체가 한꺼번에 사라짐 */
 function laserPick(){ const L = [['#ef4444', '빨강'], ['#22c55e', '초록'], ['#3b82f6', '파랑'], ['#f59e0b', '노랑'], ['#a855f7', '보라']];
-  const c = xOpen(`<h3>${T('레이저 포인터 색')}</h3><div class="tpCols">${L.map(([k]) => `<button data-lc="${k}" style="background:${k}" class="${laserC === k ? 'on' : ''}"></button>`).join('')}</div><div class="xBtns"><button id="lcOk" class="pri">${T('닫기')}</button></div>`);
+  const KD = [['keep', '남기기'], ['tail', '꼬리'], ['dot', '점만']], WD = [[1, '가늘게'], [2, '보통'], [3, '굵게']];
+  const c = xOpen(`<h3>${T('레이저 포인터')}</h3><h5>${T('색')}</h5><div class="tpCols">${L.map(([k]) => `<button data-lc="${k}" style="background:${k}" class="${laserC === k ? 'on' : ''}"></button>`).join('')}</div>
+<h5>${T('종류')}</h5><div class="seg lz95">${KD.map(([k, n]) => `<button data-lk="${k}" class="${laserK === k ? 'on' : ''}">${T(n)}</button>`).join('')}</div><p class="xHint" id="lkHint"></p>
+<h5>${T('굵기')}</h5><div class="seg lz95">${WD.map(([k, n]) => `<button data-lw="${k}" class="${laserW === k ? 'on' : ''}">${T(n)}</button>`).join('')}</div><div class="xBtns"><button id="lcOk" class="pri">${T('닫기')}</button></div>`);
+  const hint = () => { const h = $('lkHint'); if(h) h.textContent = laserK === 'keep' ? T('그은 선이 남아 있어요 · 펜을 꾹 눌렀다 떼면 한꺼번에 사라지고, 뒤로 단추로 다시 나와요') : laserK === 'tail' ? T('그은 선이 뒤따라오며 1~2초 뒤 사라져요') : T('선 없이 빛나는 점만 보여요'); }; hint();
+  c.querySelectorAll('[data-lk]').forEach(b => b.onclick = () => { laserK = b.dataset.lk; SS76('mn2-laserk', laserK); laserClear(); c.querySelectorAll('[data-lk]').forEach(x => x.classList.toggle('on', x === b)); hint(); });
+  c.querySelectorAll('[data-lw]').forEach(b => b.onclick = () => { laserW = +b.dataset.lw; SS76('mn2-laserw', laserW); c.querySelectorAll('[data-lw]').forEach(x => x.classList.toggle('on', x === b)); });
   c.querySelectorAll('[data-lc]').forEach(b => b.onclick = () => { laserC = b.dataset.lc; SS76('mn2-laserc', laserC); c.querySelectorAll('[data-lc]').forEach(x => x.classList.toggle('on', x === b)); }); $('lcOk').onclick = xClose; }
 
 /* ---------- 3) 펜·형광펜·지우개 설정창 (삼성 노트처럼, 펜 그림은 가로로) ---------- */
@@ -14401,6 +14409,9 @@ async function selToMy94(){ const im = selImage94(); if(!im){ toast(T('먼저 �
   if(!await kv.set('mn2-myt-' + o.id, im.src)){ toast(T('기기 저장 공간이 부족해요'), 4000); return; } C.items.push(o); await mySave(); toast(TT`'${nm}'을(를) 내 수업 활동지에 넣었어요`, 2200); }
 { const bar = $('selBar'); if(bar && !$('selMyWs')){ const b = document.createElement('button'); b.id = 'selMyWs'; b.textContent = T('활동지로'); b.title = T('내 수업 활동지에 그림 한 장으로 넣기'); const del = $('selDel'); bar.insertBefore(b, del || null); b.onclick = () => selToMy94(); } }
 
+/* =====================  11.95  ===================== */
+/* 책장에서 노트를 열면 새 노트든 예전 노트든 처음엔 늘 펜 (색·굵기는 마지막에 쓰던 그대로) */
+{ const on95 = openNote; openNote = function(){ const r = on95.apply(this, arguments), f = () => { try{ if(tool !== 'pen') setTool('pen'); }catch(_){} }; if(r && r.then) r.then(f, () => {}); else f(); return r; }; }
 start();
 }
 </script>
