@@ -671,6 +671,8 @@ html:not([lang=ko]) #flyShapes button{white-space:normal;font-size:13px;line-hei
 .bkSjBar{display:flex;gap:5px;margin-left:auto}.bkSjBar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:#6b6b70;white-space:nowrap}.bkSjBar button.on{background:var(--accSoft);border-color:var(--acc);color:var(--accInk)}   /* 11.64: 과목 버튼 (수학이 기본) */
 .bkHead h3{margin:0}
 #flyLesson .lsSj,.bkSjBar,#sjPick,#xCard .ftSj{display:none!important}   /* 11.97: 과목 칸 없앰 — 늘 수학 */
+.hiDbl99{display:flex;align-items:center;gap:8px;margin:4px 0 10px;flex-wrap:wrap}.hiDbl99>span{font-size:13px;color:#6b6b70;margin-right:2px}.hiDbl99 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;border:1.5px solid #e3e3e8;border-radius:10px;background:#fff}.hiDbl99 button.on{border-color:var(--acc);background:var(--accSoft)}.hiDbl99 svg{width:80px;height:26px}.hiDbl99 small{font-size:11.5px;color:#55555a}
+.tbeBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.tbeBar>span:first-child{font-size:13px;color:#6b6b70;min-width:28px}.tbeBar button{padding:7px 11px;border:1px solid #e3e3e8;border-radius:10px;background:#fff;font-size:14px}.tbeBar button.on{border-color:var(--acc);background:var(--accSoft);color:var(--accInk)}.tbeBar button.dng{color:#e5484d}#tbeCols{display:flex;gap:5px;flex-wrap:wrap}.tbeSw{width:28px!important;height:28px;padding:0!important;border-radius:50%!important;border:1.5px solid #d4d4d8!important}
 #addMine{margin:0 0 10px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:#fafafb;max-height:min(26vh,220px);overflow:auto;font-size:12.5px;line-height:1.45}#addMine .amT{margin:0 0 3px;font-weight:700;color:#6b6b70;font-size:12px}#addMine .amL{display:flex;gap:8px;padding:2px 4px;border-radius:6px}#addMine .amL b{flex:none;min-width:74px;color:#3a3a3f}#addMine .amL span{color:#55555a}#addMine .amL.on{background:var(--accSoft)}#addMine .amE{margin:0;color:#8a8a8f}
 #addBrands button.have{opacity:.55}#addBrands button.have::after{content:' ✓';color:var(--accInk);font-weight:700}
 .bkMine{max-height:min(52vh,460px);overflow:auto;margin:4px 0 10px;border:1px solid var(--line);border-radius:14px}
@@ -1426,7 +1428,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.98';
+const APP_VER = '12.01';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1743,9 +1745,8 @@ $('fab').onclick = () => $('newNote').click();
 $('libMore').onclick = e => { const r = $('libMore').getBoundingClientRect(); popMenu(r.right - 190, r.bottom + 6, [
   {t:T('백업 (모든 노트 파일로 저장)'), f: () => $('backupBtn').click()},
   ...(capPlugins() ? [{t:TT`자동 백업 · ${abInfo()}`, f: async () => { toast(T('자동 백업 중…')); try{ localStorage.removeItem('mn2-ab-sig'); }catch(_){} await autoBackup(true); toast(TT`${abInfo()} · 문서 > ${AB_DIR} 폴더 (최근 ${AB_KEEP}개)`, 4500); }}] : []),
-  {t:T('백업에서 복원'), f: () => $('restoreBtn').click()},
-  {t:T('사라진 노트 찾기'), f: recoverOrphans}
-]); };
+  {t:T('백업에서 복원'), f: () => $('restoreBtn').click()}
+]); };   /* 11.99: '사라진 노트 찾기'는 메뉴에서 뺌 (기능 코드는 남김) */
 let libCount = () => 0;
 function folderManage(f, x, y){
   popMenu(x, y, [
@@ -1821,7 +1822,7 @@ $('newNote').onclick = async () => {
   lib.notes.push(n);
   renderLib();
   await saveLib();
-  openNote(n.id, {[pid]: {bg:'grid', shapes:[], strokes:[]}});
+  openNote(n.id, {[pid]: {bg: defBg12(), shapes:[], strokes:[]}});
 };
 
 /* ----- 휴지통: 지운 노트는 30일 보관 후 자동으로 완전히 삭제 ----- */
@@ -3758,7 +3759,7 @@ function drawStroke(ctx, st){
   if(st.pt === 'c' && st.k === 'p' && /^#[0-9a-f]{6}$/i.test(st.c)){ try{ const pat = pencilPattern(ctx, st.c); if(pat){ ctx.strokeStyle = pat; ctx.fillStyle = pat; } }catch(_){} ctx.globalAlpha = .88; }
   if(pts.length === 1){ if(st.pt !== 'c') ctx.fillStyle = st.c; ctx.beginPath(); ctx.arc(pts[0][0],pts[0][1],st.w*.7,0,7); ctx.fill(); }
   else if(st.d){ if(st.d === 2){ ctx.lineWidth = st.w*0.85; ctx.lineCap = 'round'; ctx.setLineDash([0.01, Math.max(4.5, st.w*2.1)]); } else { ctx.lineWidth = st.w; ctx.setLineDash([Math.max(6, st.w*3), Math.max(6, st.w*2.6)]); } ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.stroke(); }
-  else if(st.k === 'h'){ ctx.lineWidth = st.w; ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.stroke(); }
+  else if(st.k === 'h'){ ctx.lineWidth = st.w; ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.stroke(); if(st.h2) hiLine99(ctx, st); }
   else { let cw = -1;
     for(let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i], w = segW(st, b, a);
       if(w !== cw){ if(cw >= 0) ctx.stroke(); ctx.lineWidth = w; cw = w; ctx.beginPath(); ctx.moveTo(a[0],a[1]); }
@@ -4302,7 +4303,7 @@ $('wrap').addEventListener('pointerdown', e => {
     aeraseTo(x, y); return;
   }
   const k = erase ? 'e' : tool==='hi' ? 'h' : 'p';
-  stroke = {k, c: k==='h' ? hiColor : color, w: k==='e' ? sizes.eraser : k==='h' ? sizes.hi : sizes.pen, p:[[x,y,e.pressure||.5]]};
+  stroke = {k, c: k==='h' ? hiColor : color, w: k==='e' ? sizes.eraser : k==='h' ? sizes.hi : sizes.pen, p:[[x,y,e.pressure||.5]]}; if(k === 'h' && hiDbl99) stroke.h2 = hiDbl99;   /* 11.99: 두 줄 형광펜 */
   if(e.pointerType === 'touch') stroke.touch = true;
   if(e.pointerType === 'pen') stroke.t0 = Date.now();
   if(exitTap) stroke.exit = true;
@@ -4550,7 +4551,7 @@ function natCheck(q, e){
     if(drag.n) touch(); drag = null; clearLive(); if(dirty) renderInk();
     if(tool !== 'pen' && tool !== 'hi'){ activeId = null; return; }   // 올가미·색 바꾸기 중이었으면 지우기만 끝냄
     const k = tool === 'hi' ? 'h' : 'p';
-    stroke = {k, c: k==='h' ? hiColor : color, w: k==='h' ? sizes.hi : sizes.pen, p:[[at[0], at[1], .5]]};
+    stroke = {k, c: k==='h' ? hiColor : color, w: k==='h' ? sizes.hi : sizes.pen, p:[[at[0], at[1], .5]]}; if(k === 'h' && hiDbl99) stroke.h2 = hiDbl99;
     if(k === 'p' && penDash) stroke.d = dashKind;
   if(k === 'p' && penType !== 's') stroke.pt = penType;
     stroke.fromBtn = true;   // 버튼을 떼고 바로 펜을 들면 점이 남지 않게
@@ -5377,6 +5378,19 @@ function drawLasso(){
 
 /* 선을 긋고 잠깐 멈추면 반듯한 직선으로 */
 const hold = {x:0, y:0, t:null};
+/* 11.99: 원을 그려 영역 선택 (굿노트처럼) — 펜으로 크게 고리를 그리고 끝에서 잠깐 멈췄을 때, 안에 글씨·그림이 있으면 고르고 / 비어 있으면 반듯한 원 */
+let circSel99 = (() => { try{ return localStorage.getItem('mn2-circsel') !== '0'; }catch(_){ return true; } })(), circRet99 = false;
+function circSelTry99(st){ if(!circSel99) return false; const poly = st.p.map(q => [q[0], q[1]]);
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; poly.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); });
+  const inB = q => q[0] >= x0 && q[0] <= x1 && q[1] >= y0 && q[1] <= y1;
+  const hasInk = P().strokes.some(o => { if(o === st || o.k === 'e' || !o.p || !o.p.length) return false; let n = 0, m = 0; for(const q of o.p){ if(!inB(q)) continue; m++; if(inPoly(q[0], q[1], poly)) n++; } return n > 0 && n >= o.p.length*0.5; });
+  const hasShape = !hasInk && P().shapes.some(h => inB([h.x, h.y]) && inPoly(h.x, h.y, poly));
+  if(!hasInk && !hasShape) return false;
+  const i = P().strokes.lastIndexOf(st); if(i >= 0) P().strokes.splice(i, 1); stroke = null; clearLive(); renderInk();
+  setTool('sel'); circRet99 = true; const pr = selRect; selRect = false; lasso = poly; try{ finishLasso(); }finally{ selRect = pr; }
+  if(!selSet){ circRet99 = false; setTool('pen'); return true; }
+  toast(T('원 안의 것을 골랐어요 · 끌어서 옮기고, 빈 곳을 누르면 다시 펜'), 1800); return true; }
+window.addEventListener('pointerup', () => setTimeout(() => { if(circRet99 && tool === 'sel' && !selSet && !lasso && !drag){ circRet99 = false; setTool('pen'); } }, 0));
 function holdArm(x, y){
   clearTimeout(hold.t); hold.x = x; hold.y = y;
   hold.t = setTimeout(straighten, 550);
@@ -5432,6 +5446,7 @@ function straighten(){
     const A0 = dotNear(a[0], a[1]), a1 = A0 ? [A0[0], A0[1], pr] : [a[0], a[1], pr];
     st.p = [a1, lineEnd(a1, [b[0], b[1], pr])]; st.line = true; st.lineAt = [b[0], b[1]]; renderInk(); return;
   }
+  if(st.k === 'p' && tool === 'pen' && !st.d && circSelTry99(st)) return;   /* 11.99: 원 안에 글씨·그림이 있으면 도형 대신 그 안을 고름 */
   if(Math.min(W,H) < 20) return;
 
   const cx = (x0+x1)/2, cy = (y0+y1)/2, rx = W/2, ry = H/2, diag = Math.hypot(W,H);
@@ -5889,6 +5904,12 @@ const BG_COLORS = [['',T('흰색')], ['#fbf4e0',T('미색')], ['#f4e6c6',T('연�
 function markBc(){ const c = pages.length ? bgColor(P().bg) : ''; document.querySelectorAll('[data-bc]').forEach(b => b.classList.toggle('on', b.dataset.bc === c)); }
 $('bcRow').innerHTML = BG_COLORS.map(([c, n]) => TT`<button data-bc="${c}" style="background:${c || '#fff'}" title="${n}" aria-label="배경색 ${n}"></button>`).join('');
 document.querySelectorAll('[data-bc]').forEach(b => b.onclick = () => { const c = b.dataset.bc; P().bg = mkBg(bgBase(P().bg), c, bgParam(P().bg)); renderAll(); touch(); });
+/* 12.01: 새 노트 기본 배경 = 마지막에 고른 배경 (처음엔 무지) */
+function defBg12(){ try{ const v = localStorage.getItem('mn2-lastbg'); if(v && bgBase(v) !== 'img') return v; }catch(_){} return 'blank'; }
+function bgRemember12(){ try{ if(!note) return; const v = P().bg; if(v && bgBase(v) !== 'img') localStorage.setItem('mn2-lastbg', v); }catch(_){} }
+document.addEventListener('click', e => { if(e.target.closest && e.target.closest('[data-bg],[data-bc],[data-bcx],[data-bgk],#bgAll')) setTimeout(bgRemember12, 60); }, true);
+document.addEventListener('input', e => { if(e.target && e.target.id === 'bcPick') setTimeout(bgRemember12, 60); }, true);
+document.addEventListener('pointerup', () => { if(typeof drag !== 'undefined' && drag && drag.k === 'split') setTimeout(bgRemember12, 60); }, true);
 $('bgAll').onclick = async () => { await pagesReady(); const bg = P().bg; pages.forEach(pg => { if(pg.bg !== bg && !pg.shapes.some(sh => sh.pdf)){ pg.bg = bg; dirty.add(pg.id); } }); touch(); toast(T('모든 페이지에 같은 배경을 적용했어요')); };
 function lineMM(){ return (lineG || 40) * scale / DP_PER_INCH * 25.4; }
 function showLine(){ $('lineVal').textContent = TT`약 ${lineMM().toFixed(1)}mm`; }
@@ -12028,117 +12049,194 @@ function helpGuide(){
   const sec = (ic, title, steps, tip) => `<details class="hpSec"><summary><span class="hpIc">${ic}</span>${title}</summary><div class="hpIn"><ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol>${tip ? `<div class="tip">💡 ${tip}</div>` : ''}</div></details>`;
   const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   return [
-    sec(svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17h.01"/>'), L('자주 묻는 질문 (Q&A)', 'FAQ'), [L(`<div class="qa"><details><summary>Q. 펜이 이상하게 움직여요 (저절로 눌림 · 메뉴가 닫힘 · 선이 튐)</summary><p>대부분 펜 문제예요. ① 다른 S펜(또는 애플 펜슬)으로 써 보세요. 다른 펜이 괜찮으면 원래 펜 탓이에요. ② 펜촉이 닳았으면 새 펜촉으로 바꿔요. ③ 펜을 떨어뜨린 적이 있으면 속이 고장 났을 수 있어요 — 이때는 펜을 바꿔야 해요.</p></details><details><summary>Q. 쓰는데 선이 지워져요</summary><p>S펜 옆 버튼이 눌린 채로 쓰고 있을 수 있어요. 버튼을 누르면 지우개가 돼요. 손가락이 버튼에 닿지 않게 잡아 보세요.</p></details><details><summary>Q. 펜으로 쪽이 안 밀려요</summary><p>일부러 그렇게 했어요. 펜은 쓰기만 해요. 쪽 넘기기·스크롤은 손가락이나 옆 스크롤바로 해요. 툴바 자물쇠를 풀면 손가락 여러 개로도 돼요.</p></details><details><summary>Q. 노트는 어디에 저장돼요?</summary><p>이 기기 안에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에는 꼭 책장 ⋯ → 백업(모든 노트 파일로 저장)을 해 두세요.</p></details><details><summary>Q. 폴더는 어떻게 지워요?</summary><p>책장 왼쪽 ‘전체 노트’ 옆 화살표 → 폴더 목록에서 지울 폴더를 꾹 누르면 이름 바꾸기·삭제가 나와요.</p></details><details><summary>Q. 지운 노트를 되살리고 싶어요</summary><p>책장 왼쪽 ‘휴지통’을 누르고, 살릴 노트를 꾹 눌러 ‘되살리기’를 눌러요. 휴지통의 노트는 30일 뒤에 완전히 지워져요.</p></details><details><summary>Q. 아이패드에서 업데이트했는데 예전 화면이 나와요</summary><p>앱을 완전히 껐다가 다시 켜요(위로 밀어 닫기). 설정 맨 아래 ‘버전’이 새 번호인지 확인해요. 그래도 그대로면 1~2분 뒤 다시 껐다 켜요.</p></details><details><summary>Q. 그래프 식은 어떻게 넣어요?</summary><p>툴바 그래프 메뉴에서 ‘실제 비율’을 고르고 식 칸을 누르면 수식 키패드가 떠요. 기기 자판이 편하면 키패드의 ‘⌨ 자판으로 넣기’를 눌러요.</p></details><details><summary>Q. 그래프·좌표축이 지우개로 안 지워져요</summary><p>일부러 그렇게 했어요(필기를 지우다 그래프가 지워지지 않게). 올가미로 잡아서 삭제해요. 축을 짧게 하려면 끝의 손잡이를 끌어요.</p></details><details><summary>Q. 필기 중에 카톡·알림 창이 떠요</summary><p>수학노트에는 광고가 없어요. 뜨는 창은 기기 알림이에요. 갤럭시: 설정 → 알림 → 방해 금지 (시간 예약 · 예외 앱 지정 가능). 아이패드: 설정 → 집중 모드 → 방해 금지.</p></details></div>`, `Common questions are shown in Korean.`)]),
-    sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('새로 생긴 도구 (11.76~11.77)', 'New tools (11.76~11.77)'), [L(`툴바 <b>테이프</b>: 누르고 펜으로 네모를 그어 붙이면 아래가 가려져요. 붙인 테이프를 톡 누르면 반투명하게 비쳐 보이고, 다시 누르면 가려져요. 테이프 버튼을 한 번 더 누르면 무늬·색을 그림으로 골라요. 인쇄·PDF·그림 저장에는 테이프가 없던 것처럼 나와요.`, `See Korean help.`),L(`툴바 <b>레이저 포인터</b>: 펜으로 가리키면 빛나는 선이 나왔다가 1~2초 뒤 사라져요. 노트에는 남지 않아요. 한 번 더 누르면 색을 골라요.`, `See Korean help.`),L(`툴바 <b>도형 자동 변환</b>(켜기·끄기): 켜면 글씨보다 크게 원·세모·네모를 그리고 끝에서 펜을 잠깐 멈출 때 반듯한 도형이 돼요. 꺼 두면 그린 그대로예요. (곧은 선을 그리고 멈추면 직선이 되는 건 늘 돼요)`, `See Korean help.`),L(`<b>표 넣기</b>는 가져오기 메뉴와 수업 도구(집합·대응도 옆 '표') 두 곳에 있어요. 줄·칸 수를 그림으로 고르면 손글씨로 채우는 표가 들어가요.`, `See Korean help.`),L(`화면 맨 위 작은 줄: 왼쪽에 시간·날짜·요일, 오른쪽에 소리 상태(갤럭시)와 배터리(20% 이하면 빨강). 아이패드는 시간·날짜만 나와요.`, `See Korean help.`),L(`책장 설정에서 <b>수업 도구 · 교재 불러오기에 띄울 과목</b>(국어 · 영어 · 수학 · 과학 · 기타)을 따로 여러 개 고를 수 있어요. 과학 그림 31가지는 ‘과학’ 과목에 있어요.`, `See Korean help.`),L(`올가미로 <b>손글씨만</b> 잡으면 버튼 줄이 뜨지 않아요. 잡힌 것을 감싸는 네모 범위 안 어디를 끌어도 옮겨지고, <b>꾹 누르면</b> 복사 · 잘라내기 · 모음에 저장 같은 메뉴가 떠요. 복사하면 그 옆에 붙여넣기가 생겨요. 그래프·도형이 같이 잡히면 버튼 줄이 바로 떠요.`, `See Korean help.`), L(`<b>요소 모음</b>: 올가미로 고른 것의 메뉴에서 '모음에 저장'(30개까지). 꺼낼 때는 빈 곳을 펜으로 꾹 눌러 '요소 모음'을 고르면 그림으로 나오고, 누르면 그 자리에 붙어요.`, `See Korean help.`), L(`<b>교재 단원 책갈피</b>: 교재 불러오기의 쪽 막대 아래에 단원 눈금이 생겨요. 눈금이나 '단원 ▾' 목록을 누르면 그 단원 첫 쪽으로 바로 가요. 단원은 탭이 쉬는 틈에 자동으로 찾아 두고(글자가 든 PDF만), 스캔본은 '단원 ▾ → 지금 쪽을 단원 시작으로 표시'로 직접 달아요. 고치기·지우기도 돼요.`, `See Korean help.`), L(`그래프 손잡이로 그래프를 크게 늘리면 상자도 같이 커져서 처음 보이던 부분은 계속 보여요(화면 크기까지).`, `See Korean help.`)]),
+    sec(svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17h.01"/>'), L('자주 묻는 질문 (Q&A)', 'FAQ'), [L(`<div class="qa"><details><summary>Q. 펜이 이상하게 움직여요 (저절로 눌림 · 메뉴가 닫힘 · 선이 튐)</summary><p>대부분 펜 문제예요. ① 다른 S펜(또는 애플 펜슬)으로 써 보세요. 다른 펜이 괜찮으면 원래 펜 탓이에요. ② 펜촉이 닳았으면 새 펜촉으로 바꿔요. ③ 펜을 떨어뜨린 적이 있으면 속이 고장 났을 수 있어요 — 이때는 펜을 바꿔야 해요.</p></details><details><summary>Q. 쓰는데 선이 지워져요</summary><p>S펜 옆 버튼이 눌린 채로 쓰고 있을 수 있어요. 버튼을 누르면 지우개가 돼요. 손가락이 버튼에 닿지 않게 잡아 보세요.</p></details><details><summary>Q. 펜으로 쪽이 안 밀려요</summary><p>일부러 그렇게 했어요. 펜은 쓰기만 해요. 쪽 넘기기는 손가락(빠르게 쓸기 · 두 손가락)이나 옆 스크롤바로 해요.</p></details><details><summary>Q. 노트는 어디에 저장돼요?</summary><p>이 기기 안에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에는 꼭 책장 ⋮ → 백업(모든 노트 파일로 저장)을 해 두세요.</p></details><details><summary>Q. 폴더는 어떻게 지워요?</summary><p>책장 왼쪽 폴더 목록에서 지울 폴더를 꾹 누르면 이름 바꾸기·삭제가 나와요.</p></details><details><summary>Q. 지운 노트를 되살리고 싶어요</summary><p>책장 왼쪽 ‘휴지통’을 누르고, 살릴 노트를 꾹 눌러 ‘되살리기’를 눌러요. 휴지통의 노트는 30일 뒤에 완전히 지워져요.</p></details><details><summary>Q. 아이패드에서 업데이트했는데 예전 화면이 나와요</summary><p>앱을 완전히 껐다가 다시 켜요(위로 밀어 닫기). 설정 맨 아래 ‘버전’이 새 번호인지 확인해요. 그래도 그대로면 1~2분 뒤 다시 껐다 켜요.</p></details><details><summary>Q. 그래프 식은 어떻게 넣어요?</summary><p>툴바 그래프 메뉴에서 ‘실제 비율’을 고르고 식 칸을 누르면 수식 키패드가 떠요. 기기 자판이 편하면 키패드의 ‘⌨ 자판으로 넣기’를 눌러요.</p></details><details><summary>Q. 그래프·좌표축이 지우개로 안 지워져요</summary><p>일부러 그렇게 했어요(필기를 지우다 그래프가 지워지지 않게). 올가미로 잡아서 삭제해요. 축을 짧게 하려면 끝의 손잡이를 끌어요.</p></details><details><summary>Q. 필기 중에 카톡·알림 창이 떠요</summary><p>수학노트에는 광고가 없어요. 뜨는 창은 기기 알림이에요. 갤럭시: 설정 → 알림 → 방해 금지 (시간 예약 · 예외 앱 지정 가능). 아이패드: 설정 → 집중 모드 → 방해 금지.</p></details></div>`, `Common questions are shown in Korean.`)]),
     sec(svg('<path d="M12 5v14M5 12h14"/>'), L('노트 만들고 정리하기', 'Creating and organizing notes'), [
-      L(`책장 오른쪽 아래 ${hpT('+ 새 노트')} 버튼을 누르면 이름을 묻지 않고 바로 새 노트('12/8 수업' 같은 이름)가 열려요. <b>+ 새 폴더</b>도 바로 '새 폴더'로 생기고, 이름은 폴더 목록에서 꾹 눌러 바꿔요.`, `Tap ${hpT('+ 새 노트')} at the bottom right of the bookshelf to open a new note.`),
-      L(`노트 맨 위 <b>제목</b>을 누르면 창이 떠요: 왼쪽에 제목 칸과 바로 밑 <b>표지 편집</b>, 오른쪽에 <b>즐겨찾기</b> · <b>폴더 고르기</b>.`, `Tap the <b>title</b> at the top of a note to rename it.`),
-      L(`다 쓰면 왼쪽 위 ${hpT('책장으로 가기')}를 눌러요. 이때 한 번에 저장돼요.`, `When you are done, tap ${hpT('책장으로 가기')} at the top left. The note is saved at that moment.`),
-      L(`책장에서 노트를 <b>꾹 누르면</b> 여러 개를 골라 카톡 보내기 · 이름 바꾸기 · 폴더 이동 · 삭제를 할 수 있어요.`, `<b>Press and hold</b> a note in the bookshelf to select several and share, rename, move to a folder or delete them.`),
-      L(`책장 왼쪽은 <b>전체 노트 · 즐겨찾기 · 휴지통</b>과 <b>+ 새 폴더</b>예요. 전체 노트 옆 <b>화살표</b>를 누르면 폴더 목록이 떠요. 폴더가 많으면 펜이나 손으로 끌어 넘기고, 폴더를 <b>꾹 누르면</b> 이름 바꾸기 · 삭제가 나와요. 바깥을 누르면 닫혀요.`, `The left side of the bookshelf has <b>All notes · Favorites · Trash</b> and <b>+ New folder</b>. Tap the <b>arrow</b> next to All notes to open the folder list; drag to scroll, <b>press and hold</b> a folder to rename or delete it, and tap outside to close.`),
-      L(`지운 노트는 <b>휴지통</b>에 30일 동안 남아 있어서 되살릴 수 있어요.`, `Deleted notes stay in the <b>Trash</b> for 30 days, so you can restore them.`),
-      L(`노트가 많아지면 책장 오른쪽의 <b>스크롤바</b>를 잡고 끌어서 빨리 내려갈 수 있어요.`, `With many notes, drag the <b>scroll bar</b> on the right of the bookshelf to move quickly.`)
-    ], L('왼쪽 폴더 목록에서 폴더를 만들어 반·학년별로 나눠 두면 찾기 쉬워요.', 'Create folders in the list on the left to sort notes by class or grade.')),
-    sec(icOf('tPen'), L('펜 · 형광펜 · 지우개', 'Pen · Highlighter · Eraser'), [
-      L(`${hpIc('tPen')} <b>펜</b>을 누르고 S펜으로 쓰면 돼요. 손바닥이 화면에 닿아도 무시해요.`, `Tap ${hpIc('tPen')} <b>Pen</b> and write with the S Pen. Your palm touching the screen is ignored.`),
-      L(`고른 펜을 <b>한 번 더 누르면</b> 설정창이 떠요. 펜 종류(사인펜 · 볼펜 · 연필 · 만년필 · 붓펜), 펜마다 펜 끝에 그 펜으로 그은 선이 미리 보여요. 선 모양(실선 · 점선 · 작은 점), 굵기 막대, 색, <b>직선 자동 보정</b>, ★ 즐겨찾기(5개)가 있어요.`, `Tap the selected pen <b>once more</b> for settings: pen type (marker · ballpoint · pencil · fountain · brush), width slider, color, <b>auto straight line</b>, ★ favorites (5).`),
-      L(`${hpIc('tDash')} <b>실선·점선</b>: 누를 때마다 실선 ↔ 점선이 바뀌고, 빠르게 두 번 누르면 점선 모양(점선 · 작은 점)을 골라요. 펜 설정창에서도 실선 · 점선 · 작은 점을 고를 수 있어요.`, `${hpIc('tDash')} <b>Solid · dashed</b>: tap for dashed; tap again while dashed to pick the dash style.`),
-      L(`${hpIc('tHi')} <b>형광펜</b>을 한 번 더 누르면 설정창: <b>직선 형광펜</b>, <b>직선 자동 보정</b>(거의 곧으면 펜을 뗄 때 반듯하게), <b>글자 크기에 맞춰 두께 조절</b>(교재 위에서 대는 곳 글자 높이에 맞춤), ★ 즐겨찾기(5개).`, `Tap ${hpIc('tHi')} <b>Highlighter</b> again for settings: straight highlighter, auto straight, fit to text size, ★ favorites (5).`),
-      L(`${hpIc('tEraser')} <b>지우개</b>를 한 번 더 누르면 그림으로 '선 전체 지우기' · '누른 곳만 지우기'를 골라요. 누른 곳만 지우기는 크기 막대로 크기를 정해요(펜 굵기를 따라가지 않아요). <b>형광펜만 지우기 · 테이프만 지우기</b> 스위치와 <b>손글씨 모두 지우기</b>(되돌리기 가능)도 있어요.`, `Tap ${hpIc('tEraser')} <b>Eraser</b> again to pick stroke / area eraser by picture, set the area size, highlighter-only / tape-only, and erase all handwriting (undoable).`),
-      L(`지우개 크기는 <b>'누른 곳만 지우기'</b>에만 적용돼요. S펜 버튼으로 지울 때는 펜이 굵으면 지우개도 커지고, 가늘면 작아져요. <b>'선 전체 지우기'</b>는 늘 작은 지우개예요.`, `Eraser size applies to <b>erase where you touch</b> only; with the S Pen button it follows the pen width. <b>Whole-stroke erasing</b> always uses a small eraser.`),
-      L(`<b>메모지</b>는 오른쪽 위 접힌 귀퉁이를 펜으로 톡 누르면 작게 접히고(안에 쓴 글씨도 같이), 접힌 작은 네모를 톡 누르면 다시 펴져요.`, `Tap the folded corner of a <b>memo</b> with the pen to fold it small (with the writing inside); tap the small square to unfold.`),
-      L(`<b>좌표축 · 그래프 · 점근선 · 수업 도구 그림</b>은 지우개로 지워지지 않아요. 올가미로 잡은 뒤 <b>삭제</b>를 눌러 지워요.`, `<b>Axes, graphs, asymptotes and class figures</b> are not erased by the eraser. Select them with the lasso and tap <b>Delete</b>.`),
-      L(`S펜 <b>옆 버튼을 누른 채</b> 화면을 문지르면 펜을 바꾸지 않고 바로 지울 수 있어요.`, `<b>Hold the S Pen side button</b> and rub the screen to erase without switching tools.`),
-      L(`툴바에서 <b>이미 고른 색 동그라미·굵기 점</b>을 한 번 더 누르면 그 칸의 색·굵기를 바꿔 둘 수 있어요.`, `Tap an <b>already selected color dot or width dot</b> again to change that slot.`),
-      L(`${hpIc('undo')} 되돌리기는 20번까지, ${hpIc('redo')} 다시 실행도 돼요.`, `${hpIc('undo')} Undo works up to 20 steps, and ${hpIc('redo')} redo is available too.`)
-    ], L('툴바의 버튼은 모두 "누르면 바로 쓰기, 한 번 더 누르면 설정"이에요. 꾹 누르기는 없어요.', 'Every toolbar button: tap to use, tap again for settings.')),
-    sec(icOf('tSel'), L('올가미로 고르고 옮기기', 'Selecting and moving with the lasso'), [
-      L(`${hpIc('tSel')} <b>올가미</b>를 누르고 옮길 글씨·그림을 펜으로 빙 둘러 감싸요.`, `Tap ${hpIc('tSel')} <b>Lasso</b> and draw a loop around the writing or figure you want.`),
-      L(`그래프나 도형은 선 위를 <b>톡</b> 누르기만 해도 골라져요. (펜을 대자마자 끌려가지 않아요)`, `For graphs and figures, a single <b>tap</b> on a line selects it. (It does not move as soon as the pen touches it.)`),
-      L(`고른 뒤 안쪽을 끌면 이동, 오른쪽 아래 작은 동그라미는 크기, 위쪽 동그라미는 회전이에요.`, `After selecting, drag inside to move, the small circle at the bottom right to resize, and the top circle to rotate.`),
-      L(`아래에 뜨는 버튼으로 복사 · 잘라내기 · 좌우/상하 반전 · 굵기 · 삭제를 할 수 있어요.`, `Use the buttons below the selection to copy, cut, flip, change width or delete.`),
-      L(`고른 올가미를 <b>한 번 더 누르면</b> '자유 올가미' · '직사각형'과 <b>부분 선택된 개체 포함</b> 스위치(켜면 조금만 걸쳐도 통째로, 끄면 완전히 들어온 것만)가 나와요.`, `Tap the selected lasso again for free / rectangle and the 'include partly selected' switch.`)
-    ], L('빈 곳에 펜을 대고 움직이지 않고 꾹 누르면 <b>붙여넣기 · 클립보드(최근 5개) · 요소 모음 · 메모지 추가</b>가 떠요. 펜 도구·올가미 모두 돼요. 복사한 게 없으면 붙여넣기는 흐리게 나와요.', 'Hold the pen still on an empty spot for Paste · Clipboard (last 5) · Add memo.')),
+      L(`책장 오른쪽 아래 ${hpT('+ 새 노트')}를 누르면 바로 새 노트('12/8 수업' 같은 이름)가 열려요.`, `Tap ${hpT('+ 새 노트')} to open a new note right away.`),
+      L(`노트 맨 위 <b>제목</b>을 누르면 제목 바꾸기 · <b>표지 편집</b> · 즐겨찾기 · 폴더 고르기가 나와요.`, `Tap the note <b>title</b> to rename it, edit the cover, favorite it or choose a folder.`),
+      L(`다 쓰면 왼쪽 위 ${hpT('책장으로 가기')}를 눌러요. 이때 저장돼요.`, `Tap ${hpT('책장으로 가기')} when done; the note is saved.`),
+      L(`책장 제목 옆 <b>⇅ 정렬</b>로 <b>최근 수정순</b>(기본)과 <b>만든 날짜순</b>을 바꿔요.`, `<b>⇅ Sort</b> switches between recently edited and date created.`),
+      L(`노트를 <b>꾹 누르면</b> 여러 개를 골라 카톡 보내기 · 이름 바꾸기 · 폴더 이동 · 삭제를 하고, <b>노트 정보</b>로 처음 만든 날짜 · 마지막으로 고친 때 · 쪽수 · 폴더를 봐요.`, `<b>Press and hold</b> notes to share, rename, move or delete, or open <b>Note info</b>.`),
+      L(`책장 왼쪽은 <b>전체 노트 · 즐겨찾기 · 폴더 · 휴지통</b>이에요. 폴더를 <b>꾹 누르면</b> 이름 바꾸기 · 삭제, 오른쪽 ≡ 를 끌면 순서 바꾸기예요.`, `The left side has All notes, Favorites, folders and Trash. Hold a folder to rename or delete; drag ≡ to reorder.`),
+      L(`지운 노트는 <b>휴지통</b>에 30일 동안 남아 있어 되살릴 수 있어요.`, `Deleted notes stay in the <b>Trash</b> for 30 days.`)
+    ]),
+    sec(icOf('tPen'), L('펜', 'Pen'), [
+      L(`${hpIc('tPen')} <b>펜</b>을 누르고 S펜(애플 펜슬)으로 쓰면 돼요. 손바닥이 화면에 닿아도 무시해요.`, `Tap ${hpIc('tPen')} <b>Pen</b> and write with the S Pen or Apple Pencil. Your palm is ignored.`),
+      L(`고른 펜을 <b>한 번 더 누르면</b> 펜 설정창이 떠요: 펜 종류(사인펜 · 볼펜 · 연필 · 만년필 · 붓펜, 펜 끝에 그은 선이 미리 보여요), 선 모양(실선 · 점선 · 작은 점), 굵기 막대, 색, <b>직선 자동 보정</b>, <b>원을 그려 영역 선택</b>, ★ 즐겨찾기(5개).`, `Tap the selected pen <b>again</b> for pen settings: pen type, line style, width, color, auto straight line, circle-to-select and ★ favorites (5).`),
+      L(`툴바의 <b>색 동그라미 · 굵기 점</b>을 눌러 바로 바꿔요. 이미 고른 색·굵기를 한 번 더 누르면 그 칸의 색·굵기를 바꿔 둘 수 있어요.`, `Tap the <b>color dots and width dots</b> on the toolbar. Tap a selected one again to change that slot.`),
+      L(`책장에서 노트를 열면 늘 <b>펜</b>으로 시작해요(색·굵기는 마지막에 쓰던 그대로).`, `Notes always open with the <b>pen</b> (last color and width).`),
+      L(`${hpIc('undo')} 되돌리기는 20번까지, ${hpIc('redo')} 다시 실행도 돼요.`, `${hpIc('undo')} Undo up to 20 steps; ${hpIc('redo')} redo too.`)
+    ], L('툴바 단추는 모두 "누르면 바로 쓰기, 한 번 더 누르면 설정"이에요.', 'Every toolbar button: tap to use, tap again for settings.')),
+    sec(icOf('tDash'), L('실선 · 점선', 'Solid · Dashed'), [
+      L(`${hpIc('tDash')} 누를 때마다 실선 ↔ 점선이 바뀌어요.`, `${hpIc('tDash')} Each tap switches solid ↔ dashed.`),
+      L(`점선일 때 한 번 더 누르면 점선 모양(점선 · 작은 점)을 골라요. 펜 설정창에서도 고를 수 있어요.`, `While dashed, tap again to pick the dash style. You can also pick it in pen settings.`)
+    ]),
+    sec(svg('<path d="M5 19l4-4M8 12l7-7 4 4-7 7"/><path d="M4 20l3-1-2-2z"/>'), L('직선 · 도형 자동 변환', 'Auto straight lines · shapes'), [
+      L(`곧게 선을 긋고 <b>끝에서 펜을 잠깐 멈추면</b> 반듯한 직선이 돼요.`, `Draw a line and <b>pause at the end</b>: it becomes a straight line.`),
+      L(`동그라미 · 세모 · 네모를 글씨보다 크게 그리고 끝에서 잠깐 멈추면 반듯한 도형이 돼요. 따로 켜는 단추 없이 늘 돼요.`, `Draw a large circle, triangle or rectangle and pause at the end: it becomes a neat shape. Always on.`),
+      L(`멈추지 않고 바로 떼면 그린 그대로 남아요. 손이 살짝 떨려도 멈춘 것으로 알아봐요.`, `Lift without pausing to keep it as drawn. Small hand shakes still count as a pause.`)
+    ]),
+    sec(svg('<circle cx="12" cy="12" r="8" stroke-dasharray="3 2.5"/><path d="M9 12h6"/>'), L('원을 그려 영역 선택', 'Circle to select'), [
+      L(`펜으로 <b>글씨나 그림 둘레에 크게 원</b>을 그리고 끝에서 잠깐 멈추면, 원 안의 것이 올가미처럼 골라져요.`, `With the pen, draw a <b>large loop around writing or a figure</b> and pause at the end: what is inside gets selected like the lasso.`),
+      L(`골라진 것은 끌어서 옮기고, 빈 곳을 누르면 다시 펜으로 돌아와요.`, `Drag to move it; tap an empty spot to go back to the pen.`),
+      L(`원 안이 비어 있으면 지금처럼 반듯한 원이 그려져요.`, `If the loop is empty, it becomes a neat circle as before.`),
+      L(`답에 동그라미만 치려면 끝에서 멈추지 말고 바로 떼요. 이 기능이 불편하면 펜 설정창의 <b>원을 그려 영역 선택</b>을 꺼요.`, `To just circle an answer, lift without pausing. Turn it off in pen settings if you don't want it.`)
+    ]),
+    sec(icOf('tHi'), L('형광펜', 'Highlighter'), [
+      L(`${hpIc('tHi')} <b>형광펜</b>을 한 번 더 누르면 설정창: 종류(보통 · <b>직선 형광펜</b> · <b>두 줄 형광펜</b>), <b>직선 자동 보정</b>(거의 곧으면 뗄 때 반듯하게), <b>글자 크기에 맞춰 두께 조절</b>(교재 글자 높이에 맞춤), ★ 즐겨찾기(5개).`, `Tap ${hpIc('tHi')} again for settings: normal, straight and <b>double-line</b> highlighter, auto straight, fit to text size, ★ favorites.`),
+      L(`<b>두 줄 형광펜</b>은 연한 띠와 진한 가는 줄이 같이 그어져요. 진한 줄 자리(띠 아래 / 띠 가운데)를 그림을 보고 골라요. 즐겨찾기에도 저장돼요.`, `The <b>double-line highlighter</b> draws a light band with a thin dark line at the bottom or middle. It can be saved as a favorite.`)
+    ]),
+    sec(icOf('tEraser'), L('지우개', 'Eraser'), [
+      L(`${hpIc('tEraser')} <b>지우개</b>를 한 번 더 누르면 '선 전체 지우기' · '누른 곳만 지우기'를 그림으로 골라요.`, `Tap ${hpIc('tEraser')} again to choose whole-stroke or partial erasing.`),
+      L(`누른 곳만 지우기는 크기 막대로 크기를 정해요. '선 전체 지우기'는 늘 작은 지우개예요.`, `Partial erasing uses the size bar. Whole-stroke erasing always uses a small eraser.`),
+      L(`설정창에 <b>형광펜만 지우기 · 테이프만 지우기</b> 스위치와 <b>손글씨 모두 지우기</b>(되돌리기 가능)가 있어요.`, `Settings also have <b>highlighter only · tape only</b> switches and <b>erase all handwriting</b> (undo-able).`),
+      L(`S펜 <b>옆 버튼을 누른 채</b> 문지르면 펜을 바꾸지 않고 바로 지워요. 이때는 펜이 굵으면 지우개도 커져요.`, `<b>Hold the S Pen button</b> and rub to erase without switching tools; the size follows the pen width.`),
+      L(`${hpIc('tClear')} <b>이 쪽 전체 지우기</b>: 교재 문제 · 사진은 남기고 필기 · 그래프 · 도형을 한 번에 지워요(되돌리기 가능).`, `${hpIc('tClear')} <b>Clear page</b>: removes writing, graphs and figures but keeps problems and photos (undo-able).`),
+      L(`<b>좌표축 · 그래프 · 수업 도구 그림</b>은 지우개로 지워지지 않아요. 올가미로 잡은 뒤 <b>삭제</b>를 눌러요.`, `<b>Axes, graphs and class figures</b> are not erased. Select them with the lasso and tap <b>Delete</b>.`)
+    ]),
+    sec(icOf('tSel'), L('올가미 (고르고 옮기기)', 'Lasso (select and move)'), [
+      L(`${hpIc('tSel')} <b>올가미</b>를 누르고 옮길 글씨·그림을 펜으로 빙 둘러 감싸요. 그래프나 도형은 선 위를 <b>톡</b> 누르기만 해도 골라져요.`, `Tap ${hpIc('tSel')} <b>Lasso</b> and draw around what you want. Tap a graph or figure line to select it.`),
+      L(`고른 뒤 안쪽을 끌면 이동, 오른쪽 아래 작은 동그라미는 크기, 위쪽 동그라미는 회전이에요.`, `Drag inside to move, the bottom-right circle to resize, the top circle to rotate.`),
+      L(`아래 버튼 줄로 복사 · 잘라내기 · 좌우/상하 반전 · 굵기 · 삭제 · <b>활동지로</b>를 해요.`, `The buttons below copy, cut, flip, change width, delete or save <b>to worksheets</b>.`),
+      L(`<b>손글씨만</b> 잡으면 버튼 줄이 뜨지 않아요. 네모 범위 안 어디를 끌어도 옮겨지고, <b>꾹 누르면</b> 복사 · 잘라내기 · 모음에 저장 같은 메뉴가 떠요.`, `With <b>handwriting only</b> selected, no button bar appears; drag anywhere inside, or <b>press and hold</b> for the menu.`),
+      L(`고른 올가미를 <b>한 번 더 누르면</b> '자유 올가미' · '직사각형'과 <b>부분 선택된 개체 포함</b> 스위치(켜면 조금만 걸쳐도 통째로)가 나와요.`, `Tap the lasso again for free / rectangle and the 'include partly selected' switch.`),
+      L(`큰 그림을 끄는 동안 화면은 그대로예요. 펜이 화면 <b>위 · 아래 끝</b>에 닿으면 화면이 천천히 따라 움직여요.`, `While dragging a large item the screen stays still; it scrolls when the pen reaches the <b>top or bottom edge</b>.`)
+    ]),
+    sec(svg('<rect x="5" y="4" width="12" height="15" rx="2"/><path d="M9 4V3h4v1M8 9h6M8 13h6"/>'), L('붙여넣기 · 클립보드 · 요소 모음', 'Paste · Clipboard · Collection'), [
+      L(`빈 곳에 펜을 대고 움직이지 않고 <b>꾹 누르면</b> 붙여넣기 · 클립보드(최근 5개) · 요소 모음 · 메모지 추가가 떠요. 복사한 게 없으면 붙여넣기는 흐리게 나와요.`, `Hold the pen still on an empty spot for Paste · Clipboard (last 5) · Collection · Add memo.`),
+      L(`<b>요소 모음</b>: 올가미로 고른 것의 메뉴에서 '모음에 저장'(30개까지). 꺼낼 때는 빈 곳을 꾹 눌러 '요소 모음'을 고르고, 그림을 누르면 그 자리에 붙어요.`, `<b>Collection</b>: 'Save to collection' from the selection menu (up to 30). Hold an empty spot and choose Collection to place one.`)
+    ]),
     sec(icOf('tPaint'), L('색 바꾸기', 'Recolor'), [
-      L(`${hpIc('tPaint')} <b>색 바꾸기</b>를 꾹 눌러 바꿀 색을 골라요.`, `Press and hold ${hpIc('tPaint')} <b>Recolor</b> to pick the new color.`),
-      L(`바꾸고 싶은 선을 펜으로 <b>건드리거나 문질러요</b>.`, `<b>Touch or rub</b> the line you want to change.`),
-      L(`건드린 것 <b>하나만</b> 바뀌어요. 유리함수·쌍곡선은 갈래 하나씩, 점근선은 가로·세로 따로, 도형은 변·모서리 하나씩 바뀌어요.`, `<b>Only what you touch</b> changes: one branch of a rational function or hyperbola, each asymptote separately, and one side or edge of a figure at a time.`),
-      L(`도형 전체를 한 번에 바꾸려면 올가미로 고른 뒤 툴바의 색을 눌러요.`, `To recolor a whole figure, select it with the lasso and tap a color on the toolbar.`)
+      L(`${hpIc('tPaint')} <b>색 바꾸기</b>를 누르고, 한 번 더 눌러 바꿀 색을 골라요.`, `Tap ${hpIc('tPaint')} <b>Recolor</b>, then tap again to pick the new color.`),
+      L(`바꾸고 싶은 선을 펜으로 <b>건드리거나 문질러요</b>. 건드린 것 <b>하나만</b> 바뀌어요(유리함수 갈래 하나, 점근선 하나, 도형의 변 하나, 역함수 그림의 곡선 하나씩).`, `<b>Touch or rub</b> a line: <b>only that part</b> changes (one branch, one asymptote, one side, one curve).`),
+      L(`도형 전체를 한 번에 바꾸려면 올가미로 고른 뒤 툴바의 색을 눌러요.`, `To recolor a whole figure, select it with the lasso and tap a toolbar color.`)
+    ]),
+    sec(icOf('tTape'), L('테이프', 'Tape'), [
+      L(`${hpIc('tTape')} <b>테이프</b>를 누르고 펜으로 네모를 그어 붙이면 아래가 가려져요.`, `Tap ${hpIc('tTape')} <b>Tape</b> and drag a box to cover what is underneath.`),
+      L(`붙인 테이프를 톡 누르면 반투명하게 비쳐 보이고, 다시 누르면 가려져요.`, `Tap a tape to see through it; tap again to cover.`),
+      L(`테이프 단추를 한 번 더 누르면 무늬 · 색을 그림으로 골라요. 인쇄 · PDF · 그림 저장에는 테이프가 없던 것처럼 나와요.`, `Tap the button again to choose patterns and colors. Tape is left out of prints, PDFs and images.`)
+    ]),
+    sec(icOf('tLaser'), L('레이저 포인터', 'Laser pointer'), [
+      L(`${hpIc('tLaser')} 펜으로 가리키면 빛나는 선이 나와요. 노트에는 남지 않아요.`, `${hpIc('tLaser')} Point with the pen to draw a glowing line that is not saved.`),
+      L(`한 번 더 누르면 색 · <b>종류</b>(남기기 · 꼬리 · 점만) · <b>굵기</b>(가늘게 · 보통 · 굵게)를 골라요.`, `Tap again for color, <b>type</b> (keep · tail · dot) and <b>width</b>.`),
+      L(`'남기기'는 그은 선이 남아 있다가 펜을 꾹 눌렀다 떼면 한꺼번에 사라져요. 사라진 선은 <b>되돌리기</b> 한 번에 다시 나와요. '꼬리'는 따라오며 사라져요.`, `'Keep' lines stay until you press and lift the pen; <b>undo</b> brings them back. 'Tail' fades as you move.`)
+    ]),
+    sec(icOf('tCap'), L('캡처하기', 'Capture'), [
+      L(`${hpIc('tCap')} <b>캡처하기</b>를 누르고 네모로 끌면 그 부분이 그림으로 잘려 노트에 붙어요. 끌어서 옮기고 모서리로 크기를 바꿔요.`, `Tap ${hpIc('tCap')} <b>Capture</b> and drag a box: that area is pasted as a picture you can move and resize.`),
+      L(`캡처한 그림을 고르면 아래 버튼 줄의 <b>저장하기</b>로 사진 파일로 남길 수 있어요.`, `Select a capture and tap <b>Save</b> in the button bar to keep it as an image file.`)
+    ]),
+    sec(icOf('tImport'), L('사진 · PDF 가져오기', 'Import photos · PDF'), [
+      L(`${hpIc('tImport')} <b>가져오기</b>에서 <b>사진·그림</b>, <b>PDF</b>, <b>사진으로 문제 넣기</b>, <b>표 넣기</b>를 골라요.`, `${hpIc('tImport')} <b>Import</b>: photo, PDF, problem from a photo, or table.`),
+      L(`넣은 사진 · PDF는 올가미로 옮기고 크기를 바꿔요.`, `Move and resize imported items with the lasso.`)
     ]),
     sec(icOf('fShapes'), L('그래프 넣기', 'Adding graphs'), [
-      L(`툴바의 ${hpIc('fShapes')} <b>그래프</b> 버튼을 누르면 좌표축 · 다항함수 · 유리·무리함수 · 삼각함수 · 지수함수 · 로그함수 · 이차곡선 · 역함수가 나와요.`, `Tap ${hpIc('fShapes')} <b>Graphs</b> on the toolbar for axes, polynomial, rational and irrational, trigonometric, exponential, logarithmic, conic and inverse functions.`),
-      L(`함수를 누르면 <b>개형 고르기</b> 창이 메뉴 옆에 떠요. 원하는 모양을 누르면 들어가요.`, `Tapping a function opens a <b>shape picker</b> beside the menu. Tap the shape you want.`),
-      L(`위쪽 ${hpT('실제 비율')}을 고르면 식을 적어서(예: x^3-3x, 2^x, log2(x)) 실제 크기 그대로 그릴 수 있어요. 키보드가 올라오면 메뉴가 위로 비켜나요.`, `Choose ${hpT('실제 비율')} at the top to type a formula (e.g. x^3-3x, 2^x, log2(x)) and draw it to scale. The menu moves up when the keyboard appears.`),
-      L(`식 칸 아래에 <b>수식 키패드</b>가 있어요(숫자 · x · 제곱 · 거듭제곱 · 루트 · 분수 · 절댓값 · sin · cos · tan · log · ln · e · π). 기기 자판으로 넣고 싶으면 맨 아래 <b>⌨ 자판으로 넣기</b>를 눌러요. 넣은 그래프의 식을 고칠 때도 같은 키패드가 나와요.`, `A <b>formula keypad</b> sits under the formula box (digits, x, powers, root, fraction, absolute value, sin, cos, tan, log, ln, e, π). Tap <b>⌨ Use keyboard</b> at the bottom for the device keyboard. The same keypad appears when you edit a graph's formula.`),
-      L(`넣은 그래프는 손잡이를 끌어 모양을 바꿔요. 파란 마름모는 폭·높이, 주황 동그라미는 꼭짓점·점근선 위치예요.`, `Drag the handles to reshape a graph: blue diamonds change width and height, orange circles move the vertex or asymptotes.`),
-      L(`좌표평면을 고른 상태에서 아래 ${hpT('그래프 추가')}를 누르면 같은 좌표평면 위에 곡선만 하나 더 얹을 수 있어요. 좌표평면을 옮기면 곡선도 같이 움직여요.`, `With a coordinate plane selected, tap ${hpT('그래프 추가')} to add another curve on the same plane. The curve moves with the plane.`),
-      L(`아래 버튼으로 접선 추가 · y=|f(x)| · y=f(|x|) · y=x 선 · 축 보이기/숨기기를 할 수 있어요.`, `The buttons below add tangents, y=|f(x)|, y=f(|x|), the line y=x, or show and hide the axes.`),
-      L(`접선의 접점을 끌면 x축·y축과 평행한 자리에서 자석처럼 붙어요. W자 4차함수에서는 <b>두 곳에서 동시에 접하는 이중접선</b> 자리에서도 붙어요.`, `Drag a tangent's point: it snaps where the tangent is parallel to an axis, and on W-shaped quartics it snaps to the <b>double tangent</b> that touches at two points.`)
-    ], L('평면도형 · 집합 · 대응도 같은 수업용 그림은 위쪽 수업 도구에 있어요.', 'Plane figures, sets, mapping diagrams and other class figures are in Class tools at the top.')),
-    sec(icOf('tLesson'), L('수업 도구 · 즐겨찾기', 'Class tools · Favorites'), [
-      L(`노트 위쪽 오른쪽의 ${hpT('수업 도구')}를 누르면 과목별 그림이 나와요: <b>도형</b>(평면도형 · 입체도형 · 삼각형의 오심 · 닮음 도형 · 피타고라스 · 원의 성질), <b>집합과 명제</b>(집합 · 대응도), <b>확률과 통계</b>(정규분포 · 확률), <b>표 만들기</b>, <b>이차곡선</b> · <b>삼각함수</b>, <b>미적분 Ⅰ, Ⅱ</b>(그래프 이론 · 다항함수의 비율 · 기함수, 우함수 · 구분구적법 · 정적분 넓이 공식 · 도형의 극한 근사), <b>공간도형</b> · <b>공간좌표 · 공간벡터</b>, 맨 아래 <b>가리개</b> · <b>메모지</b> · <b>꾸미기</b> · <b>타이머</b>(막대 · 둥근 시계 · 모래시계) · <b>수학 아트</b>. 초등부 탭 맨 위 <b>새 도구</b>에는 수 모형 · 분수 막대 · 원 분수 · 시계 · 수직선 · 칠교판 · 점판 · 펜토미노 · 곱셈 배열 · 수 배열표 · 주사위 전개도가 있어요.`, `Tap ${hpT('수업 도구')} at the top right of a note for figures by subject: <b>Figures</b> (plane, solids, triangle centers, similar figures, Pythagoras, circle properties), <b>Sets · Mappings</b>, <b>Probability & statistics</b>, <b>Calculus</b>, <b>Solid geometry · 3D coordinates</b>, and <b>Formula stamps</b> at the bottom. On the 초등부 tab, the top <b>New tools</b> menu has 12 elementary figures (blocks, number blocks, fraction bars, circle fractions, clock, number line, tangram, geoboard, pentominoes, arrays, number chart, dice net).`),
-      L(`메뉴를 누르면 옆에 <b>그림 미리보기</b>가 떠요. 원하는 그림을 눌러 넣어요.`, `Tapping a menu shows <b>picture previews</b> beside it. Tap the one you want.`),
-      L(`맨 위 <b>수학 · 국어 · 영어 · 기타</b> 버튼으로 과목을 바꿔요. 처음에는 수학이고, 바꾼 과목은 다음에도 그대로 열려요. (국어 · 영어 · 기타는 아직 비어 있어요)`, `The <b>Math · Korean · English · Other</b> buttons at the very top switch the subject. Math is the default and your choice is remembered. (The other subjects are still empty.)`),
-      L(`그 아래 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs below.`),
-      L(`<b>초등부 도구</b>는 모두 직접 만져 보는 놀이예요. <b>쌓기나무</b>(초등부 탭 맨 아래)는 오른쪽 위 칸을 눌러 쌓고(10층까지), + − 로 가로·세로 칸을 10칸까지 늘리고, 쌓기 / 빼기 단추로 올리고 내려요. 보라 점으로 돌려 보면 위 · 앞 · 옆 면의 색이 달라서 어느 쪽에서 본 모양인지 알 수 있어요. <b>겉넓이와 부피</b>는 그림 하나에서 위 단추로 부피 ↔ 겉넓이를 바꾸고 아래 + − 로 가로·세로·높이를 바꿔요. 시계는 바늘을 돌리고, 분수는 칸을 눌러 색칠하고, 칠교 · 펜토미노는 조각을 끌어 맞춰요. 맞추면 <b>★ 표시</b>가 나와요.`, `All <b>12 elementary tools</b> are hands-on: tap to stack cubes, turn the clock hands, tap cells to shade fractions, drag tangram and pentomino pieces. A <b>★</b> appears when you get it right.`),
-      L(`<b>움직이는 그림</b>: ${hpT('수학 아트')} · ${hpT('과학')}에는 아래 <b>주황 막대</b>를 끌면 움직이는 그림이 들어 있어요(푸리에 그림, 프랙털, 파동, 렌즈, 행성 운동 등). 설정 ▾의 <b>▶ 움직여 보기</b>를 누르면 저절로 움직여요. 푸리에 그림·스피로그래프·장미 곡선·리사주 곡선은 막대가 <b>그려진 만큼(0~100%)</b>이라, 막대를 끌면 곡선이 따라 그려져요. 원 개수·k 같은 값은 설정 ▾에서 골라요.`, `<b>Moving figures / Math art</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')} hold figures that move when you drag the <b>orange bar</b> (Fourier drawings, fractals, waves, lenses, orbits and more). <b>▶ Play</b> in Settings ▾ animates them.`),
-      L(`<b>11.98에서 바뀐 것</b>: ① 책장 제목 옆 <b>⇅ 정렬</b> 단추로 <b>최근 수정순</b>(기본)과 <b>만든 날짜순</b>을 바꿀 수 있어요. 만든 날짜순일 때는 노트 아래 날짜도 처음 만든 날로 보여요. ② 책장에서 노트를 꾹 누르면 <b>노트 정보</b>가 있어요. 처음 만든 날짜·시각, 마지막으로 고친 때, 쪽수, 폴더를 볼 수 있어요. ③ 아이폰·아이패드 앱에서 맨 위 제목이 시계·배터리 줄에 붙지 않게 띄웠어요.`, `<b>New in 11.98</b>: a sort button (recently edited / date created) on the shelf, Note info in the note's long-press menu, and the iPhone/iPad app keeps clear of the status bar.`),
-      L(`<b>11.97에서 바뀐 것</b>: ① <b>교재</b>를 교재별이 아니라 <b>과정별</b>로 묶었어요 — 공통수학1 · 공통수학2 · 대수 · 미적분Ⅰ · 미적분Ⅱ · 확률과 통계 · 기하 · 모의고사·기출 · 기타. 책장의 내 교재 목록도, 노트 안 <b>교재 불러오기</b>도 과정을 먼저 고르고 그 안에서 교재를 골라요. ② <b>교재 추가</b>도 교과과정을 먼저, 교재 이름을 다음에 골라요. 창 위쪽에 넣어 둔 교재가 과정별로 작게 보이고, 이미 넣은 교재에는 ✓가 붙어요. ③ 맨 위 칸 순서를 <b>고등부 · 중등부 · 초등부 · 기출 · 기타</b>로 바꿨어요('일반'은 '기타'로). ④ 교재와 수업 도구의 <b>과목 칸(수학 · 국어 · 영어 · 과학 · 기타)</b>을 없앴어요. 누르면 바로 수학이 나와요. 다른 과목으로 넣어 둔 교재도 지워지지 않고 같이 보여요. ⑤ 수학 아트 <b>갈톤 보드</b>에서 설정 ▾ → <b>▶ 움직여 보기</b>를 누르면 구슬이 위에서 떨어져 핀에 부딪히며 왼쪽·오른쪽으로 튀고, 바닥 칸에 하나씩 쌓여요.`, `<b>New in 11.97</b>: books are grouped by course, the add-book window asks for the course first and shows your books on top, the level tabs are High · Middle · Elementary · Past exams · Other, the subject tabs are gone, and the Galton board shows falling balls with ▶ Play.`),
-      L(`<b>11.96에서 바뀐 것</b>: ① <b>도형 자동 변환</b>이 원래대로 펜에 늘 켜져 있어요. 동그라미나 세모·네모를 크게 그리고 끝에서 펜을 잠깐 멈추면 반듯한 도형이 돼요. 툴바의 도형 자동 변환 단추는 없앴어요. ② 펜을 멈췄다고 알아보는 범위를 넓혔어요. 손이 살짝 떨려도 멈춘 것으로 보고, 끝에서 멈추면 직선이 되는 것도 더 잘 돼요.`, `<b>New in 11.96</b>: shape recognition is always on for the pen (toolbar button removed); pausing at the end is detected more reliably.`),
-      L(`<b>11.95에서 바뀐 것</b>: ① 책장에서 노트를 열면 새 노트든 예전 노트든 처음엔 늘 <b>펜</b>으로 시작해요(색·굵기는 마지막에 쓰던 그대로). ② <b>레이저 포인터</b> 단추를 한 번 더 누르면 색과 함께 <b>종류</b>(남기기 · 꼬리 · 점만)와 <b>굵기</b>(가늘게 · 보통 · 굵게)를 고를 수 있어요. '꼬리'는 예전처럼 따라오며 사라지는 방식이에요.`, `<b>New in 11.95</b>: notes always open with the pen; laser pointer now has kinds (keep, tail, dot) and widths.`),
-      L(`<b>11.94에서 바뀐 것</b>: ① 아이패드에서 두 손가락으로 쪽이 넘어가지 않던 것을 고쳤어요. ② <b>한 손가락으로도 쪽을 넘겨요</b> — 손가락을 대기만 하면 화면은 그대로고, 옆으로 빠르게 쓸어야 넘어가요. 그 사이 펜이 닿으면 넘기기는 바로 취소돼요. ③ <b>두 손가락을 벌리면 확대, 모으면 축소</b>돼요(처음부터 켜져 있어요. 툴바의 손가락 잠금을 켜면 확대가 안 돼요). ④ <b>레이저 포인터</b>는 그은 선이 남아 있다가, 펜을 꾹 눌렀다 떼면 한꺼번에 사라져요. 사라진 것은 <b>뒤로</b> 단추 한 번에 전부 다시 나와요. ⑤ <b>쌓기나무</b>에 위 · 앞 · 뒤 · 왼쪽 · 오른쪽에서 본 모양이 모두 보여요. ⑥ 올가미로 잡은 것을 <b>활동지로</b> 단추로 <b>내 수업 활동지</b>에 그림 한 장으로 넣어요(제목은 꼭 적어야 해요). 손글씨만 잡았을 때는 잡은 것 위를 꾹 누르면 단추가 떠요.`, `<b>New in 11.94</b>: iPad two-finger turning fixed; one-finger page turn; pinch to zoom; laser lines stay until you press and hold, and undo brings them back; stacking cubes show all five views; save a lasso selection to My worksheets.`),
-      L(`<b>11.93에서 바뀐 것</b>: 노트 제목이 짧을 때(예: '연습') 위쪽 단추 글씨가 작아지고 두 줄로 꺾이던 것을 고쳤어요.`, `<b>New in 11.93</b>: fixed the top buttons shrinking and wrapping to two lines when the note title is short.`),
-      L(`<b>11.92에서 바뀐 것</b>: <b>모아 보기</b> 창 위쪽의 선택 · 책갈피만 · 닫기 단추가 작아져서 한 줄에 들어가요. 세로 화면에서는 쪽 그림이 작게 <b>2열</b>로 보여서 한눈에 더 많이 보여요. 노트 위쪽의 <b>페이지 추가 · 교재 불러오기</b> 단추 글씨도 자리가 있으면 한 줄로 나와요.`, `<b>New in 11.92</b>: in <b>Overview</b>, the Select · Bookmarked · Close buttons are smaller and fit on one line. In portrait, page thumbnails are smaller and shown in <b>two columns</b>. The <b>Add page · Open book</b> labels at the top stay on one line when there is room.`),
-      L(`<b>11.91에서 바뀐 것</b>: 수업 도구 맨 위의 <b>내 수업 도구</b>가 <b>내 수업 활동지</b>로 이름이 바뀌었어요(쓰는 법과 넣어 둔 것은 그대로예요). 도움말 창 맨 아래에 <b>개인정보처리방침</b> 링크가 생겼어요.`, `<b>New in 11.91</b>: <b>My lesson tools</b> at the top of Class tools is now called <b>My worksheets</b> (everything you saved is unchanged). A <b>Privacy Policy</b> link was added at the bottom of the Help window.`),
-      L(`<b>11.90에서 바뀐 것</b>: <b>책장 왼쪽 칸</b>이 4분의 3 너비로 좁아졌어요(액자도 같이 작아져요). 폴더는 열지 않아도 <b>즐겨찾기와 휴지통 사이</b>에 바로 보여요 — 다섯 개까지 보이고 넘으면 스크롤해요. 폴더를 꾹 누르면 이름 바꾸기 · 삭제, 오른쪽 ≡ 를 끌면 순서 바꾸기는 그대로예요. <b>액자</b>는 가운데가 화면 높이의 딱 중간에 와요. 고양이는 물고기 놀이 뒤 캣타워 선반에서 그림 <b>가운데</b>로 뛰어 붙어 등을 보이며 기어 올라가요.`, `<b>New in 11.90</b>: the shelf's left column is 3/4 as wide; folders show directly between Favorites and Trash (up to five, then scroll; long-press and ≡ reorder still work); the frame sits at mid-screen height; after the fish toy the cat jumps to the middle of the picture and climbs with its back to you.`),
-      L(`<b>11.89에서 바뀐 것</b>: 올가미를 고른 채 두 손가락으로 쪽을 넘기면 화면에 파란 점선 조각이 남던 것을 고쳤어요.`, `<b>New in 11.89</b>: fixed small blue dashed marks left on the page when turning pages with two fingers while the lasso tool is selected.`),
-      L(`<b>11.88에서 바뀐 것</b>: <b>내 수업 도구</b>(이름이 바뀌었어요)를 다시 만들었어요. 수업 도구 맨 위의 <b>메뉴 목록</b>에서 메뉴를 추가 · 이름 바꾸기 · 지우기 하고, 메뉴를 누르면 그 안에 <b>하위 폴더</b>와 활동지(PDF · 사진 · 카메라)를 넣고 고치고 지워요. 만들어 둔 메뉴 단추를 누르면 넣어 둔 것이 <b>미리 보기 그림</b>으로 떠서, 누르면 바로 노트에 들어가요(관리 단추로 그 메뉴를 고치러 가요). <b>책장 고양이</b>는 물고기 놀이를 한 뒤 캣타워를 타고 액자 오른쪽 아래 선반까지 올라가서, 그림 옆으로 뛰어 붙어 타고 올라가요.`, `<b>New in 11.88</b>: <b>My lesson tools</b> rebuilt — a <b>Menu list</b> to add, rename and delete menus, sub-folders and worksheets; tapping a menu shows <b>thumbnails</b> you tap to insert. After the fish toy, the shelf cat climbs the tower to the shelf by the frame, jumps to the picture's side and climbs up.`),
-      L(`<b>11.87에서 바뀐 것</b>: 그래프의 <b>역함수 · 합성함수</b>에서 두 곡선이 같이 나오는 그림(지수·로그, 이차·무리)은 <b>색 바꾸기</b>로 문지른 곡선만 색이 바뀌어요. 두 곡선 색을 따로 정할 수 있어요(올가미로 고른 뒤 색을 누르면 둘 다 같은 색이 돼요).`, `<b>New in 11.87</b>: in the inverse-function pairs (exp·log, quadratic·root) the recolor tool changes only the curve you rub, so the two curves can have different colors.`),
-      L(`<b>11.86에서 바뀐 것</b>: 수업 도구 맨 위에 <b>내 도구</b>가 생겼어요. <b>＋ 메뉴 만들기</b>로 메뉴를 만들어 이름을 붙이고, 그 안에 내 활동지를 <b>PDF 넣기 · 사진 넣기 · 카메라로 찍기</b>로 넣어 둬요(제목을 꼭 적어야 들어가요). 메뉴를 누르면 제목이 단추로 쭉 뜨고, 누르면 노트에 화면 가로의 60% 크기로 들어가요(작은 사진은 흐려지지 않게 두 배까지만 키워요). 여러 쪽 PDF는 넣을 쪽을 골라요. <b>편집</b>을 누르면 이름 바꾸기 · 지우기를 할 수 있어요. 내 도구는 이 기기에만 저장돼요. <b>활동지</b>의 식은 수식 글씨로 더 크게 나오고 지수는 위첨자로 보여요.`, `<b>New in 11.86</b>: <b>My tools</b> at the top of the lesson tools — make your own menus and add your worksheets by <b>PDF, photo or camera</b> (a title is required). Tap a title to put it on the page at 60% of the screen width. Stored on this device only. Worksheet formulas are larger with real superscripts.`),
-      L(`<b>11.85에서 바뀐 것</b>: 처음 쓰는 분의 화면이 간단해졌어요 — 화면은 <b>세로</b>, 툴바에는 펜 · 선 · 형광펜 · 지우개 · 색 · 굵기 · 그래프 · 올가미 · 색 바꾸기 · 되돌리기만 있고, 나머지 단추는 <b>툴바 설정</b>에서 켜요(전부터 쓰던 기기는 그대로예요). 수업 도구의 그림과 활동지는 처음에 <b>화면 가로의 60%</b> 크기로 떠요(메모지 · 가리개 · 스티커 · 표는 그대로). <b>활동지</b>는 지금 화면 방향에 맞는 것 하나만 보이고, 우함수·기함수 / 복이차방정식 / 그래프 그리기에도 세로용이 생겼어요. <b>타이머</b>는 모양을 먼저 고르고, 흰색으로 깔끔해졌어요. <b>교재</b>: 쪽 막대 옆 단원 이름 칸의 너비가 고정됐고, <b>단원 ▾</b> 목록에서 단원을 길게 누르거나 ⋯ 을 누르면 <b>지금 고른 쪽을 묶음으로 저장</b>(대표 유형 · 숙제처럼 이름을 붙여 여러 개) · 저장한 묶음 보기 · 이름 바꾸기 · 지우기가 나와요. 묶음을 열면 쪽 목록에서 넣을 것만 골라 노트에 넣어요. 교재 창에 <b>기출</b> 갈래가 생겼어요 — 시험 → 시행 연도 → 학년 → 과목 → 학교 이름 순서로 넣고, 같은 순서로 찾아요. <b>책장</b>: 꾸미지 않았으면 액자만 있는 깔끔한 책장이고, 동물을 넣으면 TV · 청소기 · 실내 자전거 · 옷걸이가 생겨요(자전거 안장과 TV 다이에 올라가고, TV 위는 고양이만). 책장 설정에서 교재 · 수업 도구를 끄면 노트 안의 그 단추도 사라져요. 액자가 조금 작아졌고, 모아 보기 · 수업 도구 아이콘이 바뀌었어요.`, `<b>New in 11.85</b>: a simpler start for new users — portrait screen and a short toolbar (pen, line, highlighter, eraser, colors, sizes, graph, lasso, recolor, undo/redo); turn on the rest in <b>Toolbar settings</b> (existing devices keep their setup). Lesson figures and worksheets first appear at <b>60% of the screen width</b>. <b>Worksheets</b> show only the version for the current screen direction. The <b>timer</b> asks for a shape first and has a clean white look. <b>Textbooks</b>: long-press a unit (or tap ⋯) in the <b>Units</b> list to save the selected pages as a named set, open saved sets, rename or delete. A new <b>Past exams</b> tab files PDFs by exam → year → grade → subject → school. <b>Shelf</b>: plain with just the frame until you add a pet; pets bring a TV, vacuum, exercise bike and coat rack.`),
-      L(`<b>11.84에서 바뀐 것</b>: 수업 도구 메뉴를 정리했어요 — <b>집합과 명제</b>(집합 + 대응도), <b>확률과 통계</b>(정규분포 + 확률), <b>표 만들기</b>, 이차곡선 옆 <b>삼각함수</b>(단위원과 사인 · 코사인 · 탄젠트, 곡선은 4π까지, 점 P를 끌어요), <b>미적분 Ⅰ, Ⅱ</b>(그래프 이론이 첫 자리), <b>공간좌표 · 공간벡터</b>(한 버튼). 개념 그림 메뉴는 없애고 그림을 나눠 옮겼어요: 함수·미분 네 그림은 <b>기함수, 우함수</b>, 원과 직선의 위치 관계는 <b>이차곡선</b>, 벡터 세 그림은 <b>공간좌표 · 공간벡터</b>. <b>수학 아트</b>는 메모지 아래에 있어요. 삼각함수의 합성 그림과 수식 도장 단추는 뺐어요. <b>평면의 방정식(절편 모양)</b>은 세 축 위의 주황 점을 끌면 평면과 식이 같이 바뀌어요. 법선벡터 화살표를 길쭉하고 깔끔하게 그렸어요. <b>초등부</b>: 글씨체를 다른 수업 도구와 같게 맞추고 조금 키웠어요, + − 단추 모양을 모두 같게, 쌓기나무는 그림 하나로 합치고(10칸 · 10층, 면마다 다른 색, 돌려 보기), 겉넓이와 부피도 그림 하나로, 각과 직각은 글이 겹치지 않게 정리했어요.`, `<b>New in 11.84</b>: tidier class-tool menu (Sets, Probability & statistics, Trig functions, Calculus I·II, 3D coordinates · vectors); the concept-figure menu was split into the other menus; the intercept-form plane lets you drag all three intercepts; cleaner normal vectors; elementary figures share the same font and buttons, with one merged block-stacking figure (10 × 10 × 10, face colors, rotation) and one volume / surface-area figure.`),
-      L(`<b>11.83에서 바뀐 것</b>: 캡처한 그림을 고르면 아래 버튼 줄의 삭제 옆에 <b>저장하기</b>가 있어요(따로 뜨던 창은 없앰). <b>표 넣기</b>는 칸 판에서 왼쪽 위부터 대각선으로 끌어 줄·칸 수를 정해요(20칸까지). <b>구분구적법 부피</b>는 입체를 똑바로 세운 그림(꼭짓점이 위)이고, y = √x · sin x 밑면은 x축 위쪽에 보여요. <b>도형의 극한 근사</b> 새 장면에도 오른쪽 <b>확대 그림</b>이 붙었어요. 공간벡터에 <b>벡터의 외적</b>이 새로 있고, 공간 그림의 좌표축은 x 왼쪽 아래 · y 오른쪽 · z 위예요. 책장의 <b>폴더 목록</b>은 더 크게 뜨고(10개까지 한눈에) 오른쪽 ≡ 를 끌어 순서를 바꿔요. 쪽이 늘어났을 때 옆에 생기는 <b>손바닥 막대</b>가 커졌어요. 툴바는 앱을 새로 켜도 마지막에 쓰던 도구·색 그대로 시작해요.`, `<b>New in 11.83</b>: a <b>Save</b> button next to Delete for captured images; drag diagonally on a grid to size a table (up to 20); upright solids in the volume figure; zoomed insets in the new limit figures; a <b>cross product</b> figure; a bigger folder list you can reorder; a bigger scroll handle; the toolbar keeps the last tool and color.`),
-      L(`<b>이차곡선</b>에는 자취 그림이 더 들어갔고 식이 늘 보여요. <b>도형의 극한 근사</b>와 <b>공간벡터 · 거리</b>(점과 평면 사이의 거리, 꼬인 위치의 두 직선 사이의 거리 등)도 새로 있어요.`, `<b>Conics</b> has more locus figures with the equation always shown; <b>limit approximations of figures</b> and <b>space vectors · distance</b> (point–plane, skew lines and more) are new.`),
-      L(`<b>구분구적법</b>은 그림 아래 <b>주황 막대</b>로 조각 수를 바로 바꿔요. 부피 그림은 교과서처럼 <b>x축을 따라 눕힌 입체</b>를 x축에 수직으로 잘라요. <b>정규분포</b>는 표가 작아졌고 신뢰구간은 분수 모양으로 나와요.`, `<b>Riemann sums</b>: change the number of pieces with the <b>orange bar</b> under the figure. Volume figures lie along the <b>x-axis</b> and are sliced perpendicular to it, like textbooks. The <b>normal distribution</b> table is smaller and the confidence interval is shown as a fraction.`),
-      L(`<b>활동지</b>(절댓값 / 근의 분리 · 그래프 그리기)는 화면의 3분의 2쯤 크기로 왼쪽 위에, <b>고른 채로</b> 떠요. 바로 주황 점을 끌거나 옮길 수 있어요. 가로 · 세로 두 가지 모양이 있고, 근의 분리는 앞장이 이 쪽, 뒷장이 다음 쪽에 들어가요.`, `<b>Worksheets</b> (absolute value / root location · graph drawing) open at about two-thirds of the screen in the top left, <b>already selected</b>, so you can drag the orange dots or move them right away. They come in landscape and portrait layouts; the root-location sheet puts its second page on the next page.`),
-      L(`큰 그림을 잡고 끄는 동안에는 화면이 움직이지 않아요. 펜이 화면 <b>위 · 아래 끝</b>에 닿으면 그때 화면이 천천히 따라 움직여요.`, `While you drag a large figure the screen stays still; when the pen reaches the <b>top or bottom edge</b> the screen slowly follows.`),
-      L(`자주 쓰는 메뉴나 그림을 <b>꾹 누르면 ★ 즐겨찾기</b>가 되어 수업 도구 맨 위에 모여요.`, `<b>Press and hold</b> a menu or figure to make it a <b>★ favorite</b>; favorites gather at the top of Class tools.`),
-      L(`맨 위 즐겨찾기에서 다시 꾹 누르면 즐겨찾기에서 빠져요. 원래 메뉴에는 그대로 있어요.`, `Press and hold it again in the favorites area to remove it. It stays in its original menu.`)
+      L(`툴바 ${hpIc('fShapes')} <b>그래프</b>: 좌표축 · 다항함수 · 유리·무리함수 · 삼각함수 · 지수함수 · 로그함수 · 이차곡선 · 역함수 · 합성함수.`, `${hpIc('fShapes')} <b>Graphs</b>: axes, polynomial, rational, irrational, trig, exponential, log, conic, inverse and composite.`),
+      L(`함수를 누르면 <b>개형 고르기</b> 창이 떠요. 원하는 모양을 누르면 들어가요.`, `Tap a function to open the <b>shape picker</b>.`),
+      L(`위쪽 ${hpT('실제 비율')}을 고르면 식(예: x^3-3x, 2^x, log2(x))을 적어 실제 크기로 그려요. 식 칸 아래 <b>수식 키패드</b>(숫자 · x · 거듭제곱 · 루트 · 분수 · 절댓값 · sin · cos · tan · log · ln · e · π)가 있고, <b>⌨ 자판으로 넣기</b>로 기기 자판도 써요.`, `Choose ${hpT('실제 비율')} to type a formula and draw it to scale with the <b>formula keypad</b> or the device keyboard.`),
+      L(`손잡이를 끌어 모양을 바꿔요. 파란 마름모는 폭 · 높이, 주황 동그라미는 꼭짓점 · 점근선 위치예요. 크게 늘리면 상자도 같이 커져요.`, `Drag handles to reshape: blue diamonds for width and height, orange circles for the vertex or asymptotes.`),
+      L(`좌표평면을 고르고 ${hpT('그래프 추가')}를 누르면 같은 좌표평면에 곡선을 더 얹어요. 아래 버튼으로 접선 · y=|f(x)| · y=f(|x|) · y=x · 축 보이기/숨기기.`, `With a plane selected, ${hpT('그래프 추가')} adds another curve. Buttons add tangents, |f(x)|, f(|x|), y=x, or hide axes.`),
+      L(`접점을 끌면 x축 · y축과 평행한 자리, W자 4차함수의 <b>이중접선</b> 자리에서 자석처럼 붙어요.`, `Tangent points snap where the tangent is parallel to an axis, and to the <b>double tangent</b> of W-shaped quartics.`)
     ]),
-    sec(svg('<path d="M4 6h16M4 12h10M4 18h7"/><path d="M15 15l5 5M20 15l-5 5"/>'), L('수업용 그림 · 수식 도장', 'Class figures · Formula stamps'), [
-      L(`그림을 넣으면 <b>주황·파랑·초록 점</b>이 보여요. 끌면 꼭짓점·각도·평균·구간 등이 바뀌고, 끄는 동안 값이 옆에 떠요. 직각·수평에 가까우면 자석처럼 붙어요.`, `Inserted figures show <b>orange, blue or green dots</b>. Drag them to change vertices, angles, the mean or intervals; the value appears while dragging, and they snap near right angles and horizontals.`),
-      L(`그림을 고르면 아래에 ${hpT('설정 ▾')} 버튼이 생겨요. 같은 그림의 다른 모양(X축/Z축, 95%/99%, 닮음비 등)으로 바꿀 수 있어요.`, `When a figure is selected, ${hpT('설정 ▾')} appears below it to switch versions (X/Z axis, 95%/99%, number of pieces, similarity ratio and more).`),
-      L(`${hpT('정적분 넓이 공식')}에는 이차 · 삼차 · 사차 함수의 넓이 공식 그림이 공식과 함께 들어 있어요.`, `${hpT('정적분 넓이 공식')} contains area-formula figures for quadratic, cubic and quartic functions together with the formulas.`),
-      L(`<b>수식 도장</b> 단추는 11.84부터 숨겨 두었어요(이미 찍어 둔 도장은 그대로 보여요).`, `${hpT('수식 도장')} shows formulas by course (grade 7 to geometry, elementary). Tap one to stamp it; move and resize it with the lasso like a figure.`)
-    ], L('자주 쓰는 그림과 공식은 꾹 눌러 ★ 즐겨찾기로 맨 위에 모아 두세요.', 'Press and hold frequent figures to ★ favorite them at the top.')),
-    sec(icOf('tBook'), L('교재 넣기 · 문제 불러오기', 'Adding books · Inserting problems'), [
-      L(`책장 위쪽 ${hpT('교재 추가')}에서 고등부/중등부/초등부/기출/기타를 고르고, <b>① 교과과정</b>(공통수학1 · 공통수학2 · 대수 · 미적분Ⅰ · 미적분Ⅱ · 확률과 통계 · 기하 · 모의고사·기출 · 기타) → <b>② 교재 이름</b> 순서로 고른 뒤 <b>PDF 고르기</b>로 교재 PDF를 넣어요. (처음 한 번만) 창 위쪽에 지금 넣어 둔 교재가 과정별로 작게 보이고, 이미 넣은 교재 이름에는 ✓가 붙어서 뭐가 빠졌는지 바로 알 수 있어요.`, `In the bookshelf, tap ${hpT('교재 추가')}, choose the level, then the course and the book name, then add the book PDF with <b>Choose PDF</b>. (Only once.)`),
-      L(`노트 안에서 위쪽 ${hpT('교재 불러오기')}를 누르고 교재 → 과정을 골라요.`, `In a note, tap ${hpT('교재 불러오기')} at the top and pick the book and course.`),
-      L(`<b>쪽 보면서</b> 화면에서 쪽을 넘기다가, 필요한 문제를 <b>네모로 끌어서</b> 고르거나 쪽 전체를 눌러 골라요.`, `Flip through the pages and <b>drag a box</b> around the problems you need, or tap to take a whole page.`),
-      L(`${hpT('불러오기')}를 누르면 고른 문제가 한 쪽에 하나씩 들어가요. 큰 그림은 화면 안에 맞춰 들어가요.`, `Tap ${hpT('불러오기')} to insert one problem per page. Large images are fitted to the screen.`),
-      L(`해설 PDF도 넣어 두었다면 노트 위쪽 ${hpT('해설 보기')}로 그 문제의 풀이를 찾아 잘라 넣을 수 있어요.`, `If you added the solutions PDF, use ${hpT('해설 보기')} at the top to find and insert the solution.`)
-    ], L('교재는 누를 때만 열어서 읽기 때문에 많이 넣어도 앱이 느려지지 않아요.', 'Books are only read when you open them, so adding many does not slow the app down.')),
-    sec(icOf('tDup'), L('쪽 넘기기 · 복제 · 배경', 'Pages · Duplicate · Background'), [
-      L(`툴바 <b>자물쇠(손가락 잠금)</b> — 손가락 하나는 언제나 반응하지 않아요(쓰다가 손가락이 먼저 닿아도 화면이 안 흔들려요). <b>두 손가락</b>으로 밀면 쪽을 넘기고, 잠금을 풀면 <b>세 손가락</b>을 벌리거나 모아 확대·축소해요(넘기는 중에는 안 돼요). 손바닥과 펜을 쓰는 중의 손가락은 무시해요. 넘기는 방향(가로·세로)은 툴바 설정에서 골라요. 자물쇠 버튼을 툴바에서 빼면 늘 잠금이에요.`, `One finger never moves the page. Two fingers turn pages; three fingers zoom when unlocked.`),
-      L(`위쪽 ${hpT('쪽 복제')}를 누르면 지금 쪽이 똑같이 바로 뒤에 하나 더 생겨요. 같은 그림으로 조건만 바꿔 설명할 때 좋아요.`, `Tap ${hpT('쪽 복제')} at the top to put an identical copy right after this page — handy for explaining the same figure with different conditions.`),
-      L(`${hpT('모아 보기')}를 누르면 노트 옆에 쪽 미리보기 창이 붙어요. 지금 쪽은 테두리, 위에 '지금/전체'. 쪽마다 <b>책갈피</b>, 🔖로 책갈피 쪽만 보기, <b>선택</b>으로 여러 쪽 복사·삭제, <b>⋮</b>로 페이지 추가 · 복사 · 잘라내기 · 붙여넣기 · 삭제 · 공유 · 파일로 저장, 맨 끝 <b>+</b>로 새 쪽. 끌어서 순서도 바꿔요. 이 창은 그 노트 안에서만 쓰여요 — 책장으로 나가거나 다른 노트를 열면 저절로 닫혀요.`, `${hpT('모아 보기')} opens a side panel of page thumbnails with bookmarks, select, ⋮ menu (add · copy · cut · paste · delete · share · save), and + for a new page. It closes by itself when you leave the note.`),
-      L(`툴바 ${hpIc('fMore')} <b>더보기</b>에서 배경(격자 · 줄노트 · 점 · 무지), 격자 크기, 배경색을 바꿔요.`, `In ${hpIc('fMore')} <b>More</b> on the toolbar, change the background (grid, lined, dots, blank), grid size and color.`)
+    sec(icOf('tLesson'), L('수업 도구 · 즐겨찾기', 'Class tools · Favorites'), [
+      L(`노트 위쪽 ${hpT('수업 도구')}: <b>도형</b>(평면도형 · 입체도형 · 삼각형의 오심 · 닮음 · 피타고라스 · 원의 성질), <b>집합과 명제</b>, <b>확률과 통계</b>(정규분포 · 확률), <b>표 만들기</b>, <b>이차곡선</b> · <b>삼각함수</b>, <b>미적분 Ⅰ, Ⅱ</b>(그래프 이론 · 기함수, 우함수 · 구분구적법 · 정적분 넓이 공식 · 도형의 극한 근사), <b>공간도형</b> · <b>공간좌표 · 공간벡터</b>, <b>가리개 · 메모지 · 꾸미기 · 타이머 · 수학 아트</b>.`, `${hpT('수업 도구')}: figures, sets, probability and statistics, tables, conics, trig, calculus, space figures and vectors, cover tape, memo, stickers, timer and math art.`),
+      L(`메뉴를 누르면 옆에 <b>그림 미리보기</b>가 떠요. 원하는 그림을 눌러 넣어요. 처음엔 화면 가로의 60% 크기로 들어가요.`, `Tap a menu for <b>picture previews</b>; tap one to insert it.`),
+      L(`위 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿔요.`, `Switch <b>Middle · High</b> and <b>Elementary</b> with the tabs.`),
+      L(`자주 쓰는 메뉴나 그림을 <b>꾹 누르면 ★ 즐겨찾기</b>가 되어 맨 위에 모여요. 즐겨찾기에서 다시 꾹 누르면 빠져요.`, `<b>Press and hold</b> a menu or figure to ★ favorite it at the top; hold again to remove.`)
+    ]),
+    sec(svg('<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="2.5"/>'), L('수업용 그림 다루기', 'Using class figures'), [
+      L(`그림을 넣으면 <b>주황 · 파랑 · 초록 점</b>이 보여요. 끌면 꼭짓점 · 각도 · 평균 · 구간이 바뀌고, 값이 옆에 떠요. 직각 · 수평 근처에서 자석처럼 붙어요.`, `Drag the <b>orange, blue or green dots</b> to change vertices, angles, means or intervals; they snap near right angles.`),
+      L(`그림을 고르면 아래 ${hpT('설정 ▾')}에서 같은 그림의 다른 모양(X축/Z축, 95%/99%, 조각 수, 닮음비 등)으로 바꿔요.`, `Select a figure and use ${hpT('설정 ▾')} to switch versions.`),
+      L(`<b>구분구적법</b>은 그림 아래 <b>주황 막대</b>로 조각 수를 바꿔요. <b>정적분 넓이 공식</b>에는 이차 · 삼차 · 사차 함수 넓이 공식 그림이 있어요.`, `<b>Riemann sums</b>: change the pieces with the <b>orange bar</b>. Area-formula figures are in the definite-integral menu.`),
+      L(`<b>수학 아트</b>의 움직이는 그림(푸리에 그림 · 프랙털 · 갈톤 보드 등)은 주황 막대를 끌거나 설정 ▾의 <b>▶ 움직여 보기</b>를 눌러요. 갈톤 보드는 구슬이 떨어져 바닥 칸에 쌓여요.`, `<b>Math art</b>: drag the orange bar or tap <b>▶ Play</b> in settings. The Galton board drops balls into bins.`)
+    ]),
+    sec(svg('<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M4 14.5h16M10 5v14"/>'), L('표 넣기 · 표 편집', 'Tables'), [
+      L(`가져오기의 <b>표 넣기</b>나 수업 도구의 <b>표 만들기</b>에서 칸 판을 왼쪽 위부터 끌어 줄 · 칸 수를 정해요(20칸까지). 손글씨로 채우는 표가 들어가요.`, `Insert a table from Import or Class tools by dragging on the grid (up to 20). Fill it in by hand.`),
+      L(`표를 올가미로 고르고 <b>설정 ▾</b>을 누르면 <b>표 편집</b> 창이 열려요. 칸을 끌어서 고른 뒤 칸 합치기 · 풀기, 줄 · 칸 넣기 · 지우기를 해요.`, `Select a table and tap <b>설정 ▾</b> to open the <b>table editor</b>: select cells, merge or split, add or delete rows and columns.`),
+      L(`칸 색칠(최근 색 기억), 선 굵기(얇게 · 보통 · 굵게), 바깥선 굵게, 첫 줄 색칠, 줄 높이 · 칸 너비 같게 하기, 칸 사이 선을 끌어 크기 바꾸기도 돼요.`, `Also cell colors, line width, bold outline, shaded first row, equal sizes and dragging borders.`),
+      L(`이미 쓴 글씨는 표를 바꿔도 그 자리에 그대로 있어요. 표 모양을 먼저 정하고 쓰면 좋아요.`, `Writing does not move with the table, so set the table up first.`)
+    ]),
+    sec(svg('<path d="M4 7h6l2 2h8v10H4z"/><path d="M12 12v4M10 14h4"/>'), L('내 수업 활동지', 'My worksheets'), [
+      L(`수업 도구 맨 위 <b>내 수업 활동지</b>의 <b>메뉴 목록</b>에서 메뉴를 추가 · 이름 바꾸기 · 지우기 해요.`, `In <b>My worksheets</b> at the top of Class tools, add, rename or delete menus.`),
+      L(`메뉴 안에 <b>하위 폴더</b>와 활동지를 <b>PDF · 사진 · 카메라</b>로 넣어요(제목을 꼭 적어야 해요). 여러 쪽 PDF는 넣을 쪽을 골라요.`, `Add sub-folders and worksheets from PDF, photo or camera (a title is required).`),
+      L(`메뉴 단추를 누르면 넣어 둔 활동지가 미리 보기 그림으로 떠요. 누르면 바로 노트에 들어가요.`, `Tap a menu to see previews; tap one to insert it.`),
+      L(`올가미로 잡은 것을 <b>활동지로</b> 단추로 그림 한 장으로 넣을 수도 있어요. 활동지는 이 기기에만 저장돼요.`, `Use <b>To worksheet</b> on a selection to save it as one picture. Stored on this device only.`)
+    ]),
+    sec(svg('<rect x="4" y="12" width="6" height="6"/><rect x="10" y="12" width="6" height="6"/><rect x="7" y="6" width="6" height="6"/>'), L('초등부 도구', 'Elementary tools'), [
+      L(`초등부 탭에는 수 모형 · 분수 막대 · 원 분수 · 시계 · 수직선 · 칠교판 · 점판 · 펜토미노 · 곱셈 배열 · 수 배열표 · 주사위 전개도 · 쌓기나무 · 겉넓이와 부피가 있어요. 모두 직접 만져 보는 놀이예요.`, `The Elementary tab has hands-on tools: base-ten blocks, fraction bars, clock, number line, tangram, pentominoes, cubes and more.`),
+      L(`<b>쌓기나무</b>는 오른쪽 위 칸을 눌러 쌓고(10층까지), + − 로 가로 · 세로 칸을 늘리고, 보라 점으로 돌려 봐요. 위 · 앞 · 뒤 · 왼쪽 · 오른쪽에서 본 모양이 보여요.`, `<b>Cubes</b>: tap cells to stack (10 levels), use + − for size, rotate with the purple dot; all side views are shown.`),
+      L(`시계는 바늘을 돌리고, 분수는 칸을 눌러 색칠하고, 칠교 · 펜토미노는 조각을 끌어 맞춰요. 맞추면 <b>★</b>가 나와요.`, `Turn clock hands, color fraction cells, fit tangram pieces. A <b>★</b> appears when correct.`)
+    ]),
+    sec(svg('<circle cx="12" cy="13" r="7"/><path d="M12 13V9M10 3h4"/>'), L('가리개 · 메모지 · 꾸미기 · 타이머', 'Cover · Memo · Stickers · Timer'), [
+      L(`<b>가리개</b>: 가릴 곳에 붙이고 모서리 네모로 크기를 맞춰요. 펜으로 톡 누르면 열리고, 열린 가리개의 오른쪽 위 세모를 누르면 다시 닫혀요.`, `<b>Cover</b>: resize with the corner; tap to open, tap the top-right triangle to close.`),
+      L(`<b>메모지</b>: 오른쪽 위 접힌 귀퉁이를 펜으로 톡 누르면 작게 접히고(안의 글씨도 같이), 작은 네모를 누르면 다시 펴져요.`, `<b>Memo</b>: tap the folded corner to fold it small; tap again to unfold.`),
+      L(`<b>꾸미기</b>는 스티커, <b>타이머</b>는 모양(막대 · 둥근 시계 · 모래시계)을 먼저 고르고 시간을 정해요.`, `<b>Stickers</b> decorate pages; the <b>timer</b> comes as a bar, round clock or hourglass.`)
+    ]),
+    sec(icOf('tBook'), L('교재 넣기', 'Adding books'), [
+      L(`책장 위쪽 ${hpT('교재 추가')}에서 고등부 / 중등부 / 초등부 / 기출 / 기타를 고르고, <b>① 교과과정</b> → <b>② 교재 이름</b>을 고른 뒤 <b>PDF 고르기</b>로 넣어요. 처음 한 번만 하면 돼요.`, `Bookshelf ${hpT('교재 추가')}: pick the level, then <b>course</b>, then <b>book</b>, and choose the PDF. Only once.`),
+      L(`교과과정은 공통수학1 · 공통수학2 · 대수 · 미적분Ⅰ · 미적분Ⅱ · 확률과 통계 · 기하 · 모의고사·기출 · 기타예요.`, `Courses: Common Math 1 · 2, Algebra, Calculus I · II, Probability and Statistics, Geometry, Mock exams, Other.`),
+      L(`창 위쪽에 넣어 둔 교재가 과정별로 작게 보이고, 이미 넣은 교재에는 ✓가 붙어요.`, `Books you added appear at the top by course, with ✓ marks.`),
+      L(`<b>기출</b>은 시험 → 시행 연도 → 학년 → 과목 → 학교 이름 순서로 넣고, 같은 순서로 찾아요.`, `<b>Past exams</b> are filed by exam, year, grade, subject and school.`),
+      L(`교재는 누를 때만 열어 읽어서 많이 넣어도 앱이 느려지지 않아요. 교재 PDF는 백업에 들어가지 않으니 원본은 따로 보관해 주세요.`, `Books are read only when opened, so many books won't slow the app. Keep the original PDFs — they are not backed up.`)
+    ]),
+    sec(svg('<path d="M4 5h7v14H4zM13 5h7v14h-7z"/><path d="M16 9h2"/>'), L('교재 불러오기 · 해설 보기', 'Inserting problems · Solutions'), [
+      L(`노트 위쪽 ${hpT('교재 불러오기')}를 누르고 <b>과정</b> → <b>교재</b>를 골라요.`, `Tap ${hpT('교재 불러오기')} and pick the course and book.`),
+      L(`쪽을 넘기다 필요한 문제를 <b>네모로 끌어서</b> 고르거나 쪽 전체를 골라요. ${hpT('불러오기')}를 누르면 한 쪽에 하나씩 들어가요.`, `<b>Drag a box</b> around problems or take a whole page, then ${hpT('불러오기')} inserts one per page.`),
+      L(`<b>단원 책갈피</b>: 쪽 막대 아래 단원 눈금이나 '단원 ▾'을 누르면 그 단원 첫 쪽으로 가요. 스캔본은 '단원 ▾ → 지금 쪽을 단원 시작으로 표시'로 직접 달아요.`, `<b>Chapter marks</b>: tap a tick or '단원 ▾' to jump. For scans, mark chapter starts yourself.`),
+      L(`<b>묶음 저장</b>: '단원 ▾' 목록에서 ⋯ 을 누르면 고른 쪽을 대표 유형 · 숙제처럼 이름 붙여 저장하고, 나중에 열어 넣어요.`, `<b>Sets</b>: from '단원 ▾' ⋯, save the selected pages under a name and insert them later.`),
+      L(`해설 PDF도 넣어 두었다면 노트 위쪽 ${hpT('해설 보기')}로 그 문제의 풀이를 찾아 잘라 넣어요.`, `With a solutions PDF, ${hpT('해설 보기')} finds and inserts the solution.`)
+    ]),
+    sec(icOf('tLock'), L('쪽 넘기기 · 확대 · 손가락', 'Turning pages · Zoom · Fingers'), [
+      L(`<b>한 손가락</b>: 대기만 하면 화면은 그대로고, 옆으로 <b>빠르게</b> 쓸어야 쪽이 넘어가요. 그 사이 펜이 닿으면 넘기기는 취소돼요.`, `<b>One finger</b>: resting does nothing; a <b>quick</b> swipe turns the page. The pen cancels it.`),
+      L(`<b>두 손가락</b>으로 밀면 쪽을 넘기고, <b>벌리면 확대 · 모으면 축소</b>돼요.`, `<b>Two fingers</b> swipe to turn pages and <b>pinch to zoom</b>.`),
+      L(`툴바 ${hpIc('tLock')} <b>손가락 잠금</b>을 켜면 확대 · 축소만 안 되고, 쪽 넘기기는 그대로 돼요.`, `${hpIc('tLock')} <b>Finger lock</b> turns off zoom only; page turning still works.`),
+      L(`펜은 쓰기만 하고 쪽을 밀지 않아요. 쪽이 많으면 옆의 <b>손바닥 막대(스크롤바)</b>로 빨리 넘겨요. 넘기는 방향(좌우 · 위아래)은 ${hpIc('fMore')} 더보기에서 골라요.`, `The pen never scrolls. Use the side scroll bar for long notes; set the direction in ${hpIc('fMore')} More.`)
+    ]),
+    sec(icOf('tDup'), L('쪽 복제 · 모아 보기', 'Duplicate · Page overview'), [
+      L(`위쪽 ${hpT('쪽 복제')}를 누르면 지금 쪽이 바로 뒤에 똑같이 하나 더 생겨요.`, `${hpT('쪽 복제')} adds an identical copy right after this page.`),
+      L(`${hpT('모아 보기')}를 누르면 노트 옆에 쪽 미리보기 창이 붙어요(세로 화면은 2열). 쪽마다 <b>책갈피</b>, 🔖로 책갈피 쪽만 보기, <b>선택</b>으로 여러 쪽 복사 · 삭제, 끌어서 순서 바꾸기를 해요.`, `${hpT('모아 보기')} shows page thumbnails: bookmarks, bookmark filter, multi-select, drag to reorder.`),
+      L(`<b>⋮</b>로 페이지 추가 · 복사 · 잘라내기 · 붙여넣기 · 삭제 · 공유 · 파일로 저장, 맨 끝 <b>+</b>로 새 쪽을 만들어요. 다른 노트를 열면 저절로 닫혀요.`, `<b>⋮</b> adds, copies, cuts, pastes, deletes, shares or saves pages; <b>+</b> adds a new page.`)
+    ]),
+    sec(icOf('fMore'), L('배경 · 화면 방향', 'Background · Orientation'), [
+      L(`툴바 ${hpIc('fMore')} <b>더보기</b>에서 화면 방향(가로 · 세로), 이 쪽 배경(격자 · 줄노트 · 점 · 무지), 격자 크기 · 줄 간격, 배경색을 바꿔요.`, `${hpIc('fMore')} <b>More</b>: orientation, page background, grid size, line spacing and color.`),
+      L(`<b>모든 페이지에 이 배경 적용</b>으로 노트 전체를 한 번에 바꿔요.`, `<b>Apply to all pages</b> changes the whole note.`),
+      L(`새 노트는 처음엔 <b>무지</b>로 시작해요. 배경을 바꾸면 그다음 새 노트부터는 <b>마지막에 고른 배경</b>으로 시작해요(격자를 쓰면 계속 격자, 무지를 쓰면 계속 무지).`, `New notes start <b>blank</b>; after you change the background, new notes use the <b>last background you chose</b>.`)
     ]),
     sec(icOf('tbGrip'), L('툴바 옮기기 · 정리하기', 'Moving and arranging the toolbar'), [
-      L(`툴바 맨 위 ${hpIc('tbGrip')} <b>손잡이</b>를 잡고 끌면 왼쪽 · 오른쪽 · 아래 중 원하는 곳에 착 붙어요.`, `Drag the ${hpIc('tbGrip')} <b>handle</b> at the top of the toolbar to snap it to the left, right or bottom.`),
-      L(`${hpIc('fMore')} 더보기 → ${hpT('툴바 조정')}에서 버튼을 <b>하나씩</b> 넣고 빼고, 화살표로 순서를 바꿀 수 있어요.`, `In ${hpIc('fMore')} More → ${hpT('툴바 조정')}, add or remove buttons <b>one by one</b> and reorder them with the arrows.`),
-      L(`더보기에서 툴바 색 개수(3~5개)와 펜 굵기 단계(3~5단)도 정할 수 있어요.`, `You can also set the number of colors (3–5) and pen width steps (3–5) there.`)
+      L(`툴바 맨 위 ${hpIc('tbGrip')} <b>손잡이</b>를 끌면 왼쪽 · 오른쪽 · 아래에 착 붙어요.`, `Drag the ${hpIc('tbGrip')} <b>grip</b> to dock the toolbar left, right or bottom.`),
+      L(`${hpIc('fMore')} 더보기 → ${hpT('툴바 조정')}에서 단추를 하나씩 넣고 빼고, 화살표로 순서를 바꿔요. 테이프 · 레이저 · 캡처 · 손가락 잠금 같은 단추도 여기서 켜요.`, `${hpIc('fMore')} → ${hpT('툴바 조정')} adds, removes and reorders buttons.`),
+      L(`더보기에서 툴바 색 개수(3~5개), 팔레트 모양, 색 모양, 펜 굵기 단계(3~5단)도 정해요.`, `More also sets the number of colors, palette style, dot style and width steps.`)
     ]),
-    sec(svg('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/>'), L('보내기 · 인쇄 · 백업', 'Sharing · Printing · Backup'), [
-      L(`책장에서 노트를 꾹 눌러 고른 뒤 ${hpT('카톡 보내기')}를 눌러요. (노트 카드의 <b>⋯</b> 버튼 → 카톡으로 보내기도 같아요)`, `Press and hold a note in the bookshelf, then tap ${hpT('카톡 보내기')}. (Or use the <b>⋯</b> button on the note card.)`),
-      L(`뜨는 창에서 <b>카톡으로 보내기</b>(쪽 그림)나 <b>PDF로 보내기</b>(모든 쪽을 PDF 한 파일로 카톡 · 메일 · 드라이브)를 골라요.`, `Choose <b>send as images</b> or <b>send as PDF</b> (all pages in one file, via chat apps, email or Drive).`),
-      L(`노트 안 ${hpIc('fMore')} 더보기에서 <b>이 노트 인쇄</b>를 할 수 있어요.`, `Print a note from ${hpIc('fMore')} More inside the note.`),
-      L(`책장 오른쪽 위 ⋮ 메뉴에서 <b>백업</b>·<b>복원</b>을 할 수 있어요.`, `Back up and restore from the ⋮ menu at the top right of the bookshelf.`),
-      L(`안드로이드 앱은 노트에서 나올 때, 앱을 내릴 때, 오래 쓰는 동안 10분마다 <b>자동 백업</b>해요. 파일은 내 파일 → Documents → 수학노트_자동백업에 최근 7일 치가 남아요.`, `The Android app backs up <b>automatically</b> when you leave a note, when the app goes to the background, and every 10 minutes while writing. The last 7 days are kept in My Files → Documents → MathNote_AutoBackup.`),
-      L(`⋮ 메뉴의 '자동 백업' 칸에 마지막 백업 시각이 보여요. 누르면 바로 백업하고, 실패하면 이유가 보여요. 교재 PDF는 백업에 들어가지 않으니 원본을 따로 보관해 주세요.`, `The 'Auto backup' item in the ⋮ menu shows the last backup time; tap it to back up now (any failure reason is shown). Book PDFs are not included, so keep the originals.`)
+    sec(svg('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'), L('화면 맨 위 시간 줄', 'Status bar'), [
+      L(`노트 맨 위 작은 줄 왼쪽에 시간 · 날짜 · 요일, 오른쪽에 소리 상태(갤럭시)와 배터리(20% 이하면 빨강)가 보여요. 아이패드는 시간 · 날짜만 나와요.`, `The top bar shows time, date and day, plus sound and battery on Galaxy (red at 20% or less).`)
+    ]),
+    sec(svg('<path d="M4 12l16-8-6 16-3-6z"/>'), L('보내기 · 인쇄', 'Sharing · Printing'), [
+      L(`책장에서 노트를 꾹 눌러 고르고 ${hpT('카톡 보내기')}를 눌러요. <b>카톡으로 보내기</b>(쪽 그림)나 <b>PDF로 보내기</b>(모든 쪽을 PDF 한 파일로)를 골라요.`, `Hold a note, tap ${hpT('카톡 보내기')}, then send as images or as one PDF.`),
+      L(`노트 안 ${hpIc('fMore')} 더보기에서 <b>인쇄하기</b>를 해요.`, `Print from ${hpIc('fMore')} More inside the note.`)
+    ]),
+    sec(svg('<path d="M12 4v10M8 10l4 4 4-4"/><path d="M5 18h14"/>'), L('백업 · 복원', 'Backup · Restore'), [
+      L(`책장 오른쪽 위 ⋮ 메뉴에서 <b>백업</b>(모든 노트 파일로 저장) · <b>백업에서 복원</b>을 해요. 노트는 이 기기에만 저장되니 기기를 바꾸기 전에 꼭 백업해요.`, `⋮ menu: <b>Back up</b> and <b>Restore</b>. Notes live only on this device, so back up before switching devices.`),
+      L(`안드로이드 앱은 노트에서 나올 때, 앱을 내릴 때, 오래 쓰는 동안 10분마다 <b>자동 백업</b>해요. 내 파일 → Documents → 수학노트_자동백업에 최근 7일 치가 남아요.`, `The Android app <b>backs up automatically</b> to Documents → 수학노트_자동백업 (last 7 days).`),
+      L(`⋮ 메뉴의 '자동 백업' 칸에 마지막 백업 시각이 보여요. 누르면 바로 백업해요.`, `The ⋮ menu shows the last backup time; tap it to back up now.`)
+    ]),
+    sec(svg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'), L('공부 기록', 'Study log'), [
+      L(`책장 ⋮ 메뉴의 <b>공부 기록</b>에서 달력으로 날마다 쓴 쪽 · 넣은 문제 수와 연속 공부 일수를 봐요. 진할수록 많이 공부한 날이에요.`, `⋮ → <b>Study log</b> shows pages written and problems added per day, plus your streak.`),
+      L(`<b>기록 지우기</b>로 이번 달 또는 전체 기록을 지워요. 노트는 그대로예요.`, `<b>Clear log</b> removes this month or all records; notes are kept.`)
+    ]),
+    sec(svg('<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>'), L('책장 꾸미기', 'Decorating the bookshelf'), [
+      L(`책장 ⋮ 메뉴의 <b>책장 설정</b>에서 액자 사진 넣기 · 바꾸기 · 빼기, 책장색 선택, 반려견 · 반려묘 같이 놀기를 골라요.`, `⋮ → <b>Bookshelf settings</b>: frame photo, shelf color and pets.`),
+      L(`<b>교재 · 수업 도구</b>를 끄면 노트 안의 그 단추도 사라져요. 사진은 이 기기에만 저장돼요.`, `Turning off Books or Class tools hides their buttons in notes.`)
     ]),
     sec(svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/>'), L('언어 바꾸기', 'Changing the language'), [
-      L(`책장 오른쪽 위 🌐 버튼을 눌러 한국어 · English 등으로 바꿀 수 있어요.`, `Tap the 🌐 button at the top right of the bookshelf to switch languages.`)
+      L(`책장 오른쪽 위 🌐 버튼을 눌러 한국어 · English 등으로 바꿔요.`, `Tap 🌐 at the top right of the bookshelf to switch languages.`)
+    ]),
+    sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.01</b>: 새 노트 기본 배경이 무지예요. 배경을 바꾸면 다음 새 노트부터 마지막에 고른 배경으로 시작해요.`, `<b>12.01</b>: new notes start blank, then follow your last background.`),
+      L(`<b>12.00</b>: 도움말을 기능마다 한 칸씩 새로 정리했어요.`, `<b>12.00</b>: help reorganized, one section per feature.`),
+      L(`<b>11.99</b>: 원을 그려 영역 선택 · 두 줄 형광펜 · 표 편집이 생겼어요.`, `<b>11.99</b>: circle to select, double-line highlighter, table editor.`),
+      L(`<b>11.98</b>: 책장 정렬(최근 수정순 · 만든 날짜순)과 노트 정보가 생겼어요.`, `<b>11.98</b>: bookshelf sorting and Note info.`),
+      L(`<b>11.97</b>: 교재를 과정별로 묶고, 교재 추가는 교과과정을 먼저 골라요. 갈톤 보드가 움직여요.`, `<b>11.97</b>: books grouped by course; animated Galton board.`),
+      L(`<b>11.96</b>: 도형 자동 변환이 펜에 늘 켜져 있어요.`, `<b>11.96</b>: auto shapes always on with the pen.`),
+      L(`<b>11.95</b>: 레이저 포인터 종류 · 굵기를 고를 수 있어요.`, `<b>11.95</b>: laser pointer types and widths.`),
+      L(`<b>11.94</b>: 한 손가락으로 쪽 넘기기, 두 손가락으로 확대 · 축소.`, `<b>11.94</b>: one-finger page turns and pinch zoom.`)
     ])
   ].join('');
 }
@@ -13701,7 +13799,7 @@ $('tShAuto').onclick = () => { closePop(); closeFlys(); shapeAuto = !shapeAuto; 
 $('tLock').onclick = () => { closePop(); closeFlys(); fingerLock = !fingerLock; SS76('mn2-flock', fingerLock); lockApply(); toast(fingerLock ? T('손가락 잠금 · 확대·축소 없이 손가락으로 쪽만 넘겨요') : T('잠금 풀림 · 두 손가락으로 벌리면 확대, 모으면 축소'), 2400); };
 $('tLaser').onclick = () => { closePop(); const was = tool === 'laser'; closeFlys(); if(was){ laserPick(); return; } setTool('laser'); toast(T('레이저 포인터 · 그은 선은 남아 있어요 · 펜을 꾹 눌렀다 떼면 한꺼번에 사라지고, 뒤로 단추로 다시 나와요'), 3200); };
 $('tTape').onclick = () => { closePop(); const was = tool === 'tape' && typeof tapeKind !== 'undefined' && tapeKind === 'cover'; closeFlys(); if(was){ tapePick(); return; } tapeStart(tapeColor); };
-{ const st0 = setTool; setTool = function(t){ st0(t); [['tTape', 'tape'], ['tLaser', 'laser']].forEach(([id, v]) => { const b = $(id); if(b) b.classList.toggle('on', v === t && (v !== 'tape' || typeof tapeKind === 'undefined' || tapeKind === 'cover')); }); if(t !== 'laser') laserClear(); }; }
+{ const st0 = setTool; setTool = function(t){ if(t !== 'sel') circRet99 = false; st0(t); [['tTape', 'tape'], ['tLaser', 'laser']].forEach(([id, v]) => { const b = $(id); if(b) b.classList.toggle('on', v === t && (v !== 'tape' || typeof tapeKind === 'undefined' || tapeKind === 'cover')); }); if(t !== 'laser') laserClear(); }; }
 const TAPE_PAT = [['stripe', '빗금'], ['dot', '물방울'], ['grid', '체크'], ['plain', '민무늬']];
 let tapePat = LS76('mn2-tapepat', 'stripe');
 function tapePatDraw(ctx, W, H, pat){ ctx.save(); ctx.strokeStyle = '#ffffff'; ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.3;
@@ -13767,6 +13865,14 @@ function laserPick(){ const L = [['#ef4444', '빨강'], ['#22c55e', '초록'], [
 
 /* ---------- 3) 펜·형광펜·지우개 설정창 (삼성 노트처럼, 펜 그림은 가로로) ---------- */
 const PEN_KINDS = [['s', '사인펜'], ['b', '볼펜'], ['c', '연필'], ['f', '만년필'], ['r', '붓펜']];
+/* 11.99: 두 줄 형광펜 — 연한 띠 + 진한 가는 줄 (1: 띠 아래 가장자리, 2: 띠 가운데) */
+let hiDbl99 = (() => { try{ const v = +localStorage.getItem('mn2-hidbl'); return v === 1 || v === 2 ? v : 0; }catch(_){ return 0; } })(), hiDblShape99 = (() => { try{ return +localStorage.getItem('mn2-hidbls') === 2 ? 2 : 1; }catch(_){ return 1; } })();
+function darkC99(c){ const m = /^#?([0-9a-f]{6})$/i.exec(c || ''); if(!m) return c; const n = parseInt(m[1], 16), f = v => Math.round(v*0.55); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+function hiLine99(ctx, st){ const p = st.p, n = p.length; if(n < 2) return; const lw = Math.max(1.3, st.w*0.13); let off = 0;
+  const nrm = []; for(let i = 0; i < n; i++){ const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; nrm.push([-dy/L, dx/L]); }
+  if(st.h2 === 1){ off = st.w/2 - lw/2; const A = p[0], B = p[n - 1]; let sy = 0; for(const q of nrm) sy += q[1]; if(Math.abs(sy) < 1e-6) sy = (B[0] - A[0]) >= 0 ? 1 : -1; if(sy < 0) off = -off; }
+  ctx.save(); ctx.globalAlpha = .9; ctx.strokeStyle = darkC99(st.c); ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+  for(let i = 0; i < n; i++){ const x = p[i][0] + nrm[i][0]*off, y = p[i][1] + nrm[i][1]*off; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.restore(); }
 let penAutoLine = LS76('mn2-penline', false), hiAutoLine = LS76('mn2-hiline', false), hiStraight = LS76('mn2-histr', false), hiFit = LS76('mn2-hifit', false);
 let erHiOnly = LS76('mn2-erhi', false), erTapeOnly = LS76('mn2-ertape', false);
 let penFavs = LS76('mn2-penfav', []), hiFavs = LS76('mn2-hifav', []);
@@ -13787,14 +13893,14 @@ function favSave(t){ SS76(t === 'hi' ? 'mn2-hifav' : 'mn2-penfav', favList(t)); 
 function favRender(t){ const box = $('p76Fav'), L = favList(t);
   box.innerHTML = `<button class="favAdd" title="${T('지금 펜을 즐겨찾기에 저장')}">★</button>` + L.map((f, i) => `<button class="favIt" data-fi="${i}"><canvas width="96" height="40"></canvas><b data-fx="${i}">×</b></button>`).join('') + (L.length ? '' : `<small>${T('★를 누르면 지금 펜을 저장해요 (5개까지)')}</small>`);
   box.querySelectorAll('.favIt canvas').forEach((cv, i) => { const f = L[i], x = cv.getContext('2d'); x.clearRect(0, 0, 96, 40); const pts = []; for(let j = 0; j <= 24; j++) pts.push([8 + j*3.3, 20 + Math.sin(j/24*Math.PI*2)*9, .5]);
-    if(t === 'hi'){ x.globalAlpha = .4; x.strokeStyle = f.c; x.lineWidth = Math.min(16, f.w*0.6); x.lineCap = 'round'; x.beginPath(); pts.forEach((q, k) => k ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke(); }
+    if(t === 'hi'){ x.globalAlpha = .4; x.strokeStyle = f.c; x.lineWidth = Math.min(16, f.w*0.6); x.lineCap = 'round'; x.beginPath(); pts.forEach((q, k) => k ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke(); x.globalAlpha = 1; if(f.db) hiLine99(x, {p: pts, w: Math.min(16, f.w*0.6), c: f.c, h2: f.db}); }
     else drawStroke(x, {k: 'p', c: f.c, w: Math.min(6, f.w*1.2), p: pts, ...(f.pt !== 's' ? {pt: f.pt} : {})}); });
-  box.querySelector('.favAdd').onclick = async () => { const cur = t === 'hi' ? {c: hiColor, w: sizes.hi, st: hiStraight ? 1 : 0} : {c: color, w: sizes.pen, pt: penType};
+  box.querySelector('.favAdd').onclick = async () => { const cur = t === 'hi' ? {c: hiColor, w: sizes.hi, st: hiStraight ? 1 : 0, db: hiDbl99} : {c: color, w: sizes.pen, pt: penType};
     if(L.length >= 5){ const pick = await dialog({title: T('즐겨찾기가 다 찼어요'), text: T('하나를 빼고 지금 펜을 넣을까요? 뺄 것을 골라 주세요.'), options: L.map((f, i) => ({v: String(i), t: TT`${i + 1}번`})), ok: T('바꾸기')}); if(pick == null) return; L.splice(+pick, 1); }
     L.push(cur); favSave(t); favRender(t); toast(T('즐겨찾기에 저장했어요'), 1400); };
   box.querySelectorAll('.favIt').forEach(b => b.onclick = e => { const i = +b.dataset.fi;
     if(e.target.dataset.fx != null){ L.splice(i, 1); favSave(t); favRender(t); return; }
-    const f = L[i]; if(t === 'hi'){ hiColor = f.c; sizes.hi = f.w; hiStraight = !!f.st; SS76('mn2-histr', hiStraight); try{ localStorage.setItem('mn2-hic', hiColor); }catch(_){} }
+    const f = L[i]; if(t === 'hi'){ hiColor = f.c; sizes.hi = f.w; hiStraight = !!f.st; SS76('mn2-histr', hiStraight); hiDbl99 = f.db || 0; if(hiDbl99) hiDblShape99 = hiDbl99; try{ localStorage.setItem('mn2-hidbl', String(hiDbl99)); }catch(_){} try{ localStorage.setItem('mn2-hic', hiColor); }catch(_){} }
     else { sizes.pen = f.w; penType = f.pt || 's'; try{ localStorage.setItem('mn2-pentype', penType); }catch(_){} markPenType(); pickColor(f.c); }
     try{ localStorage.setItem('mn2-sizes', JSON.stringify(sizes)); }catch(_){} $('popRange').value = sizes[t]; updateDots(); renderSizes(); renderSwatches(); drawPopPrev(); pop76Fill(t); }); }
 function erPrev(cv, mode){ const x = cv.getContext('2d'), W = cv.width, H = cv.height; x.clearRect(0, 0, W, H); x.lineCap = 'round'; x.lineJoin = 'round';
@@ -13806,17 +13912,19 @@ function pop76Fill(t){ pop76Build(); const K = $('p76Kinds'), F = $('p76Fav'), E
   if(C.parentNode !== $('pop') || C.nextSibling) $('pop').appendChild(C); K.style.display = t === 'eraser' ? 'none' : ''; F.style.display = t === 'eraser' ? 'none' : ''; E.style.display = t === 'eraser' ? '' : 'none'; C.style.display = t === 'eraser' ? '' : 'none';
   if(t === 'pen'){ K.innerHTML = PEN_KINDS.map(([k, n]) => `<button data-pk2="${k}" class="${penType === k ? 'on' : ''}">${penSvg(k, color)}<small>${esc(T(n))}</small></button>`).join('');
     K.querySelectorAll('[data-pk2]').forEach(b => b.onclick = () => { penType = b.dataset.pk2; try{ localStorage.setItem('mn2-pentype', penType); }catch(_){} markPenType(); pop76Fill('pen'); drawPopPrev(); });
-    S.innerHTML = swRow('penline', penAutoLine, '직선 자동 보정'); favRender('pen'); }
-  else if(t === 'hi'){ K.innerHTML = [['n', '형광펜'], ['s', '직선 형광펜']].map(([k, n]) => `<button data-hk="${k}" class="${(k === 's') === hiStraight ? 'on' : ''}"><svg viewBox="0 0 96 32" aria-hidden="true"><path d="${k === 's' ? 'M10 16H86' : 'M10 20C30 6 60 28 86 12'}" stroke="${hiColor}" stroke-opacity=".55" stroke-width="10" stroke-linecap="${k === 's' ? 'butt' : 'round'}" fill="none"/>${k === 's' ? '<path d="M20 16h56" stroke="#00000055" stroke-width="1" stroke-dasharray="2 4"/>' : ''}</svg><small>${esc(T(n))}</small></button>`).join('');
-    K.querySelectorAll('[data-hk]').forEach(b => b.onclick = () => { hiStraight = b.dataset.hk === 's'; SS76('mn2-histr', hiStraight); pop76Fill('hi'); });
-    S.innerHTML = (hiStraight ? '' : swRow('hiline', hiAutoLine, '직선 자동 보정')) + swRow('hifit', hiFit, '글자 크기에 맞춰 두께 조절 (교재 위)'); favRender('hi'); }
+    S.innerHTML = swRow('penline', penAutoLine, '직선 자동 보정') + swRow('circsel', circSel99, '원을 그려 영역 선택 (원 안에 글씨가 있으면 고르기)'); favRender('pen'); }
+  else if(t === 'hi'){ const hk99 = hiDbl99 ? 'd' : hiStraight ? 's' : 'n'; K.innerHTML = [['n', '형광펜'], ['s', '직선 형광펜'], ['d', '두 줄 형광펜']].map(([k, n]) => k === 'd' ? `<button data-hk="d" class="${hk99 === 'd' ? 'on' : ''}"><svg viewBox="0 0 96 32" aria-hidden="true"><path d="M10 20C30 6 60 28 86 12" stroke="${hiColor}" stroke-opacity=".45" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M10 20C30 6 60 28 86 12" transform="translate(0 ${hiDblShape99 === 1 ? 4 : 0})" stroke="${darkC99(hiColor)}" stroke-width="1.6" fill="none"/></svg><small>${esc(T(n))}</small></button>` : `<button data-hk="${k}" class="${hk99 === k ? 'on' : ''}"><svg viewBox="0 0 96 32" aria-hidden="true"><path d="${k === 's' ? 'M10 16H86' : 'M10 20C30 6 60 28 86 12'}" stroke="${hiColor}" stroke-opacity=".55" stroke-width="10" stroke-linecap="${k === 's' ? 'butt' : 'round'}" fill="none"/>${k === 's' ? '<path d="M20 16h56" stroke="#00000055" stroke-width="1" stroke-dasharray="2 4"/>' : ''}</svg><small>${esc(T(n))}</small></button>`).join('');
+    K.querySelectorAll('[data-hk]').forEach(b => b.onclick = () => { const k = b.dataset.hk; hiStraight = k === 's'; hiDbl99 = k === 'd' ? hiDblShape99 : 0; SS76('mn2-histr', hiStraight); try{ localStorage.setItem('mn2-hidbl', String(hiDbl99)); }catch(_){} pop76Fill('hi'); });
+    const dbl99 = hiDbl99 ? `<div class="hiDbl99"><span>${T('진한 줄 자리')}</span>${[[1, '띠 아래'], [2, '띠 가운데']].map(([v, n]) => `<button data-hds="${v}" class="${hiDblShape99 === v ? 'on' : ''}"><svg viewBox="0 0 80 26" aria-hidden="true"><path d="M8 13H72" stroke="${hiColor}" stroke-opacity=".45" stroke-width="12" stroke-linecap="round"/><path d="M8 ${v === 1 ? 18.4 : 13}H72" stroke="${darkC99(hiColor)}" stroke-width="1.8" stroke-linecap="round"/></svg><small>${esc(T(n))}</small></button>`).join('')}</div>` : '';
+    S.innerHTML = dbl99 + (hiStraight ? '' : swRow('hiline', hiAutoLine, '직선 자동 보정')) + swRow('hifit', hiFit, '글자 크기에 맞춰 두께 조절 (교재 위)'); favRender('hi');
+    S.querySelectorAll('[data-hds]').forEach(b => b.onclick = () => { hiDblShape99 = +b.dataset.hds; hiDbl99 = hiDblShape99; try{ localStorage.setItem('mn2-hidbls', String(hiDblShape99)); localStorage.setItem('mn2-hidbl', String(hiDbl99)); }catch(_){} pop76Fill('hi'); }); }
   else { E.querySelectorAll('[data-em2]').forEach(b => { b.classList.toggle('on', b.dataset.em2 === eraserMode); erPrev(b.querySelector('canvas'), b.dataset.em2); b.onclick = () => { eraserMode = b.dataset.em2; try{ localStorage.setItem('mn2-ermode', eraserMode); }catch(_){} markErMode(); openPop('eraser', $('tEraser')); }; });
     S.innerHTML = swRow('erhi', erHiOnly, '형광펜만 지우기') + swRow('ertape', erTapeOnly, '테이프만 지우기');
     C.onclick = async () => { closePop(); if(!P().strokes.some(st => st.k !== 'e')){ toast(T('이 쪽에 지울 손글씨가 없어요'), 1800); return; }
       if(!await dialog({title: T('이 쪽의 손글씨를 모두 지울까요?'), text: T('그래프·도형·교재·사진은 그대로 남아요. 되돌리기로 다시 살릴 수 있어요.'), ok: T('모두 지우기'), danger: true})) return;
       snap(); P().strokes = []; renderInk(); touch(); toast(T('손글씨를 모두 지웠어요 · 되돌리기로 살릴 수 있어요'), 2400); }; }
   S.querySelectorAll('[data-sw]').forEach(i => i.onchange = () => { const v = i.checked, k = i.dataset.sw;
-    if(k === 'penline'){ penAutoLine = v; SS76('mn2-penline', v); } if(k === 'hiline'){ hiAutoLine = v; SS76('mn2-hiline', v); } if(k === 'hifit'){ hiFit = v; SS76('mn2-hifit', v); }
+    if(k === 'penline'){ penAutoLine = v; SS76('mn2-penline', v); } if(k === 'circsel'){ circSel99 = v; try{ localStorage.setItem('mn2-circsel', v ? '1' : '0'); }catch(_){} } if(k === 'hiline'){ hiAutoLine = v; SS76('mn2-hiline', v); } if(k === 'hifit'){ hiFit = v; SS76('mn2-hifit', v); }
     if(k === 'erhi'){ erHiOnly = v; if(v){ erTapeOnly = false; SS76('mn2-ertape', false); } SS76('mn2-erhi', v); pop76Fill('eraser'); }
     if(k === 'ertape'){ erTapeOnly = v; if(v){ erHiOnly = false; SS76('mn2-erhi', false); } SS76('mn2-ertape', v); pop76Fill('eraser'); } }); }
 { const op = openPop; openPop = function(t, anchor){ op(t, anchor); pop76Fill(t); const p = $('pop'); p.classList.toggle('pop76', true);
@@ -13985,6 +14093,81 @@ function tablePick(){ const N = 20, CS = 17;   /* 11.83: 칸 판에서 대각선
   cv.onpointerup = e => { if(!down) return; down = false; at(e); go(); };
   cv.onpointercancel = () => { down = false; };
   draw(); $('tbOk').onclick = go; $('tbX').onclick = xClose; }
+/* 11.99: 표 넣기를 엑셀처럼 — 줄 높이·칸 너비, 칸 합치기/풀기, 줄·칸 추가/삭제, 칸 색칠, 테두리 굵기 (표 편집 창에서) */
+function tblGeo99(p, W, H){ const rh = (p.rh && p.rh.length === p.r) ? p.rh : Array(p.r).fill(1), cw = (p.cw && p.cw.length === p.c) ? p.cw : Array(p.c).fill(1);
+  const sr = rh.reduce((a, b) => a + b, 0), sc = cw.reduce((a, b) => a + b, 0), ys = [-H], xs = [-W];
+  rh.forEach(v => ys.push(ys[ys.length - 1] + 2*H*v/sr)); cw.forEach(v => xs.push(xs[xs.length - 1] + 2*W*v/sc)); return {xs, ys, rh, cw}; }
+function tblMerge99(p, i, j){ return (p.mg || []).find(m => i >= m[0] && i <= m[2] && j >= m[1] && j <= m[3]) || null; }
+function drawTbl99(ctx, p, W, H, col){ const G = tblGeo99(p, W, H), {xs, ys} = G; ctx.save(); ctx.setLineDash([]);
+  if(p.hd){ ctx.fillStyle = col; ctx.globalAlpha = 0.08; ctx.fillRect(-W, -H, 2*W, ys[1] - ys[0]); ctx.globalAlpha = 1; }
+  Object.entries(p.fl || {}).forEach(([key, c]) => { const [i, j] = key.split(',').map(Number); if(i >= p.r || j >= p.c) return; const m = tblMerge99(p, i, j); if(m && (m[0] !== i || m[1] !== j)) return;
+    const r1 = m ? m[2] : i, c1 = m ? m[3] : j; ctx.fillStyle = c; ctx.fillRect(xs[j], ys[i], xs[c1 + 1] - xs[j], ys[r1 + 1] - ys[i]); });
+  ctx.strokeStyle = col; ctx.lineWidth = p.bw || 1.6; ctx.beginPath();
+  for(let j = 1; j < p.c; j++) for(let i = 0; i < p.r; i++){ const m = tblMerge99(p, i, j); if(m && m[1] < j) continue; ctx.moveTo(xs[j], ys[i]); ctx.lineTo(xs[j], ys[i + 1]); }
+  for(let i = 1; i < p.r; i++) for(let j = 0; j < p.c; j++){ const m = tblMerge99(p, i, j); if(m && m[0] < i) continue; ctx.moveTo(xs[j], ys[i]); ctx.lineTo(xs[j + 1], ys[i]); }
+  ctx.stroke(); ctx.lineWidth = (p.bw || 1.6)*(p.ob ? 1.8 : 1); ctx.strokeRect(-W, -H, 2*W, 2*H); ctx.restore(); }
+FIG.gtbl.draw = function(U, s, p){ const k = U.k, A = figA(s); drawTbl99(U.ctx, p, k, A*k, s.c || '#111111'); };
+FIG.gtbl.fit = p => { const G = tblGeo99(p, 1, 1); const sr = G.rh.reduce((a, b) => a + b, 0), sc = G.cw.reduce((a, b) => a + b, 0); return Math.min(1.3, Math.max(0.22, sr*0.42/sc*1.6)); };
+const TBL_COLS99 = ['#fde68a', '#fecaca', '#fed7aa', '#d9f99d', '#bbf7d0', '#a5f3fc', '#bfdbfe', '#ddd6fe', '#fbcfe8', '#e5e7eb'];
+function tblEdit99(sh){ const p = JSON.parse(JSON.stringify(sh.p)); p.rh = tblGeo99(p, 1, 1).rh.slice(); p.cw = tblGeo99(p, 1, 1).cw.slice(); p.mg = (p.mg || []).slice(); p.fl = Object.assign({}, p.fl || {});
+  let recent = []; try{ recent = JSON.parse(localStorage.getItem('mn2-tblrc') || '[]'); }catch(_){}
+  let selR = [0, 0, 0, 0];
+  const c = xOpen(`<h3>${T('표 편집')}</h3><p class="xHint">${T('칸을 누르거나 끌어서 고르고, 아래 단추를 눌러요 · 칸 사이 선을 끌면 크기가 바뀌어요')}</p>
+    <div style="display:flex;justify-content:center"><canvas id="tbeCv" style="touch-action:none;max-width:100%"></canvas></div>
+    <div class="tbeBar"><button data-a="merge">${T('칸 합치기')}</button><button data-a="split">${T('합친 칸 풀기')}</button><button data-a="eqr">${T('줄 높이 같게')}</button><button data-a="eqc">${T('칸 너비 같게')}</button></div>
+    <div class="tbeBar"><button data-a="rUp">${T('↑ 줄 넣기')}</button><button data-a="rDn">${T('↓ 줄 넣기')}</button><button data-a="cL">${T('← 칸 넣기')}</button><button data-a="cR">${T('→ 칸 넣기')}</button><button data-a="rDel" class="dng">${T('줄 지우기')}</button><button data-a="cDel" class="dng">${T('칸 지우기')}</button></div>
+    <div class="tbeBar tbeCol"><span>${T('칸 색')}</span><span id="tbeCols"></span><button data-a="noFill">${T('색 지우기')}</button></div>
+    <div class="tbeBar"><span>${T('선')}</span><button data-a="bw1">${T('가늘게')}</button><button data-a="bw2">${T('보통')}</button><button data-a="bw3">${T('굵게')}</button><button data-a="ob">${T('바깥선 굵게')}</button><button data-a="hd">${T('첫 줄 색칠')}</button></div>
+    <p class="xHint" style="margin-top:8px">${T('이미 쓴 글씨는 표를 바꿔도 그 자리에 그대로 있어요 · 표 모양을 먼저 정하고 쓰면 좋아요')}</p>
+    <div class="xBtns"><button id="tbeX">${T('취소')}</button><button id="tbeOk" class="pri">${T('완료')}</button></div>`, true);
+  const cv = $('tbeCv'), x = cv.getContext('2d'), A = figA(sh); let CW = Math.min(560, (c.clientWidth || 600) - 40), CH = CW*A; const mh = Math.max(180, innerHeight - 420); if(CH > mh){ CW *= mh/CH; CH = mh; }
+  const dp = devicePixelRatio || 1, pad = 6; cv.width = (CW + 2*pad)*dp; cv.height = (CH + 2*pad)*dp; cv.style.width = (CW + 2*pad) + 'px'; cv.style.height = (CH + 2*pad) + 'px';
+  const geo = () => tblGeo99(p, CW/2, CH/2), col = sh.c || '#111111';
+  const normSel = () => { let [r0, c0, r1, c1] = [Math.min(selR[0], selR[2]), Math.min(selR[1], selR[3]), Math.max(selR[0], selR[2]), Math.max(selR[1], selR[3])];
+    for(let ch = true; ch;){ ch = false; for(const m of p.mg) if(!(m[2] < r0 || m[0] > r1 || m[3] < c0 || m[1] > c1)){ const n = [Math.min(r0, m[0]), Math.min(c0, m[1]), Math.max(r1, m[2]), Math.max(c1, m[3])]; if(n[0] !== r0 || n[1] !== c0 || n[2] !== r1 || n[3] !== c1){ [r0, c0, r1, c1] = n; ch = true; } } }
+    return [r0, c0, r1, c1]; };
+  const draw = () => { x.setTransform(dp, 0, 0, dp, (CW/2 + pad)*dp, (CH/2 + pad)*dp); x.clearRect(-CW, -CH, 2*CW, 2*CH); x.fillStyle = '#fff'; x.fillRect(-CW/2, -CH/2, CW, CH); drawTbl99(x, p, CW/2, CH/2, col);
+    const {xs, ys} = geo(), [r0, c0, r1, c1] = normSel(); x.fillStyle = 'rgba(249,115,22,.16)'; x.fillRect(xs[c0], ys[r0], xs[c1 + 1] - xs[c0], ys[r1 + 1] - ys[r0]); x.strokeStyle = '#f97316'; x.lineWidth = 2.2; x.strokeRect(xs[c0], ys[r0], xs[c1 + 1] - xs[c0], ys[r1 + 1] - ys[r0]); };
+  const cell = (px, py) => { const {xs, ys} = geo(); let i = 0, j = 0; while(i < p.r - 1 && py > ys[i + 1]) i++; while(j < p.c - 1 && px > xs[j + 1]) j++; return [i, j]; };
+  const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left - pad - CW/2, e.clientY - b.top - pad - CH/2]; };
+  let dg = null;
+  cv.onpointerdown = e => { e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(_){} const [px, py] = pos(e), {xs, ys} = geo(), tol = 9;
+    for(let j = 1; j < p.c; j++) if(Math.abs(px - xs[j]) < tol && py > -CH/2 && py < CH/2){ dg = {k: 'c', j, x0: px, a: p.cw[j - 1], b: p.cw[j], u: p.cw.reduce((s, v) => s + v, 0)/CW}; return; }
+    for(let i = 1; i < p.r; i++) if(Math.abs(py - ys[i]) < tol && px > -CW/2 && px < CW/2){ dg = {k: 'r', i, y0: py, a: p.rh[i - 1], b: p.rh[i], u: p.rh.reduce((s, v) => s + v, 0)/CH}; return; }
+    const [i, j] = cell(px, py); selR = [i, j, i, j]; dg = {k: 's'}; draw(); };
+  cv.onpointermove = e => { if(!dg) return; const [px, py] = pos(e), snapv = v => Math.round(v*8)/8;
+    if(dg.k === 'c'){ const d = (px - dg.x0)*dg.u, t = dg.a + dg.b, a = clamp(snapv(dg.a + d), 0.25, t - 0.25); p.cw[dg.j - 1] = a; p.cw[dg.j] = t - a; }
+    else if(dg.k === 'r'){ const d = (py - dg.y0)*dg.u, t = dg.a + dg.b, a = clamp(snapv(dg.a + d), 0.25, t - 0.25); p.rh[dg.i - 1] = a; p.rh[dg.i] = t - a; }
+    else { const [i, j] = cell(px, py); selR[2] = i; selR[3] = j; } draw(); };
+  cv.onpointerup = cv.onpointercancel = () => { dg = null; };
+  const shiftKeys = (fn) => { const fl = {}; Object.entries(p.fl).forEach(([k, v]) => { const [i, j] = k.split(',').map(Number), n = fn(i, j); if(n) fl[n[0] + ',' + n[1]] = v; }); p.fl = fl; };
+  const act = a => { const [r0, c0, r1, c1] = normSel();
+    if(a === 'merge'){ if(r0 === r1 && c0 === c1){ toast(T('합칠 칸을 두 개 이상 끌어서 골라 주세요'), 1800); return; } p.mg = p.mg.filter(m => m[2] < r0 || m[0] > r1 || m[3] < c0 || m[1] > c1); p.mg.push([r0, c0, r1, c1]);
+      const keep = p.fl[r0 + ',' + c0]; for(let i = r0; i <= r1; i++) for(let j = c0; j <= c1; j++) delete p.fl[i + ',' + j]; if(keep) p.fl[r0 + ',' + c0] = keep; }
+    if(a === 'split') p.mg = p.mg.filter(m => m[2] < r0 || m[0] > r1 || m[3] < c0 || m[1] > c1);
+    if(a === 'eqr'){ const v = p.rh.slice(r0, r1 + 1).reduce((s, q) => s + q, 0)/(r1 - r0 + 1); for(let i = r0; i <= r1; i++) p.rh[i] = v; if(r0 === r1) p.rh = p.rh.map(() => 1); }
+    if(a === 'eqc'){ const v = p.cw.slice(c0, c1 + 1).reduce((s, q) => s + q, 0)/(c1 - c0 + 1); for(let j = c0; j <= c1; j++) p.cw[j] = v; if(c0 === c1) p.cw = p.cw.map(() => 1); }
+    if(a === 'rUp' || a === 'rDn'){ if(p.r >= 20){ toast(T('줄은 20개까지예요'), 1600); return; } const at = a === 'rUp' ? r0 : r1 + 1; p.rh.splice(at, 0, p.rh[Math.min(at, p.r - 1)] || 1); p.r++;
+      p.mg = p.mg.map(m => m[0] >= at ? [m[0] + 1, m[1], m[2] + 1, m[3]] : m[2] >= at ? [m[0], m[1], m[2] + 1, m[3]] : m); shiftKeys((i, j) => [i >= at ? i + 1 : i, j]); selR = [at, c0, at, c1]; }
+    if(a === 'cL' || a === 'cR'){ if(p.c >= 20){ toast(T('칸은 20개까지예요'), 1600); return; } const at = a === 'cL' ? c0 : c1 + 1; p.cw.splice(at, 0, p.cw[Math.min(at, p.c - 1)] || 1); p.c++;
+      p.mg = p.mg.map(m => m[1] >= at ? [m[0], m[1] + 1, m[2], m[3] + 1] : m[3] >= at ? [m[0], m[1], m[2], m[3] + 1] : m); shiftKeys((i, j) => [i, j >= at ? j + 1 : j]); selR = [r0, at, r1, at]; }
+    if(a === 'rDel'){ const n = r1 - r0 + 1; if(n >= p.r){ toast(T('줄을 다 지울 수는 없어요'), 1600); return; } p.rh.splice(r0, n); p.r -= n;
+      p.mg = p.mg.filter(m => !(m[0] >= r0 && m[2] <= r1)).map(m => { const f = v => v > r1 ? v - n : v >= r0 ? r0 : v; const q = [f(m[0]), m[1], Math.min(p.r - 1, f(m[2])), m[3]]; return q; }).filter(m => m[0] < m[2] || m[1] < m[3]);
+      shiftKeys((i, j) => i >= r0 && i <= r1 ? null : [i > r1 ? i - n : i, j]); selR = [Math.min(r0, p.r - 1), c0, Math.min(r0, p.r - 1), c0]; }
+    if(a === 'cDel'){ const n = c1 - c0 + 1; if(n >= p.c){ toast(T('칸을 다 지울 수는 없어요'), 1600); return; } p.cw.splice(c0, n); p.c -= n;
+      p.mg = p.mg.filter(m => !(m[1] >= c0 && m[3] <= c1)).map(m => { const f = v => v > c1 ? v - n : v >= c0 ? c0 : v; return [m[0], f(m[1]), m[2], Math.min(p.c - 1, f(m[3]))]; }).filter(m => m[0] < m[2] || m[1] < m[3]);
+      shiftKeys((i, j) => j >= c0 && j <= c1 ? null : [i, j > c1 ? j - n : j]); selR = [r0, Math.min(c0, p.c - 1), r0, Math.min(c0, p.c - 1)]; }
+    if(a === 'noFill') for(let i = r0; i <= r1; i++) for(let j = c0; j <= c1; j++) delete p.fl[i + ',' + j];
+    if(a === 'bw1') p.bw = 1; if(a === 'bw2') p.bw = 1.6; if(a === 'bw3') p.bw = 2.6; if(a === 'ob') p.ob = p.ob ? 0 : 1; if(a === 'hd') p.hd = p.hd ? 0 : 1;
+    marks(); draw(); };
+  const fill = cc => { const [r0, c0, r1, c1] = normSel(); for(let i = r0; i <= r1; i++) for(let j = c0; j <= c1; j++){ const m = tblMerge99(p, i, j); const k = m ? m[0] + ',' + m[1] : i + ',' + j; p.fl[k] = cc; }
+    recent = [cc].concat(recent.filter(v => v !== cc)).slice(0, 10); try{ localStorage.setItem('mn2-tblrc', JSON.stringify(recent)); }catch(_){} cols(); draw(); };
+  const cols = () => { const L = recent.concat(TBL_COLS99.filter(v => !recent.includes(v))).slice(0, 12); $('tbeCols').innerHTML = L.map(v => `<button class="tbeSw" data-cc="${v}" style="background:${v}"></button>`).join(''); $('tbeCols').querySelectorAll('[data-cc]').forEach(b => b.onclick = () => fill(b.dataset.cc)); };
+  const marks = () => c.querySelectorAll('[data-a]').forEach(b => { const a = b.dataset.a; b.classList.toggle('on', (a === 'bw1' && p.bw === 1) || (a === 'bw2' && (p.bw || 1.6) === 1.6) || (a === 'bw3' && p.bw === 2.6) || (a === 'ob' && !!p.ob) || (a === 'hd' && !!p.hd)); });
+  c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act(b.dataset.a)); cols(); marks(); draw();
+  $('tbeX').onclick = xClose;
+  $('tbeOk').onclick = () => { xClose(); snap(); Object.keys(sh.p).forEach(k => delete sh.p[k]); Object.assign(sh.p, p); figFit(sh); try{ selBox(); }catch(_){} renderBg(); renderInk(); touch(); }; }
+{ const so = $('selOpt').onclick; $('selOpt').onclick = function(){ if(selSet && selSet.shapes.length === 1 && !selSet.strokes.length && selSet.shapes[0].t === 'gtbl'){ tblEdit99(selSet.shapes[0]); return; } return so.apply(this, arguments); }; }
 { const f = $('flyImport'); if(f && !$('impTable')){ const b = document.createElement('button'); b.id = 'impTable'; b.className = 'wide'; b.textContent = T('표 넣기'); f.insertBefore(b, $('impCancel')); b.onclick = () => { closeFlys(); tablePick(); }; } }
 
 /* ---------- 10) 새 노트·새 폴더는 이름 창 없이 바로 ---------- */
@@ -13992,7 +14175,7 @@ $('newNote').onclick = async () => {
   const d = new Date(), base = LANG === 'ko' ? `${d.getMonth()+1}/${d.getDate()} 수업` : TT`${d.getMonth()+1}월 ${d.getDate()}일 수업`, name = noteNextName(base);
   noteSeqSave(base, name); const pid = uid6();
   const n = {id: uid6(), name, folder: (curFolder === 'all' || curFolder === TRASH || curFolder === FAV) ? '' : curFolder, color: COVERS[lib.notes.length % COVERS.length], updated: Date.now(), made: Date.now(), pages: [pid]};
-  lib.notes.push(n); renderLib(); await saveLib(); openNote(n.id, {[pid]: {bg: 'grid', shapes: [], strokes: []}}); };
+  lib.notes.push(n); renderLib(); await saveLib(); openNote(n.id, {[pid]: {bg: defBg12(), shapes: [], strokes: []}}); };
 newFolder = function(){ const used = new Set(lib.folders.map(f => f.name)), b = T('새 폴더'); let name = b, i = 2; while(used.has(name)) name = b + ' ' + i++;
   const f = {id: uid6(), name}; lib.folders.push(f); curFolder = f.id; renderLib(); saveLib(); toast(T('새 폴더를 만들었어요 · 이름은 폴더 목록에서 꾹 눌러 바꿔요'), 2600); };
 { const b = $('newFolder'); if(b) b.onclick = newFolder; }
