@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script>/* 11.98: 아이폰·아이패드 앱(Capacitor)에서만 — 시계·배터리 줄 밑으로 화면을 내림 */
+try{ var C0 = window.Capacitor; if(C0 && (C0.getPlatform ? C0.getPlatform() === 'ios' : /iPad|iPhone|Macintosh/.test(navigator.userAgent))){ document.documentElement.classList.add('capIOS'); var vm = document.querySelector('meta[name=viewport]'); if(vm) vm.content += ',viewport-fit=cover'; } }catch(_){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -74,7 +76,8 @@ button.danger{background:#dc2626;border-color:#dc2626;color:#fff}
 
 /* ---------- 편집기 ---------- */
 #ed{position:fixed;inset:0;background:#eef1f5;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{-webkit-touch-callout:none;overscroll-behavior:none}   /* 아이패드: 꾹 눌러도 메뉴·확대경이 뜨지 않게, 화면이 끌려 내려가지 않게 */
+html,body{-webkit-touch-callout:none;overscroll-behavior:none}
+html.capIOS{--sat:max(env(safe-area-inset-top,0px),20px);background:#fff}html.capIOS body{position:absolute;top:var(--sat);left:0;right:0;bottom:0;height:auto;overflow:hidden;transform:translateZ(0)}   /* 11.98: 앱에서 제목이 상태줄에 붙지 않게 — 고정 위치 요소도 같이 내려감 */   /* 아이패드: 꾹 눌러도 메뉴·확대경이 뜨지 않게, 화면이 끌려 내려가지 않게 */
 #top{position:fixed;top:0;left:0;right:0;height:50px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#f8fafc;border-bottom:1px solid #cbd5e1;z-index:6}
 #top #back{min-height:38px;padding:6px 12px;border-radius:9px}
 #tb{position:fixed;z-index:5;background:#f8fafc;display:flex;gap:6px;padding:6px;overflow:auto;scrollbar-width:none}
@@ -432,6 +435,8 @@ button.round:active{background:#ececf0}
 .on>.ck::after,.book.on .ck::after,#lsAll.on .ck::after{content:'';position:absolute;left:6px;top:2.5px;width:5px;height:10px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
 .book .ck{position:absolute;top:13px;left:13px;z-index:1;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 #lib.selecting .book .more,#lib.selecting #fab,#lib.trashView #fab{display:none}
+#libSortBtn{font-size:13px;color:#55555a;background:#fff;border:1px solid #e3e3e8;border-radius:16px;padding:5px 12px}#libSortBtn::before{content:'⇅ ';color:var(--accInk)}#lib.trashView #libSortBtn{display:none}
+.niBox{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:6px 0 4px;font-size:15px}.niBox dt{color:#7a7a80}.niBox dd{margin:0;font-weight:600}
 #emptyTrash{color:#e5484d;font-weight:600;background:#fff;border:1px solid #f3c4c5;border-radius:16px;padding:6px 14px}
 #lib.trashView .book .pv{opacity:.6}
 #lib.selecting .book .pv{transition:transform .12s}
@@ -665,6 +670,9 @@ html:not([lang=ko]) #flyShapes button{white-space:normal;font-size:13px;line-hei
 .bkLvBar button.on{background:#fff;color:var(--accInk);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .bkSjBar{display:flex;gap:5px;margin-left:auto}.bkSjBar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:#6b6b70;white-space:nowrap}.bkSjBar button.on{background:var(--accSoft);border-color:var(--acc);color:var(--accInk)}   /* 11.64: 과목 버튼 (수학이 기본) */
 .bkHead h3{margin:0}
+#flyLesson .lsSj,.bkSjBar,#sjPick,#xCard .ftSj{display:none!important}   /* 11.97: 과목 칸 없앰 — 늘 수학 */
+#addMine{margin:0 0 10px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:#fafafb;max-height:min(26vh,220px);overflow:auto;font-size:12.5px;line-height:1.45}#addMine .amT{margin:0 0 3px;font-weight:700;color:#6b6b70;font-size:12px}#addMine .amL{display:flex;gap:8px;padding:2px 4px;border-radius:6px}#addMine .amL b{flex:none;min-width:74px;color:#3a3a3f}#addMine .amL span{color:#55555a}#addMine .amL.on{background:var(--accSoft)}#addMine .amE{margin:0;color:#8a8a8f}
+#addBrands button.have{opacity:.55}#addBrands button.have::after{content:' ✓';color:var(--accInk);font-weight:700}
 .bkMine{max-height:min(52vh,460px);overflow:auto;margin:4px 0 10px;border:1px solid var(--line);border-radius:14px}
 .bkLine{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-bottom:1px solid #f0f0f2}.bkLine:last-child{border-bottom:0}
 .bkLine > b{flex:none;width:96px;padding-top:7px;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1140,7 +1148,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <div id="libBody">
     <nav id="folders"></nav>
     <main id="shelfWrap">
-      <div id="shelfTitle"><h2 id="folderTitle">전체 노트</h2><button id="folderMenuBtn" class="hidden">폴더 관리</button><button id="emptyTrash" class="hidden">휴지통 비우기</button></div>
+      <div id="shelfTitle"><h2 id="folderTitle">전체 노트</h2><button id="folderMenuBtn" class="hidden">폴더 관리</button><button id="libSortBtn" title="정렬">최근 수정순</button><button id="emptyTrash" class="hidden">휴지통 비우기</button></div>
       <div id="loading">노트를 불러오는 중…</div>
       <div id="shelf"></div>
       <div id="empty" class="hidden">아직 노트가 없어요.<br>오른쪽 아래 <b>+</b> 버튼을 눌러 시작하세요.</div>
@@ -1281,12 +1289,12 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 <div id="flySel" class="fly hidden"><h5>고르는 모양</h5><button data-sm="free" class="wide">자유 올가미</button><button data-sm="rect" class="wide">직사각형</button></div>
 <div id="lvPop" class="fly hidden"><h5 id="lvTitle">굵기</h5><input type="range" id="lvRange"><div class="lvPrev"><span id="lvVal"></span><span id="lvSvg"></span></div></div>
 <div id="bookBox" class="hidden"><div id="bookCard">
-<div id="bookList"><div class="bkHead"><h3 id="bookLTitle">교재</h3><div class="bkSjBar"><button data-sj="ma">수학</button><button data-sj="ko">국어</button><button data-sj="en">영어</button><button data-sj="et">기타</button></div></div><div class="bkLvBar"><button data-lv="h">고등부</button><button data-lv="m">중등부</button><button data-lv="p">초등부</button><button data-lv="g">일반</button><button data-lv="x">기출</button></div><p id="bookLSub" class="bkSub"></p><div id="bookItems"></div><div class="bkBtns"><button id="bookAddBottom" class="go">+ 교재 추가</button><button id="bookBack0" class="hidden">← 교재 목록</button><button id="bookCancel">닫기</button></div></div>
-<div id="bookAddV" class="hidden"><div class="bkHead"><h3>교재 추가</h3><div class="bkSjBar"><button data-sj="ma">수학</button><button data-sj="ko">국어</button><button data-sj="en">영어</button><button data-sj="et">기타</button></div><button id="addDelBtn" class="bkDelMode">목록 편집</button></div><div class="bkLvBar"><button data-lv="h">고등부</button><button data-lv="m">중등부</button><button data-lv="p">초등부</button><button data-lv="g">일반</button><button data-lv="x">기출</button></div>
-<div class="bkStep"><p class="bkSubT"><b>1</b>교재 이름</p><div id="addBrands" class="bkChips"></div>
-<div class="bkOwn"><input id="addBrandIn" type="text" autocomplete="off" placeholder="목록에 없는 교재 이름"><button id="addBrandAdd" class="bkAddB">+ 추가</button><input type="checkbox" id="addBrandKeep" checked hidden></div></div>
-<div class="bkStep"><p class="bkSubT"><b>2</b>교과과정</p><div id="addCourses" class="bkChips"></div>
+<div id="bookList"><div class="bkHead"><h3 id="bookLTitle">교재</h3></div><div class="bkLvBar"><button data-lv="h">고등부</button><button data-lv="m">중등부</button><button data-lv="p">초등부</button><button data-lv="x">기출</button><button data-lv="g">기타</button></div><p id="bookLSub" class="bkSub"></p><div id="bookItems"></div><div class="bkBtns"><button id="bookAddBottom" class="go">+ 교재 추가</button><button id="bookBack0" class="hidden">← 교재 목록</button><button id="bookCancel">닫기</button></div></div>
+<div id="bookAddV" class="hidden"><div class="bkHead"><h3>교재 추가</h3><button id="addDelBtn" class="bkDelMode">목록 편집</button></div><div class="bkLvBar"><button data-lv="h">고등부</button><button data-lv="m">중등부</button><button data-lv="p">초등부</button><button data-lv="x">기출</button><button data-lv="g">기타</button></div><div id="addMine"></div>
+<div class="bkStep" id="addStepC"><p class="bkSubT"><b>1</b>교과과정</p><div id="addCourses" class="bkChips"></div>
 <div class="bkOwn"><input id="addCourseIn" type="text" autocomplete="off" placeholder="학교 이름 등 직접 추가 (예: 한성여고 2학년)"><button id="addCourseAdd" class="bkAddB">+ 추가</button><input type="checkbox" id="addCourseKeep" checked hidden></div></div>
+<div class="bkStep" id="addStepB"><p class="bkSubT"><b>2</b>교재 이름</p><div id="addBrands" class="bkChips"></div>
+<div class="bkOwn"><input id="addBrandIn" type="text" autocomplete="off" placeholder="목록에 없는 교재 이름"><button id="addBrandAdd" class="bkAddB">+ 추가</button><input type="checkbox" id="addBrandKeep" checked hidden></div></div>
 <div id="exSteps"></div>
 <p id="addDelHelp" class="bkHelp hidden">빼고 싶은 이름을 누르면 <b>목록에서만 뺄지</b>, <b>넣어 둔 교재 PDF까지 지울지</b> 고를 수 있어요.<br>교재 PDF를 지워도 <b>노트에 이미 불러온 쪽은 지워지지 않고 그대로 남아요.</b><br>또 여기서 지우는 건 앱 안에 복사해 둔 사본이라, <b>태블릿에 저장된 원래 PDF 파일(다운로드 폴더 등)은 지워지지 않아요.</b> 안심하고 지워도 돼요.</p>
 <div class="bkBtns" style="margin-top:14px"><button id="addPick" class="go"><b>3</b> PDF 고르기</button><button id="addBack">← 내 교재</button></div></div>
@@ -1418,7 +1426,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '11.96';
+const APP_VER = '11.98';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -1643,10 +1651,11 @@ function renderLib(){
   $('lib').classList.toggle('trashView', inTrash);
   const list = inTrash ? lib.notes.filter(n => n.trashed).sort((a,b) => b.trashed - a.trashed)
     : q ? live.filter(n => n.name.toLowerCase().includes(q)).sort((a,b) => b.updated - a.updated)   // 검색: 모든 노트에서
-    : live.filter(n => curFolder==='all' || (curFolder === FAV ? n.fav : (n.folder||'') === curFolder)).sort((a,b) => (b.fav?1:0) - (a.fav?1:0) || b.updated - a.updated);
+    : live.filter(n => curFolder==='all' || (curFolder === FAV ? n.fav : (n.folder||'') === curFolder)).sort((a,b) => (b.fav?1:0) - (a.fav?1:0) || sortKey98(b) - sortKey98(a));   /* 11.98: 최근 수정순 / 만든 날짜순 */
+  { const sb = $('libSortBtn'); if(sb){ sb.textContent = libSort98 === 'made' ? T('만든 날짜순') : T('최근 수정순'); sb.onclick = () => { libSort98 = libSort98 === 'made' ? 'upd' : 'made'; try{ localStorage.setItem('mn2-libsort', libSort98); }catch(_){} renderLib(); toast(libSort98 === 'made' ? T('처음 만든 날짜가 최근인 노트부터 보여요') : T('최근에 고친 노트부터 보여요'), 1800); }; } }
   $('folderTitle').innerHTML = q && !inTrash ? TT`“${esc(libQuery.trim())}” 검색 <span class="ncount">${list.length}</span>` : `${esc(f.name)} <span class="ncount">${count(f.id)}</span>`;
   $('shelf').innerHTML = list.map(n => {
-    const d = new Date(n.updated), fold = lib.folders.find(x => x.id === n.folder);
+    const d = new Date(libSort98 === 'made' && !q ? (n.made || n.updated) : n.updated), fold = lib.folders.find(x => x.id === n.folder);
     const t = thumbCache[n.id];
     return TT`<div class="book ${libSel && libSel.has(n.id) ? 'on' : ''}" data-id="${n.id}" role="button" tabindex="0">${libSel ? '<i class="ck"></i>' : ''}
       <span class="pvw">${n.cover ? coverHtml(n) : `<span class="pv ${t?'':'blank'}">${t?`<img src="${t}" alt="">`:''}</span>`}${false && vidHas[n.id] ? `<span class="recMk vidMk" title="${T('수업 영상')}"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>${T('영상')}${vidHas[n.id] > 1 ? ' ' + vidHas[n.id] : ''}</span>` : ''}${false && recHas[n.id] ? `<span class="recMk" title="${T('녹음')}"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5"/></svg>${T('녹음')}${recHas[n.id] > 1 ? ' ' + recHas[n.id] : ''}</span>` : ''}</span>
@@ -1792,6 +1801,14 @@ window.addEventListener('resize', () => { try{ framePos(); }catch(_){} });
 function noteSeqOf(base, nm){ if(nm === base) return 1; const m = nm.startsWith(base + ' ') && /^\d+$/.test(nm.slice(base.length + 1)) ? +nm.slice(base.length + 1) : 0; return m; }
 function noteNextName(base){ let mx = 0; lib.notes.forEach(n => { mx = Math.max(mx, noteSeqOf(base, n.name)); }); try{ const v = JSON.parse(localStorage.getItem('mn2-seq') || 'null'); if(v && v.b === base) mx = Math.max(mx, v.n || 0); }catch(_){} return mx ? `${base} ${mx + 1}` : base; }
 function noteSeqSave(base, nm){ const k = noteSeqOf(base, nm); if(!k) return; try{ const v = JSON.parse(localStorage.getItem('mn2-seq') || 'null'); localStorage.setItem('mn2-seq', JSON.stringify({b: base, n: Math.max(k, v && v.b === base ? v.n || 0 : 0)})); }catch(_){} }
+/* 11.98: 책장 정렬 — 'upd' 최근 수정순(기본) · 'made' 처음 만든 날짜순 */
+let libSort98 = (() => { try{ return localStorage.getItem('mn2-libsort') === 'made' ? 'made' : 'upd'; }catch(_){ return 'upd'; } })();
+const sortKey98 = n => libSort98 === 'made' ? (n.made || n.updated || 0) : (n.updated || 0);
+function fmtFull98(t){ if(!t) return '—'; const d = new Date(t); if(LANG !== 'ko'){ try{ return d.toLocaleString(navigator.language || 'en', {year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}); }catch(_){ return d.toString(); } } const h = d.getHours(); return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; }
+/* 11.98: 노트 정보 — 처음 만든 날짜·시각, 마지막 수정, 쪽수, 폴더 */
+function noteInfo98(id){ const n = lib.notes.find(z => z.id === id); if(!n) return; const f = lib.folders.find(x => x.id === n.folder);
+  xOpen(`<h3>${T('노트 정보')}</h3><p style="margin:0 0 8px;font-weight:700;font-size:17px">${esc(n.name)}</p><dl class="niBox"><dt>${T('처음 만든 날')}</dt><dd>${esc(n.made ? fmtFull98(n.made) : T('기록 없음 (예전에 만든 노트)'))}</dd><dt>${T('마지막 수정')}</dt><dd>${esc(fmtFull98(n.updated))}</dd><dt>${T('쪽수')}</dt><dd>${n.pages.length}${T('쪽')}</dd><dt>${T('폴더')}</dt><dd>${esc(f ? f.name : T('폴더 없음'))}</dd></dl><div class="xBtns"><button id="niOk" class="pri">${T('닫기')}</button></div>`);
+  const b = $('niOk'); if(b) b.onclick = () => xClose(); }
 function madeTime(n){ if(!n.made) return ''; const d = new Date(n.made); if(LANG === 'ko'){ const h = d.getHours(); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; } try{ return d.toLocaleTimeString(navigator.language || 'en', {hour: 'numeric', minute: '2-digit'}); }catch(_){ return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; } }
 $('newNote').onclick = async () => {
   const d = new Date();
@@ -1940,6 +1957,7 @@ function noteMenu(id, x, y){
     {t:T('인쇄하기'), f: () => shelfPrint(id)},   /* 11.57: 서재에서 바로 · 미리보기 */
     {t:T('복사본 만들기'), f: () => dupNote(id)},   /* 11.56 */
     {t:T('이름 바꾸기'), f: async () => { const v = await dialog({title:T('노트 이름'), input:n.name}); if(v){ n.name = v; renderLib(); saveLib(); } }},
+    {t:T('노트 정보'), f: () => noteInfo98(id)},   /* 11.98 */
     {t:T('폴더로 옮기기'), f: async () => {
       if(!lib.folders.length){ toast(T('먼저 ‘+ 새 폴더’로 폴더를 만들어 주세요')); return; }
       const v = await dialog({title:T('어느 폴더로 옮길까요?'), options:[{v:'',t:T('폴더에 넣지 않기 (전체 노트에만)')}, ...lib.folders.map(f => ({v:f.id, t:f.name, sel:f.id===n.folder}))], ok:T('옮기기')});
@@ -6247,7 +6265,7 @@ $('pdfFile').onchange = async e => {
 // 고등부·중등부: 추천 교재·과정과 직접 넣은 목록을 따로 둠
 /* 11.64: 과목(수학·국어·영어·기타) × 부(고등부·중등부·초등부·일반) — 수학 고등부·중등부는 예전 그대로 */
 const LVDEF0 = {
-  h: {B: ['쎈', '쎈B', 'RPM', '마플시너지', '블랙라벨', '고쟁이', '자이스토리'], C: [T('공수1'), T('공수2'), T('대수'), T('미적1'), T('미적2'), T('확통'), T('기하')], k: ''},
+  h: {B: ['쎈', '쎈B', 'RPM', '마플시너지', '블랙라벨', '고쟁이', '자이스토리'], C: [T('공수1'), T('공수2'), T('대수'), T('미적1'), T('미적2'), T('확통'), T('기하'), T('모의고사·기출'), T('기타')], k: ''},
   m: {B: ['쎈', 'RPM', '개념원리', '체크체크', '일품', '에이급', '블랙라벨', '최상위수학'], C: [T('중1-1'), T('중1-2'), T('중2-1'), T('중2-2'), T('중3-1'), T('중3-2')], k: '-m'},
   p: {B: ['디딤돌', '쎈', '최상위수학', '개념플러스유형'], C: ['3-1', '3-2', '4-1', '4-2', '5-1', '5-2', '6-1', '6-2'], k: '-p'},
   g: {B: [], C: [], k: '-g'},
@@ -6267,7 +6285,17 @@ let bkRe = null;   // 부를 바꾸면 다시 그릴 화면
 function markLv(){ document.querySelectorAll('[data-lv]').forEach(b => b.classList.toggle('on', b.dataset.lv === bkLv)); document.querySelectorAll('[data-sj]').forEach(b => b.classList.toggle('on', b.dataset.sj === bkSj)); }
 document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => { if(bkSj === b.dataset.sj) return; bkSj = b.dataset.sj; try{ localStorage.setItem('mn2-sj-book', bkSj); }catch(_){}   /* 11.67: 고른 과목을 기억 */ loadX(); markLv(); if(bkRe) bkRe(); });
 document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { if(bkLv === b.dataset.lv) return; bkLv = b.dataset.lv; try{ localStorage.setItem('mn2-bklv', bkLv); }catch(_){} loadX(); markLv(); if(bkRe) bkRe(); });
-const lvBooks = () => books.filter(b => (b.lv || 'h') === bkLv && (b.sj || 'ma') === bkSj);
+const lvBooks = () => books.filter(b => (b.lv || 'h') === bkLv);   /* 11.97: 과목 칸 없앰 — 국어·영어 등으로 넣었던 교재도 같이 보임 */
+/* 11.97: 과정별로 묶기 — 공통수학1 · 공통수학2 · 대수 · 미적분Ⅰ · 미적분Ⅱ · 확률과 통계 · 기하 · 모의고사·기출 · 기타 */
+const CMAP97 = {'공수1': '공통수학1', '공수2': '공통수학2', '미적1': '미적분Ⅰ', '미적2': '미적분Ⅱ', '확통': '확률과 통계'};
+const cDisp = c => (CMAP97[c] && T(c) === c) ? CMAP97[c] : (c || '');
+function crsGroups(LB){ const et = T('기타'), ord = COURSES0.slice(); if(!ord.includes(et)) ord.push(et); const G = new Map();
+  LB.forEach(b => { const g = ord.includes(b.course) ? b.course : et; if(!G.has(g)) G.set(g, []); G.get(g).push(b); });
+  const bi = x => { const i = BRANDS.indexOf(x); return i < 0 ? 99 : i; };
+  G.forEach(a => a.sort((p, q) => bi(p.brand) - bi(q.brand) || p.brand.localeCompare(q.brand) || String(p.course).localeCompare(String(q.course))));
+  return [...G.entries()].sort((a, b) => ord.indexOf(a[0]) - ord.indexOf(b[0])); }
+const crsLab = (b, g) => b.course === g ? b.brand : `${b.brand} · ${cDisp(b.course)}`;
+const crsOf = b => { const et = T('기타'); return COURSES0.includes(b.course) ? b.course : et; };
 let books = [], bookCur = null, bookDoc = null, bookDocId = null, bookBrand = null, bookFromLib = false;
 async function loadBooks(){ books = (await kv.get('mn2-books')) || []; books.forEach(b => { if(!b.brand){ b.brand = b.name || T('교재'); b.course = b.course || ''; } }); return books; }
 function saveBooks(){ return kv.set('mn2-books', books); }
@@ -6285,9 +6313,11 @@ async function bookManage(){
   await loadBooks(); bookFromLib = true; bkRe = bookManage; markLv(); const LB = lvBooks(); $('bookItems').classList.toggle('exL', bkLv === 'x');
   $('bookLTitle').textContent = TT`내 교재${books.length ? ` (${books.length})` : ''}`; $('bookLSub').textContent = LB.length ? T('노트 안 오른쪽 위 \'교재 불러오기\'로 필요한 쪽을 불러올 수 있어요') : ''; $('bookBack0').classList.add('hidden'); $('bookCard').classList.add('wide');
   // 교재 하나 = 한 줄 (과정은 옆으로 이어서)
-  const nBr = myBrands().length;   // 10.18: 교재가 많으면 두 줄(2열)로, 창도 넓게 → 스크롤 없이 한눈에
+  const ex97 = bkLv === 'x', GR = ex97 ? [] : crsGroups(LB);
+  const nBr = ex97 ? myBrands().length : GR.length;   // 10.18: 교재가 많으면 두 줄(2열)로, 창도 넓게 → 스크롤 없이 한눈에
   $('bookCard').classList.toggle('many', nBr > 5);
-  $('bookItems').innerHTML = (LB.length ? `<div class="bkMine ${nBr > 8 ? 'three' : nBr > 5 ? 'two' : ''}">` + myBrands().map(br => `<div class="bkLine"><b>${esc(br)}</b><div>` + LB.filter(b => b.brand === br).sort((a, b) => COURSES.indexOf(a.course) - COURSES.indexOf(b.course)).map(b => TT`<span class="bkC">${esc(b.course || b.brand)}<small>${b.pages || ''}쪽</small><button class="bkAns ${b.ans ? 'on' : ''}" data-id="${b.id}" data-k="ans">${b.ans ? T('해설 ✓') : T('+ 해설')}</button><button class="bkDel" data-id="${b.id}" aria-label="지우기">✕</button></span>`).join('') + `</div></div>`).join('') + `</div>`
+  const spn97 = (b, lab) => TT`<span class="bkC">${esc(lab)}<small>${b.pages || ''}쪽</small><button class="bkAns ${b.ans ? 'on' : ''}" data-id="${b.id}" data-k="ans">${b.ans ? T('해설 ✓') : T('+ 해설')}</button><button class="bkDel" data-id="${b.id}" aria-label="지우기">✕</button></span>`;
+  $('bookItems').innerHTML = (LB.length ? `<div class="bkMine ${nBr > 8 ? 'three' : nBr > 5 ? 'two' : ''}">` + (!ex97 ? GR.map(([g, a]) => `<div class="bkLine"><b>${esc(cDisp(g))}</b><div>` + a.map(b => spn97(b, crsLab(b, g))).join('') + `</div></div>`).join('') : myBrands().map(br => `<div class="bkLine"><b>${esc(br)}</b><div>` + LB.filter(b => b.brand === br).sort((a, b) => COURSES.indexOf(a.course) - COURSES.indexOf(b.course)).map(b => TT`<span class="bkC">${esc(b.course || b.brand)}<small>${b.pages || ''}쪽</small><button class="bkAns ${b.ans ? 'on' : ''}" data-id="${b.id}" data-k="ans">${b.ans ? T('해설 ✓') : T('+ 해설')}</button><button class="bkDel" data-id="${b.id}" aria-label="지우기">✕</button></span>`).join('') + `</div></div>`).join('')) + `</div>`
     : TT`<p class="bkEmpty">아직 넣은 교재가 없어요.<br>교재 PDF를 한 번 넣어 두면, 노트에서 필요한 쪽을 골라 바로 불러올 수 있어요.</p>`) ;
   $('bookItems').querySelectorAll('.bkDel').forEach(el => el.onclick = async () => { await bookDel(books.find(b => b.id === el.dataset.id)); bookManage(); });
   $('bookItems').querySelectorAll('.bkAns').forEach(el => el.onclick = async () => { const bk = books.find(b => b.id === el.dataset.id), k = el.dataset.k, qa = k === 'qa'; if(!bk) return;
@@ -6304,7 +6334,7 @@ function bookAddView(){
   bkRe = bookAddView; markLv(); loadX(); exAddDraw();
   addBrand = ''; addCourse = ''; $('addBrandIn').value = ''; $('addCourseIn').value = ''; markAddDel(); COURSES = COURSES0.filter(c => !courseH.includes(c)).concat(courseX);
   const chips = (id, inp, list, custom, get, set, del) => {
-    $(id).innerHTML = list.map(x => `<button data-v="${esc(x)}">${esc(x)}<span class="cx" data-x="1">−</span></button>`).join('');
+    $(id).innerHTML = list.map(x => `<button data-v="${esc(x)}">${esc(id === 'addCourses' ? cDisp(x) : x)}<span class="cx" data-x="1">−</span></button>`).join('');
     $(id).querySelectorAll('button').forEach(b => b.onclick = async e => {
       if(addDel && (e.target.dataset.x || true)){ const v = b.dataset.v, isB = id === 'addBrands';   // 빼기 모드: 목록에서만 / PDF까지
         await loadBooks(); const have = lvBooks().filter(x => isB ? x.brand === v : x.course === v);
@@ -6314,7 +6344,7 @@ function bookAddView(){
           if(ans === 'all'){ for(const bk of have){ books = books.filter(x => x !== bk); await kv.del('mn2-bookpdf-' + bk.id); await kv.del('mn2-bookidx-' + bk.id); await kv.del('mn2-bookans-' + bk.id); await kv.del('mn2-bookqa-' + bk.id); await ansForget(bk.id); if(bookDocId === bk.id){ bookDoc = null; bookDocId = null; } } await saveBooks(); toast(TT`'${v}'을(를) 빼고 교재 PDF ${have.length}개를 지웠어요 · 노트는 그대로예요`, 3200); }
           else toast(TT`'${v}'을(를) 목록에서 뺐어요`, 2000); }
         bookAddView(); return; }
-      set(b.dataset.v); $(inp).value = ''; $(id).querySelectorAll('button').forEach(q => q.classList.toggle('on', q.dataset.v === get())); }); };
+      set(b.dataset.v); $(inp).value = ''; $(id).querySelectorAll('button').forEach(q => q.classList.toggle('on', q.dataset.v === get())); addHave97(); }); };
   chips('addBrands', 'addBrandIn', [...new Set(BRANDS.filter(b => !brandH.includes(b)).concat(brandX))], brandX, () => addBrand, v => addBrand = v, v => { brandX = brandX.filter(x => x !== v); if(BRANDS.includes(v) && !brandH.includes(v)) brandH.push(v); });
   chips('addCourses', 'addCourseIn', [...new Set(COURSES)], courseX, () => addCourse, v => addCourse = v, v => { courseX = courseX.filter(x => x !== v); if(COURSES0.includes(v) && !courseH.includes(v)) courseH.push(v); });
   const addOwn = (inp, isB) => { const v = $(inp).value.trim(); if(!v){ $(inp).focus(); toast(T('이름을 먼저 적어 주세요')); return; }
@@ -6326,9 +6356,15 @@ function bookAddView(){
   $('addBrandAdd').onclick = () => addOwn('addBrandIn', true); $('addCourseAdd').onclick = () => addOwn('addCourseIn', false);
   $('addBrandIn').onkeydown = e => { if(e.key === 'Enter') addOwn('addBrandIn', true); }; $('addCourseIn').onkeydown = e => { if(e.key === 'Enter') addOwn('addCourseIn', false); };
   $('addBrandIn').oninput = () => { addBrand = $('addBrandIn').value.trim(); $('addBrands').querySelectorAll('button').forEach(q => q.classList.remove('on')); };
-  $('addCourseIn').oninput = () => { addCourse = $('addCourseIn').value.trim(); $('addCourses').querySelectorAll('button').forEach(q => q.classList.remove('on')); };
-  bookShow('add');
+  $('addCourseIn').oninput = () => { addCourse = $('addCourseIn').value.trim(); $('addCourses').querySelectorAll('button').forEach(q => q.classList.remove('on')); addHave97(); };
+  addMine97(); addHave97(); bookShow('add');
 }
+/* 11.97: 교재 추가 화면 위에 내 교재를 과정별로 작게 — 뭐가 들어가 있고 뭐가 빠졌는지 한 화면에서 */
+function addMine97(){ const box = $('addMine'); if(!box) return; if(bkLv === 'x'){ box.innerHTML = ''; box.classList.add('hidden'); return; }
+  const GR = crsGroups(lvBooks()); box.classList.remove('hidden');
+  box.innerHTML = `<p class="amT">${T('지금 넣어 둔 교재')}</p>` + (GR.length ? GR.map(([g, a]) => `<div class="amL"><b>${esc(cDisp(g))}</b><span>${a.map(b => esc(crsLab(b, g))).join(' · ')}</span></div>`).join('') : `<p class="amE">${T('아직 없어요')}</p>`); }
+function addHave97(){ const L = lvBooks(); $('addBrands').querySelectorAll('button').forEach(q => q.classList.toggle('have', !!addCourse && L.some(x => x.brand === q.dataset.v && x.course === addCourse)));
+  document.querySelectorAll('#addMine .amL').forEach(r => r.classList.toggle('on', !!addCourse && r.querySelector('b').textContent === cDisp(crsOf({course: addCourse})))); }
 let addDel = false;
 function markAddDel(){ $('bookAddV').classList.toggle('del', addDel); $('addDelBtn').classList.toggle('on', addDel); $('addDelBtn').textContent = addDel ? T('완료') : T('목록 편집'); $('addDelHelp').classList.toggle('hidden', !addDel); }
 $('addDelBtn').onclick = () => { addDel = !addDel; markAddDel(); };
@@ -6337,8 +6373,8 @@ $('addBack').onclick = () => { addDel = false; bookManage(); };
 $('addPick').onclick = () => {
   if(bkLv === 'x'){ exPick(); return; }
   exPend = null;
-  if(!addBrand){ toast(T('교재 이름을 고르거나 적어 주세요'), 2200); return; }
   if(!addCourse){ toast(T('교과과정을 고르거나 적어 주세요'), 2200); return; }
+  if(!addBrand){ toast(T('교재 이름을 고르거나 적어 주세요'), 2200); return; }
   if($('addBrandIn').value.trim() && $('addBrandKeep').checked){ brandH = brandH.filter(x => x !== addBrand); if(!BRANDS.includes(addBrand) && !brandX.includes(addBrand)) brandX.push(addBrand); }
   if($('addCourseIn').value.trim() && $('addCourseKeep').checked){ courseH = courseH.filter(x => x !== addCourse); if(!COURSES0.includes(addCourse) && !courseX.includes(addCourse)) courseX.push(addCourse); }
   saveX(); COURSES = COURSES0.filter(c => !courseH.includes(c)).concat(courseX);
@@ -6349,11 +6385,20 @@ async function bookOpenList(){
   if(bkLv === 'x'){ bkRe = bookOpenList; markLv(); return bookOpenEx([]); } $('bookItems').classList.remove('exL');
   $('bookCard').classList.remove('many'); await loadBooks(); bookBrand = null; bookFromLib = false; $('bookCard').classList.add('wide'); bkRe = bookOpenList; markLv();
   $('bookLTitle').textContent = T('교재'); $('bookBack0').classList.add('hidden'); $('bookAddBottom').classList.toggle('hidden', !bookFromLib);
-  const bs = myBrands();
-  $('bookLSub').textContent = bs.length ? T('교재를 고르세요') : '';
-  $('bookItems').innerHTML = bs.length ? `<div class="bkGrid">${bs.map(b => `<button data-b="${esc(b)}" class="has">${esc(b)}<small>${myCourses(b).join(' · ')}</small></button>`).join('')}</div>`
+  const GR = crsGroups(lvBooks());
+  $('bookLSub').textContent = GR.length ? T('과정을 고르세요') : '';
+  $('bookItems').innerHTML = GR.length ? `<div class="bkGrid">${GR.map(([g, a]) => `<button data-g="${esc(g)}" class="has">${esc(cDisp(g))}<small>${a.map(b => esc(crsLab(b, g))).join(' · ')}</small></button>`).join('')}</div>`
     : TT`<p class="bkEmpty">아직 넣은 교재가 없어요.<br>책장 오른쪽 위 <b>교재</b> 버튼에서 교재 PDF를 먼저 넣어 주세요.</p>`;
-  $('bookItems').querySelectorAll('[data-b]').forEach(el => el.onclick = () => { const cs = myCourses(el.dataset.b); if(cs.length === 1) bookOpenPick(bookOf(el.dataset.b, cs[0])); else bookOpenCourses(el.dataset.b); });
+  $('bookItems').querySelectorAll('[data-g]').forEach(el => el.onclick = () => { const a = (GR.find(x => x[0] === el.dataset.g) || [0, []])[1]; if(a.length === 1) bookOpenPick(a[0]); else bookOpenGroup(el.dataset.g); });
+  bookShow('list');
+}
+/* 11.97: 과정 안의 교재 고르기 */
+function bookOpenGroup(g){
+  bkRe = bookOpenList; const a = (crsGroups(lvBooks()).find(x => x[0] === g) || [0, []])[1];
+  $('bookBack0').textContent = T('← 과정 목록');
+  $('bookLTitle').textContent = cDisp(g); $('bookLSub').textContent = T('교재를 고르세요'); $('bookBack0').classList.remove('hidden'); $('bookAddBottom').classList.add('hidden');
+  $('bookItems').innerHTML = `<div class="bkGrid">${a.map(b => `<button data-id="${b.id}" class="has">${esc(crsLab(b, g))}<small>${(b.pages || '') + T('쪽')}</small></button>`).join('')}</div>`;
+  $('bookItems').querySelectorAll('[data-id]').forEach(el => el.onclick = () => bookOpenPick(books.find(b => b.id === el.dataset.id)));
   bookShow('list');
 }
 function bookOpenCourses(brand){
@@ -6458,7 +6503,7 @@ $('bookFile').onchange = async e => {
 let bookIdx = null, prevT = null;
 async function bookOpenPick(bk){
   $('bookCard').classList.remove('many'); bookCur = bk; bookIdx = await kv.get('mn2-bookidx-' + bk.id) || {};
-  $('bookName').textContent = `${bk.brand} ${bk.course}`.trim(); $('bookAnsGo').classList.toggle('hidden', !bk.ans); $('bookRange').textContent = bk.n ? TT`${String(bk.lo).padStart(4,'0')} ~ ${String(bk.hi).padStart(4,'0')}번 · ${bk.n}문제` : '';
+  $('bookName').textContent = `${bk.brand} ${bk.ex ? bk.course : cDisp(bk.course)}`.trim(); $('bookAnsGo').classList.toggle('hidden', !bk.ans); $('bookRange').textContent = bk.n ? TT`${String(bk.lo).padStart(4,'0')} ~ ${String(bk.hi).padStart(4,'0')}번 · ${bk.n}문제` : '';
   $('bookNums').value = ''; $('bookPrev').innerHTML = ''; $('bookInfo').textContent = '';
   pvSel = []; pvBoxCache.clear(); try{ pvPage = +localStorage.getItem('mn2-bkpg-' + bk.id) || 1; }catch(_){ pvPage = 1; }
   document.querySelector('.bkTabs').classList.add('hidden'); pvCount();
@@ -6583,7 +6628,7 @@ $('bookNums').oninput = () => { clearTimeout(prevT); prevT = setTimeout(async ()
   $('bookInfo').textContent = ns.length ? TT`${have.length}문제` + (miss.length ? TT` · 없는 번호 ${miss.slice(0, 5).map(n => String(n).padStart(4,'0')).join(', ')}${miss.length > 5 ? '…' : ''}` : '') : '';
   if(!have.length){ $('bookPrev').innerHTML = ''; return; }
   try{ const r = await bookCrop(have[0]); if(r) $('bookPrev').innerHTML = `<img src="${r.src}" alt="">`; }catch(_){} }, 350); };
-$('bookBack').onclick = () => { $('bookCard').classList.remove('wide'); if(bookCur && myCourses(bookCur.brand).length > 1) bookOpenCourses(bookCur.brand); else bookOpenList(); };
+$('bookBack').onclick = () => { $('bookCard').classList.remove('wide'); if(bookCur && bkLv !== 'x'){ const g = crsOf(bookCur), a = (crsGroups(lvBooks()).find(x => x[0] === g) || [0, []])[1]; if(a.length > 1){ bookOpenGroup(g); return; } } bookOpenList(); };
 // 다 쓰면 PDF를 메모리에서 내려놓음 (필기 속도에 영향 없게)
 function bookFree(){ pageCanvasCache.forEach(c => { try{ c.width = c.height = 0; }catch(_){} }); pageCanvasCache.clear(); if(bookDoc){ try{ bookDoc.destroy(); }catch(_){} } bookDoc = null; bookDocId = null; }
 $('bookCancel').onclick = $('bookCancel2').onclick = () => { bookClose(); bookFree(); };
@@ -7969,9 +8014,10 @@ const SLX = [-0.62, 0.4];
 function scnSl(U, A, E, p, sy){ const y = A - (sy || 0.075), a = SLX[0], b = SLX[1], f = clamp((p.t - E.sl[0])/(E.sl[1] - E.sl[0]), 0, 1);
   U.line(a, y, b, y, {c: C75.LG, w: 5, rm: 1}); U.line(a, y, a + (b - a)*f, y, {c: C75.OR, w: 5, rm: 1});
   U.text(E.sl[4] ? E.sl[4](p.t, p) : String(p.t), b + 0.075, y, {s: 13, nq: 1, al: 'left', c: C75.OR, fix: 1}); }
-let figPlayId = 0;
-function figPlay(sh, ms){ const F = FIG[sh.t], E = F && F.scn && F.scn(sh.p); if(!E || !E.sl) return; const id = ++figPlayId, t0 = performance.now(), a = E.sl[0], b = E.sl[1], D = ms || E.pm || 7000;
-  const step = now => { if(id !== figPlayId) return; let on = false; try{ on = P().shapes.includes(sh); }catch(_){} if(!on) return; const f = Math.min(1, (now - t0)/D); let v = a + (b - a)*f; if(E.sl[3]) v = Math.round(v/E.sl[3])*E.sl[3]; sh.p.t = clamp(v, a, b);
+let figPlayId = 0, figPlayP = null, figPlayV = 0;   /* 11.97: 움직이는 동안의 시계 (갈톤 보드 구슬) */
+function figPlay(sh, ms){ const F = FIG[sh.t], E = F && F.scn && F.scn(sh.p); if(!E || !E.sl) return; const id = ++figPlayId, t0 = performance.now(), a = E.sl[0], b = E.sl[1], X = E.px || 0, D = ms || E.pm || 7000;
+  const step = now => { if(id !== figPlayId) return; let on = false; try{ on = P().shapes.includes(sh); }catch(_){} if(!on){ figPlayP = null; return; } const f = Math.min(1, (now - t0)/D), w = a + (b + X - a)*f; let v = Math.min(w, b); if(E.sl[3]) v = Math.round(v/E.sl[3])*E.sl[3]; sh.p.t = clamp(v, a, b);
+    figPlayP = f < 1 ? sh.p : null; figPlayV = w;
     try{ selBox(); requestRender(true, true); }catch(_){} if(f < 1) requestAnimationFrame(step); else { try{ touch(); }catch(_){} } };
   requestAnimationFrame(step); }
 const g75 = {
@@ -8082,11 +8128,19 @@ ART.monte = {n: '점 찍어서 π 구하기', d: '정사각형에 점을 마구 
     c.save(); for(let i = 0; i < n; i++){ const a = R(), b = R(), ok = a*a + b*b <= 1; if(ok) inn++; if(G.lite) continue; c.fillStyle = ok ? C75.BL : C75.OR; c.globalAlpha = 0.7; c.beginPath(); c.arc((x0 + a*S)*k, (y0 - b*S)*k, 1.3*U.fs, 0, 7); c.fill(); } c.restore();
     const tx = x0 + S + 0.1; U.text('원 안: ' + inn, tx, G.cy - 0.16, {s: 14, nq: 1, al: 'left', c: C75.BL, fix: 1}); U.text('전체: ' + n, tx, G.cy - 0.07, {s: 14, nq: 1, al: 'left', c: C75.K, fix: 1});
     U.text('π ≈ ' + g75.f4(4*inn/n), tx, G.cy + 0.05, {s: 17, nq: 1, al: 'left', c: C75.RD, fix: 1}); U.text('(진짜 π = 3.1416)', tx, G.cy + 0.14, {s: 11, nq: 1, al: 'left', c: C75.GR, fix: 1}); }};
-ART.galton = {n: '갈톤 보드', d: '구슬이 핀에 부딪혀 왼쪽·오른쪽으로 반반씩 떨어지면 종 모양 분포가 저절로 생겨요', f: 'B(n, ½) → 정규분포', sl: [10, 800, 250, 10, v => '구슬 ' + Math.round(v) + '개'],
-  draw(U, p, G){ const rows = 10, n = Math.round(p.t), R = g75.rnd(11), cnt = new Array(rows + 1).fill(0); for(let i = 0; i < n; i++){ let b = 0; for(let r = 0; r < rows; r++) if(R() < 0.5) b++; cnt[b]++; }
-    const top = G.top + 0.02, mid = G.cy - 0.02, bot = G.bot - 0.02, dx = 0.11; for(let r = 0; r < rows; r++) for(let i = 0; i <= r; i++) U.dot((i - r/2)*dx, top + (mid - top)*r/(rows - 1), 2, C75.GR);
-    const mx = Math.max(...cnt, 1), bw = dx*0.86; cnt.forEach((v, i) => { const x = (i - rows/2)*dx, h = (bot - mid - 0.03)*v/mx; U.path([[x - bw/2, bot], [x - bw/2, bot - h], [x + bw/2, bot - h], [x + bw/2, bot]], {z: 1, c: C75.BL, w: 1, f: C75.BL, fa: 0.3}); });
-    const sd = Math.sqrt(rows)/2, pk = n*Math.exp(0)/(sd*Math.sqrt(2*Math.PI)); g75.plot(U, x => n*Math.exp(-x*x/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI)), -5.4, 5.4, x => x*dx, v => bot - (bot - mid - 0.03)*v/mx, {c: C75.RD, w: 1.8}); }};
+ART.galton = {n: '갈톤 보드', d: '구슬이 핀에 부딪혀 왼쪽·오른쪽으로 반반씩 떨어지면 종 모양 분포가 저절로 생겨요', f: 'B(n, ½) → 정규분포', sl: [10, 800, 250, 10, v => '구슬 ' + Math.round(v) + '개'], pm: 22000, px: 36,
+  /* 11.97: ▶ 움직여 보기 — 구슬이 위에서 하나씩 떨어져 핀에 부딪히며 통통 튀고, 바닥 칸에 쌓임 */
+  draw(U, p, G){ const rows = 10, FL = 36, play = p === figPlayP && !G.lite, clk = play ? figPlayV : 0, nAll = Math.round(p.t), n = play ? Math.min(Math.floor(clk), 800) : nAll, R = g75.rnd(11), cnt = new Array(rows + 1).fill(0), fly = [];
+    for(let i = 0; i < n; i++){ let b = 0, bits = 0; for(let r = 0; r < rows; r++) if(R() < 0.5){ b++; bits |= 1 << r; } const age = clk - (i + 1); if(play && age < FL) fly.push([bits, b, Math.max(0, age)/FL]); else cnt[b]++; }
+    const top = G.top + 0.02, mid = G.cy - 0.02, bot = G.bot - 0.02, dx = 0.11, ry = r => top + (mid - top)*r/(rows - 1); for(let r = 0; r < rows; r++) for(let i = 0; i <= r; i++) U.dot((i - r/2)*dx, ry(r), 2, C75.GR);
+    const nL = cnt.reduce((x, y) => x + y, 0), mx = Math.max(...cnt, 1), bw = dx*0.86, hh = v => (bot - mid - 0.03)*v/mx; cnt.forEach((v, i) => { const x = (i - rows/2)*dx, h = hh(v); U.path([[x - bw/2, bot], [x - bw/2, bot - h], [x + bw/2, bot - h], [x + bw/2, bot]], {z: 1, c: C75.BL, w: 1, f: C75.BL, fa: 0.3}); });
+    if(nL){ const sd = Math.sqrt(rows)/2; g75.plot(U, x => nL*Math.exp(-x*x/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI)), -5.4, 5.4, x => x*dx, v => bot - (bot - mid - 0.03)*v/mx, {c: C75.RD, w: 1.8}); }
+    if(!fly.length) return; const lift = 0.02, hop = (mid - top)/(rows - 1)*0.45, S = rows + 1;
+    fly.forEach(([bits, b, u]) => { const q = u*S, seg = Math.min(S - 1, Math.floor(q)), w = q - seg; let k = 0; for(let r = 0; r < seg - 1; r++) if(bits & (1 << r)) k++;
+      let x, y; if(seg === 0){ x = 0; y = top - 0.09 + (0.09 - lift)*w*w; }
+      else if(seg < rows){ const r = seg - 1, k2 = k + ((bits >> r) & 1), xa = (k - r/2)*dx, xb = (k2 - (r + 1)/2)*dx; x = xa + (xb - xa)*w; y = ry(r) - lift + (ry(r + 1) - ry(r))*w - hop*4*w*(1 - w); }
+      else { const r = rows - 1, xa = (k - r/2)*dx, xb = (b - rows/2)*dx, ya = ry(r) - lift, yb = bot - hh(cnt[b]) - 0.012, w2 = Math.min(1, w*1.6); x = xa + (xb - xa)*Math.min(1, w2*2); y = ya + (yb - ya)*w2*w2 - (w2 < 0.5 ? hop*4*w2*2*(1 - w2*2) : 0); }
+      U.dot(x, y, 3.4, C75.OR); }); }};
 ART.sierpinski = {n: '시에르핀스키 삼각형', d: '삼각형의 가운데를 비우는 일을 되풀이해요 · 넓이는 0에, 둘레는 끝없이 커져요', f: p => '넓이 = (3/4)^' + Math.round(p.t), sl: [0, 7, 4, 1, v => Math.round(v) + '단계'],
   draw(U, p, G){ const n = Math.round(p.t), h = G.H*1.9, s = Math.min(1.8, h*2/Math.sqrt(3)), y0 = G.cy + s*Math.sqrt(3)/4, A0 = [-s/2, y0], B0 = [s/2, y0], C0 = [0, y0 - s*Math.sqrt(3)/2]; U.path([A0, B0, C0], {z: 1, c: C75.K, w: 1.4});
     if(G.lite) return; const c = U.ctx, k = U.k; c.save(); c.fillStyle = C75.BL; c.globalAlpha = 0.8; c.beginPath(); const rec = (a, b, cc, d) => { if(!d){ c.moveTo(a[0]*k, a[1]*k); c.lineTo(b[0]*k, b[1]*k); c.lineTo(cc[0]*k, cc[1]*k); c.closePath(); return; } const m = (u, v) => [(u[0] + v[0])/2, (u[1] + v[1])/2], ab = m(a, b), bc = m(b, cc), ca = m(cc, a); rec(a, ab, ca, d - 1); rec(ab, b, bc, d - 1); rec(ca, bc, cc, d - 1); };
@@ -12028,6 +12082,8 @@ function helpGuide(){
       L(`그 아래 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿀 수 있어요.`, `Switch between <b>Middle · High</b> and <b>Elementary</b> with the tabs below.`),
       L(`<b>초등부 도구</b>는 모두 직접 만져 보는 놀이예요. <b>쌓기나무</b>(초등부 탭 맨 아래)는 오른쪽 위 칸을 눌러 쌓고(10층까지), + − 로 가로·세로 칸을 10칸까지 늘리고, 쌓기 / 빼기 단추로 올리고 내려요. 보라 점으로 돌려 보면 위 · 앞 · 옆 면의 색이 달라서 어느 쪽에서 본 모양인지 알 수 있어요. <b>겉넓이와 부피</b>는 그림 하나에서 위 단추로 부피 ↔ 겉넓이를 바꾸고 아래 + − 로 가로·세로·높이를 바꿔요. 시계는 바늘을 돌리고, 분수는 칸을 눌러 색칠하고, 칠교 · 펜토미노는 조각을 끌어 맞춰요. 맞추면 <b>★ 표시</b>가 나와요.`, `All <b>12 elementary tools</b> are hands-on: tap to stack cubes, turn the clock hands, tap cells to shade fractions, drag tangram and pentomino pieces. A <b>★</b> appears when you get it right.`),
       L(`<b>움직이는 그림</b>: ${hpT('수학 아트')} · ${hpT('과학')}에는 아래 <b>주황 막대</b>를 끌면 움직이는 그림이 들어 있어요(푸리에 그림, 프랙털, 파동, 렌즈, 행성 운동 등). 설정 ▾의 <b>▶ 움직여 보기</b>를 누르면 저절로 움직여요. 푸리에 그림·스피로그래프·장미 곡선·리사주 곡선은 막대가 <b>그려진 만큼(0~100%)</b>이라, 막대를 끌면 곡선이 따라 그려져요. 원 개수·k 같은 값은 설정 ▾에서 골라요.`, `<b>Moving figures / Math art</b>: ${hpT('개념 그림')} · ${hpT('수학 아트')} · ${hpT('과학')} hold figures that move when you drag the <b>orange bar</b> (Fourier drawings, fractals, waves, lenses, orbits and more). <b>▶ Play</b> in Settings ▾ animates them.`),
+      L(`<b>11.98에서 바뀐 것</b>: ① 책장 제목 옆 <b>⇅ 정렬</b> 단추로 <b>최근 수정순</b>(기본)과 <b>만든 날짜순</b>을 바꿀 수 있어요. 만든 날짜순일 때는 노트 아래 날짜도 처음 만든 날로 보여요. ② 책장에서 노트를 꾹 누르면 <b>노트 정보</b>가 있어요. 처음 만든 날짜·시각, 마지막으로 고친 때, 쪽수, 폴더를 볼 수 있어요. ③ 아이폰·아이패드 앱에서 맨 위 제목이 시계·배터리 줄에 붙지 않게 띄웠어요.`, `<b>New in 11.98</b>: a sort button (recently edited / date created) on the shelf, Note info in the note's long-press menu, and the iPhone/iPad app keeps clear of the status bar.`),
+      L(`<b>11.97에서 바뀐 것</b>: ① <b>교재</b>를 교재별이 아니라 <b>과정별</b>로 묶었어요 — 공통수학1 · 공통수학2 · 대수 · 미적분Ⅰ · 미적분Ⅱ · 확률과 통계 · 기하 · 모의고사·기출 · 기타. 책장의 내 교재 목록도, 노트 안 <b>교재 불러오기</b>도 과정을 먼저 고르고 그 안에서 교재를 골라요. ② <b>교재 추가</b>도 교과과정을 먼저, 교재 이름을 다음에 골라요. 창 위쪽에 넣어 둔 교재가 과정별로 작게 보이고, 이미 넣은 교재에는 ✓가 붙어요. ③ 맨 위 칸 순서를 <b>고등부 · 중등부 · 초등부 · 기출 · 기타</b>로 바꿨어요('일반'은 '기타'로). ④ 교재와 수업 도구의 <b>과목 칸(수학 · 국어 · 영어 · 과학 · 기타)</b>을 없앴어요. 누르면 바로 수학이 나와요. 다른 과목으로 넣어 둔 교재도 지워지지 않고 같이 보여요. ⑤ 수학 아트 <b>갈톤 보드</b>에서 설정 ▾ → <b>▶ 움직여 보기</b>를 누르면 구슬이 위에서 떨어져 핀에 부딪히며 왼쪽·오른쪽으로 튀고, 바닥 칸에 하나씩 쌓여요.`, `<b>New in 11.97</b>: books are grouped by course, the add-book window asks for the course first and shows your books on top, the level tabs are High · Middle · Elementary · Past exams · Other, the subject tabs are gone, and the Galton board shows falling balls with ▶ Play.`),
       L(`<b>11.96에서 바뀐 것</b>: ① <b>도형 자동 변환</b>이 원래대로 펜에 늘 켜져 있어요. 동그라미나 세모·네모를 크게 그리고 끝에서 펜을 잠깐 멈추면 반듯한 도형이 돼요. 툴바의 도형 자동 변환 단추는 없앴어요. ② 펜을 멈췄다고 알아보는 범위를 넓혔어요. 손이 살짝 떨려도 멈춘 것으로 보고, 끝에서 멈추면 직선이 되는 것도 더 잘 돼요.`, `<b>New in 11.96</b>: shape recognition is always on for the pen (toolbar button removed); pausing at the end is detected more reliably.`),
       L(`<b>11.95에서 바뀐 것</b>: ① 책장에서 노트를 열면 새 노트든 예전 노트든 처음엔 늘 <b>펜</b>으로 시작해요(색·굵기는 마지막에 쓰던 그대로). ② <b>레이저 포인터</b> 단추를 한 번 더 누르면 색과 함께 <b>종류</b>(남기기 · 꼬리 · 점만)와 <b>굵기</b>(가늘게 · 보통 · 굵게)를 고를 수 있어요. '꼬리'는 예전처럼 따라오며 사라지는 방식이에요.`, `<b>New in 11.95</b>: notes always open with the pen; laser pointer now has kinds (keep, tail, dot) and widths.`),
       L(`<b>11.94에서 바뀐 것</b>: ① 아이패드에서 두 손가락으로 쪽이 넘어가지 않던 것을 고쳤어요. ② <b>한 손가락으로도 쪽을 넘겨요</b> — 손가락을 대기만 하면 화면은 그대로고, 옆으로 빠르게 쓸어야 넘어가요. 그 사이 펜이 닿으면 넘기기는 바로 취소돼요. ③ <b>두 손가락을 벌리면 확대, 모으면 축소</b>돼요(처음부터 켜져 있어요. 툴바의 손가락 잠금을 켜면 확대가 안 돼요). ④ <b>레이저 포인터</b>는 그은 선이 남아 있다가, 펜을 꾹 눌렀다 떼면 한꺼번에 사라져요. 사라진 것은 <b>뒤로</b> 단추 한 번에 전부 다시 나와요. ⑤ <b>쌓기나무</b>에 위 · 앞 · 뒤 · 왼쪽 · 오른쪽에서 본 모양이 모두 보여요. ⑥ 올가미로 잡은 것을 <b>활동지로</b> 단추로 <b>내 수업 활동지</b>에 그림 한 장으로 넣어요(제목은 꼭 적어야 해요). 손글씨만 잡았을 때는 잡은 것 위를 꾹 누르면 단추가 떠요.`, `<b>New in 11.94</b>: iPad two-finger turning fixed; one-finger page turn; pinch to zoom; laser lines stay until you press and hold, and undo brings them back; stacking cubes show all five views; save a lasso selection to My worksheets.`),
@@ -12056,7 +12112,7 @@ function helpGuide(){
       L(`<b>수식 도장</b> 단추는 11.84부터 숨겨 두었어요(이미 찍어 둔 도장은 그대로 보여요).`, `${hpT('수식 도장')} shows formulas by course (grade 7 to geometry, elementary). Tap one to stamp it; move and resize it with the lasso like a figure.`)
     ], L('자주 쓰는 그림과 공식은 꾹 눌러 ★ 즐겨찾기로 맨 위에 모아 두세요.', 'Press and hold frequent figures to ★ favorite them at the top.')),
     sec(icOf('tBook'), L('교재 넣기 · 문제 불러오기', 'Adding books · Inserting problems'), [
-      L(`책장 위쪽 ${hpT('교재 추가')}에서 과목(수학 · 국어 · 영어 · 기타)과 고등부/중등부/초등부/일반, 교재 이름, 교과과정을 고르고 <b>PDF 고르기</b>로 교재 PDF를 넣어요. (처음 한 번만) 고른 과목은 다음에 열 때도 그대로예요.`, `In the bookshelf, tap ${hpT('교재 추가')}, choose the level, book name and course, then add the book PDF with <b>Choose PDF</b>. (Only once.)`),
+      L(`책장 위쪽 ${hpT('교재 추가')}에서 고등부/중등부/초등부/기출/기타를 고르고, <b>① 교과과정</b>(공통수학1 · 공통수학2 · 대수 · 미적분Ⅰ · 미적분Ⅱ · 확률과 통계 · 기하 · 모의고사·기출 · 기타) → <b>② 교재 이름</b> 순서로 고른 뒤 <b>PDF 고르기</b>로 교재 PDF를 넣어요. (처음 한 번만) 창 위쪽에 지금 넣어 둔 교재가 과정별로 작게 보이고, 이미 넣은 교재 이름에는 ✓가 붙어서 뭐가 빠졌는지 바로 알 수 있어요.`, `In the bookshelf, tap ${hpT('교재 추가')}, choose the level, then the course and the book name, then add the book PDF with <b>Choose PDF</b>. (Only once.)`),
       L(`노트 안에서 위쪽 ${hpT('교재 불러오기')}를 누르고 교재 → 과정을 골라요.`, `In a note, tap ${hpT('교재 불러오기')} at the top and pick the book and course.`),
       L(`<b>쪽 보면서</b> 화면에서 쪽을 넘기다가, 필요한 문제를 <b>네모로 끌어서</b> 고르거나 쪽 전체를 눌러 골라요.`, `Flip through the pages and <b>drag a box</b> around the problems you need, or tap to take a whole page.`),
       L(`${hpT('불러오기')}를 누르면 고른 문제가 한 쪽에 하나씩 들어가요. 큰 그림은 화면 안에 맞춰 들어가요.`, `Tap ${hpT('불러오기')} to insert one problem per page. Large images are fitted to the screen.`),
@@ -13997,6 +14053,9 @@ lsSjApply = function(v){ document.querySelectorAll('[data-lsj]').forEach(x => x.
     list.after(box); box.querySelectorAll('.sjPick button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.sk; let on = sjOn(k); on = on.includes(b.dataset.sv) ? on.filter(x => x !== b.dataset.sv) : on.concat(b.dataset.sv); if(!on.length){ toast(T('과목은 하나 이상 골라 주세요'), 1600); return; }
       on = SJ_LIST.map(s => s[0]).filter(x => on.includes(x)); SS76('mn2-sjon-' + k, on); b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', on.includes(x.dataset.sv))); sjBarsApply(); });
     document.querySelectorAll('#xCard .ftSj').forEach(x => x.remove()); return r; }; }
+/* 11.97: 과목(수학·국어·영어·과학·기타) 칸을 모두 없앰 — 교재·수업 도구를 누르면 바로 수학. 넣어 둔 교재는 그대로 보임 */
+try{ SS76('mn2-sjon-lesson', ['ma']); SS76('mn2-sjon-book', ['ma']); localStorage.setItem('mn2-sj-lesson', 'ma'); localStorage.setItem('mn2-sj-book', 'ma'); }catch(_){}
+bkSj = 'ma'; try{ loadX(); markLv(); }catch(_){}
 sjBarsApply();
 
 /* ---------- 14) 툴바 설정에서 손가락 항목은 뺌 (잠금 버튼으로) ---------- */
