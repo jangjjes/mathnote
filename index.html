@@ -1089,6 +1089,32 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
 #xCard .redT{color:#dc2626}
 .myPg{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
 
+/* 12.13: 글상자 · 폰 화면 */
+#txT{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:24px;line-height:1.4;background:#fff;resize:vertical;min-height:84px}
+.txRow{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.txRow>b{flex:none;width:52px;font-size:13.5px;color:#64748b}.txRow>div{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.txRow button{border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:7px 11px;font-size:14.5px;color:#0f172a}.txRow button.on{border-color:#f97316;box-shadow:0 0 0 2px #fed7aa}
+#txCol button{width:30px;height:30px;padding:0;border-radius:50%}.txBold{font-weight:700}
+#roBadge13{position:fixed;top:54px;left:50%;transform:translateX(-50%);z-index:6;background:#0f172a;color:#fff;font-size:12.5px;padding:4px 12px;border-radius:999px;opacity:.82;pointer-events:none}
+#ed.ro13 #tb,#ed.ro13 #tDup{display:none!important}
+body.ro13b #ov .del,body.ro13b #ovTools,body.ro13b #ovAdd,body.ro13b .ovSelBar{display:none!important}
+.phone13 #tb>[data-g]:not([data-g=pen]):not([data-g=hi]):not([data-g=eraser]):not([data-g=colors]):not([data-g=sizes]):not([data-g=undo]):not([data-g=redo]){display:none!important}
+.phone13 #tb [data-g=colors]>*:nth-child(n+4),.phone13 #sizeRow>*:nth-child(n+3){display:none!important}
+.phone13 #tBook,.phone13 #tAns,.phone13 #tSol,.phone13 #tbGrip{display:none!important}
+/* 12.11: 교과외 모음집 */
+.xf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.2;margin:0 2px}
+.xf>i{font-style:normal;border-bottom:1.3px solid currentColor;padding:0 3px 1px}.xf>b{font-weight:inherit;padding:1px 3px 0}
+.xq{border-top:1.3px solid currentColor;padding:0 2px}
+.xm{display:inline-grid;grid-template-columns:auto auto;gap:0 10px;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.25;padding:1px 6px;margin:0 3px;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:9px}.xm>i{font-style:normal}
+.exList{max-height:62vh;overflow:auto;padding-right:4px}.exList h5,.exBody h5{margin:12px 0 6px;font-size:13.5px;color:#64748b}
+.exGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.exIt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;text-align:left;min-height:64px}
+.exIt b{font-size:15px;color:#0f172a}.exIt small{font-size:12px;color:#64748b;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.exBody{max-height:62vh;overflow:auto;padding-right:4px;font-family:'Noto Serif KR','Nanum Myeongjo',Batang,serif}
+.exDef{border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;padding:14px 16px;font-size:17px;line-height:2.05;color:#0f172a}
+.exDef small,.exEg small{font-size:13px;color:#64748b}
+.exTop{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}.exTop .exDef{flex:1 1 300px}.exFig{flex:0 0 auto;max-width:100%;height:auto;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+.exEg{display:flex;gap:10px;align-items:flex-start;border:1px solid #e2e8f0;border-radius:12px;padding:11px 14px;margin-bottom:8px;font-size:16px;line-height:2;background:#fff;color:#0f172a}
+.exEg>i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:#f97316;color:#fff;font:700 12.5px/22px system-ui;text-align:center;margin-top:6px}
 /* 11.88: 내 수업 도구 — 미리 보기 · 메뉴 목록 */
 .myGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;max-height:56vh}
 .myIt{align-items:stretch;padding:8px;gap:6px;min-height:0}
@@ -1201,6 +1227,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
     <div data-g="paint" class="tg solo"><button id="tPaint" class="ic" title="색 바꾸기 (한 번 더 누르면 색 고르기)" aria-label="색 바꾸기"><svg viewBox="0 0 24 24" style="overflow:visible"><g transform="rotate(32 12 11)"><rect x="9.8" y="0.2" width="4.4" height="7.4" rx="2" fill="#C99A68" stroke="#8a5a32" stroke-width=".8"/><circle cx="12" cy="2.3" r=".75" fill="#fff"/><rect x="6.2" y="7.2" width="11.6" height="3.6" rx=".9" fill="#d5dbe3" stroke="#64748b" stroke-width=".8"/><path id="paintA" fill="#111111" stroke="#475569" stroke-width="1" stroke-linejoin="round" d="M6.2 10.8h11.6v6.4c0 .8-.6 1.4-1.4 1.4H7.6c-.8 0-1.4-.6-1.4-1.4z"/><path d="M8.6 11.6v6M11 11.6v6.4M13.4 11.6v6.4M15.6 11.6v6" stroke="#fff" stroke-opacity=".38" stroke-width=".7"/></g><path id="paintDrop" d="M1.5 22.6c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
     <div data-g="cap" class="tg solo"><button id="tCap" class="ic" title="캡처하기 (네모로 끌어서 잘라 복사)" aria-label="캡처하기"><svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>
     <div data-g="tape" class="tg solo"><button id="tTape" class="ic" title="테이프 (펜으로 그어 붙이기 · 한 번 더 누르면 무늬)" aria-label="테이프"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5" transform="rotate(-12 12 12)"/><path d="M7 9.5l2 5.6M11 8.6l2 5.6M15 7.8l2 5.6" transform="rotate(-12 12 12)" opacity=".55"/></svg></button></div>
+    <div data-g="text" class="tg solo"><button id="tText" class="ic" title="글상자 (자판으로 글자 넣기)" aria-label="글상자"><svg viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg></button></div>
     <div data-g="laser" class="tg solo"><button id="tLaser" class="ic" title="레이저 포인터 (한 번 더 누르면 색)" aria-label="레이저 포인터"><svg viewBox="0 0 24 24"><path d="M4 20l8.5-8.5"/><circle cx="15.5" cy="8.5" r="2.6" fill="#ef4444" stroke="#ef4444"/><path d="M15.5 2.8v1.4M21.2 8.5h-1.4M19.5 4.5l-1 1M19.5 12.5l-1-1" stroke="#ef4444"/></svg></button></div>
     <div data-g="shauto" class="tg solo" style="display:none!important"><button id="tShAuto" class="ic" title="도형 자동 변환" aria-label="도형 자동 변환"><svg viewBox="0 0 24 24"><path d="M4 15c1-4 3.5-6 6-6s3 3 5.5 3S19 10 20 8" stroke-dasharray="2 2.4"/><rect x="5" y="13" width="8" height="7" rx=".5"/><circle cx="17" cy="16.5" r="3.5"/></svg></button></div>
     <div data-g="lock" class="tg solo"><button id="tLock" class="ic" title="손가락 잠금" aria-label="손가락 잠금"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg></button></div>
@@ -1247,6 +1274,7 @@ html:not([lang=ko]) #flyLesson button{white-space:normal;line-height:1.15;font-s
   <h5>공간도형 · 공간좌표 · 공간벡터</h5><button data-ch="solid3">공간도형</button><button data-ch="spV" class="two">공간좌표 · 공간벡터</button>
   
 <button data-ch="sciA">과학</button>
+  <h5>교과외 과정</h5><button id="lsExtra" class="two">교과외 모음집 <small>정리 · 예시</small></button>
   <h5>수업 도구</h5><button data-ch="tapeP">가리개</button><button data-ch="memoP">메모지</button><button data-ch="decoP">꾸미기</button><button id="lsTimer">타이머</button><button data-ch="artA">수학 아트</button><button data-eqo="mh" style="display:none">수식 도장</button>
   </div>
   <div id="lsEL" class="hidden"><h5>새 도구</h5><button data-ch="elNew">초등부 도구 11가지</button><h5>3~4학년</h5><button data-ch="elB">도형의 기초</button><button data-ch="elP">평면도형</button><h5>5~6학년</h5><button data-ch="elS">합동과 대칭</button><button data-ch="elD">입체도형</button><button data-ch="elM">넓이와 둘레</button><button data-fg="elVol">겉넓이와 부피</button><h5>쌓기나무</h5><button data-fg="ecube">쌓기나무</button></div>
@@ -1430,7 +1458,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.10';
+const APP_VER = '12.13';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -4018,7 +4046,7 @@ function renderInk(){
     { const cs = !selSet.strokes.length && selSet.shapes.length === 1 && selSet.shapes[0].t === 'img' && selSet.shapes[0].paste && selSet.shapes[0].src; $('selSave').classList.toggle('hidden', !cs); }   /* 11.83: 캡처한 그림을 고르면 삭제 옆에 '저장하기' */
     $('selLw').classList.toggle('hidden', !selSet.shapes.some(q => q.t !== 'img' && q.t !== 'table' && q.t !== 'memo' && q.t !== 'stk' && q.t !== 'mtape') && !selSet.strokes.some(st => st.k !== 'e'));
     { const vs1 = !selSet.strokes.length && selSet.shapes.length === 1 && !!(solidOf(selSet.shapes[0]) || {}).arr; $('selVec').classList.toggle('hidden', !vs1);
-    { const o1 = !selSet.strokes.length && selSet.shapes.length === 1 && FIG[selSet.shapes[0].t] && FIG[selSet.shapes[0].t].opt; $('selOpt').classList.toggle('hidden', !o1); $('selOpt').textContent = (o1 && selSet.shapes[0].t === 'gtbl') ? T('표 편집') : T('설정 ▾'); }   /* 12.02: 표는 '표 편집' */
+    { const o1 = !selSet.strokes.length && selSet.shapes.length === 1 && FIG[selSet.shapes[0].t] && FIG[selSet.shapes[0].t].opt; $('selOpt').classList.toggle('hidden', !o1); $('selOpt').textContent = (o1 && selSet.shapes[0].t === 'gtbl') ? T('표 편집') : (o1 && selSet.shapes[0].t === 'txt') ? T('글 고치기') : T('설정 ▾'); }   /* 12.02: 표는 '표 편집' */
     $('selFx').classList.toggle('hidden', !(!selSet.strokes.length && selSet.shapes.length === 1 && selSet.shapes[0].t === 'fx'));
     $('selAddG').classList.toggle('hidden', !(!selSet.strokes.length && selSet.shapes.length === 1 && ADDG[selSet.shapes[0].t] && !selSet.shapes[0].pair)); $('selCopyG').classList.toggle('hidden', !copyGSrc()); $('selArr').classList.add('hidden'); $('selVec').classList.toggle('on', !!(vs1 && selSet.vecFocus)); if(!vs1) selSet.vecFocus = false; }
     const ab = !selSet.strokes.length && selSet.shapes.length === 1 && ABS_OK(selSet.shapes[0].t) && !selSet.shapes[0].inv && !selSet.shapes[0].host && !selSet.shapes[0].pair;   /* 역함수 짝에는 |f(x)| 버튼 없음 */
@@ -4205,6 +4233,7 @@ $('wrap').addEventListener('pointerdown', e => {
     if(touches.size === 2){ try{ gReset78(); }catch(_){} cancelTouchStroke(); drag = null; gesture = {}; return; }   /* 11.78: 손가락 수가 바뀌면 넘기던 화면부터 치움 */
     if(gesture) return;   /* 11.78: 한 손가락은 반응 없음 (쓰다가 손가락이 먼저 닿아 흔들리던 것 막기) */
   }
+  if(RO13) return;   /* 12.13: 폰의 보기 전용 노트 */
   if(splitHit(x, y) && !(e.pointerType === 'touch' && penSeen && Date.now() - lastPenT < 700)){ drag = {k:'split'}; activeId = e.pointerId; try{ inkC.setPointerCapture(e.pointerId); }catch(_){} return; }   // 10.67: 좌우 2단 손잡이
   // S펜 버튼을 누른 채 닿으면 올가미·색 바꾸기 중이어도 바로 지우개
   const btnEr = e.pointerType === 'pen' && ((barrelOn && (evBtnMode ? btnDown(e) : natBtn)) || penBtnHeld || btnDown(e));
@@ -4313,7 +4342,7 @@ $('wrap').addEventListener('pointerdown', e => {
   if((tool === 'pen' || tool === 'hi') && !btnEr){ const mt = memoTap(x, y); if(mt){ if(e.pointerType === 'touch' && penSeen) return; mt(); return; } }   // 10.74: 메모지 접기·펴기
   if((tool === 'pen' || tool === 'hi') && !btnEr){ const tp = tapeAt(x, y, true);   /* 11.76: 열린(반투명) 테이프도 톡 누르면 다시 가림 */ if(tp){ if(e.pointerType === 'touch' && penSeen) return; tapeToggle(tp); return; } }   // 10.67: 닫힌 가리개를 펜으로 톡 → 열기
   if((tool === 'pen' || tool === 'hi') && !btnEr){ const cv = coverAt(x, y); if(cv){ if(e.pointerType === 'touch' && penSeen) return; coverTap(cv); return; } }   // 10.21 가림막: 톡 → 한 줄 열기
-  const palm = e.pointerType === 'touch' && ((e.width || 0)*(e.height || 0) > 2600 || Date.now() - lastPenUp < 450);   // 11.37: 넓게 닿은 손바닥, 펜을 뗀 직후의 손은 무시
+  const palm = e.pointerType === 'touch' && (!penOff09 && (e.width || 0)*(e.height || 0) > 2600 || Date.now() - lastPenUp < 450);   /* 12.12: 펜 끄기일 때는 넓이로 막지 않음 — 아이폰은 손가락도 넓게 잡혀 글씨가 안 써지던 것 */   // 11.37: 넓게 닿은 손바닥, 펜을 뗀 직후의 손은 무시
   const fingerErase = fingerEr && e.pointerType === 'touch' && !palm;
   if(e.pointerType === 'touch' && (penSeen || palm) && !btnDown(e) && !fingerErase) return;   // 손바닥 무시
   snap();
@@ -5952,8 +5981,8 @@ document.querySelectorAll('button[data-dock]').forEach(b => b.onclick = () => se
 
 /* 툴바 순서 바꾸기 (더보기는 항상 맨 끝) */
 // 10.14: 묶음 대신 버튼 하나하나를 따로 넣고 빼고 옮김 (펜·올가미·색 바꾸기 등)
-const G_NAMES = {pen:T('펜'), dash:T('실선·점선'), hi:T('형광펜'), eraser:T('지우개'), clear:T('전체 지우기'), sel:T('올가미'), paint:T('색 바꾸기'), cap:T('캡처하기'), colors:T('색'), sizes:T('굵기'), insert:T('그래프'), import:T('사진·PDF 가져오기'), undo:T('되돌리기'), redo:T('다시 실행'), rec:T('녹음'), tape:T('테이프'), laser:T('레이저 포인터'), shauto:T('도형 자동 변환'), lock:T('손가락 잠금')};
-const G_DEFAULT = ['pen','dash','hi','laser','eraser','colors','sizes','insert','sel','paint','undo','redo','clear','cap','import','lock','tape'];   /* 12.05: 기본 순서 */   /* 11.96: 도형 자동 변환 단추는 없앰 (펜에 늘 켜짐) */   /* 11.76: 새 버튼은 맨 뒤 (되돌리기 자리는 그대로) */   /* 11.55: 녹음·녹화 버튼 뺌 (탭 기본 화면 녹화 사용) · 11.49: 전체 지우기는 되돌리기·다시 실행 다음 */   // 10.75: 원장님이 쓰는 순서
+const G_NAMES = {pen:T('펜'), dash:T('실선·점선'), hi:T('형광펜'), eraser:T('지우개'), clear:T('전체 지우기'), sel:T('올가미'), paint:T('색 바꾸기'), cap:T('캡처하기'), colors:T('색'), sizes:T('굵기'), insert:T('그래프'), import:T('사진·PDF 가져오기'), undo:T('되돌리기'), redo:T('다시 실행'), rec:T('녹음'), tape:T('테이프'), laser:T('레이저 포인터'), shauto:T('도형 자동 변환'), lock:T('손가락 잠금'), text:T('글상자')};
+const G_DEFAULT = ['pen','dash','hi','eraser','colors','sizes','insert','paint','laser','sel','undo','redo','lock','clear','cap','import','tape','text'], G_HIDE13 = ['clear','cap','import','tape','text'];   /* 12.13: 처음 보이는 것은 앞의 13개, 나머지는 툴바 설정에서 꺼냄 */   /* 12.05: 기본 순서 */   /* 11.96: 도형 자동 변환 단추는 없앰 (펜에 늘 켜짐) */   /* 11.76: 새 버튼은 맨 뒤 (되돌리기 자리는 그대로) */   /* 11.55: 녹음·녹화 버튼 뺌 (탭 기본 화면 녹화 사용) · 11.49: 전체 지우기는 되돌리기·다시 실행 다음 */   // 10.75: 원장님이 쓰는 순서
 const G_OLD = {tools:['pen','dash','hi','eraser'], select:['sel','paint','cap'], history:['undo','redo']};   // 예전(묶음) 설정을 버튼 단위로 풀기
 const gExpand = a => a.flatMap(g => G_OLD[g] || [g]);
 let gOff = [];
@@ -5964,8 +5993,9 @@ try{ let o = JSON.parse(localStorage.getItem('mn2-order2')); if(!Array.isArray(o
   if(Array.isArray(o)){ o = o.filter((g, i) => G_DEFAULT.includes(g) && o.indexOf(g) === i); G_DEFAULT.forEach((g, k) => { if(!o.includes(g)){ const at = k ? o.indexOf(G_DEFAULT[k - 1]) + 1 : 0; o.splice(at > 0 ? at : o.length, 0, g); } }); gOrder = o; } }catch(_){}   /* 11.47: 새 버튼은 원래 자리(지우개 옆)에 */
 try{ if(!localStorage.getItem('mn2-clr49')){ const o = gOrder.filter(g => g !== 'clear'), at = o.indexOf('redo'); o.splice(at >= 0 ? at + 1 : o.length, 0, 'clear'); gOrder = o; localStorage.setItem('mn2-clr49','1'); localStorage.setItem('mn2-order2', JSON.stringify(gOrder)); } }catch(_){}   /* 11.49: 한 번만 전체 지우기를 다시 실행 바로 다음으로 옮김 */
 /* 11.85: 처음 쓰는 사람의 툴바 — 펜 · 실선·점선 · 형광펜 · 지우개 · 색 · 굵기 · 그래프 · 올가미 · 색 바꾸기 · 되돌리기 · 다시 실행만 (나머지는 툴바 설정에서 켬) */
-try{ if(FRESH85 && !localStorage.getItem('mn2-new85')){ gOrder = ['pen', 'dash', 'hi', 'laser', 'eraser', 'colors', 'sizes', 'insert', 'sel', 'paint', 'undo', 'redo', 'clear', 'cap', 'import', 'lock', 'tape']; gOff = ['shauto'];   /* 12.05: 처음 쓰는 사람 툴바 — 모두 보이게, 이 순서 */ localStorage.setItem('mn2-new85', '1'); localStorage.setItem('mn2-ord75', '1'); localStorage.setItem('mn2-clr49', '1'); localStorage.setItem('mn2-order2', JSON.stringify(gOrder)); localStorage.setItem('mn2-hide2', JSON.stringify(gOff)); } }catch(_){}
+try{ if(FRESH85 && !localStorage.getItem('mn2-new85')){ gOrder = G_DEFAULT.slice(); gOff = ['shauto'].concat(G_HIDE13); try{ localStorage.setItem('mn2-txt13', '1'); }catch(_){}   /* 12.05: 처음 쓰는 사람 툴바 — 모두 보이게, 이 순서 */ localStorage.setItem('mn2-new85', '1'); localStorage.setItem('mn2-ord75', '1'); localStorage.setItem('mn2-clr49', '1'); localStorage.setItem('mn2-order2', JSON.stringify(gOrder)); localStorage.setItem('mn2-hide2', JSON.stringify(gOff)); } }catch(_){}
 try{ if(!localStorage.getItem('mn2-ord75')){ gOrder = G_DEFAULT.slice(); localStorage.setItem('mn2-ord75','1'); localStorage.setItem('mn2-order2', JSON.stringify(gOrder)); } }catch(_){}   // 10.75: 한 번만 새 기본 순서로 맞춤 (숨긴 버튼은 그대로)
+try{ if(!localStorage.getItem('mn2-txt13')){ localStorage.setItem('mn2-txt13', '1'); if(!gOff.includes('text')) gOff.push('text'); localStorage.setItem('mn2-hide2', JSON.stringify(gOff)); } }catch(_){}   /* 12.13: 쓰던 기기에서는 글상자 단추가 툴바에 끼어들지 않게 (툴바 설정에서 켬) */
 const saveOrder = () => { try{ localStorage.setItem('mn2-order2', JSON.stringify(gOrder)); localStorage.setItem('mn2-hide2', JSON.stringify(gOff)); }catch(_){} };
 function applyOrder(){
   const tb = $('tb');
@@ -6004,7 +6034,7 @@ function renderPos(){
 }
 $('orderBtn').onclick = () => { closeFlys(); renderOrder(); $('orderBox').classList.remove('hidden'); };
 $('orderDone').onclick = () => $('orderBox').classList.add('hidden');
-$('orderReset').onclick = async () => { if(!await dialog({title: T('툴바를 처음 순서로 되돌릴까요?'), text: T('지금 순서와 넣고 뺀 설정이 처음으로 돌아가요.'), ok: T('처음 순서로'), danger: true})) return; gOrder = G_DEFAULT.slice(); gOff = []; try{ ['mn2-order','mn2-hide','mn2-order2','mn2-hide2'].forEach(k => localStorage.removeItem(k)); }catch(_){} applyOrder(); renderOrder(); layout(); };
+$('orderReset').onclick = async () => { if(!await dialog({title: T('툴바를 처음 순서로 되돌릴까요?'), text: T('지금 순서와 넣고 뺀 설정이 처음으로 돌아가요.'), ok: T('처음 순서로'), danger: true})) return; gOrder = G_DEFAULT.slice(); gOff = G_HIDE13.slice(); try{ ['mn2-order','mn2-hide','mn2-order2','mn2-hide2'].forEach(k => localStorage.removeItem(k)); }catch(_){} applyOrder(); renderOrder(); layout(); };
 $('orderBox').addEventListener('pointerdown', e => { if(e.target === $('orderBox')) $('orderBox').classList.add('hidden'); });
 applyOrder();
 try{ const d = localStorage.getItem('mn2-dock'); if(d) $('ed').dataset.dock = d; $('ed').dataset.al = 'c'; }catch(_){}
@@ -12174,7 +12204,16 @@ function helpGuide(){
       L(`좌표평면을 고르고 ${hpT('그래프 추가')}를 누르면 같은 좌표평면에 곡선을 더 얹어요. 아래 버튼으로 접선 · y=|f(x)| · y=f(|x|) · y=x · 축 보이기/숨기기.`, `With a plane selected, ${hpT('그래프 추가')} adds another curve. Buttons add tangents, |f(x)|, f(|x|), y=x, or hide axes.`),
       L(`접점을 끌면 x축 · y축과 평행한 자리, W자 4차함수의 <b>이중접선</b> 자리에서 자석처럼 붙어요.`, `Tangent points snap where the tangent is parallel to an axis, and to the <b>double tangent</b> of W-shaped quartics.`)
     ]),
+    sec(icOf('tText'), L('글상자 (자판 글씨)', 'Text box'), [
+      L(`<b>더보기 → 툴바 설정</b>에서 <b>글상자</b>를 눌러 켜면 툴바에 단추가 생겨요. 단추를 누르고 <b>넣을 자리</b>를 누르면 글 쓰는 창이 떠요.`, `Turn on <b>Text box</b> in toolbar settings, tap the button, then tap where to put it.`),
+      L(`<b>크기 · 색 · 굵게 · 글자체</b>를 골라요. 글자체는 그 기기에 들어 있는 것만 보여서, 기기마다 가짓수가 달라요.`, `Pick size, color, bold and font. Only fonts on your device are listed.`),
+      L(`넣은 글상자는 그림처럼 <b>옮기고 · 크기를 바꾸고 · 지울</b> 수 있어요. 고른 뒤 <b>글 고치기</b>를 누르면 글을 다시 고쳐요. 표지 제목이나 날짜를 반듯하게 넣을 때 좋아요.`, `Move, resize or delete it like a figure; tap <b>Edit text</b> to change the words.`)]),
+    sec(icOf('tPen'), L('폰에서 쓸 때', 'On a phone'), [
+      L(`폰에서는 <b>펜 · 형광펜 · 지우개 · 색 3가지 · 굵기 2개 · 되돌리기 · 다시 실행</b>만 있는 간단한 툴바가 나와요. 그래프와 교재 불러오기는 폰에 없어요.`, `Phones get a simple toolbar: pen, highlighter, eraser, 3 colors, 2 sizes, undo and redo.`),
+      L(`폰에서 <b>새로 만든 노트</b>에만 쓸 수 있어요. 그 밖의 노트는 <b>보기 전용</b>이에요(위쪽에 '보기 전용' 표시). 수업 도구는 꺼내서 <b>보기만</b> 해요.`, `You can write only in notes made on the phone; other notes are view-only. Class tools are view-only.`),
+      L(`손가락으로 쓰려면 책장의 <b>✋ 펜 끄기</b>를 눌러요. S펜은 그대로 써져요.`, `To write with a finger, tap <b>Pen off</b> on the bookshelf. The S Pen always writes.`)]),
     sec(icOf('tLesson'), L('수업 도구 · 즐겨찾기', 'Class tools · Favorites'), [
+      L(`수업 도구 아래쪽 <b>교과외 모음집</b>을 누르면 목록이 떠요. 항목을 누르면 <b>정리와 예시</b>가 보이고, <b>이전 · 다음</b>으로 넘겨 봐요. (노트에 들어가지는 않고 보기만 해요.)`, `Tap <b>Beyond-the-curriculum collection</b> at the bottom of Class tools to see a list; tap an item to read the theorem and examples.`),
       L(`노트 위쪽 ${hpT('수업 도구')}: <b>도형</b>(평면도형 · 입체도형 · 삼각형의 오심 · 닮음 · 피타고라스 · 원의 성질), <b>집합과 명제</b>, <b>확률과 통계</b>(정규분포 · 확률), <b>표 만들기</b>, <b>이차곡선</b> · <b>삼각함수</b>, <b>미적분 Ⅰ, Ⅱ</b>(그래프 이론 · 기함수, 우함수 · 구분구적법 · 정적분 넓이 공식 · 도형의 극한 근사), <b>공간도형</b> · <b>공간좌표 · 공간벡터</b>, <b>가리개 · 메모지 · 꾸미기 · 타이머 · 수학 아트</b>.`, `${hpT('수업 도구')}: figures, sets, probability and statistics, tables, conics, trig, calculus, space figures and vectors, cover tape, memo, stickers, timer and math art.`),
       L(`메뉴를 누르면 옆에 <b>그림 미리보기</b>가 떠요. 원하는 그림을 눌러 넣어요. 처음엔 화면 가로의 60% 크기로 들어가요.`, `Tap a menu for <b>picture previews</b>; tap one to insert it.`),
       L(`위 탭에서 <b>중고등부</b>와 <b>초등부</b>를 바꿔요.`, `Switch <b>Middle · High</b> and <b>Elementary</b> with the tabs.`),
@@ -12225,6 +12264,8 @@ function helpGuide(){
       L(`해설 PDF도 넣어 두었다면 노트 위쪽 ${hpT('해설 보기')}로 그 문제의 풀이를 찾아 잘라 넣어요.`, `With a solutions PDF, ${hpT('해설 보기')} finds and inserts the solution.`)
     ]),
     sec(icOf('tLock'), L('쪽 넘기기 · 확대 · 손가락', 'Turning pages · Zoom · Fingers'), [
+      L(`<b>펜 끄기</b>를 켜도 펜은 그대로 써져요(손가락<b>도</b> 써지는 상태). 이때는 손바닥이 닿아도 선이 그어질 수 있으니, 펜을 쓰는 기기에서는 켜지 않고 써요.`, `With Pen off the pen still writes (fingers write too). A resting palm may draw, so leave it off on pen devices.`),
+      L(`책장에서 노트를 열면 늘 <b>마지막에 쓰던 펜 종류 + 검정색</b>으로 시작해요(올가미나 지우개를 쓰다 나갔어도). 다른 앱에 잠깐 다녀올 때는 쓰던 그대로예요.`, `Opening a note from the bookshelf always starts with your last pen in black.`),
       L(`기본은 <b>펜으로만</b> 써요(손가락으로는 글씨가 써지지 않아요). 손가락으로 쓰려면 책장의 '전체 노트' 옆 <b>✋ 펜 끄기</b>를 눌러요. 그러면 한 손가락은 글씨를 쓰고, 쪽 넘기기와 확대 · 축소는 두 손가락으로 해요. 다시 누르면 펜으로만 써요.`, `By default only the pen writes. Tap <b>✋ Pen off</b> on the bookshelf to write with a finger too; then turn pages and zoom with two fingers.`),
       L(`<b>한 손가락</b>: 대기만 하면 화면은 그대로고, 옆으로 <b>빠르게</b> 쓸어야 쪽이 넘어가요. 그 사이 펜이 닿으면 넘기기는 취소돼요.`, `<b>One finger</b>: resting does nothing; a <b>quick</b> swipe turns the page. The pen cancels it.`),
       L(`<b>두 손가락</b>으로 밀면 쪽을 넘기고, <b>벌리면 확대 · 모으면 축소</b>돼요.`, `<b>Two fingers</b> swipe to turn pages and <b>pinch to zoom</b>.`),
@@ -12270,6 +12311,9 @@ function helpGuide(){
       L(`책장 오른쪽 위 🌐 버튼을 눌러 한국어 · English 등으로 바꿔요.`, `Tap 🌐 at the top right of the bookshelf to switch languages.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.13</b>: <b>글상자</b>(자판 글씨)가 생겼어요 — 툴바 설정에서 켜요. 노트를 열면 늘 <b>쓰던 펜 + 검정</b>으로 시작해요. 새로 설치하면 툴바가 13개로 간단해요. 폰에서는 간단한 메모 툴바만 나와요.`, `<b>12.13</b>: new text box (turn it on in toolbar settings); notes open with your last pen in black; simpler default toolbar; simple memo toolbar on phones.`),
+      L(`<b>12.12</b>: <b>펜 끄기</b>를 켠 아이폰 · 아이패드에서 손가락을 보통으로 대면 글씨가 안 써지고 쪽이 넘어가던 것을 고쳤어요. 교과외 모음집에 <b>그림 17개</b>를 넣었어요.`, `<b>12.12</b>: finger writing now works with a normal touch on iPhone/iPad when Pen off is on; 17 figures added to the collection.`),
+      L(`<b>12.11</b>: 수업 도구 아래쪽에 <b>교과외 모음집</b>이 생겼어요. 헤론 공식 · 로피탈 정리 · 함수방정식 등 28가지의 정리와 예시를 눌러서 봐요.`, `<b>12.11</b>: new Beyond-the-curriculum collection in Class tools (28 theorems with examples).`),
       L(`<b>12.10</b>: 책장 고양이가 캣타워를 여러 칸 한 번에 뛰어오르거나, 멀리에서 TV 쪽으로 날아가던 것을 고쳤어요.`, `<b>12.10</b>: fixed cats leaping several cat-tower levels at once or flying to the TV from far away.`),
       L(`<b>12.09</b>: 책장에 <b>✋ 펜 끄기</b> 단추가 생겼어요. 기본은 펜으로만 쓰고, 누르면 손가락으로도 써져요.`, `<b>12.09</b>: new Pen off button on the bookshelf.`),
       L(`<b>12.08</b>: 펜을 쓰는 기기는 앱을 껐다 켜도 손가락으로 선이 그어지지 않고 바로 쪽이 넘어가요.`, `<b>12.08</b>: on pen devices, fingers never draw, even right after restarting.`),
@@ -14245,7 +14289,7 @@ function tblEdit99(sh){ const p = JSON.parse(JSON.stringify(sh.p)); p.rh = tblGe
 $('newNote').onclick = async () => {
   const d = new Date(), base = LANG === 'ko' ? `${d.getMonth()+1}/${d.getDate()} 수업` : TT`${d.getMonth()+1}월 ${d.getDate()}일 수업`, name = noteNextName(base);
   noteSeqSave(base, name); const pid = uid6();
-  const n = {id: uid6(), name, folder: (curFolder === 'all' || curFolder === TRASH || curFolder === FAV) ? '' : curFolder, color: COVERS[lib.notes.length % COVERS.length], updated: Date.now(), made: Date.now(), pages: [pid]};
+  const n = {id: uid6(), name, folder: (curFolder === 'all' || curFolder === TRASH || curFolder === FAV) ? '' : curFolder, color: COVERS[lib.notes.length % COVERS.length], updated: Date.now(), made: Date.now(), pages: [pid]}; if(PHONE13) n.ph = 1;   /* 12.13: 폰에서 만든 노트만 폰에서 쓸 수 있음 */
   lib.notes.push(n); renderLib(); await saveLib(); openNote(n.id, {[pid]: {bg: defBg12(), shapes: [], strokes: []}}); };
 newFolder = function(){ const used = new Set(lib.folders.map(f => f.name)), b = T('새 폴더'); let name = b, i = 2; while(used.has(name)) name = b + ' ' + i++;
   const f = {id: uid6(), name}; lib.folders.push(f); curFolder = f.id; renderLib(); saveLib(); toast(T('새 폴더를 만들었어요 · 이름은 폴더 목록에서 꾹 눌러 바꿔요'), 2600); };
@@ -14687,6 +14731,185 @@ $('selSave').onclick = async () => { const sh = selSet && selSet.shapes[0]; if(!
   try{ const c0 = LS76('mn2-color', null); if(typeof c0 === 'string' && /^#[0-9a-f]{6}$/i.test(c0) && c0 !== color) pc83(c0); }catch(_){}
   try{ const t0 = LS76('mn2-tool', null); if(KEEP83.includes(t0) && t0 !== tool && (!gOff || !gOff.includes(t0))) st83(t0); }catch(_){} }
 
+/* ===== 12.13 ===== 글상자 · 노트를 열면 쓰던 펜 + 검정 · 폰 화면(간단한 메모 툴바, 예전 노트는 보기만) */
+const PHONE13 = (() => { try{ const s = Math.min(screen.width, screen.height); return s > 0 && s < 520 && (navigator.maxTouchPoints || 0) > 0; }catch(_){ return false; } })();
+let RO13 = false;
+try{ if(PHONE13) document.documentElement.classList.add('phone13'); }catch(_){}
+/* --- 글상자 --- */
+const TXT_FONTS = [['g', '고딕', 'system-ui, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic"', 1], ['m', '명조', '"Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", Batang, serif', 1], ['r', '둥근 글씨', '"MN Jua"', 1], ['s', '수식 글씨', '"MN Mth", "Noto Serif KR", serif', 1], ['t', '타자기', 'ui-monospace, "Courier New", monospace', 1], ['c', '필기체', 'cursive', 1],
+  ['so', '삼성 고딕', '"SamsungOneKorean", "Samsung One", "SamsungKorean", "SEC Roboto"', 0], ['ap', '산돌고딕', '"Apple SD Gothic Neo"', 0], ['am', '애플 명조', '"AppleMyungjo"', 0], ['ng', '나눔고딕', '"NanumGothic", "Nanum Gothic"', 0], ['nm', '나눔명조', '"NanumMyeongjo", "Nanum Myeongjo"', 0], ['np', '나눔 손글씨', '"Nanum Pen Script", "NanumPen"', 0], ['mg', '맑은 고딕', '"Malgun Gothic"', 0], ['bt', '바탕', 'Batang, "바탕"', 0], ['gs', '궁서', 'Gungsuh, "궁서"', 0], ['gl', '굴림', 'Gulim, "굴림"', 0], ['ns', '본고딕', '"Noto Sans KR", "Noto Sans CJK KR"', 0], ['ne', '본명조', '"Noto Serif KR", "Noto Serif CJK KR"', 0]];
+const TXT_SZ = [[18, '작게'], [28, '보통'], [44, '크게'], [72, '아주 크게'], [120, '제목']], TXT_COLS = ['#111111', '#e11d48', '#2563eb', '#16a34a', '#f97316', '#7c3aed', '#0891b2', '#6b7280'];
+let txtFontsOk = null, txtPlace = false, txtLast = LS76('mn2-txtlast', {fs: 28, c: '#111111', b: false, ff: 'g'});
+function txtFonts(){ if(txtFontsOk) return txtFontsOk; const cv = document.createElement('canvas').getContext('2d'), S = 'mmmWWWlli가나다123', W = f => { cv.font = '72px ' + f; return cv.measureText(S).width; }, b1 = W('monospace'), b2 = W('serif');
+  txtFontsOk = TXT_FONTS.filter(f => f[3] || f[2].split(',').some(n => { n = n.trim(); return Math.abs(W(n + ', monospace') - b1) > .5 && Math.abs(W(n + ', serif') - b2) > .5; })).slice(0, 10); return txtFontsOk; }
+const txtFam = k => (TXT_FONTS.find(f => f[0] === k) || TXT_FONTS[0])[2] + ', sans-serif';
+function txtMeasure(p){ const c = txtMeasure.c || (txtMeasure.c = document.createElement('canvas').getContext('2d')); c.font = `${p.b ? 700 : 400} 100px ${txtFam(p.ff)}`; const L = String(p.tx || ' ').split('\n'); let w = 20; L.forEach(l => { w = Math.max(w, c.measureText(l || ' ').width); }); return {L, w, h: L.length*128}; }
+FIG.txt = {n: '글상자', w: 100, wbg: 0, opt: 1, init: o => ({tx: (o && o.tx) || '', b: !!(o && o.b), ff: (o && o.ff) || 'g'}), fit: p => { const m = txtMeasure(p); return m.h/m.w; },
+  draw(U, s, p){ const ctx = U.ctx, k = U.k, A = figA(s), m = txtMeasure(p), sc = Math.min(2*k/m.w, 2*k*A/m.h); ctx.save(); ctx.setLineDash([]); ctx.fillStyle = s.c || '#111111'; ctx.font = `${p.b ? 700 : 400} ${100*sc}px ${txtFam(p.ff)}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; m.L.forEach((l, i) => ctx.fillText(l, -m.w*sc/2, (-m.h/2 + 64 + i*128)*sc)); ctx.restore(); }};
+function txtDialog(sh, at){
+  const p0 = sh ? sh.p : {tx: '', b: !!txtLast.b, ff: txtLast.ff || 'g'}, st = {tx: p0.tx || '', b: !!p0.b, ff: p0.ff || 'g', c: sh ? (sh.c || '#111111') : (txtLast.c || '#111111'), fs: sh ? null : (txtLast.fs || 28)};
+  const F = txtFonts(); if(!F.some(f => f[0] === st.ff)) st.ff = 'g';
+  const c = xOpen(`<h3 class="uaT">${T('글상자')}<small>${T('자판으로 글자를 넣어요')}</small></h3><textarea id="txT" rows="3" placeholder="${T('여기에 글자를 써요')}"></textarea>
+    <div class="txRow"><b>${T('크기')}</b><div id="txSz">${TXT_SZ.map(([v, n]) => `<button data-v="${v}">${T(n)}</button>`).join('')}</div></div>
+    <div class="txRow"><b>${T('색')}</b><div id="txCol">${TXT_COLS.map(v => `<button data-v="${v}" style="background:${v}" aria-label="${v}"></button>`).join('')}</div><button id="txB" class="txBold">${T('굵게')}</button></div>
+    <div class="txRow"><b>${T('글자체')}</b><div id="txFf">${F.map(f => `<button data-v="${f[0]}" style="font-family:${txtFam(f[0]).replace(/"/g, '&quot;')}">${T(f[1])}</button>`).join('')}</div></div>
+    <div class="xBtns"><button id="txNo">${T('취소')}</button><button id="txOk" class="pri">${sh ? T('고치기') : T('넣기')}</button></div>`, true);
+  const ta = $('txT'); ta.value = st.tx;
+  const paint = () => { ta.style.fontFamily = txtFam(st.ff); ta.style.fontWeight = st.b ? 700 : 400; ta.style.color = st.c; ta.style.fontSize = Math.max(16, Math.min(34, st.fs || 24)) + 'px';
+    c.querySelectorAll('#txSz button').forEach(b => b.classList.toggle('on', +b.dataset.v === st.fs)); c.querySelectorAll('#txCol button').forEach(b => b.classList.toggle('on', b.dataset.v === st.c)); c.querySelectorAll('#txFf button').forEach(b => b.classList.toggle('on', b.dataset.v === st.ff)); $('txB').classList.toggle('on', st.b); };
+  c.querySelectorAll('#txSz button').forEach(b => b.onclick = () => { st.fs = +b.dataset.v; paint(); }); c.querySelectorAll('#txCol button').forEach(b => b.onclick = () => { st.c = b.dataset.v; paint(); }); c.querySelectorAll('#txFf button').forEach(b => b.onclick = () => { st.ff = b.dataset.v; paint(); }); $('txB').onclick = () => { st.b = !st.b; paint(); };
+  paint(); setTimeout(() => { try{ ta.focus(); }catch(_){} }, 60);
+  $('txNo').onclick = xClose;
+  $('txOk').onclick = () => { st.tx = ta.value.replace(/\s+$/, ''); xClose(); if(!st.tx.trim()) return; const p = {tx: st.tx, b: st.b, ff: st.ff}, m = txtMeasure(p);
+    txtLast = {fs: st.fs || txtLast.fs || 28, c: st.c, b: st.b, ff: st.ff}; SS76('mn2-txtlast', txtLast); snap();
+    if(sh){ try{ selSet = {strokes: [], shapes: [sh], riders: []}; cowSel(); sh = selSet.shapes[0]; }catch(_){} const m0 = txtMeasure(sh.p), sc0 = Math.min(2*sh.w/m0.w, 2*sh.h/m0.h), sc = st.fs ? st.fs/100 : sc0, L = sh.x - sh.w, Tp = sh.y - sh.h; sh.p = p; sh.c = st.c; sh.w = m.w*sc/2; sh.h = m.h*sc/2; sh.w0 = sh.w; if(!sh.r){ sh.x = L + sh.w; sh.y = Tp + sh.h; } selSet = {strokes: [], shapes: [sh], riders: []}; }
+    else { const sc = (st.fs || 28)/100, w = m.w*sc/2, h = m.h*sc/2, x = Math.max(w + 6, Math.min(LW - w - 6, (at ? at[0] : LW/2) + w)), y = Math.max(h + 6, (at ? at[1] : 200)); const s = {t: 'txt', x, y, w, h, w0: w, c: st.c, f: false, lw: 2.5, p}; P().shapes.push(s); setTool('sel'); autoSel = true; selSet = {strokes: [], shapes: [s], riders: []}; }
+    selBox(); renderBg(); renderInk(); touch(); }; }
+{ const b = $('tText'); if(b) b.onclick = () => { closePop(); closeFlys(); txtPlace = !txtPlace; b.classList.toggle('on', txtPlace); if(txtPlace) toast(T('글상자를 넣을 자리를 눌러 주세요'), 2600); };
+  $('wrap').addEventListener('pointerdown', e => { if(!txtPlace) return; if(e.target.closest('#selBar,#pasteBub')) return; if(e.pointerType === 'touch' && touches.size >= 1) return; e.stopImmediatePropagation(); e.preventDefault(); txtPlace = false; try{ $('tText').classList.remove('on'); }catch(_){} const at = pos(e); txtDialog(null, at); }, true);
+  const so = $('selOpt').onclick; $('selOpt').onclick = function(){ if(selSet && selSet.shapes.length === 1 && !selSet.strokes.length && selSet.shapes[0].t === 'txt'){ txtDialog(selSet.shapes[0]); return; } return so.apply(this, arguments); }; }
+/* --- 노트를 열면: 쓰던 펜 종류 + 검정 (책장에서 열 때만. 다른 앱에 다녀오는 것은 그대로) --- */
+{ const on = openNote; openNote = async function(id){ const r = await on.apply(this, arguments);
+    try{ txtPlace = false; if(tool !== 'pen') setTool('pen'); if(color !== '#111111') pickColor('#111111'); }catch(_){}
+    try{ RO13 = PHONE13 && !!note && !note.ph; $('ed').classList.toggle('ro13', RO13); document.body.classList.toggle('ro13b', RO13); let bd = $('roBadge13'); if(!bd){ bd = document.createElement('div'); bd.id = 'roBadge13'; $('ed').appendChild(bd); } bd.textContent = T('보기 전용'); bd.classList.toggle('hidden', !RO13); if(RO13) toast(T('이 노트는 보기만 할 수 있어요 · 수정은 탭에서 해 주세요'), 3800); }catch(_){}
+    return r; }; }
+/* --- 폰: 보기 전용 노트는 저장·수정이 일어나지 않게, 수업 도구는 꺼내서 보기만 --- */
+{ const t0 = touch; touch = function(){ if(RO13) return; return t0.apply(this, arguments); };
+  const i0 = insertFig; insertFig = function(t, opt){ if(!PHONE13 || !FIG[t]) return i0.apply(this, arguments);
+    try{ closeFlys(); closePop(); const F = FIG[t], p = F.init(opt), a = (F.fit ? F.fit(p) : F.a) || 0.75, cw = Math.min(innerWidth - 36, 560), ch = Math.min(innerHeight - 190, Math.max(180, cw*a + 16)), k = Math.min((cw - 16)/2, (ch - 16)/2/a), d = Math.min(3, window.devicePixelRatio || 1);
+      const c = xOpen(`<h3 class="uaT">${T(F.n || '수업 도구')}<small>${T('폰에서는 보기만 해요')}</small></h3><canvas id="fv13" width="${Math.round(cw*d)}" height="${Math.round(ch*d)}" style="width:${cw}px;height:${ch}px;display:block;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px"></canvas><div class="xBtns"><button id="fvX">${T('닫기')}</button></div>`, true);
+      const ctx = $('fv13').getContext('2d'); ctx.scale(d, d); drawShape(ctx, {t, x: cw/2, y: ch/2, w: k, h: k*a, w0: k, c: F.c || '#111111', f: false, lw: 2.5, p}); $('fvX').onclick = xClose; }catch(e){ toast(T('폰에서는 이 도구를 볼 수 없어요'), 2400); } }; }
+/* 12.11: 교과외 모음집 — 수업 도구에서 눌러서 정리와 예시를 봄 (노트에는 넣지 않음) */
+const XF = (a, b) => `<span class="xf"><i>${a}</i><b>${b}</b></span>`, XQ = x => `√<span class="xq">${x}</span>`, XM = (a, b, c, d) => `<span class="xm"><i>${a}</i><i>${b}</i><i>${c}</i><i>${d}</i></span>`;
+const EXTRA = [
+ ['도형', [
+  {n: '헤론 공식', d: `세 변의 길이가 a, b, c인 삼각형의 넓이.<br>s = ${XF('a+b+c', '2')} 일 때 &nbsp; S = ${XQ('s(s−a)(s−b)(s−c)')}`,
+   e: [`세 변이 5, 6, 7 → s = 9, S = ${XQ('9·4·3·2')} = ${XQ('216')} = 6${XQ('6')}`, `세 변이 13, 14, 15 → s = 21, S = ${XQ('21·8·7·6')} = ${XQ('7056')} = 84`]},
+  {n: '브라마굽타 공식', d: `원에 내접하는 사각형의 네 변이 a, b, c, d일 때 넓이.<br>s = ${XF('a+b+c+d', '2')} 일 때 &nbsp; S = ${XQ('(s−a)(s−b)(s−c)(s−d)')}<br><small>d = 0이면 헤론 공식이 돼요.</small>`,
+   e: [`원에 내접하고 네 변이 2, 3, 4, 5 → s = 7, S = ${XQ('5·4·3·2')} = ${XQ('120')} = 2${XQ('30')}`, `직사각형 3, 4, 3, 4 → s = 7, S = ${XQ('4·3·4·3')} = 12 (가로×세로와 같음)`]},
+  {n: '체바 정리', d: `삼각형 ABC의 변 BC, CA, AB 위에 점 D, E, F가 있을 때<br>세 선분 AD, BE, CF가 <b>한 점에서 만나면</b><br>${XF('AF', 'FB')} × ${XF('BD', 'DC')} × ${XF('CE', 'EA')} = 1 &nbsp; (거꾸로도 성립)`,
+   e: [`AF : FB = 1 : 2, BD : DC = 3 : 1 → ${XF('1', '2')} × 3 × ${XF('CE', 'EA')} = 1 → CE : EA = 2 : 3`, `D, E, F가 모두 중점이면 1 × 1 × 1 = 1 → 세 중선은 한 점(무게중심)에서 만나요.`]},
+  {n: '메넬라오스 정리', d: `한 직선이 삼각형 ABC의 변 BC, CA, AB(또는 그 연장선)와 점 D, E, F에서 만나면<br>${XF('AF', 'FB')} × ${XF('BD', 'DC')} × ${XF('CE', 'EA')} = 1<br><small>꼭짓점 → 만나는 점 → 꼭짓점 순서로 한 바퀴 돌아요.</small>`,
+   e: [`F는 AB의 중점, E는 AC 위에서 AE : EC = 2 : 1. 직선 FE가 BC의 연장선과 D에서 만나면<br>1 × ${XF('BD', 'DC')} × ${XF('1', '2')} = 1 → BD : DC = 2 : 1 (C는 BD의 중점)`, `AF : FB = 1 : 2, BD : DC = 3 : 1 이고 AD와 CF가 P에서 만날 때, 삼각형 ABD와 직선 FPC에서<br>${XF('AF', 'FB')} × ${XF('BC', 'CD')} × ${XF('DP', 'PA')} = ${XF('1', '2')} × 4 × ${XF('DP', 'PA')} = 1 → AP : PD = 2 : 1`]},
+  {n: '시소의 정리', d: `시소(지렛대)처럼 생각해서 선분의 비를 구하는 방법.<br>양 끝에 무게 m, n을 달면 받침점은 선분을 <b>n : m</b> (무게의 반대 비)으로 나눠요.<br>받침점의 무게는 m + n.`,
+   e: [`AF : FB = 1 : 2 → A에 2, B에 1. &nbsp; BD : DC = 3 : 1 → B에 1, C에 3.<br>D의 무게 = 1 + 3 = 4, A의 무게 = 2 → AP : PD = 4 : 2 = <b>2 : 1</b>`, `같은 그림에서 CE : EA = (A의 무게) : (C의 무게) = <b>2 : 3</b><br><small>체바 · 메넬라오스로 구한 답과 같아요.</small>`]},
+  {n: '톨레미 정리', d: `원에 내접하는 사각형 ABCD에서<br>AC × BD = AB × CD + BC × DA<br><small>(대각선의 곱) = (마주 보는 변의 곱의 합)</small>`,
+   e: [`가로 a, 세로 b인 직사각형 → 대각선 d에 대해 d² = a² + b² (피타고라스 정리)`, `정삼각형 ABC의 외접원에서 호 BC 위의 점 P → PA × BC = AB × PC + AC × PB → <b>PA = PB + PC</b>`, `AB = 3, BC = 4, CD = 5, DA = 6 → AC × BD = 3·5 + 4·6 = 39`]},
+  {n: '파푸스 중선정리', d: `삼각형 ABC에서 M이 BC의 중점일 때<br>AB² + AC² = 2(AM² + BM²)`,
+   e: [`AB = 5, AC = 7, BC = 8 → 25 + 49 = 2(AM² + 16) → AM² = 21, AM = ${XQ('21')}`, `AB = 4, AC = 6, AM = ${XQ('10')} → 52 = 2(10 + BM²) → BM = 4, BC = 8`]},
+  {n: '원과 비례', d: `점 P를 지나는 두 직선이 원과 A, B / C, D에서 만나면 (P가 원 안이든 밖이든)<br>PA × PB = PC × PD<br>P에서 그은 접선의 접점이 T이면 &nbsp; PT² = PA × PB`,
+   e: [`원 안: PA = 3, PB = 8, PC = 4 → PD = 6`, `원 밖: PA = 4, AB = 5 → PB = 9, PT² = 36 → PT = 6`, `원 밖: PA = 3, PB = 12, PC = 4 → PD = 9 → CD = 5`]},
+  {n: '카발리에리의 원리', d: `두 입체를 <b>같은 높이에서 자른 단면의 넓이가 항상 같으면</b> 두 입체의 부피는 같아요.<br><small>평면도형도 같은 높이의 선분 길이가 항상 같으면 넓이가 같아요.</small>`,
+   e: [`기울어진 원기둥(동전을 비스듬히 쌓은 모양)의 부피 = 밑넓이 × 높이`, `반지름 r인 반구를 높이 h에서 자른 단면 = π(r² − h²)<br>원기둥에서 원뿔을 뺀 입체의 단면 = πr² − πh² → 같음<br>→ 반구의 부피 = πr³ − ${XF('1', '3')}πr³ = ${XF('2', '3')}πr³`]}]],
+ ['좌표 · 벡터 · 행렬', [
+  {n: '신발끈 공식', d: `꼭짓점을 차례로 (x₁, y₁), (x₂, y₂), …, (xₙ, yₙ)이라 하고 첫 점을 끝에 한 번 더 써요.<br>S = ${XF('1', '2')} | (↘ 방향 곱의 합) − (↗ 방향 곱의 합) |`,
+   e: [`(1, 1), (4, 2), (2, 5) → ↘ : 1·2 + 4·5 + 2·1 = 24, &nbsp; ↗ : 1·4 + 2·2 + 5·1 = 13 → S = ${XF('1', '2')} × 11 = ${XF('11', '2')}`, `(0, 0), (4, 0), (5, 3), (1, 4) → ↘ : 0 + 12 + 20 + 0 = 32, &nbsp; ↗ : 0 + 0 + 3 + 0 = 3 → S = ${XF('29', '2')}`]},
+  {n: '외적', d: `a = (a₁, a₂, a₃), b = (b₁, b₂, b₃)일 때<br>a × b = (a₂b₃ − a₃b₂, &nbsp; a₃b₁ − a₁b₃, &nbsp; a₁b₂ − a₂b₁)<br>· a, b 모두에 <b>수직</b>인 벡터 (평면의 법선벡터)<br>· 크기 = |a||b| sin θ = 두 벡터가 만드는 <b>평행사변형의 넓이</b>`,
+   e: [`a = (1, 2, 3), b = (2, 0, 1) → a × b = (2, 5, −4), 평행사변형의 넓이 = ${XQ('4+25+16')} = 3${XQ('5')}`, `A(1, 0, 0), B(0, 2, 0), C(0, 0, 3) → AB = (−1, 2, 0), AC = (−1, 0, 3), AB × AC = (6, 3, 2)<br>→ 평면 ABC : 6x + 3y + 2z = 6, &nbsp; 삼각형 ABC의 넓이 = ${XF('1', '2')} × 7 = ${XF('7', '2')}`]},
+  {n: '가우스 소거법', d: `연립방정식에서 한 식에 수를 곱해 다른 식에 더하거나 빼서 <b>문자를 하나씩 없애</b> 계단 모양으로 만든 뒤, 아래에서부터 거꾸로 대입해요.`,
+   e: [`x + y + z = 6 …①, &nbsp; 2x − y + z = 3 …②, &nbsp; x + 2y − z = 2 …③<br>② − 2×① : −3y − z = −9, &nbsp; ③ − ① : y − 2z = −4<br>→ y = 2z − 4를 넣으면 −7z = −21 → z = 3, y = 2, x = 1`]},
+  {n: '일차변환과 역행렬', d: `행렬 A = ${XM('a', 'b', 'c', 'd')}는 점 (x, y)를 (ax + by, cx + dy)로 옮겨요.<br>· <b>ad − bc ≠ 0</b> : 역행렬 A⁻¹ = ${XF('1', 'ad−bc')} ${XM('d', '−b', '−c', 'a')} 가 있고, 직선은 직선으로, 넓이는 |ad − bc|배.<br>· <b>ad − bc = 0</b> : 역행렬이 없어요. 평면 전체가 원점을 지나는 <b>한 직선</b>(또는 원점 하나)으로 찌그러지고, 어떤 <b>직선은 점 하나</b>로 옮겨져요.<br>· <b>닮음변환</b> k${XM('cos θ', '−sin θ', 'sin θ', 'cos θ')} : θ만큼 돌리고 k배 → 넓이는 k²배.`,
+   e: [`A = ${XM('2', '1', '1', '1')} → ad − bc = 1, A⁻¹ = ${XM('1', '−1', '−1', '2')}, 도형의 넓이는 그대로`, `A = ${XM('1', '2', '2', '4')} → ad − bc = 0. (x, y) → (x + 2y, 2x + 4y)이므로 모든 점이 직선 y = 2x 위로 가요.<br>직선 x + 2y = 3 위의 점은 모두 점 (3, 6) 하나로 옮겨져요.`, `A = ${XM('1', '−1', '1', '1')} = ${XQ('2')} × (45° 회전) → 닮음변환, 넓이는 2배`]},
+  {n: '복소수의 곱과 회전', d: `z = r(cos θ + i sin θ)일 때, 두 복소수를 곱하면 <b>크기는 곱하고 각은 더해요.</b><br>· i를 곱하면 원점을 중심으로 90° 회전<br>· 점 (x, y)를 θ만큼 회전 : (x + yi)(cos θ + i sin θ)<br>· 드무아브르 : (cos θ + i sin θ)ⁿ = cos nθ + i sin nθ`,
+   e: [`(3, 1)을 90° 회전 → (3 + i) i = −1 + 3i → (−1, 3)`, `A(0, 0), B(4, 0)인 정삼각형의 나머지 꼭짓점 → 4(cos 60° + i sin 60°) = 2 + 2${XQ('3')}i → (2, 2${XQ('3')})`, `(1 + i)⁸ = (${XQ('2')})⁸ (cos 360° + i sin 360°) = 16`]},
+  {n: '타원의 이심률과 준선', d: `타원 ${XF('x²', 'a²')} + ${XF('y²', 'b²')} = 1 (a &gt; b &gt; 0), c = ${XQ('a² − b²')}<br>· 이심률 e = ${XF('c', 'a')} &nbsp; (0 &lt; e &lt; 1, 작을수록 원에 가까움)<br>· 준선 x = ± ${XF('a²', 'c')} = ± ${XF('a', 'e')}<br>· 타원 위의 점 P에서 (초점까지 거리) ÷ (준선까지 거리) = e<br>· P의 x좌표가 x₁이면 &nbsp; PF = a − ex₁, &nbsp; PF′ = a + ex₁<br><small>포물선은 e = 1, 쌍곡선은 e &gt; 1</small>`,
+   e: [`${XF('x²', '25')} + ${XF('y²', '9')} = 1 → c = 4, e = ${XF('4', '5')}, 준선 x = ± ${XF('25', '4')}<br>x₁ = 3인 점 P → PF = 5 − ${XF('12', '5')} = ${XF('13', '5')}, &nbsp; PF′ = ${XF('37', '5')} (합은 10 = 2a)`, `${XF('x²', '4')} + ${XF('y²', '3')} = 1 → c = 1, e = ${XF('1', '2')}, 준선 x = ± 4`]}]],
+ ['삼각함수', [
+  {n: '덧셈정리의 변형', d: `<b>배각</b> : sin 2x = 2 sin x cos x<br>cos 2x = cos²x − sin²x = 2cos²x − 1 = 1 − 2sin²x<br>tan 2x = ${XF('2 tan x', '1 − tan²x')}<br><b>반각</b> : sin²${XF('x', '2')} = ${XF('1 − cos x', '2')}, &nbsp; cos²${XF('x', '2')} = ${XF('1 + cos x', '2')}<br><b>3배각</b> : sin 3x = 3 sin x − 4 sin³x, &nbsp; cos 3x = 4 cos³x − 3 cos x`,
+   e: [`x가 예각이고 sin x = ${XF('3', '5')} → sin 2x = ${XF('24', '25')}, cos 2x = ${XF('7', '25')}`, `cos²15° = ${XF('1 + cos 30°', '2')} = ${XF('2 + √3', '4')}`, `sin x + cos x = ${XF('1', '2')} → 양변 제곱 : 1 + sin 2x = ${XF('1', '4')} → sin 2x = −${XF('3', '4')}`]},
+  {n: '곱을 합으로 · 합을 곱으로', d: `<b>곱 → 합</b><br>sin A cos B = ${XF('1', '2')}{sin(A+B) + sin(A−B)}<br>cos A sin B = ${XF('1', '2')}{sin(A+B) − sin(A−B)}<br>cos A cos B = ${XF('1', '2')}{cos(A+B) + cos(A−B)}<br>sin A sin B = −${XF('1', '2')}{cos(A+B) − cos(A−B)}<br><b>합 → 곱</b><br>sin A + sin B = 2 sin${XF('A+B', '2')} cos${XF('A−B', '2')}<br>sin A − sin B = 2 cos${XF('A+B', '2')} sin${XF('A−B', '2')}<br>cos A + cos B = 2 cos${XF('A+B', '2')} cos${XF('A−B', '2')}<br>cos A − cos B = −2 sin${XF('A+B', '2')} sin${XF('A−B', '2')}`,
+   e: [`sin 75° cos 15° = ${XF('1', '2')}(sin 90° + sin 60°) = ${XF('2 + √3', '4')}`, `sin 75° + sin 15° = 2 sin 45° cos 30° = ${XF('√6', '2')}`, `cos 75° − cos 15° = −2 sin 45° sin 30° = −${XF('√2', '2')}`]},
+  {n: '삼각함수의 합성', d: `a sin x + b cos x = r sin(x + α), &nbsp; r = ${XQ('a² + b²')}, &nbsp; cos α = ${XF('a', 'r')}, sin α = ${XF('b', 'r')}<br>· 최댓값 r, 최솟값 −r (x에 제한이 없을 때)<br>· <b>최대일 때</b> sin x = ${XF('a', 'r')}, cos x = ${XF('b', 'r')} &nbsp; → &nbsp; <b>tan x = ${XF('a', 'b')}</b><br>· 최소일 때 sin x = −${XF('a', 'r')}, cos x = −${XF('b', 'r')} &nbsp; → &nbsp; tan x = ${XF('a', 'b')} (같음)`,
+   e: [`3 sin x + 4 cos x → 최댓값 5, 그때 sin x = ${XF('3', '5')}, cos x = ${XF('4', '5')}, tan x = ${XF('3', '4')}`, `sin x + ${XQ('3')} cos x = 2 sin(x + ${XF('π', '3')}) → x = ${XF('π', '6')}에서 최댓값 2, tan x = ${XF('1', '√3')}`]}]],
+ ['미적분', [
+  {n: '로피탈 정리', d: `${XF('0', '0')} 꼴이나 ${XF('∞', '∞')} 꼴의 극한에서<br>lim ${XF('f(x)', 'g(x)')} = lim ${XF('f′(x)', 'g′(x)')} &nbsp; (오른쪽 극한이 있을 때)<br><small>분자 · 분모를 따로 미분해요. 서술형 답안에는 쓰지 말고 검산용으로 써요.</small>`,
+   e: [`x → 0 : ${XF('1 − cos x', 'x²')} → ${XF('sin x', '2x')} → ${XF('1', '2')}`, `x → 1 : ${XF('ln x', 'x − 1')} → ${XF('1/x', '1')} → 1`, `x → ∞ : ${XF('x', 'eˣ')} → ${XF('1', 'eˣ')} → 0`]},
+  {n: '테일러 급수', d: `f(x) = f(a) + f′(a)(x−a) + ${XF('f″(a)', '2!')}(x−a)² + ${XF('f‴(a)', '3!')}(x−a)³ + …<br>x = 0 근처에서 자주 쓰는 것<br>eˣ = 1 + x + ${XF('x²', '2!')} + ${XF('x³', '3!')} + …<br>sin x = x − ${XF('x³', '3!')} + ${XF('x⁵', '5!')} − …<br>cos x = 1 − ${XF('x²', '2!')} + ${XF('x⁴', '4!')} − …<br>ln(1 + x) = x − ${XF('x²', '2')} + ${XF('x³', '3')} − …<br>(1 + x)ⁿ ≈ 1 + nx`,
+   e: [`x → 0 : ${XF('eˣ − 1 − x', 'x²')} = ${XF('x²/2 + …', 'x²')} → ${XF('1', '2')}`, `x → 0 : ${XF('x − sin x', 'x³')} = ${XF('x³/6 − …', 'x³')} → ${XF('1', '6')}`, `${XQ('1.02')} = (1 + 0.02)<sup>1/2</sup> ≈ 1 + 0.01 = 1.01`]},
+  {n: '넓이 공식 (이차 · 삼차함수)', d: `· 포물선과 직선(또는 두 포물선)이 x = α, β에서 만날 때 사이의 넓이 = ${XF('|a|', '6')}(β − α)³ &nbsp; <small>(a는 이차항 계수의 차)</small><br>· 포물선과 두 접선(접점 x = α, β) 사이의 넓이 = ${XF('|a|', '12')}(β − α)³<br>· 삼차함수와 접선(접점 α, 다시 만나는 점 β) 사이의 넓이 = ${XF('|a|', '12')}(β − α)⁴`,
+   e: [`y = x² − 4x + 3과 x축 → 근 1, 3 → ${XF('1', '6')} × 2³ = ${XF('4', '3')}`, `y = x²(x − 3)과 x축 (x = 0에서 접함) → ${XF('1', '12')} × 3⁴ = ${XF('27', '4')}`, `y = x²과 x = −1, x = 3에서의 두 접선 → ${XF('1', '12')} × 4³ = ${XF('16', '3')}`]},
+  {n: '함수방정식', d: `x, y에 0이나 같은 값을 넣어 f(0) 등을 먼저 구하고, 도함수의 정의에 넣어 f′(x)를 구해요.<br>· f(x+y) = f(x) + f(y) → f(0) = 0, 기함수, <b>f(x) = ax</b>, f′(x) = f′(0)<br>· f(x+y) = f(x) + f(y) + c → f(0) = −c, <b>f(x) = ax − c</b><br>· f(x+y) = f(x) + f(y) + kxy → <b>f(x) = ${XF('k', '2')}x² + ax</b>, f′(x) = kx + f′(0)<br>· f(x+y) = f(x) f(y) → f(0) = 1, <b>f(x) = aˣ</b>, f′(x) = f′(0) f(x)<br>· f(xy) = f(x) + f(y) → f(1) = 0, <b>f(x) = logₐ x</b>, f′(x) = ${XF('f′(1)', 'x')}<br>· f(xy) = f(x) f(y) → <b>f(x) = xⁿ</b><br>· f(${XF('x+y', '2')}) = ${XF('f(x)+f(y)', '2')} → <b>f(x) = ax + b</b><br>· f(a − x) = f(a + x) → 직선 x = a에 대칭 &nbsp; / &nbsp; f(a − x) + f(a + x) = 2b → 점 (a, b)에 대칭<br>· f(x + p) = f(x) → 주기 p &nbsp; / &nbsp; f(x + p) = −f(x) → 주기 2p`,
+   e: [`f(x+y) = f(x) + f(y) + 2xy, f′(0) = 3 → f′(x) = 2x + 3, f(0) = 0 → f(x) = x² + 3x`, `f(x+y) = f(x) f(y), f′(0) = 2 → f′(x) = 2f(x) → f(x) = e²ˣ`, `f(x) + 2f(${XF('1', 'x')}) = 3x → x 자리에 ${XF('1', 'x')}을 넣은 식과 연립 → f(x) = ${XF('2', 'x')} − x`, `f(2 − x) = f(2 + x)이고 f(x) = 0의 실근이 4개 → 근의 합 = 2 × 4 = 8`]}]],
+ ['식 · 부등식 · 수열', [
+  {n: '코시–슈바르츠 부등식', d: `(a² + b²)(x² + y²) ≥ (ax + by)² &nbsp; (실수)<br>등호는 ${XF('x', 'a')} = ${XF('y', 'b')} 일 때.<br>세 문자 : (a² + b² + c²)(x² + y² + z²) ≥ (ax + by + cz)²`,
+   e: [`x² + y² = 4일 때 3x + 4y의 최댓값 → (9 + 16) × 4 ≥ (3x + 4y)² → 최댓값 10`, `x + 2y = 5일 때 x² + y²의 최솟값 → (1 + 4)(x² + y²) ≥ 25 → 최솟값 5 (x = 1, y = 2)`]},
+  {n: '횔더 부등식', d: `코시–슈바르츠를 <b>지수가 다른 경우까지</b> 넓힌 부등식 (모두 양수).<br>세 묶음 꼴 : (a³ + b³)(x³ + y³)(p³ + q³) ≥ (axp + byq)³<br>일반 꼴 : ${XF('1', 'p')} + ${XF('1', 'q')} = 1일 때 (Σa<sup>p</sup>)<sup>1/p</sup> (Σb<sup>q</sup>)<sup>1/q</sup> ≥ Σab<br><small>묶음이 2개이고 p = q = 2이면 코시–슈바르츠.</small>`,
+   e: [`a, b &gt; 0, a + b = 1일 때 ${XF('1', 'a²')} + ${XF('8', 'b²')}의 최솟값<br>(${XF('1', 'a²')} + ${XF('8', 'b²')})(a + b)(a + b) ≥ (1 + 2)³ = 27 → 최솟값 27 (a = ${XF('1', '3')}, b = ${XF('2', '3')})`, `(a³ + b³)(1 + 1)(1 + 1) ≥ (a + b)³ → a + b = 2이면 a³ + b³ ≥ 2`]},
+  {n: '피보나치 수열', d: `F₁ = F₂ = 1, &nbsp; Fₙ₊₂ = Fₙ₊₁ + Fₙ &nbsp; → 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, …<br>· 이웃한 항의 비는 황금비 ${XF('1 + √5', '2')} ≈ 1.618에 가까워져요.<br>· F₁ + F₂ + … + Fₙ = Fₙ₊₂ − 1<br>· 일반항 Fₙ = ${XF('1', '√5')} { (${XF('1+√5', '2')})ⁿ − (${XF('1−√5', '2')})ⁿ }`,
+   e: [`계단 10칸을 한 번에 1칸 또는 2칸씩 오르는 방법 → F₁₁ = 89가지`, `2 × 5 판을 1 × 2 타일로 채우는 방법 → F₆ = 8가지`, `F₁ + … + F₁₀ = F₁₂ − 1 = 143`]}]],
+ ['정수 · 경우의 수', [
+  {n: '정수론 기초', d: `· <b>유클리드 호제법</b> : a를 b로 나눈 나머지가 r이면 gcd(a, b) = gcd(b, r)<br>· <b>약수의 개수</b> : N = pᵃ qᵇ rᶜ 이면 (a+1)(b+1)(c+1)개<br>· <b>약수의 합</b> : (1 + p + … + pᵃ)(1 + q + … + qᵇ)(1 + r + … + rᶜ)<br>· <b>페르마 소정리</b> : p가 소수이고 a가 p의 배수가 아니면 aᵖ⁻¹ ≡ 1 (mod p)`,
+   e: [`gcd(252, 198) → 252 = 198 + 54, 198 = 3·54 + 36, 54 = 36 + 18, 36 = 2·18 → 18`, `360 = 2³ × 3² × 5 → 약수는 4 × 3 × 2 = 24개`, `2¹⁰⁰을 7로 나눈 나머지 → 2⁶ ≡ 1, 100 = 6·16 + 4 → 2⁴ = 16 ≡ 2`]},
+  {n: '합동식', d: `a와 b를 m으로 나눈 나머지가 같으면 a ≡ b (mod m).<br>양변을 더하고, 빼고, 곱하고, 거듭제곱해도 돼요.<br><small>나눗셈은 조심 — 나누는 수와 m이 서로소일 때만.</small>`,
+   e: [`7¹⁰⁰의 일의 자리 → 7⁴ = 2401 ≡ 1 (mod 10) → 1`, `3⁵⁰을 7로 나눈 나머지 → 3⁶ ≡ 1, 50 = 48 + 2 → 3² = 9 ≡ 2`, `2¹⁰ = 1024 = 11 × 93 + 1 → 2¹⁰ ≡ 1 (mod 11)`]},
+  {n: '교란순열', d: `n개가 <b>모두 제자리가 아닌</b> 곳에 놓이는 방법의 수 Dₙ.<br>Dₙ = (n − 1)(Dₙ₋₁ + Dₙ₋₂)<br>D₁ = 0, D₂ = 1, D₃ = 2, D₄ = 9, D₅ = 44, D₆ = 265<br>Dₙ = n! (1 − ${XF('1', '1!')} + ${XF('1', '2!')} − ${XF('1', '3!')} + … ± ${XF('1', 'n!')})`,
+   e: [`4명이 선물을 섞어 나눌 때 아무도 자기 것을 받지 않는 방법 → D₄ = 9가지`, `5명 중 정확히 2명만 자기 것을 받는 방법 → ₅C₂ × D₃ = 10 × 2 = 20가지`]}]]];
+/* 12.12: 교과외 모음집 그림 (가벼운 선 그림 — 열 때만 그림) */
+const EXFIG = (() => {
+  const K = '#0f172a', O = '#f97316', B = '#2563eb', G = '#94a3b8', r1 = v => Math.round(v*10)/10;
+  const svg = (w, h, s) => `<svg class="exFig" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Georgia,'Times New Roman',serif" font-size="13">${s}</svg>`;
+  const ln = (a, b, c = K, w = 1.6, d = '') => `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+  const pg = (ps, c = K, f = 'none', w = 1.6) => `<path d="M${ps.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L')}Z" stroke="${c}" stroke-width="${w}" fill="${f}"/>`;
+  const dot = (p, c = K, r = 2.6) => `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${r}" fill="${c}"/>`;
+  const tx = (p, t, dx = 0, dy = 0, c = K, sz) => `<text x="${r1(p[0] + dx)}" y="${r1(p[1] + dy)}" fill="${c}" text-anchor="middle"${sz ? ` font-size="${sz}"` : ''}>${t}</text>`;
+  const ci = (c, r, col = K, w = 1.6, f = 'none') => `<circle cx="${r1(c[0])}" cy="${r1(c[1])}" r="${r1(r)}" stroke="${col}" stroke-width="${w}" fill="${f}"/>`;
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0])*t, a[1] + (b[1] - a[1])*t], mid = (a, b) => mix(a, b, .5);
+  const X = (a, b, c, d) => { const D = (a[0]-b[0])*(c[1]-d[1]) - (a[1]-b[1])*(c[0]-d[0]), p = a[0]*b[1]-a[1]*b[0], q = c[0]*d[1]-c[1]*d[0]; return [(p*(c[0]-d[0]) - (a[0]-b[0])*q)/D, (p*(c[1]-d[1]) - (a[1]-b[1])*q)/D]; };
+  const on = (c, r, deg) => [c[0] + r*Math.cos(deg*Math.PI/180), c[1] - r*Math.sin(deg*Math.PI/180)];
+  const arw = (a, b, c = K, w = 1.6) => { const an = Math.atan2(b[1]-a[1], b[0]-a[0]), h = 7; return ln(a, b, c, w) + `<path d="M${r1(b[0])} ${r1(b[1])}L${r1(b[0]-h*Math.cos(an-.4))} ${r1(b[1]-h*Math.sin(an-.4))}M${r1(b[0])} ${r1(b[1])}L${r1(b[0]-h*Math.cos(an+.4))} ${r1(b[1]-h*Math.sin(an+.4))}" stroke="${c}" stroke-width="${w}"/>`; };
+  const F = {};
+  /* 체바 · 시소 공통 삼각형 */
+  const A = [130, 24], Bp = [30, 158], C = [230, 158], Fp = mix(A, Bp, 1/3), D = mix(Bp, C, 3/4), Ep = mix(C, A, 2/5), Pp = X(A, D, C, Fp);
+  const triL = tx(A, 'A', 0, -8) + tx(Bp, 'B', -10, 6) + tx(C, 'C', 10, 6);
+  F['헤론 공식'] = svg(260, 170, pg([[60, 28], [24, 146], [232, 146]], K, '#fff7ed') + tx(mid([60, 28], [24, 146]), 'c', -11, 4, B) + tx(mid([60, 28], [232, 146]), 'b', 10, -4, B) + tx(mid([24, 146], [232, 146]), 'a', 0, 17, B) + tx([104, 112], 'S', 0, 0, O, 17));
+  { const c = [130, 90], R = 68, p = [on(c, R, 115), on(c, R, 205), on(c, R, 320), on(c, R, 40)];
+    F['브라마굽타 공식'] = svg(260, 180, ci(c, R, G, 1.3) + pg(p, K, '#fff7ed') + tx(mid(p[0], p[1]), 'a', -11, 0, B) + tx(mid(p[1], p[2]), 'b', -4, 16, B) + tx(mid(p[2], p[3]), 'c', 12, 4, B) + tx(mid(p[3], p[0]), 'd', 2, -7, B) + tx(c, 'S', 0, 6, O, 17));
+    F['톨레미 정리'] = svg(260, 180, ci(c, R, G, 1.3) + pg(p) + ln(p[0], p[2], O, 1.8) + ln(p[1], p[3], O, 1.8) + tx(p[0], 'A', -6, -8) + tx(p[1], 'B', -11, 8) + tx(p[2], 'C', 9, 14) + tx(p[3], 'D', 11, -4)); }
+  F['체바 정리'] = svg(260, 180, pg([A, Bp, C]) + ln(A, D, O) + ln(Bp, Ep, O) + ln(C, Fp, O) + [Fp, D, Ep].map(p => dot(p)).join('') + dot(Pp, O, 3.2) + triL + tx(Fp, 'F', -11, 0) + tx(D, 'D', 0, 17) + tx(Ep, 'E', 11, 0) + tx(Pp, 'P', 11, -5, O) + tx(mid(A, Fp), '1', -11, 2, B, 12) + tx(mid(Fp, Bp), '2', -11, 4, B, 12) + tx(mid(Bp, D), '3', 0, 15, B, 12) + tx(mid(D, C), '1', 0, 15, B, 12) + tx(mid(C, Ep), '2', 12, 4, B, 12) + tx(mid(Ep, A), '3', 12, 2, B, 12));
+  { const b = [22, 150], c = [118, 150], a = [86, 26], f = mid(a, b), e = mix(a, c, 2/3), d = X(f, e, b, c);
+    F['메넬라오스 정리'] = svg(260, 180, pg([a, b, c]) + ln(c, d, K, 1.4, '4 4') + ln(mix(f, d, -.18), mix(f, d, 1.06), O, 1.8) + [f, e, d].map(p => dot(p, O, 3)).join('') + tx(a, 'A', 0, -8) + tx(b, 'B', -6, 16) + tx(c, 'C', -2, 16) + tx(f, 'F', -13, 12) + tx(e, 'E', 11, -4) + tx(d, 'D', 4, 16) + tx(mid(a, f), '1', -10, 0, B, 12) + tx(mid(f, b), '1', -10, 4, B, 12) + tx(mid(a, e), '2', 11, -2, B, 12) + tx(mid(e, c), '1', 11, 2, B, 12)); }
+  { const w = (p, n, dx, dy) => `<circle cx="${r1(p[0] + dx)}" cy="${r1(p[1] + dy)}" r="10" fill="#fff" stroke="${O}" stroke-width="1.5"/>` + tx(p, n, dx, dy + 4.5, O, 13);
+    F['시소의 정리'] = svg(260, 190, pg([A, Bp, C]) + ln(A, D, B) + ln(C, Fp, B) + [Fp, D].map(p => dot(p)).join('') + dot(Pp, B, 3.2) + tx(A, 'A', -14, 2) + tx(Bp, 'B', -6, 18) + tx(C, 'C', 6, 18) + tx(Fp, 'F', -12, -4) + tx(D, 'D', -16, 17) + tx(Pp, 'P', -11, 12, B) + w(A, '2', 14, -4) + w(Bp, '1', -14, -8) + w(C, '3', 14, -8) + w(D, '4', 0, 0) + w(Fp, '3', 15, -12)); }
+  { const a = [96, 26], b = [26, 150], c = [234, 150], m = mid(b, c);
+    F['파푸스 중선정리'] = svg(260, 175, pg([a, b, c]) + ln(a, m, O, 1.8) + dot(m, O, 3) + tx(a, 'A', 0, -8) + tx(b, 'B', -8, 14) + tx(c, 'C', 8, 14) + tx(m, 'M', 0, 17, O) + tx(mid(b, m), '∥', 0, -5, B, 12) + tx(mid(m, c), '∥', 0, -5, B, 12)); }
+  { const c1 = [70, 88], R = 52, a = on(c1, R, 160), b = on(c1, R, 350), c = on(c1, R, 95), d = on(c1, R, 255), p = X(a, b, c, d);
+    const c2 = [200, 92], R2 = 40, P = [128, 150], t = (() => { const dx = c2[0] - P[0], dy = c2[1] - P[1], L = Math.hypot(dx, dy), al = Math.atan2(dy, dx), be = Math.asin(R2/L), tl = Math.sqrt(L*L - R2*R2); return [P[0] + tl*Math.cos(al + be), P[1] + tl*Math.sin(al + be)]; })();
+    const dir = [c2[0] - 6 - P[0], c2[1] + 4 - P[1]], Ld = Math.hypot(dir[0], dir[1]), u = [dir[0]/Ld, dir[1]/Ld], pc = [c2[0] - P[0], c2[1] - P[1]], tm = pc[0]*u[0] + pc[1]*u[1], hh = Math.sqrt(R2*R2 - (pc[0]*pc[0] + pc[1]*pc[1] - tm*tm)), A2 = [P[0] + u[0]*(tm - hh), P[1] + u[1]*(tm - hh)], B2 = [P[0] + u[0]*(tm + hh), P[1] + u[1]*(tm + hh)];
+    F['원과 비례'] = svg(260, 180, ci(c1, R, G, 1.3) + ln(a, b) + ln(c, d) + dot(p, O, 3) + tx(a, 'A', -9, 2) + tx(b, 'B', 9, 6) + tx(c, 'C', 0, -7) + tx(d, 'D', 0, 15) + tx(p, 'P', 10, -6, O) + ci(c2, R2, G, 1.3) + ln(P, B2) + ln(P, t, B, 1.8) + dot(P, O, 3) + dot(t, B) + dot(A2) + dot(B2) + tx(P, 'P', -8, 12, O) + tx(t, 'T', 2, 16, B) + tx(A2, 'A', -4, -8) + tx(B2, 'B', 9, -4)); }
+  { let s = ''; for(let i = 0; i < 7; i++){ const y = 140 - i*17; s += `<rect x="34" y="${y}" width="70" height="15" rx="2" stroke="${K}" stroke-width="1.3" fill="#fff7ed"/>` + `<rect x="${140 + i*7}" y="${y}" width="70" height="15" rx="2" stroke="${K}" stroke-width="1.3" fill="#eff6ff"/>`; }
+    F['카발리에리의 원리'] = svg(260, 180, s + ln([20, 106], [246, 106], O, 1.3, '5 4') + tx([130, 172], '같은 높이의 단면이 같으면 부피도 같다', 0, 0, K, 12)); }
+  { const xs = ['1', '4', '2', '1'], ys = ['1', '2', '5', '1']; let s = '';
+    for(let i = 0; i < 4; i++){ const y = 34 + i*36; s += tx([96, y], xs[i], 0, 5, K, 16) + tx([164, y], ys[i], 0, 5, K, 16); if(i < 3){ s += arw([106, y + 6], [154, y + 30], B, 1.5) + arw([154, y + 6], [106, y + 30], O, 1.5); } }
+    F['신발끈 공식'] = svg(260, 175, tx([96, 14], 'x', 0, 0, G, 12) + tx([164, 14], 'y', 0, 0, G, 12) + s + tx([34, 92], '↘ 24', 0, 0, B, 14) + tx([226, 92], '↗ 13', 0, 0, O, 14) + tx([130, 172], '첫 점을 끝에 한 번 더', 0, 0, G, 11.5)); }
+  { const o = [70, 140], a = [170, 150], b = [110, 96], s = [a[0] + b[0] - o[0], a[1] + b[1] - o[1]], n = [70, 36];
+    F['외적'] = svg(260, 175, pg([o, a, s, b], G, '#fff7ed', 1.2) + arw(o, a, K, 1.8) + arw(o, b, K, 1.8) + arw(o, n, O, 2) + `<path d="M70 128h10v10" stroke="${O}" stroke-width="1.2"/>` + tx(a, 'a', 8, 12) + tx(b, 'b', -2, -8) + tx(n, 'a × b', 26, 4, O) + tx([146, 128], '넓이 = |a × b|', 0, 0, B, 12)); }
+  { let s = ''; for(let i = 0; i < 4; i++) s += ln([18 + i*22, 40], [18 + i*22, 128], '#e2e8f0', 1) + ln([14, 62 + i*22], [92, 62 + i*22], '#e2e8f0', 1);
+    s += ln([14, 128], [96, 128], G, 1.2) + ln([18, 132], [18, 36], G, 1.2) + ln([18, 95], [84, 128], O, 2.2) + tx([66, 92], 'x + 2y = 3', 0, 0, O, 11.5);
+    s += arw([108, 84], [146, 84], K, 1.6) + tx([127, 76], 'A', 0, 0, K, 13);
+    s += ln([160, 150], [250, 150], G, 1.2) + ln([168, 158], [168, 26], G, 1.2) + ln([160, 166], [226, 34], B, 1.8) + dot([204, 78], O, 4) + tx([204, 78], '(3, 6)', 26, 4, O, 12) + tx([214, 30], 'y = 2x', 14, 0, B, 11.5);
+    F['일차변환과 역행렬'] = svg(260, 178, s + tx([130, 174], 'ad − bc = 0 : 직선이 점 하나로', 0, 0, K, 12)); }
+  { const o = [130, 130], u = 26, p = [o[0] + 3*u, o[1] - u], q = [o[0] - u, o[1] - 3*u];
+    F['복소수의 곱과 회전'] = svg(260, 170, ln([30, 130], [240, 130], G, 1.2) + ln([130, 160], [130, 20], G, 1.2) + ln(o, p, K, 1.8) + ln(o, q, O, 1.8) + dot(p) + dot(q, O, 3) + `<path d="M${r1(o[0] + 20*Math.cos(Math.atan2(-1, 3)))} ${r1(o[1] + 20*Math.sin(Math.atan2(-1, 3)))}A20 20 0 0 0 ${r1(o[0] + 20*Math.cos(Math.atan2(-3, -1)))} ${r1(o[1] + 20*Math.sin(Math.atan2(-3, -1)))}" stroke="${B}" stroke-width="1.5"/>` + tx(p, '3 + i', 14, -8) + tx(q, '−1 + 3i', -16, -8, O) + tx([142, 100], '90°', 6, 0, B, 12) + tx([188, 150], '× i', 0, 0, B, 13)); }
+  { const o = [130, 92], u = 15, a = 5*u, b = 3*u, c = 4*u, dx = 6.25*u, P = [o[0] + 3*u, o[1] - 2.4*u], Fo = [o[0] + c, o[1]];
+    F['타원의 이심률과 준선'] = svg(260, 180, ln([22, 92], [240, 92], G, 1.1) + ln([130, 160], [130, 24], G, 1.1) + `<ellipse cx="130" cy="92" rx="${a}" ry="${b}" stroke="${K}" stroke-width="1.7"/>` + ln([o[0] + dx, 28], [o[0] + dx, 158], B, 1.6, '5 4') + ln([o[0] - dx, 28], [o[0] - dx, 158], B, 1.6, '5 4') + ln(P, Fo, O, 1.8) + ln(P, [o[0] + dx, P[1]], O, 1.8, '3 3') + dot(Fo) + dot([o[0] - c, o[1]]) + dot(P, O, 3) + tx(Fo, 'F', 0, 16) + tx([o[0] - c, o[1]], 'F′', 0, 16) + tx(P, 'P', -6, -8, O) + tx([o[0] + dx, 22], '준선', 0, 0, B, 11.5) + tx([o[0] - dx, 22], '준선', 0, 0, B, 11.5)); }
+  { const o = [40, 140], p = [200, 140], q = [200, 44];
+    F['삼각함수의 합성'] = svg(260, 172, pg([o, p, q], K, '#fff7ed') + `<path d="M190 140v-10h10" stroke="${K}" stroke-width="1.2"/>` + `<path d="M70 140A30 30 0 0 0 ${r1(40 + 30*Math.cos(Math.atan2(96, 160)))} ${r1(140 - 30*Math.sin(Math.atan2(96, 160)))}" stroke="${B}" stroke-width="1.5"/>` + tx(mid(o, p), 'a', 0, 17, B) + tx(mid(p, q), 'b', 12, 4, B) + tx(mid(o, q), 'r', -8, -8, O) + tx([84, 134], 'α', 0, 0, B) + dot(q, O, 3) + tx(q, '(a, b)', 22, -6, O, 12)); }
+  { const par = (ox, oy, f, x0, x1) => { let d = ''; for(let i = 0; i <= 24; i++){ const x = x0 + (x1 - x0)*i/24; d += (i ? 'L' : 'M') + r1(ox + x) + ' ' + r1(oy - f(x)); } return d; };
+    let s = `<path d="${par(46, 130, x => x*x/22, -30, 30)}L76 89.1Z" fill="#ffedd5" stroke="none"/>` + `<path d="${par(46, 130, x => x*x/22, -38, 38)}" stroke="${K}" stroke-width="1.6"/>` + ln([8, 130 - 900/22], [84, 130 - 900/22], B, 1.5) + tx([46, 48], '1/6', 0, 0, O, 12.5);
+    { const f = x => x*x/22, ox = 132, oy = 130, a = -28, b = 28, tp = [ox, oy + a*a/22]; s += `<path d="${par(ox, oy, f, a, b)}L${ox} ${r1(tp[1])}Z" fill="#ffedd5" stroke="none"/>` + `<path d="${par(ox, oy, f, -36, 36)}" stroke="${K}" stroke-width="1.6"/>` + ln([ox + a - 6, oy - f(a) - 6*2*(-a)/22], tp, B, 1.5) + ln([ox + b + 6, oy - f(b) - 6*2*b/22], tp, B, 1.5) + ln(tp, [ox, tp[1] + 0.1], B) + tx([ox, 48], '1/12', 0, 0, O, 12.5); }
+    { const g = x => (x + 20)*(x + 20)*(x - 28)/900, ox = 214, oy = 96; s += `<path d="${par(ox, oy, g, -20, 28)}Z" fill="#ffedd5" stroke="none"/>` + `<path d="${par(ox, oy, g, -30, 34)}" stroke="${K}" stroke-width="1.6"/>` + ln([ox - 36, oy], [ox + 40, oy], B, 1.5) + tx([ox, 48], '1/12 · 4제곱', 0, 0, O, 12.5); }
+    F['넓이 공식 (이차 · 삼차함수)'] = svg(260, 180, s); }
+  { const til = (x, v) => { let s = `<rect x="${x}" y="50" width="66" height="44" stroke="${K}" stroke-width="1.6" fill="#fff"/>`; v.forEach(([a, b, c, d]) => { s += `<rect x="${x + a*22 + 2}" y="${50 + b*22 + 2}" width="${c*22 - 4}" height="${d*22 - 4}" rx="3" fill="#ffedd5" stroke="${O}" stroke-width="1.3"/>`; }); return s; };
+    F['피보나치 수열'] = svg(260, 150, tx([130, 28], '2 × 3 판을 1 × 2 타일로 채우기 → 3가지', 0, 0, K, 12.5) + til(14, [[0, 0, 1, 2], [1, 0, 1, 2], [2, 0, 1, 2]]) + til(97, [[0, 0, 1, 2], [1, 0, 2, 1], [1, 1, 2, 1]]) + til(180, [[0, 0, 2, 1], [0, 1, 2, 1], [2, 0, 1, 2]]) + tx([130, 126], '1, 2, 3, 5, 8, …  (n칸이면 Fₙ₊₁가지)', 0, 0, B, 12.5)); }
+  return F; })();
+
+function extraOpen(gi, ti){
+  if(ti == null){ const c = xOpen(`<h3 class="uaT">${T('교과외 모음집')}<small>${T('눌러서 정리와 예시를 봐요')}</small></h3><div class="exList">${EXTRA.map(([g, L], a) => `<h5>${T(g)}</h5><div class="exGrid">${L.map((o, b) => `<button class="exIt" data-ex="${a},${b}"><b>${T(o.n)}</b><small>${o.d.replace(/<small>[\s\S]*?<\/small>/g, '').replace(/<span class="xf"><i>([\s\S]*?)<\/i><b>([\s\S]*?)<\/b><\/span>/g, '$1/$2').replace(/<span class="xm"><i>([^<]*)<\/i><i>([^<]*)<\/i><i>([^<]*)<\/i><i>([^<]*)<\/i><\/span>/g, '($1 $2 / $3 $4)').replace(/<br>[\s\S]*/, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').slice(0, 46)}</small></button>`).join('')}</div>`).join('')}</div><div class="xBtns"><button id="exX">${T('닫기')}</button></div>`, true);
+    $('exX').onclick = xClose; c.querySelectorAll('.exIt').forEach(b => b.onclick = () => { const [a, q] = b.dataset.ex.split(',').map(Number); extraOpen(a, q); }); return; }
+  const L = EXTRA[gi][1], o = L[ti], flat = EXTRA.flatMap(([_, q], a) => q.map((_, b) => [a, b])), at = flat.findIndex(q => q[0] === gi && q[1] === ti), pv = flat[at - 1], nx = flat[at + 1];
+  xOpen(`<h3 class="uaT">${T(o.n)}<small>${T(EXTRA[gi][0])}</small></h3><div class="exBody"><div class="exTop"><div class="exDef">${o.d}</div>${EXFIG[o.n] || ''}</div><h5>${T('예시')}</h5>${o.e.map((t, i) => `<div class="exEg"><i>${i + 1}</i><div>${t}</div></div>`).join('')}</div><div class="xBtns"><button id="exL">← ${T('목록')}</button>${pv ? `<button id="exP">‹ ${T('이전')}</button>` : ''}${nx ? `<button id="exN">${T('다음')} ›</button>` : ''}<button id="exX">${T('닫기')}</button></div>`, true);
+  $('exX').onclick = xClose; $('exL').onclick = () => extraOpen(); if(pv) $('exP').onclick = () => extraOpen(pv[0], pv[1]); if(nx) $('exN').onclick = () => extraOpen(nx[0], nx[1]); }
+{ const b = $('lsExtra'); if(b) b.onclick = () => { closeFlys(); extraOpen(); }; }
 /* 12.09: 펜을 한 번도 안 쓴 기기에서 손가락으로 쓰려고 하면 '펜 끄기'를 알려 줌 */
 { let h = null, cnt = 0, last = 0; const W = $('wrap');
   W.addEventListener('pointerdown', e => { if(e.pointerType !== 'touch' || penOff09 || penSeenSaved08){ h = null; return; } h = touches.size <= 1 ? {id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), c: cur, far: 0} : null; }, true);
