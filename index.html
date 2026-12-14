@@ -238,7 +238,7 @@ html.capIOS{--sat:max(env(safe-area-inset-top,0px),20px);background:#fff}html.ca
 #shelfWrap{background:var(--wall,#f6efe6)}
 #lib.hasRoom #shelfWrap{padding-bottom:160px}#lib.hasRoom #fab{bottom:150px}#lib.plain #fab{bottom:28px!important}
 #libBody{position:relative}
-#lib.plain #shelfWrap{background:none}#lib.plain #room,#lib.plain #roomBg,#lib.plain #frameTip,#lib.plain .book.ph,#lib.plain #shelf .book::after{display:none!important}#lib.plain #shelf{row-gap:16px!important}#lib.plain.hasRoom #shelfWrap{padding-bottom:110px}#lib.plain.hasRoom #fab{bottom:28px;right:28px}
+#lib.plain #shelfWrap{background:none}#lib.plain #room,#lib.plain #roomBg,#lib.plain #frameTip,#lib.plain .book.ph:not(.first),#lib.plain #shelf .book::after{display:none!important}#lib.plain #shelf{row-gap:16px!important}#lib.plain.hasRoom #shelfWrap{padding-bottom:110px}#lib.plain.hasRoom #fab{bottom:28px;right:28px}
 .dcMode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.dcMode button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px!important;min-height:96px;border-radius:14px}.dcMode button.on{background:rgba(242,107,33,.12)!important;color:#F26B21;box-shadow:inset 0 0 0 2px #F26B21}.dcMode i{display:block;width:92px;height:56px;border-radius:8px;box-shadow:inset 0 0 0 1px #d8d2c8;position:relative;overflow:hidden}.dcMode i b{position:absolute;width:20px;height:14px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px #cfc8bc}
 #room,#roomBg{position:absolute;left:0;bottom:0;height:130px;width:100%;z-index:3;pointer-events:none;display:block}
 #lib.selecting #roomBg{opacity:.35}
@@ -275,6 +275,12 @@ html.capIOS{--sat:max(env(safe-area-inset-top,0px),20px);background:#fff}html.ca
 .book.ph .pv{background:transparent!important;outline:0!important;display:flex;align-items:center;justify-content:center}
 .book.ph b,.book.ph small{visibility:hidden}
 .book.ph.first{pointer-events:auto;cursor:pointer;outline-color:rgba(242,107,33,.35)}.book.ph.first i{font-style:normal;font-size:34px;font-weight:300;color:rgba(242,107,33,.55)}
+/* 12.23: 맨 위 + 칸을 또렷하게 (주황 점선 + '새 노트'), 서재 꾸미기를 꺼도 보이게 */
+#shelf .book.ph.first{display:flex!important;outline:2px dashed var(--acc,#f26b21)!important;outline-offset:-3px;background:rgba(242,107,33,.05)!important;border-radius:14px}
+#shelf .book.ph.first .pv{flex-direction:column;gap:2px}
+#shelf .book.ph.first i{font-size:40px!important;font-weight:400!important;line-height:1;color:var(--acc,#f26b21)!important}
+#shelf .book.ph.first em{font-style:normal;font-size:14px;font-weight:700;color:var(--acc,#f26b21)}
+#shelf .book.ph.first:active{background:rgba(242,107,33,.12)!important}
 #bkHead{position:relative}#bkHead .bkDot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#f5b14a}
 #bkTipBox #bkTip2{margin:0!important}
 .bgPick3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#flyMore .bgPick3 button img{width:100%;height:28px;object-fit:cover;border-radius:3px}.myPlus{font-size:20px;line-height:28px;color:var(--acc)}
@@ -1485,7 +1491,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.22';
+const APP_VER = '12.23';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -3863,6 +3869,15 @@ function drawPred(e){
 }
 // 11.37: 획 시작·끝의 작은 갈고리(펜이 닿거나 떨어질 때 살짝 꺾이는 것) 다듬기
 /* 12.07: 펜이 닿은 직후 · 떼기 직전 0.04초 안에 생긴 3.5px 이하의 아주 작은 꺾임만 다듬음 (전에는 모양만 보고 7px까지 잘라서 f의 갈고리가 잘리곤 했음) */
+/* 12.23: 아이패드 — 화면 주사율만큼만 점이 와서(60번/초) 점 사이가 직선으로 이어져 각져 보임 → 캐트멀-롬 곡선으로 사이를 채움 */
+function smooth23(st){ const P0 = st.p; if(!P0 || P0.length < 3 || P0.length > 4000) return; const out = [P0[0]];
+  for(let i = 0; i < P0.length - 1; i++){ const a = P0[Math.max(0, i - 1)], b = P0[i], c = P0[i + 1], d = P0[Math.min(P0.length - 1, i + 2)];
+    const L = Math.hypot(c[0] - b[0], c[1] - b[1]), n = Math.min(8, Math.floor(L / 2.2));
+    for(let k = 1; k < n; k++){ const t = k / n, t2 = t*t, t3 = t2*t;
+      const f = (p0, p1, p2, p3) => 0.5*((2*p1) + (-p0 + p2)*t + (2*p0 - 5*p1 + 4*p2 - p3)*t2 + (-p0 + 3*p1 - 3*p2 + p3)*t3);
+      out.push([Math.round(f(a[0], b[0], c[0], d[0])*10)/10, Math.round(f(a[1], b[1], c[1], d[1])*10)/10, Math.round(((b[2] || .5) + ((c[2] || .5) - (b[2] || .5))*t)*100)/100]); }
+    out.push(c); }
+  st.p = out; }
 function dehook(st, tEnd){ const P2 = st.p, TL = st._tl; if(!P2 || P2.length < 8 || st.line || !TL || !TL.length || !st._t0e) return; const tot = P2.reduce((a, q, i) => i ? a + Math.hypot(q[0]-P2[i-1][0], q[1]-P2[i-1][1]) : 0, 0); if(tot < 24/scale) return;
   let nE = 0; { const te = tEnd || TL[TL.length - 1][0]; let keep = 0; for(const q of TL){ if(te - q[0] >= 40) keep = q[1]; else break; } nE = P2.length - keep; }
   const cut = (arr, lim) => { let acc = 0, j = 0; for(let i = 1; i < Math.min(5, arr.length - 4, lim); i++){ acc += Math.hypot(arr[i][0]-arr[i-1][0], arr[i][1]-arr[i-1][1]); if(acc > 3.5/scale) break; j = i; }
@@ -4446,7 +4461,8 @@ if(LOWLAT) try{ $('wrap').addEventListener('pointerrawupdate', e => {
 let barrelOn = true;
 try{ if(localStorage.getItem('mn2-barrel2') === '0') barrelOn = false; }catch(_){}
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-if(IOS) barrelOn = false;   // 아이패드(애플펜슬)에는 S펜 버튼이 없음 → 버튼 감지용 장치를 끔
+if(IOS) barrelOn = false;
+if(IOS){ try{ const bb = $('barrelBtn'); if(bb){ bb.style.display = 'none'; const h = bb.previousElementSibling; if(h && h.tagName === 'H5') h.style.display = 'none'; } ['zoomHint'].forEach(id => { const z = $(id); if(z) z.textContent = z.textContent.replace(/S펜/g, '펜'); }); document.querySelectorAll('#setCard .note').forEach(z => { z.textContent = z.textContent.replace(/S펜/g, '펜'); }); }catch(_){} }   /* 12.23: 아이패드·아이폰에는 S펜 버튼이 없어서 'S펜' 칸을 숨기고 글은 '펜'으로 */   // 아이패드(애플펜슬)에는 S펜 버튼이 없음 → 버튼 감지용 장치를 끔
 // 아이패드 사파리: 펜을 잠깐 멈추거나 빨리 움직이면 '꾹 누르기·글자 선택' 등으로 보고 획을 취소(pointercancel)해 버림 → 선이 끊김
 // 그림 영역의 터치는 사파리가 가져가지 못하게 막음 (펜 신호는 그대로 옴, 위에 뜬 버튼·입력칸은 제외)
 if(IOS){ const keep = e => { if(e.target.closest && e.target.closest('#selBar,#pasteBub,button,input,select,textarea,a')) return; if(e.cancelable) e.preventDefault(); };
@@ -5612,6 +5628,7 @@ function endInput(e){
   }
   if(stroke && stroke.k === 'p' && mapArrow(stroke)){ stroke = null; activeId = null; renderBg(); renderInk(); touch(); return; }
   if(stroke && stroke.k === 'p' && !stroke.touch) dehook(stroke, e && e.timeStamp);
+  if(IOS && stroke && stroke.k === 'p' && !stroke.line) try{ smooth23(stroke); }catch(_){}   /* 12.23: 아이패드는 점이 성겨서 글씨가 각짐 → 펜을 떼면 점 사이를 부드러운 곡선으로 채움 */
   if(stroke){ if(stroke.k !== 'e' && !stroke.line && e && e.pointerType === 'pen') lastSt = {st: stroke, t: Date.now(), pg: P()}; commitStroke(); }
   clearPred();
   if(stroke || drag) touch(); stroke = null; drag = null; activeId = null; forceErase = false;
@@ -6166,7 +6183,7 @@ function renderSet(){
   document.querySelectorAll('#segLv button').forEach(b => b.classList.toggle('on', +b.dataset.n === penLv.length));
   document.querySelectorAll('#segDir button').forEach(b => b.classList.toggle('on', b.dataset.d === pageDir));
   document.querySelectorAll('#segOri button').forEach(b => b.classList.toggle('on', b.dataset.o === oriMode));
-  document.querySelectorAll('#segZoom button').forEach(b => b.classList.toggle('on', (b.dataset.z === '1') === zoomOn)); if($('zoomHint')) $('zoomHint').textContent = zoomOn ? T('두 손가락 = 확대·축소 (확대한 화면은 두 손가락으로 밀어서 움직여요) · 세 손가락 밀기 = 페이지 넘기기. S펜으로 쓰는 동안 닿는 손바닥은 무시해요.') : T('화면 확대·축소를 안 써요 · 세 손가락 밀기 = 페이지 넘기기. S펜으로 쓰는 동안 닿는 손바닥은 무시해요.');
+  document.querySelectorAll('#segZoom button').forEach(b => b.classList.toggle('on', (b.dataset.z === '1') === zoomOn)); if($('zoomHint')) $('zoomHint').textContent = zoomOn ? T('두 손가락 = 확대·축소 (확대한 화면은 두 손가락으로 밀어서 움직여요) · 세 손가락 밀기 = 페이지 넘기기. S펜으로 쓰는 동안 닿는 손바닥은 무시해요.') : T('화면 확대·축소를 안 써요 · 세 손가락 밀기 = 페이지 넘기기. S펜으로 쓰는 동안 닿는 손바닥은 무시해요.'); if(IOS && $('zoomHint')) $('zoomHint').textContent = $('zoomHint').textContent.replace(/S펜/g, '펜');
   const pv = v => `<svg width="74" height="22" viewBox="0 0 74 22"><path d="M5 15c12-12 24 4 34-4s20-6 30-1" fill="none" stroke="${color}" stroke-linecap="round" stroke-width="${Math.max(1, v*scale).toFixed(1)}"/></svg>`;
   $('lvList').innerHTML = penLv.map((v, i) => TT`<div class="lv"><b>${i+1}단</b><input type="range" min="0.5" max="14" step="0.5" value="${v}" data-i="${i}" aria-label="${i+1}단 굵기"><span>${v}</span>${pv(v)}</div>`).join('');
   $('lvList').querySelectorAll('input').forEach(r => r.oninput = () => {
@@ -12172,6 +12189,7 @@ function helpGuide(){
       L(`책장 오른쪽 위 🌐 버튼을 눌러 한국어 · English 등으로 바꿔요.`, `Tap 🌐 at the top right of the bookshelf to switch languages.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.23</b>: 책장 맨 위 <b>+ 새 노트 칸</b>이 주황 점선으로 또렷해지고, 서재 꾸미기를 꺼도 보여요. 아이패드에서 펜을 떼면 글씨의 꺾인 곳을 <b>부드러운 곡선</b>으로 채워요. 갤럭시 앱의 하루 한 번 드라이브 자동 백업은 이제 구글 계정 창을 띄우지 않아요(안 되면 ‘백업’ 옆 빨간 점). 아이패드 · 아이폰에서는 쓸 수 없는 ‘S펜’ 설정 칸을 숨겼어요.`, `<b>12.23</b>: Clearer New-note slot (also in plain shelf); smoother handwriting on iPad; daily Drive backup no longer pops up the Google account window; S Pen setting hidden on iPad/iPhone.`),
       L(`<b>12.22</b>: 앱을 처음 열면 <b>펜으로 쓸지 손가락으로 쓸지</b> 물어봐요. 펜을 고른 기기에서 펜 없이 손가락으로 쓰려고 하면 바로 <b>‘손가락으로 쓰기’</b>로 바꾸는 창이 떠요. 폰은 처음부터 손가락으로 써요.`, `<b>12.22</b>: First launch asks pen or finger; a quick switch appears if you try writing with a finger; phones use finger by default.`),
       L(`<b>12.21</b>: 아이패드에서 단추·노트를 누를 때 남던 <b>회색 잔상</b>을 없앴어요. 노트에서 나가면 <b>레이저 선</b>이 지워져요(책장 위에 남던 것). 레이저를 지울 때 나오는 빨간 동그라미를 작게 줄였어요.`, `<b>12.21</b>: No more gray tap flash on iPad; laser marks clear when leaving a note; smaller laser clear ring.`),
       L(`<b>12.20</b>: 책장을 아래로 내려도 <b>'전체 노트' 줄</b>이 화면 위에 붙어 있어서, <b>+ 새 노트</b> 단추를 언제든 누를 수 있어요.`, `<b>12.20</b>: The All notes bar stays at the top while scrolling, so New note is always reachable.`),
@@ -13544,7 +13562,7 @@ try{ new ResizeObserver(() => { clearTimeout(shelfFill.r); shelfFill.r = setTime
 function shelfFill(){ const sh = $('shelf'), sw = $('shelfWrap'); if(!sh || !sw) return; sh.querySelectorAll('.book.ph').forEach(x => x.remove());
   if(curFolder === TRASH || libQuery.trim() || innerWidth <= 600) return;
   const gtc = getComputedStyle(sh).gridTemplateColumns; if(!sh.offsetParent || !gtc || gtc === 'none'){ clearTimeout(shelfFill.t); shelfFill.t = setTimeout(shelfFill, 250); return; }   /* 11.15: 책장이 가려진 동안(노트에서 돌아올 때)은 칸 수를 못 재니, 보일 때 다시 채움 → 맨 아랫줄 선반이 끝까지 */
-  { const d = document.createElement('div'); d.className = 'book ph first'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<span class="pv"><i>+</i></span><b>&nbsp;</b><small>&nbsp;</small><small class="mt">&nbsp;</small>'; d.onclick = e => { e.stopPropagation(); $('newNote').click(); }; sh.insertBefore(d, sh.firstChild); }   /* 12.19: 새 노트 + 칸은 책장 맨 위 첫 칸 (새 노트가 생기는 자리) */
+  { const d = document.createElement('div'); d.className = 'book ph first'; d.setAttribute('aria-label', T('새 노트')); d.innerHTML = `<span class="pv"><i>+</i><em>${T('새 노트')}</em></span><b>&nbsp;</b><small>&nbsp;</small><small class="mt">&nbsp;</small>`; d.onclick = e => { e.stopPropagation(); $('newNote').click(); }; sh.insertBefore(d, sh.firstChild); }   /* 12.19: 새 노트 + 칸은 책장 맨 위 첫 칸 (새 노트가 생기는 자리) */
   const cards = sh.querySelectorAll('.book'), cols = Math.max(1, gtc.split(' ').filter(Boolean).length), n = cards.length;
   const probe = document.createElement('div'); probe.className = 'book ph'; probe.innerHTML = '<span class="pv"></span><b>&nbsp;</b><small>&nbsp;</small><small class="mt">&nbsp;</small>'; sh.appendChild(probe); const h = probe.getBoundingClientRect().height + 30; probe.remove();
   const avail = sw.clientHeight - 170, rows = Math.max(Math.ceil(n/cols) + 1, Math.ceil(avail/Math.max(60, h))), add = Math.max(cols - (n % cols || cols), rows*cols - n);
@@ -14466,23 +14484,23 @@ setTimeout(unitPre, 25000);
 
 /* =====================  12.16  구글 드라이브 백업 (갤럭시 앱)  ===================== */
 const GD_CID = '56014166005-r3efigbequ6ch2k10qkarsrvtcdojo3i.apps.googleusercontent.com', GD_SCOPE = 'https://www.googleapis.com/auth/drive.file', GD_DIR = '수학노트 백업', GD_KEEP = 7, GD_API = 'https://www.googleapis.com';
-let gdTok = null, gdTokExp = 0, gdInited = false, gdBusy = false;
+let gdTok = null, gdTokExp = 0, gdInited = false, gdBusy = false, gdQuiet23 = false;
 const gdLS = (k, v) => { try{ if(v === undefined) return localStorage.getItem('mn2-gd-' + k); if(v === null) localStorage.removeItem('mn2-gd-' + k); else localStorage.setItem('mn2-gd-' + k, String(v)); }catch(_){ return null; } };
 function gdPlug(){ const C = window.Capacitor; if(!C || !(C.isNativePlatform && C.isNativePlatform())) return null; return (C.Plugins && C.Plugins.SocialLogin) || null; }
 const gdOn = () => gdLS('on') === '1' && !!gdPlug();
 function gdInfo(){ if(!gdPlug()) return T('갤럭시 앱에서 돼요'); if(gdLS('on') !== '1') return T('꺼짐'); const er = gdLS('err'); if(er) return TT`안 됨 · ${er}`; const t = +gdLS('at') || 0; if(!t) return T('켜짐 · 아직 안 올림'); const d = new Date(t); return TT`켜짐 · 마지막 ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
-async function gdLogin(){   /* 구글 계정 확인 (한 번 고른 계정은 다음부터 거의 바로 넘어감). 토큰은 저장하지 않고 앱이 켜져 있는 동안만 씀 */
+async function gdLogin(quiet){   /* 구글 계정 확인 (한 번 고른 계정은 다음부터 거의 바로 넘어감). 토큰은 저장하지 않고 앱이 켜져 있는 동안만 씀 */
   if(gdTok && Date.now() < gdTokExp - 60000) return gdTok;
   const S = gdPlug(); if(!S) throw new Error(T('이 기기에서는 아직 안 돼요'));
   if(!gdInited){ await S.initialize({google: {webClientId: GD_CID, mode: 'online'}}); gdInited = true; }
-  const r = await S.login({provider: 'google', options: {scopes: [GD_SCOPE], style: 'standard', filterByAuthorizedAccounts: false}});   /* 12.17: 처음 연결하는 계정도 고르는 창이 뜨게 (기본값은 '전에 허용한 계정만'이라 처음엔 바로 취소로 끝남) */ const o = (r && r.result) || r || {};
+  const r = await S.login({provider: 'google', options: quiet ? {scopes: [GD_SCOPE], style: 'bottom', filterByAuthorizedAccounts: true, autoSelectEnabled: true} : {scopes: [GD_SCOPE], style: 'standard', filterByAuthorizedAccounts: false}});   /* 12.23: 자동 올리기는 창을 띄우지 않는 조용한 로그인(전에 허용한 계정만, 자동 선택) */   /* 12.17: 처음 연결하는 계정도 고르는 창이 뜨게 (기본값은 '전에 허용한 계정만'이라 처음엔 바로 취소로 끝남) */ const o = (r && r.result) || r || {};
   const at = o.accessToken; const tok = typeof at === 'string' ? at : at && (at.token || at.accessToken);
   if(!tok) throw new Error(T('구글 연결이 안 됐어요'));
   gdTok = tok; let ex = at && at.expires; ex = ex ? (typeof ex === 'number' ? ex : Date.parse(ex)) : 0; gdTokExp = ex && ex > Date.now() ? ex : Date.now() + 50*60*1000;
   try{ const em = o.profile && o.profile.email; if(em) gdLS('mail', em); }catch(_){}
   return tok; }
 async function gdFetch(path, opt = {}, again = true){
-  const tok = await gdLogin(); const h = Object.assign({Authorization: 'Bearer ' + tok}, opt.headers || {});
+  const tok = await gdLogin(gdQuiet23); const h = Object.assign({Authorization: 'Bearer ' + tok}, opt.headers || {});
   const r = await fetch(GD_API + path, Object.assign({}, opt, {headers: h}));
   if(r.status === 401 && again){ gdTok = null; return gdFetch(path, opt, false); }
   if(!r.ok){ let m = ''; try{ const j = await r.json(); m = j && j.error && (j.error.message || j.error.status) || ''; }catch(_){} const e = new Error(r.status === 403 && /quota|storage/i.test(m) ? T('드라이브 공간이 꽉 찼어요') : `${r.status} ${m}`.slice(0, 70)); e.status = r.status; throw e; }
@@ -14511,7 +14529,7 @@ async function gdUpload(blob, ext){   /* 하루에 한 파일 (같은 날 다시
   return up; }
 async function gdBlob(stop){ const json = await buildBackup(false, stop); if(stop && stop()) throw abStopErr(); const z = await gz(json); return {blob: z || json, ext: z ? '.json.gz' : '.json'}; }
 async function gdNow(manual){   /* manual: 사용자가 누른 것 (노트를 열어도 계속) */
-  if(gdBusy || !lib.notes.length) return; gdBusy = true;
+  if(gdBusy || !lib.notes.length) return; gdBusy = true; gdQuiet23 = !manual;
   try{ if(manual) toast(T('구글 드라이브에 올리는 중…'), 20000);
     const stop = manual ? null : () => !!note;
     let b = null; try{ const sg = libSig(); let h = 0; for(let i=0;i<sg.length;i++) h = (h*31 + sg.charCodeAt(i)) | 0; if(abBlob16 && abBlob16.sig === String(h)) b = abBlob16; }catch(_){}
@@ -14519,12 +14537,12 @@ async function gdNow(manual){   /* manual: 사용자가 누른 것 (노트를 �
     await gdUpload(b.blob, b.ext); abBlob16 = null; b = null;   /* 12.17: 올린 뒤 백업 덩어리를 메모리에서 비움 */
     if(manual) toast(T('구글 드라이브에 올렸어요 · 드라이브 > 수학노트 백업 폴더'), 3200);
     else if(gdLS('low') === '1') toast(T('구글 드라이브 공간이 얼마 안 남았어요 · 사진·메일을 정리하거나 공간을 늘려 주세요'), 4000);
-  }catch(e){ if(e && e.abStop){ gdBusy = false; return; }
+  }catch(e){ if(e && e.abStop){ gdBusy = false; gdQuiet23 = false; return; }
     const raw = String(e && (e.message || e.errorMessage) || e), code = String(e && e.code || '');
     const cancel = code === 'USER_CANCELLED' || /cancel/i.test(raw);
     const m = (cancel ? T('계정 확인이 취소됨') + ' · ' : '') + (code && code !== 'undefined' ? code + ' ' : '') + raw.slice(0, 110);   /* 12.17: 진짜 이유를 그대로 보여 줌 */
-    gdLS('err', m); if(manual || (e && e.full)) toast(e && e.full ? T('구글 드라이브 공간이 꽉 차서 못 올렸어요 · 공간을 비우면 다시 올라가요') : TT`구글 드라이브에 못 올렸어요 · ${m}`, 9000); }
-  gdBusy = false; }
+    gdLS('err', gdQuiet23 && !manual ? T('자동 로그인이 안 됐어요 · ‘지금 올리기’를 한 번 눌러 주세요') : m); if(manual || (e && e.full)) toast(e && e.full ? T('구글 드라이브 공간이 꽉 차서 못 올렸어요 · 공간을 비우면 다시 올라가요') : TT`구글 드라이브에 못 올렸어요 · ${m}`, 9000); }
+  gdBusy = false; gdQuiet23 = false; }
 async function gdAuto(){   /* 책장에 있을 때, 하루 한 번, 바뀐 게 있을 때만. 실패하면 그날은 다시 안 물어봄 */
   if(!gdOn() || note || gdBusy) return; const today = ymd(new Date());
   if(gdLS('err') ? gdLS('errday') === today : gdLS('day') === today) return;
