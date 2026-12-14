@@ -277,7 +277,7 @@ html.capIOS{--sat:max(env(safe-area-inset-top,0px),20px);background:#fff}html.ca
 .book.ph.first{pointer-events:auto;cursor:pointer;outline-color:rgba(242,107,33,.35)}.book.ph.first i{font-style:normal;font-size:34px;font-weight:300;color:rgba(242,107,33,.55)}
 /* 12.23: 맨 위 + 칸을 또렷하게 (주황 점선 + '새 노트'), 서재 꾸미기를 꺼도 보이게 */
 #shelf .book.ph.first{display:flex!important;outline:2px dashed var(--acc,#f26b21)!important;outline-offset:-3px;background:rgba(242,107,33,.05)!important;border-radius:14px}
-#shelf .book.ph.first .pv{flex-direction:column;gap:2px}
+#shelf .book.ph.first{position:relative;min-height:160px}#shelf .book.ph.first .pv{visibility:hidden}#shelf .book.ph.first .pv i,#shelf .book.ph.first .pv em{visibility:visible;position:absolute;left:50%;top:50%;white-space:nowrap}#shelf .book.ph.first .pv i{transform:translate(-50%,-78%)}#shelf .book.ph.first .pv em{transform:translate(-50%,55%)}   /* 12.24: '+ 새 노트'를 칸 한가운데로 */
 #shelf .book.ph.first i{font-size:40px!important;font-weight:400!important;line-height:1;color:var(--acc,#f26b21)!important}
 #shelf .book.ph.first em{font-style:normal;font-size:14px;font-weight:700;color:var(--acc,#f26b21)}
 #shelf .book.ph.first:active{background:rgba(242,107,33,.12)!important}
@@ -1491,7 +1491,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.23';
+const APP_VER = '12.24';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -5456,10 +5456,13 @@ function inDotLine(s0, cx, cy){ const R = 26/scale; let n = 0;
   return false; }
 function lineEnd(a, b){ const D = dotNear(b[0], b[1]); return D ? [D[0], D[1], b[2]] : snapAngle(a, b); }
 // S펜 버튼 지우기를 끈 경우: 아이패드처럼 펜을 대고 가만히 누르고 있으면 지우개, 떼면 다시 펜
+function inkNear24(st0, x, y){ const R = 16/scale; for(const o of P().strokes){ if(o === st0 || o.k === 'e' || !o.p || !o.p.length) continue; for(const q of densePts([o.p], 4)){ if(Math.abs(q[0] - x) < R && Math.abs(q[1] - y) < R) return true; } }
+  try{ if((P().shapes || []).some(s => s.x != null && Math.abs(s.x - x) < 40 && Math.abs(s.y - y) < 40)) return true; }catch(_){} return false; }
 function holdEraseCheck(){
   const st = stroke; if(barrelOn || !st || st.k === 'e' || st.done || st.line || st.fromBtn) return false;
   if(tool !== 'pen' && tool !== 'hi') return false;
   const a = st.p[0]; if(!st.p.every(q => Math.hypot(q[0]-a[0], q[1]-a[1]) < 6/scale)) return false;   // 대고 거의 움직이지 않음
+  if(IOS && tool === 'pen' && !inkNear24(st, a[0], a[1])) return false;   /* 12.24: 아이패드 — 빈 곳을 꾹 누르면 지우개가 아니라 붙여넣기 말풍선 (글씨 위에서만 지우개) */
   const at = st.p[st.p.length-1], i = P().strokes.lastIndexOf(st); if(i >= 0) P().strokes.splice(i, 1);
   stroke = null; clearLive(); renderInk();
   drag = eraserMode === 'stroke' ? {k:'serase', n:0, hold:true, lp:at} : {k:'aerase', n:0, last:at, hold:true, lp:at};
@@ -12048,7 +12051,7 @@ function helpGuide(){
       L(`큰 그림을 끄는 동안 화면은 그대로예요. 펜이 화면 <b>위 · 아래 끝</b>에 닿으면 화면이 천천히 따라 움직여요.`, `While dragging a large item the screen stays still; it scrolls when the pen reaches the <b>top or bottom edge</b>.`)
     ]),
     sec(svg('<rect x="5" y="4" width="12" height="15" rx="2"/><path d="M9 4V3h4v1M8 9h6M8 13h6"/>'), L('붙여넣기 · 클립보드 · 요소 모음', 'Paste · Clipboard · Collection'), [
-      L(`빈 곳에 펜을 대고 움직이지 않고 <b>꾹 누르면</b> 붙여넣기 · 클립보드(최근 5개) · 요소 모음 · 메모지 추가가 떠요. 복사한 게 없으면 붙여넣기는 흐리게 나와요.`, `Hold the pen still on an empty spot for Paste · Clipboard (last 5) · Collection · Add memo.`),
+      L(`빈 곳에 펜을 대고 움직이지 않고 <b>꾹 누르면</b> 붙여넣기 · 클립보드(최근 5개) · 요소 모음 · 메모지 추가가 떠요(아이패드는 글씨 위를 꾹 누르면 지우개, 빈 곳을 꾹 누르면 이 말풍선). 복사한 게 없으면 붙여넣기는 흐리게 나와요.`, `Hold the pen still on an empty spot for Paste · Clipboard (last 5) · Collection · Add memo.`),
       L(`<b>요소 모음</b>: 올가미로 고른 것의 메뉴에서 '모음에 저장'(30개까지). 꺼낼 때는 빈 곳을 꾹 눌러 '요소 모음'을 고르고, 그림을 누르면 그 자리에 붙어요.`, `<b>Collection</b>: 'Save to collection' from the selection menu (up to 30). Hold an empty spot and choose Collection to place one.`)
     ]),
     sec(icOf('tPaint'), L('색 바꾸기', 'Recolor'), [
@@ -12189,6 +12192,7 @@ function helpGuide(){
       L(`책장 오른쪽 위 🌐 버튼을 눌러 한국어 · English 등으로 바꿔요.`, `Tap 🌐 at the top right of the bookshelf to switch languages.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.24</b>: 맨 위 <b>+ 새 노트</b> 칸의 글자를 한가운데로 맞췄어요. 아이패드에서 펜으로 <b>빈 곳을 꾹 누르면 붙여넣기</b> 말풍선이 떠요(글씨 위를 꾹 누르면 지금처럼 지우개).`, `<b>12.24</b>: New-note slot label centered; on iPad, holding the pen on an empty spot shows Paste (holding on ink still erases).`),
       L(`<b>12.23</b>: 책장 맨 위 <b>+ 새 노트 칸</b>이 주황 점선으로 또렷해지고, 서재 꾸미기를 꺼도 보여요. 아이패드에서 펜을 떼면 글씨의 꺾인 곳을 <b>부드러운 곡선</b>으로 채워요. 갤럭시 앱의 하루 한 번 드라이브 자동 백업은 이제 구글 계정 창을 띄우지 않아요(안 되면 ‘백업’ 옆 빨간 점). 아이패드 · 아이폰에서는 쓸 수 없는 ‘S펜’ 설정 칸을 숨겼어요.`, `<b>12.23</b>: Clearer New-note slot (also in plain shelf); smoother handwriting on iPad; daily Drive backup no longer pops up the Google account window; S Pen setting hidden on iPad/iPhone.`),
       L(`<b>12.22</b>: 앱을 처음 열면 <b>펜으로 쓸지 손가락으로 쓸지</b> 물어봐요. 펜을 고른 기기에서 펜 없이 손가락으로 쓰려고 하면 바로 <b>‘손가락으로 쓰기’</b>로 바꾸는 창이 떠요. 폰은 처음부터 손가락으로 써요.`, `<b>12.22</b>: First launch asks pen or finger; a quick switch appears if you try writing with a finger; phones use finger by default.`),
       L(`<b>12.21</b>: 아이패드에서 단추·노트를 누를 때 남던 <b>회색 잔상</b>을 없앴어요. 노트에서 나가면 <b>레이저 선</b>이 지워져요(책장 위에 남던 것). 레이저를 지울 때 나오는 빨간 동그라미를 작게 줄였어요.`, `<b>12.21</b>: No more gray tap flash on iPad; laser marks clear when leaving a note; smaller laser clear ring.`),
