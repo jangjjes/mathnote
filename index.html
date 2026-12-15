@@ -785,6 +785,7 @@ button{touch-action:manipulation}   /* 빠르게 두 번 눌러도 확대 동작
 /* 12.20: '전체 노트' 줄은 책장을 내려도 화면 위에 붙어 있음 (+ 새 노트 단추가 늘 보이게) */
 #shelfTitle{position:sticky;top:-18px;z-index:8;background:var(--wall,#f6efe6);margin-top:-18px!important;padding-top:14px!important;padding-bottom:10px!important;margin-bottom:6px!important;box-shadow:0 8px 10px -10px rgba(80,60,40,.35)}
 #lib.plain #shelfTitle{background:var(--bg,#f4f4f6)}
+#lib.hasTower:not(.plain) #shelfTitle{padding-left:0;margin-left:120px}@media(min-width:1000px){#lib.hasTower:not(.plain) #shelfTitle{padding-left:0;margin-left:150px}}@media(max-width:600px){#lib.hasTower:not(.plain) #shelfTitle{margin-left:0}}   /* 12.25: 붙여 둔 '전체 노트' 줄의 바탕이 캣타워를 덮지 않게 — 줄을 책장 칸 폭 안에서만 */
 
 /* 책장으로 가기: 옅은 오렌지 */
 #top #back{background:#fdebdc;color:#b4480f;box-shadow:none;border:1px solid #f8d3b6}
@@ -1491,7 +1492,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.24';
+const APP_VER = '12.25';
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
 const ansApp = () => false;   /* 10.56: 위쪽 '정답' 버튼은 없앰 — 해설 보기 안의 '정답 보기'로만 */   // 10.48: 정답지(번호 → 답 목록)로 답 보기
 window.MN_VER = APP_VER; window.mnInNote = () => !!note;   // 아이패드 자동 업데이트가 읽음 (아래 서비스워커 부분)
@@ -12192,6 +12193,7 @@ function helpGuide(){
       L(`책장 오른쪽 위 🌐 버튼을 눌러 한국어 · English 등으로 바꿔요.`, `Tap 🌐 at the top right of the bookshelf to switch languages.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.25</b>: 책장 위 <b>전체 노트</b> 줄이 왼쪽 캣타워를 가리지 않게 고쳤어요.`, `<b>12.25</b>: The shelf title bar no longer covers the cat tower on the left.`),
       L(`<b>12.24</b>: 맨 위 <b>+ 새 노트</b> 칸의 글자를 한가운데로 맞췄어요. 아이패드에서 펜으로 <b>빈 곳을 꾹 누르면 붙여넣기</b> 말풍선이 떠요(글씨 위를 꾹 누르면 지금처럼 지우개).`, `<b>12.24</b>: New-note slot label centered; on iPad, holding the pen on an empty spot shows Paste (holding on ink still erases).`),
       L(`<b>12.23</b>: 책장 맨 위 <b>+ 새 노트 칸</b>이 주황 점선으로 또렷해지고, 서재 꾸미기를 꺼도 보여요. 아이패드에서 펜을 떼면 글씨의 꺾인 곳을 <b>부드러운 곡선</b>으로 채워요. 갤럭시 앱의 하루 한 번 드라이브 자동 백업은 이제 구글 계정 창을 띄우지 않아요(안 되면 ‘백업’ 옆 빨간 점). 아이패드 · 아이폰에서는 쓸 수 없는 ‘S펜’ 설정 칸을 숨겼어요.`, `<b>12.23</b>: Clearer New-note slot (also in plain shelf); smoother handwriting on iPad; daily Drive backup no longer pops up the Google account window; S Pen setting hidden on iPad/iPhone.`),
       L(`<b>12.22</b>: 앱을 처음 열면 <b>펜으로 쓸지 손가락으로 쓸지</b> 물어봐요. 펜을 고른 기기에서 펜 없이 손가락으로 쓰려고 하면 바로 <b>‘손가락으로 쓰기’</b>로 바꾸는 창이 떠요. 폰은 처음부터 손가락으로 써요.`, `<b>12.22</b>: First launch asks pen or finger; a quick switch appears if you try writing with a finger; phones use finger by default.`),
