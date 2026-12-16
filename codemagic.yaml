@@ -1,0 +1,83 @@
+# 수학노트 아이폰·아이패드 빌드 (Codemagic) — 맥 없이 TestFlight까지
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: mathnote
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.jaewon.mathnote
+      vars:
+        APP_VERSION: "12.29"
+      node: 22
+      xcode: latest
+    scripts:
+      - name: 패키지 설치
+        script: npm install
+      - name: 아이폰용 폴더 만들기
+        script: |
+          if [ ! -d ios ]; then npx cap add ios; fi
+      - name: 아이콘 만들기
+        script: npx @capacitor/assets generate --ios
+      - name: 웹 파일 넣기
+        script: npx cap sync ios
+      - name: 앱 설정 (Info.plist)
+        script: |
+          PL=ios/App/App/Info.plist
+          PB=/usr/libexec/PlistBuddy
+          $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PL" || true
+          $PB -c "Add :NSCameraUsageDescription string 활동지를 사진으로 찍어 노트에 넣을 때 카메라를 씁니다." "$PL" || true
+          $PB -c "Add :NSPhotoLibraryUsageDescription string 사진을 노트에 넣을 때 사진 보관함을 씁니다." "$PL" || true
+          $PB -c "Add :NSPhotoLibraryAddUsageDescription string 노트를 그림으로 저장할 때 사진 보관함을 씁니다." "$PL" || true
+          $PB -c "Set :CFBundleDisplayName 수학노트" "$PL" || $PB -c "Add :CFBundleDisplayName string 수학노트" "$PL"
+          $PB -c "Add :GIDClientID string 56014166005-fq5n947l0jif61cgk87hs6qebaubeaf1.apps.googleusercontent.com" "$PL" || true
+          $PB -c "Add :CFBundleURLTypes array" "$PL" || true
+          $PB -c "Add :CFBundleURLTypes:0 dict" "$PL" || true
+          $PB -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" "$PL" || true
+          $PB -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string com.googleusercontent.apps.56014166005-fq5n947l0jif61cgk87hs6qebaubeaf1" "$PL" || true
+      - name: iCloud 설정
+        script: |
+          PL=ios/App/App/Info.plist
+          PB=/usr/libexec/PlistBuddy
+          IC=iCloud.com.jaewon.mathnote
+          $PB -c "Add :NSUbiquitousContainers dict" "$PL" || true
+          $PB -c "Add :NSUbiquitousContainers:$IC dict" "$PL" || true
+          $PB -c "Add :NSUbiquitousContainers:$IC:NSUbiquitousContainerIsDocumentScopePublic bool true" "$PL" || true
+          $PB -c "Add :NSUbiquitousContainers:$IC:NSUbiquitousContainerName string 수학노트" "$PL" || true
+          $PB -c "Add :NSUbiquitousContainers:$IC:NSUbiquitousContainerSupportedFolderLevels string Any" "$PL" || true
+          EN=ios/App/App/App.entitlements
+          rm -f "$EN"
+          $PB -c "Add :com.apple.developer.icloud-container-identifiers array" "$EN"
+          $PB -c "Add :com.apple.developer.icloud-container-identifiers:0 string $IC" "$EN"
+          $PB -c "Add :com.apple.developer.icloud-services array" "$EN"
+          $PB -c "Add :com.apple.developer.icloud-services:0 string CloudDocuments" "$EN"
+          $PB -c "Add :com.apple.developer.ubiquity-container-identifiers array" "$EN"
+          $PB -c "Add :com.apple.developer.ubiquity-container-identifiers:0 string $IC" "$EN"
+          PBX=ios/App/App.xcodeproj/project.pbxproj
+          if ! grep -q CODE_SIGN_ENTITLEMENTS "$PBX"; then
+            perl -pi -e 's/^(\s*)(PRODUCT_BUNDLE_IDENTIFIER = com\.jaewon\.mathnote;)/$1CODE_SIGN_ENTITLEMENTS = App\/App.entitlements;\n$1$2/' "$PBX"
+          fi
+          grep -c CODE_SIGN_ENTITLEMENTS "$PBX"
+          cat "$EN"
+      - name: 버전 번호
+        script: |
+          PBX=ios/App/App.xcodeproj/project.pbxproj
+          perl -pi -e "s/CURRENT_PROJECT_VERSION = [^;]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g; s/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = $APP_VERSION;/g" "$PBX"
+      - name: 서명 준비
+        script: xcode-project use-profiles
+      - name: 앱 파일(ipa) 만들기
+        script: |
+          if [ -d ios/App/App.xcworkspace ]; then
+            xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App
+          else
+            xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+          fi
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

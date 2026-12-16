@@ -1,0 +1,9 @@
+{
+  "name": "mathnote-icloud",
+  "version": "1.0.0",
+  "description": "iCloud Drive backup for Mathnote",
+  "main": "index.js",
+  "files": ["ios/Sources", "Package.swift", "MathnoteIcloud.podspec", "index.js"],
+  "capacitor": { "ios": { "src": "ios" } },
+  "peerDependencies": { "@capacitor/core": ">=8.0.0" }
+}
