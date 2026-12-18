@@ -1631,7 +1631,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.43';
+const APP_VER = '12.44';
 const EL_HIDE32 = true;   /* 12.32: 초등부는 숨겨 둠 — 지우지 않았으니 false로 바꾸면 다시 보여요 */
 try{ if(EL_HIDE32) document.documentElement.classList.add('noEl32'); }catch(_){}
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
@@ -2845,7 +2845,7 @@ function drawVenn(ctx, s, w, h){
 }
 VARIANTS.pyth = [{n:T('직각삼각형')}, {n:T('피타고라스 정리')}, {n:T('유클리드의 증명')}, {n:T('현의 그림')}, {n:T('가필드의 사다리꼴')},
   {n:T('세 변 위의 반원')}, {n:T('히포크라테스의 초승달 (반달 모양)')}, {n:T('두 정사각형으로 증명')}, {n:T('정사각형 속 네 직각삼각형')}];
-VARIANTS.pyth.order = [0, 1, 3, 7, 8, 4];   /* 11.25: 세 변 위의 반원·히포크라테스는 ①·②로 합침 */   // 유클리드의 증명은 고르기에서 뺌 (예전 노트는 그대로 보임)
+VARIANTS.pyth.order = [0, 1, 3, 8, 4];   /* 12.44: '두 정사각형으로 증명'은 현의 그림과 같아서 고르기에서 뺌 (예전 노트는 그대로 보임) */     /* 11.25: 세 변 위의 반원·히포크라테스는 ①·②로 합침 */   // 유클리드의 증명은 고르기에서 뺌 (예전 노트는 그대로 보임)
 // 수학 좌표(위쪽 +)로 만든 피타고라스 그림: polys(닫힌 다각형), lines(선), dash(점선), labels, right(직각 표시)
 function pythGeom(v, r, o){
   r = r == null ? 4/7 : r; o = o || {};
@@ -7497,7 +7497,7 @@ const GROUPS = {
   vec:    {title:T('벡터 고르기'), items:[['vcub',T('직육면체와 벡터')], ['vtet',T('사면체와 벡터')]]},
   sim:    {title:T('닮음 도형 고르기'), items:[['sim1',T('닮은 두 삼각형')], ['sim2',T('평행선과 닮음')], ['sim3',T('엇갈린 닮음 (모래시계)')], ['sim4',T('직각삼각형의 닮음')], ['sim5',T('닮은 두 사각형')], ['simP',T('평행선과 길이의 비')], ['simTrap',T('사다리꼴의 대각선과 닮음')], ['simBox',T('닮은 두 직육면체')], ['simSph',T('닮은 두 구')], ['simCyl',T('닮은 두 원기둥')], ['cutSq2',T('사각뿔을 두 조각으로')], ['cutSq3',T('사각뿔을 세 조각으로')], ['cutCo2',T('원뿔을 두 조각으로')], ['cutCo3',T('원뿔을 세 조각으로')], ['angIn',T('내각의 이등분선')], ['angEx',T('외각의 이등분선')], ['paraM',T('평행사변형 중선')]]},
   polygon:{title:T('평면도형 고르기'), items:[['circle',T('원')], ['sector',T('부채꼴')], ['rect',T('직사각형')], ['para',T('평행사변형')], ['rhombus',T('마름모')], ['triC',T('삼각형')], ['isoT',T('이등변삼각형')], ['eqT',T('정삼각형')], ['quadR',T('여러 가지 사각형의 관계')]]},
-  solid:  {title:T('입체도형 고르기'), items:[['cuboid',T('직육면체')], ['cylinder',T('원기둥')], ['frustum',T('원뿔대')], ['sphere',T('구')], ['hemi',T('반구')], ['sph4',T('구를 잘라낸 모양')], ['sph8',T('구의 위쪽을 잘라낸 모양')], ['cyl4',T('원기둥을 잘라낸 모양')], ['tetra',T('사면체')], ['ph6',T('정육면체')], ['ph8',T('정팔면체')], ['ph12',T('정십이면체')], ['ph20',T('정이십면체')], ['vcub',T('직육면체와 벡터')], ['vtet',T('사면체와 벡터')]]}
+  solid:  {title:T('입체도형 고르기'), items:[['cuboid',T('직육면체')], ['cylinder',T('원기둥')], ['frustum',T('원뿔대')], ['sphere',T('구')], ['hemi',T('반구')], ['sph4',T('구를 잘라낸 모양')], ['sph8',T('구의 위쪽을 잘라낸 모양')], ['cyl4',T('원기둥을 잘라낸 모양')], ['tetra',T('사면체')], ['ph6',T('정육면체')], ['ph8',T('정팔면체')], ['ph12',T('정십이면체')], ['ph20',T('정이십면체')]]}   /* 12.44: 벡터 그림 둘은 공간좌표 · 공간벡터로 옮김 */
 };
 const GICON = {   // 묶음 안 도형의 작은 그림
   rect:'<rect x="30" y="14" width="60" height="34" rx="1"/>', para:'<path d="M40 48L52 14H92L80 48Z"/>', rhombus:'<path d="M60 8L92 31L60 54L28 31Z"/>', triC:'<path d="M52 8L22 54H96Z"/>', paraM:'<path d="M30 52L46 12H98L82 52Z"/><path d="M46 12L90 32 M46 12L56 52" stroke-width="1.4"/>',
@@ -8898,7 +8898,7 @@ let FP_IT;
   FP.sciA = {title: '과학 고르기', items: () => [['파동과 소리', null]].concat(it(SCI, 'sci', ['wave', 'longi', 'interf', 'standing', 'beat', 'doppler', 'pendwave']), [['빛', null]], it(SCI, 'sci', ['mirror', 'refract', 'lens', 'rainbow', 'rgb']), [['힘과 운동', null]], it(SCI, 'sci', ['projectile', 'spring', 'coaster', 'cradle', 'kepler']),
     [['전기와 자기', null]], it(SCI, 'sci', ['efield', 'magnet', 'circuit', 'generator']), [['물질', null]], it(SCI, 'sci', ['atom', 'gas', 'state', 'ionic']), [['지구와 우주', null]], it(SCI, 'sci', ['solar', 'moon', 'season', 'eclipse', 'seismic', 'startrail']))};
   FP.cncA = {title: '개념 그림 고르기', note: '주황 점을 끌어 움직여요', items: () => [['함수 · 미분', null]].concat(it(ART, 'art', ['quad', 'secant', 'tangent']), it(GEO, 'geo', ['fff']), [['삼각함수', null]], it(ART, 'art', ['unit', 'sinesum']), [['벡터', null]], it(GEO, 'geo', ['vecAdd', 'proj']), it(SP3, 'sp3', ['cross']), [['도형의 방정식 · 부등식', null]], it(GEO, 'geo', ['circLine']))};   /* 11.83: 부등식의 영역과 최댓값·테일러 급수 사인곡선은 고르는 목록에서 뺌(이미 넣은 그림은 그대로 보임) */
-  FP.spV = {title: '공간좌표 · 공간벡터 고르기', note: '보라 점으로 돌려 보기', items: () => [['좌표', null]].concat(FP.coord.items, it(SP3, 'sp3', ['divide', 'symm']), [['벡터', null]], it(GEO, 'geo', ['vecAdd', 'proj']), it(SP3, 'sp3', ['cross']), [['거리', null]], it(SP3, 'sp3', ['ptPlane', 'ptLine', 'skew']), [['평면', null]], it(SP3, 'sp3', ['intercept', 'twoPlanes', 'planeLine']), [['구', null]], it(SP3, 'sp3', ['sphLine', 'tanPlane']))};   /* 11.84: 공간좌표 + 공간벡터를 한 버튼으로, 개념 그림의 벡터 그림도 여기로 */
+  FP.spV = {title: '공간좌표 · 공간벡터 고르기', note: '보라 점으로 돌려 보기', items: () => [['좌표', null]].concat(FP.coord.items, it(SP3, 'sp3', ['divide', 'symm']), [['벡터', null]], it(GEO, 'geo', ['vecAdd', 'proj']), it(SP3, 'sp3', ['cross']), [['직육면체와 벡터', null, null, null, groupIcon('vcub'), () => { closeFlys(); startShape('vcub'); }], ['사면체와 벡터', null, null, null, groupIcon('vtet'), () => { closeFlys(); startShape('vtet'); }]], [['거리', null]], it(SP3, 'sp3', ['ptPlane', 'ptLine', 'skew']), [['평면', null]], it(SP3, 'sp3', ['intercept', 'twoPlanes', 'planeLine']), [['구', null]], it(SP3, 'sp3', ['sphLine', 'tanPlane']))};   /* 11.84: 공간좌표 + 공간벡터를 한 버튼으로, 개념 그림의 벡터 그림도 여기로 */
 FP_IT = it;
 FP.trigP = {title: '삼각함수 고르기', note: '주황 점 P를 끌어 움직여요', items: () => it(ART, 'art', ['unitS', 'unitC', 'unitT'])};   /* 11.84 */
 FP.statP = {title: '확률과 통계 고르기', items: () => [['정규분포', null]].concat(FP.normal.items, [['확률', null]], FP.prob.items)};
@@ -12355,6 +12355,7 @@ function helpGuide(){
       L(`책장 오른쪽 위 🌐 버튼을 눌러 한국어 · English 등으로 바꿔요.`, `Tap 🌐 at the top right of the bookshelf to switch languages.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.44</b>: 피타고라스에서 현의 그림과 같은 <b>두 정사각형으로 증명</b>을 뺐어요. 입체도형의 <b>직육면체와 벡터 · 사면체와 벡터</b>는 <b>공간좌표 · 공간벡터</b>로 옮겼어요. 국내 여행지를 열면 바뀐 사진을 바로 확인해요.`, `<b>12.44</b>: removed a duplicate Pythagoras figure; the two vector solids moved to Space coordinates · vectors; travel photos refresh when you open the list.`),
       L(`<b>12.43</b>: <b>수업 도구</b>에도 <b>편집</b>이 생겼어요. 묶음을 꾹 눌러 끌면 순서가 바뀌고, 톡 누르면 넣고 빼요. <b>펼침</b>을 켠 묶음은 그림이 메뉴에 바로 깔려서 한 번에 넣어요. 그래프 메뉴 편집의 작은 그림이 칸 밖으로 넘치던 것을 고쳤고, <b>이차곡선</b>은 옆으로 벌어진 포물선이 먼저 나와요.`, `<b>12.43</b>: Class tools now has <b>Edit</b>: drag groups to reorder, tap to hide, and turn on <b>Unfold</b> to show a group's figures right in the menu. Fixed overflowing icons in the graph menu editor; sideways parabolas come first in Conic sections.`),
       L(`<b>12.42</b>: 툴바 <b>그래프</b>를 누르면 모든 개형이 한 화면에 3열로 나와서 바로 넣어요. 그래프 메뉴의 <b>편집</b>에서 함수 묶음을 끌어 순서를 바꾸고, 톡 눌러 넣고 빼요(처음엔 2차 · 3차 · 유리함수만 보여요). 툴바 맨 끝 점 세 개가 <b>편집</b> 글씨 단추로 바뀌었어요. <b>책장 설정</b>에서 문제은행을 켜고 꺼요. 펜으로 그린 동그라미는 안에 글씨가 있어도 <b>무조건 원</b>이 되고, 잡는 것은 올가미 단추로만 해요. 촬영지 따라가기는 케이팝 데몬 헌터스 한 편만 남겼어요.`, `<b>12.42</b>: the graph menu shows every curve shape on one screen with an Edit button to reorder and hide groups; the toolbar ⋯ is now an Edit button; Question bank can be turned on in Bookshelf settings; pen circles always become circles (use the lasso button to select).`),
       L(`<b>12.41</b>: <b>국내 여행지</b> 글이 서너 배로 길어졌어요(어떤 곳인지 · 꼭 볼 것 · 이야기 · 가는 법). 남해 보리암 · 다랭이마을, 거제 외도, 영월 청령포와 장릉, 제주 해변 7곳, 천주교 성지 6곳이 새로 들어갔어요. 촬영지 따라가기는 도깨비 · 이태원 클라쓰 · 가을동화 · 케이팝 데몬 헌터스 · 왕과 사는 남자 5편이에요. 지금 132곳이에요.`, `<b>12.41</b>: travel guide texts are 3–4 times longer; new places added; 132 places and 5 film locations.`),
@@ -15536,7 +15537,13 @@ async function tpShow36(){ const el = document.querySelector('#xCard .trPh[data-
     if(r) src = URL.createObjectURL(await r.blob()); }catch(_){}
   if(!src || !el.isConnected) return;
   el.innerHTML = `<img alt="" src="${src}"><small>${T('사진')}: ${esc(row.c)}${row.l ? ' · ' + esc(row.l) : ''}</small>`; const im = el.querySelector('img'); im.onload = () => { try{ URL.revokeObjectURL(src); }catch(_){} }; }
-{ const so = storyOpen; storyOpen = function(...a){ const r = so.apply(this, a); try{ tpShow36(); }catch(_){} return r; };
+/* 12.44: 여행지를 열 때마다 서버의 사진 목록을 바로 다시 확인 (작은 목록 한 번 · 1분에 한 번까지) — PC에서 사진을 바꾸면 탭에서 바로 보임 */
+let tpAt44 = 0;
+async function tpFresh44(){ if(navigator.onLine === false || Date.now() - tpAt44 < 60000) return; tpAt44 = Date.now();
+  try{ const r = await fetch(FB_CONF.url + '/rest/v1/note_trip_photo?select=*', {headers: {apikey: FB_CONF.key, Authorization: 'Bearer ' + FB_CONF.key}}); if(!r.ok) return;
+    const o = {}; (await r.json()).forEach(z => { if(z && z.id && z.file) o[z.id] = {f: z.file, c: z.credit || '', l: z.license || ''}; });
+    const ch = JSON.stringify(o) !== JSON.stringify(TP36.rows || {}); TP36.rows = o; TP36.at = Date.now(); SS76('mn2-trip36', o); SS76('mn2-trip36t', TP36.at); if(ch) tpShow36(); }catch(_){} }
+{ const so = storyOpen; storyOpen = function(...a){ const r = so.apply(this, a); try{ tpShow36(); if(typeof stMode32 !== 'undefined' && stMode32 === 'trip') tpFresh44(); }catch(_){} return r; };
   setTimeout(tpSync36, 9000); const cl = closeNote; closeNote = async function(...a){ const r = await cl.apply(this, a); setTimeout(tpSync36, 6000); return r; }; }
 
 
