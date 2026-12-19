@@ -1665,7 +1665,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.48';
+const APP_VER = '12.49';
 const EL_HIDE32 = true;   /* 12.32: 초등부는 숨겨 둠 — 지우지 않았으니 false로 바꾸면 다시 보여요 */
 try{ if(EL_HIDE32) document.documentElement.classList.add('noEl32'); }catch(_){}
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
@@ -12441,7 +12441,7 @@ function helpGuide(){
       L(`책장 ⋮ 메뉴의 <b>책장 설정</b>에서 액자 사진 넣기 · 바꾸기 · 빼기, 책장색 선택, 반려견 · 반려묘 같이 놀기를 골라요.`, `⋮ → <b>Bookshelf settings</b>: frame photo, shelf color and pets.`),
       L(`<b>교재 · 수업 도구 · 문제은행</b>을 끄면 노트 안의 그 단추도 아예 사라져요(회색으로 남지 않아요). 사진은 이 기기에만 저장돼요.`, `Turning off Books, Class tools or Problem bank hides their buttons in notes.`),
       L(`<b>밥과 물 주기</b>(12.47): 평소에는 빈 그릇이에요. 그릇을 누르면 밥과 물이 차고, 모두 와서 밥을 10초쯤 먹고 물을 5초쯤 마신 뒤 위로 올라가 잠깐 쉬어요. 하루 세 번(아침 · 점심 · 저녁) 줄 수 있고, 먹는 동안에는 공 · 간식 · 쓰다듬기가 잠시 안 돼요.`, `<b>Feeding</b>: tap a bowl to fill food and water (3 times a day); pets eat, drink, then rest up high. Other play is paused meanwhile.`),
-      L(`<b>터그 놀이</b>(12.48): 개집 오른쪽의 밧줄을 손가락으로 잡고 끌면 강아지가 와서 물고 당겨요. 밧줄은 강아지가 뒷발로 설 만큼만 올라가요. 10초쯤 당기면 지쳐서 놓고 엎드려 쉬어요. 동물을 <b>두 번 톡톡</b> 누르면 재주를 부려요.`, `<b>Tug of war</b>: drag the rope beside the dog house. Double-tap a pet for a trick.`),
+      L(`동물을 <b>두 번 톡톡</b> 누르면 재주를 부려요.`, `Double-tap a pet for a trick.`),
       L(`<b>개껌</b>(12.47): 공 바구니 왼쪽의 뼈다귀를 누르면 강아지들이 와서 하나씩 물고 5초쯤 씹어요.`, `<b>Chew bone</b>: tap the bone left of the ball basket and the dogs chew one each.`),
       L(`<b>표지 무늬</b>(12.47): 노트의 ⋯ → 표지 바꾸기에서 색과 따로 <b>무늬 22가지</b>(모눈 · 물방울 · 체크 · 원고지 · 가죽 · 별자리 · 그래프 · 칠판 공식 등)를 골라요.`, `<b>Cover patterns</b>: pick one of 22 patterns separately from the color in Change cover.`)
     ]),
@@ -12449,7 +12449,8 @@ function helpGuide(){
       L(`책장 오른쪽 위 🌐 버튼을 눌러 한국어 · English 등으로 바꿔요.`, `Tap 🌐 at the top right of the bookshelf to switch languages.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
-      L(`<b>12.48</b>: <b>수학 이야기 · 국내 여행지</b>가 책장의 <b>읽을거리</b>로 옮겨졌어요(책장 설정에서 '읽을거리'를 켜야 단추가 나와요 · 처음엔 꺼짐). <b>수학 용어 사전</b>은 수업 도구 맨 끝에 남아요. 여행지는 <b>지역별 · 테마별</b>(과거 · 현재 · 종교 · 자연) 두 가지로 보고, 큰 창에 큰 사진으로 나와요. <b>절 15곳</b>(보문사 · 낙산사 · 향일암 · 통도사 · 송광사 · 화엄사 · 범어사 · 조계사 · 마곡사 · 선암사 · 봉정사 · 월정사 · 수덕사 · 선운사 · 전등사)이 늘었고, 데몬 헌터스 글은 <b>한양도성과 낙산공원</b>에 합쳤어요. 책장에서는 <b>터그 놀이</b>(개집 옆 밧줄을 잡고 끌기), 두 번 톡톡 하면 <b>재주</b>, 고양이 · 강아지의 새 동작(등 세우기 · 꼬리 잡기 · 오래 바라보기 · 뒷발로 조르기 · 땅 파기 · 서로 뒤쫓기 · 나란히 자기 · 코 인사)이 생겼어요.`, `<b>12.48</b>: Math stories and Korean travel moved to Bookshelf → Reading (turn on in settings); travel by region or theme with big photos; 15 temples added; tug of war, double-tap tricks and new pet moves.`),
+      L(`<b>12.49</b>: 책장의 밧줄 터그 놀이를 뺐어요.`, `<b>12.49</b>: Removed the rope tug game.`),
+      L(`<b>12.48</b>: <b>수학 이야기 · 국내 여행지</b>가 책장의 <b>읽을거리</b>로 옮겨졌어요(책장 설정에서 '읽을거리'를 켜야 단추가 나와요 · 처음엔 꺼짐). <b>수학 용어 사전</b>은 수업 도구 맨 끝에 남아요. 여행지는 <b>지역별 · 테마별</b>(과거 · 현재 · 종교 · 자연) 두 가지로 보고, 큰 창에 큰 사진으로 나와요. <b>절 15곳</b>(보문사 · 낙산사 · 향일암 · 통도사 · 송광사 · 화엄사 · 범어사 · 조계사 · 마곡사 · 선암사 · 봉정사 · 월정사 · 수덕사 · 선운사 · 전등사)이 늘었고, 데몬 헌터스 글은 <b>한양도성과 낙산공원</b>에 합쳤어요. 책장에서는 두 번 톡톡 하면 <b>재주</b>, 고양이 · 강아지의 새 동작(등 세우기 · 꼬리 잡기 · 오래 바라보기 · 뒷발로 조르기 · 땅 파기 · 서로 뒤쫓기 · 나란히 자기 · 코 인사)이 생겼어요.`, `<b>12.48</b>: Math stories and Korean travel moved to Bookshelf → Reading (turn on in settings); travel by region or theme with big photos; 15 temples added; double-tap tricks and new pet moves.`),
       L(`<b>12.47</b>: <b>국내 여행지</b>와 <b>수학 이야기</b>가 묶음 메뉴로 바뀌었어요(여행지는 대표 사진 · 작은 사진, 서울 묶음을 합쳐 14묶음). <b>수학 용어 사전</b>은 가나다 순 두 줄이에요. 단추 색이 <b>아주 연한 퍼플</b>이 되었어요. <b>표</b>를 노트 위에서 바로 고쳐요(주황 점 · 칸 고르기 · 칸 합치기). <b>표지 무늬 22가지</b>, 평면도형에 <b>반원 · 사분원</b>, <b>도형의 극한 근사 16가지</b>(모두 25가지 · 종류별로 나눔)가 생겼어요. 책갈피한 쪽을 복사하면 복사본에도 책갈피가 붙어요. 책장에서는 <b>밥과 물 주기</b>(하루 세 번) · <b>개껌</b>이 생기고, 멀리 날아가듯 뛰지 않게 했고, 강아지는 위쪽에 가끔만 올라가요.`, `<b>12.47</b>: category menus for Places and Math stories, two-column A–Z dictionary, very light purple buttons, on-page table editing, 22 cover patterns, semicircle and quarter circle, 16 new limit figures, bookmarks kept on copied pages, pet feeding and chew bone, shorter jumps.`),
       L(`<b>12.46</b>: 국내 여행지에 <b>제주 23곳</b>을 더했어요(폭포와 오름 9곳 · 숲과 마을 14곳). 모두 166곳이에요. 목록 오른쪽에 <b>스크롤 막대</b>가 생겨서 잡고 끌면 빨리 움직여요. 강화 일만위 순교자 현양동산 글을 <b>침묵의 순례지</b>라는 점을 살려 다시 썼어요.`, `<b>12.46</b>: 23 more places in Jeju (166 in all), a draggable scroll bar on the Places list, and a rewritten entry for the Ilmanwi Martyrs Garden.`),
       L(`<b>12.45</b>: 국내 여행지 <b>천주교 성지</b>에 11곳을 더했어요 — 갈매못 · 갑곶 · 공세리성당 · 나바위 · 마재 · 미리내 · 배티 · 일만위 순교자 현양동산 · 천진암 · 치명자산 · 황새바위. 모두 143곳이에요.`, `<b>12.45</b>: 11 more Catholic holy sites in Places in Korea (143 places in all).`),
@@ -13775,17 +13776,11 @@ function tugTick48(){ const T = R.tug; if(!T || !T.on) return; const d = T.d, k 
   if(!T.t0) T.t0 = RT; const el = RT - T.t0; if(el > 10){ tugEnd48(true); return; }   /* 10초쯤 당기면 지쳐서 놓아요 */
   const high = T.hy < R.FL - 28*k, pull = Math.sin(RT*5)*3*k, tx = T.hx - 30*k + pull;
   d.x += (Math.max(R.x0 + 14, tx) - d.x)*.25; d.y = R.FL; d.flip = 1; d.pose = high ? 'grabJ' : 'bow'; d.pdur = 10; d.lean = 0; }
-{ const db = drawBasket; drawBasket = function(){ db.apply(this, arguments); try{ if(!dogs().length || !R.dh) return; const X = RX, k = R.k, T = R.tug;
-    const rope = (pts) => { X.save(); X.lineCap = 'round'; X.lineJoin = 'round'; X.strokeStyle = '#B5562F'; X.lineWidth = 4.2*k; X.beginPath(); pts.forEach((q, i) => i ? X.lineTo(q[0], q[1]) : X.moveTo(q[0], q[1])); X.stroke(); X.strokeStyle = '#F1C27D'; X.lineWidth = 1.6*k; X.setLineDash([3*k, 3*k]); X.stroke(); X.restore(); };
-    const knot = (x, y) => { X.fillStyle = '#9A4426'; X.beginPath(); X.arc(x, y, 3.6*k, 0, 7); X.fill(); };
-    if(!T){ const x = ropeX48(), y = R.FL - 3*k; X.fillStyle = 'rgba(0,0,0,.1)'; X.beginPath(); X.ellipse(x, R.FL + 1, 15*k, 2.4, 0, 0, 7); X.fill(); rope([[x - 13*k, y], [x - 4*k, y - 3*k], [x + 5*k, y], [x + 13*k, y - 2*k]]); knot(x - 13*k, y); knot(x + 13*k, y - 2*k); return; }
-    const d = T.d, got = d && !d.q.length && !d.hop && T.t0; let mx, my; if(got){ [mx, my] = petHead(d); mx += -8*d.flip*k; my += 6*k; } else { mx = T.hx - 4*k; my = R.FL - 3*k; }
-    const sag = got ? 4*k : 14*k; rope([[T.hx, T.hy], [(T.hx + mx)/2, Math.max(T.hy, my) + sag], [mx, my]]); knot(T.hx, T.hy); if(got) knot(mx, my); }catch(_){} }; }
+/* 12.49: 터그 놀이(밧줄)는 뺌 */
 { const bm = ballMove; ballMove = function(cx, cy){ if(R.dragKind === 'tug'){ tugMove48(cx, cy); return; } return bm.apply(this, arguments); };
   const bu = ballUp; ballUp = function(){ if(R.dragKind === 'tug'){ tugUp48(); return; } return bu.apply(this, arguments); };
   const rb = roomBusy; roomBusy = function(){ return !!(R.tug && R.tug.on) || rb.apply(this, arguments); }; }
 { const rh0 = roomHit0; roomHit0 = function(p, e){ if(!R.cv || R.cv.style.display === 'none' || $('lib').classList.contains('hidden')) return rh0.apply(this, arguments);
-    if(!R.tug && !R.meal47 && dogs().length && R.dh && Math.abs(p.x - ropeX48()) < 18*R.k && p.y > R.FL - 16*R.k && p.y < R.FL + 8) return () => tugStart48(p);   /* 12.48: 밧줄을 잡고 끌면 터그 놀이 */
     const f = rh0.apply(this, arguments); if(!f) return f;
     const a = R.pets.find(q => q.pose !== 'house' && q.pose !== 'dhouse' && !isMov(q) && (inBody(q, p) || (() => { const [hx, hy] = petHead(q); return Math.hypot(p.x - hx, p.y - hy) < 20; })()));
     if(!a) return f; const now = performance.now(), L = R.tap48; R.tap48 = {a, t: now};
