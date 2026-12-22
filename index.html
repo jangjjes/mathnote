@@ -1693,7 +1693,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.62';
+const APP_VER = '12.63';
 const EL_HIDE32 = true;   /* 12.32: 초등부는 숨겨 둠 — 지우지 않았으니 false로 바꾸면 다시 보여요 */
 try{ if(EL_HIDE32) document.documentElement.classList.add('noEl32'); }catch(_){}
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
@@ -4013,7 +4013,8 @@ function drawStroke(ctx, st){
   if(st.k === 'e') ctx.globalCompositeOperation = 'destination-out'; else if(st.k === 'h') ctx.globalAlpha = .35;
   ctx.strokeStyle = st.c; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if(st.pt === 'c' && st.k === 'p' && /^#[0-9a-f]{6}$/i.test(st.c)){ try{ const pat = pencilPattern(ctx, st.c); if(pat){ ctx.strokeStyle = pat; ctx.fillStyle = pat; } }catch(_){} ctx.globalAlpha = .88; }
-  if(pts.length === 1){ if(st.pt !== 'c') ctx.fillStyle = st.c; ctx.beginPath(); ctx.arc(pts[0][0],pts[0][1],st.w*.7,0,7); ctx.fill(); }
+  if(st.k === 'h' && st.c2 && pts.length === 1) spDraw03(ctx, st);   /* 12.63: 그림자 형광펜 — 펜이 닿은 첫 순간에 형광펜 굵기만 한 큰 동그라미가 번쩍였다 사라지던 것. 처음부터 그림자 모양으로 */
+  else if(pts.length === 1){ if(st.pt !== 'c') ctx.fillStyle = st.c; ctx.beginPath(); ctx.arc(pts[0][0],pts[0][1],st.w*.7,0,7); ctx.fill(); }
   else if(st.d){ if(st.d === 2){ ctx.lineWidth = st.w*0.85; ctx.lineCap = 'round'; ctx.setLineDash([0.01, Math.max(4.5, st.w*2.1)]); } else { ctx.lineWidth = st.w; ctx.setLineDash([Math.max(6, st.w*3), Math.max(6, st.w*2.6)]); } ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.stroke(); }
   else if(st.k === 'h' && st.c2) spDraw03(ctx, st);
   else if(st.qm){ const g = q38Poly(pts, st.w); ctx.globalAlpha = .62; ctx.fillStyle = st.c; ctx.beginPath(); ctx.moveTo(g[0][0], g[0][1]); for(let i = 1; i < g.length; i++) ctx.lineTo(g[i][0], g[i][1]); ctx.closePath(); ctx.fill(); }   /* 12.38: 채점 표시 — 붓으로 그은 모양 */
@@ -4442,7 +4443,7 @@ function gestureEnd(){
 
 $('wrap').addEventListener('pointerdown', e => {
   if(e.target.closest('#selBar,#pasteBub')) return;
-  if(e.pointerType === 'pen' && e.pressure === 0 && !(e.buttons & 1)) return;   // 떠 있는 채로 버튼만 누른 것 (미리보기만)
+  if(e.pointerType === 'pen' && e.pressure === 0 && !(e.buttons & 1)){ popSwallow = false; return; }   // 떠 있는 채로 버튼만 누른 것 (미리보기만) · 12.63: 이때 창이 닫히면서 켜진 '첫 획 무시'가 남아 다음 획이 안 그려지던 것
   hidePasteBub();
   const [x,y] = pos(e);
   if(popSwallow){ popSwallow = false; return; }   // 굵기 창 닫는 탭은 그리지 않음
@@ -6019,7 +6020,8 @@ function drawPopPrev(){
   x.beginPath(); for(let i=0;i<=40;i++){ const px = 20 + i*(W-40)/40, py = H/2 + Math.sin(i/40*Math.PI*2)*H*0.22; i ? x.lineTo(px,py) : x.moveTo(px,py); } x.stroke();
 }
 let popSwallow = false;
-document.addEventListener('pointerdown', e => { if(!$('pop').classList.contains('hidden') && !e.target.closest('#pop') && !e.target.closest('#tPen,#tHi,#tEraser')){ closePop(); if(e.target === inkC || e.target.closest('#sbridge')) popSwallow = true; }
+document.addEventListener('pointerdown', e => { try{ if(e.pointerType === 'touch' && e.target.closest('#wrap') && (Date.now() - lastPenT < 700 || palmTouch(e))) return; }catch(_){}   /* 12.63: 펜을 쓰는 중에 종이에 닿은 손바닥으로는 열린 창을 닫지 않음 */
+  if(!$('pop').classList.contains('hidden') && !e.target.closest('#pop') && !e.target.closest('#tPen,#tHi,#tEraser')){ closePop(); if(e.target === inkC || e.target.closest('#sbridge')) popSwallow = true; }
   const open = document.querySelector('.fly:not(.hidden)');
   if(open && !e.target.closest('.fly') && !e.target.closest('#fShapes,#fMore,#tLesson,.sw,#selVar')){ closeFlys(); if(e.target === inkC || e.target.closest('#sbridge')) popSwallow = true; }
 }, true);
@@ -6240,17 +6242,17 @@ function renderOrder(){
   renderPos(); const box = $('ordTiles');
   box.innerHTML = gOrder.map(g => `<div class="oTile ${gOff.includes(g) ? 'off' : ''} ${g === 'pen' ? 'fix' : ''}" data-g="${g}"><span class="oIc">${ordIcon(g)}</span><small>${G_NAMES[g]}</small></div>`).join('');
   box.querySelectorAll('.oTile').forEach(t => {
-    let hold = null, drag = false, sx = 0, sy = 0;
-    t.addEventListener('pointerdown', e => { e.preventDefault(); sx = e.clientX; sy = e.clientY; drag = false; try{ t.setPointerCapture(e.pointerId); }catch(_){}
+    let hold = null, drag = false, sx = 0, sy = 0, mv = false;   /* 12.63: 끌려다 만 타일은 켜짐/꺼짐을 바꾸지 않음 */
+    t.addEventListener('pointerdown', e => { e.preventDefault(); sx = e.clientX; sy = e.clientY; drag = false; mv = false; try{ t.setPointerCapture(e.pointerId); }catch(_){}
       hold = setTimeout(() => { drag = true; t.classList.add('lift'); box.classList.add('dragging'); if(navigator.vibrate) try{ navigator.vibrate(15); }catch(_){} }, 320); });
-    t.addEventListener('pointermove', e => { if(!drag){ if(Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clearTimeout(hold); return; }
+    t.addEventListener('pointermove', e => { if(!drag){ if(Math.hypot(e.clientX - sx, e.clientY - sy) > 10){ clearTimeout(hold); mv = true; } return; }
       t.style.transform = `translate(${e.clientX - sx}px, ${e.clientY - sy}px) scale(1.08)`;
       t.style.visibility = 'hidden'; const under = document.elementFromPoint(e.clientX, e.clientY); t.style.visibility = '';
       const o = under && under.closest && under.closest('.oTile'); if(o && o !== t && o.parentNode === box){ const r0 = t.getBoundingClientRect(), list = [...box.children], a = list.indexOf(t), b = list.indexOf(o);
         box.insertBefore(t, a < b ? o.nextSibling : o); const r1 = t.getBoundingClientRect(); sx += r1.left - r0.left; sy += r1.top - r0.top; t.style.transform = `translate(${e.clientX - sx}px, ${e.clientY - sy}px) scale(1.08)`; } });
     const end = () => { clearTimeout(hold); if(drag){ drag = false; t.classList.remove('lift'); t.style.transform = ''; box.classList.remove('dragging');
         gOrder = [...box.children].map(x => x.dataset.g); saveOrder(); applyOrder(); layout(); return; }
-      const g = t.dataset.g; if(g === 'pen') return; gOff = gOff.includes(g) ? gOff.filter(x => x !== g) : gOff.concat(g); saveOrder(); applyOrder(); layout(); t.classList.toggle('off', gOff.includes(g)); };
+      const g = t.dataset.g; if(g === 'pen' || mv) return; gOff = gOff.includes(g) ? gOff.filter(x => x !== g) : gOff.concat(g); saveOrder(); applyOrder(); layout(); t.classList.toggle('off', gOff.includes(g)); };
     t.addEventListener('pointerup', end); t.addEventListener('pointercancel', () => { clearTimeout(hold); if(drag){ drag = false; t.classList.remove('lift'); t.style.transform = ''; box.classList.remove('dragging'); gOrder = [...box.children].map(x => x.dataset.g); saveOrder(); applyOrder(); layout(); } });
     t.addEventListener('contextmenu', e => e.preventDefault()); });
 }
@@ -6314,16 +6316,16 @@ TB.addEventListener('click', e => { if(tbSwallow){ e.stopPropagation(); e.preven
 TB.addEventListener('contextmenu', e => e.preventDefault());
 /* 11.49: 툴바 버튼 바로 눌림 — 툴바가 위아래로 밀리는(스크롤) 칸이라, 펜이 아주 조금만 움직여도 '클릭'이 취소되어 한 번에 안 눌리던 문제.
    누른 버튼에서 손을 떼면(또는 살짝 밀려 취소돼도) 움직임이 작고 짧게 누른 것이면 그 자리에서 바로 누른 것으로 처리 */
-let tbTap = null;
-TB.addEventListener('pointerdown', e => { const b = e.target.closest('button'); tbTap = b && TB.contains(b) && !b.closest('#tbGrip') ? {b, id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), m: 0} : null; }, true);
+let tbTap = null, tbEat = null;
+TB.addEventListener('pointerdown', e => { tbEat = null; const b = e.target.closest('button'); tbTap = b && TB.contains(b) && !b.closest('#tbGrip') ? {b, id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), m: 0} : null; }, true);
 TB.addEventListener('pointermove', e => { if(tbTap && e.pointerId === tbTap.id) tbTap.m = Math.max(tbTap.m, Math.hypot(e.clientX - tbTap.x, e.clientY - tbTap.y)); }, true);
 ['pointerup', 'pointercancel'].forEach(ev => TB.addEventListener(ev, e => { const T0 = tbTap; tbTap = null;
   if(!T0 || e.pointerId !== T0.id || tbDrag || tbSwallow) return;
   const m = Math.max(T0.m, Math.hypot(e.clientX - T0.x, e.clientY - T0.y)), dt = Date.now() - T0.t;
-  if(m > 16 || dt > 420 || T0.b.disabled) return;
+  if(m > 16 || dt > 600 || T0.b.disabled) return;   /* 12.63: 0.42초 → 0.6초 (다른 단추와 같게) */
   if(ev === 'pointerup'){ const u = document.elementFromPoint(e.clientX, e.clientY); if(u && !T0.b.contains(u) && m > 4) return; }
-  T0.b._fast = Date.now(); T0.b.click(); T0.b._fast = Date.now(); }, true));   /* 12.62: 처리가 끝난 뒤부터 셈 */
-TB.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if(e.isTrusted && b && b._fast && Date.now() - b._fast < 800){ b._fast = 0; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  tbEat = {t: Date.now(), x: e.clientX, y: e.clientY}; const E0 = tbEat; T0.b.click(); if(tbEat === E0) tbEat.t = Date.now(); }, true));   /* 12.62: 처리가 끝난 뒤부터 셈 · 12.63: 단추 표시(_fast) 대신 화면 자리로 기억 — 굵기 단추처럼 누르면 새로 그려지는 단추에서 늦은 클릭이 한 번 더 눌리던 것(굵기 조절 창이 뜸) */
+TB.addEventListener('click', e => { const E = tbEat; if(!E || !e.isTrusted) return; tbEat = null; if(Date.now() - E.t < 700 && Math.hypot((e.clientX || E.x) - E.x, (e.clientY || E.y) - E.y) < 40){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 /* 12.58: 앱 전체 펜 단추 한 번에 눌리기 — 툴바(11.49)와 같은 방식을 모든 창·메뉴·답 줄로 넓힘.
    펜으로 단추를 누르고 0.6초 안에, 16px 안에서 떼면 그 자리에서 바로 누른 것으로 처리(스크롤되는 창에서 클릭이 취소되던 문제).
    그 뒤에 탭이 늦게 보내는 진짜 클릭은 단추가 아니라 화면 기준으로 한 번만 버림(답 줄이 다시 그려져도 ① 이 다시 꺼지지 않게). 누를 때마다 기록을 새로 잡음 */
@@ -12365,16 +12367,16 @@ function g42EditOpen(){ closeFlys(); let box = $('g42Box');
 function g42EditClose(){ const b = $('g42Box'); if(b) b.classList.add('hidden'); g42Render(); }
 function g42Tiles(){ const box = $('g42Tiles');
   box.innerHTML = g42Ord.map(g => `<div class="oTile ${g42Off.includes(g) ? 'off' : ''}" data-g="${g}"><span class="oIc">${g42Icon(g42Items(g)[0]).replace('<canvas class="fpC"></canvas>', groupIcon('explog'))}</span><small>${G42_NAME[g]}</small></div>`).join('');
-  box.querySelectorAll('.oTile').forEach(t => { let hold = null, drag = false, sx = 0, sy = 0;
+  box.querySelectorAll('.oTile').forEach(t => { let hold = null, drag = false, sx = 0, sy = 0, mv = false;
     const fin = () => { drag = false; t.classList.remove('lift'); t.style.transform = ''; box.classList.remove('dragging'); g42Ord = [...box.children].map(x => x.dataset.g); g42Save(); };
-    t.addEventListener('pointerdown', e => { e.preventDefault(); sx = e.clientX; sy = e.clientY; drag = false; try{ t.setPointerCapture(e.pointerId); }catch(_){}
+    t.addEventListener('pointerdown', e => { e.preventDefault(); sx = e.clientX; sy = e.clientY; drag = false; mv = false; try{ t.setPointerCapture(e.pointerId); }catch(_){}
       hold = setTimeout(() => { drag = true; t.classList.add('lift'); box.classList.add('dragging'); if(navigator.vibrate) try{ navigator.vibrate(15); }catch(_){} }, 320); });
-    t.addEventListener('pointermove', e => { if(!drag){ if(Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clearTimeout(hold); return; }
+    t.addEventListener('pointermove', e => { if(!drag){ if(Math.hypot(e.clientX - sx, e.clientY - sy) > 10){ clearTimeout(hold); mv = true; } return; }
       t.style.transform = `translate(${e.clientX - sx}px, ${e.clientY - sy}px) scale(1.08)`;
       t.style.visibility = 'hidden'; const under = document.elementFromPoint(e.clientX, e.clientY); t.style.visibility = '';
       const o = under && under.closest && under.closest('.oTile'); if(o && o !== t && o.parentNode === box){ const r0 = t.getBoundingClientRect(), list = [...box.children], a = list.indexOf(t), b = list.indexOf(o);
         box.insertBefore(t, a < b ? o.nextSibling : o); try{ t.setPointerCapture(e.pointerId); }catch(_){} const r1 = t.getBoundingClientRect(); sx += r1.left - r0.left; sy += r1.top - r0.top; t.style.transform = `translate(${e.clientX - sx}px, ${e.clientY - sy}px) scale(1.08)`; } });
-    t.addEventListener('pointerup', () => { clearTimeout(hold); if(drag){ fin(); return; } const g = t.dataset.g; g42Off = g42Off.includes(g) ? g42Off.filter(x => x !== g) : g42Off.concat(g); g42Save(); t.classList.toggle('off', g42Off.includes(g)); });
+    t.addEventListener('pointerup', () => { clearTimeout(hold); if(drag){ fin(); return; } if(mv) return; const g = t.dataset.g; g42Off = g42Off.includes(g) ? g42Off.filter(x => x !== g) : g42Off.concat(g); g42Save(); t.classList.toggle('off', g42Off.includes(g)); });
     t.addEventListener('pointercancel', () => { clearTimeout(hold); if(drag) fin(); }); t.addEventListener('contextmenu', e => e.preventDefault()); }); }
 g42Render();
 markGView();
@@ -12630,6 +12632,7 @@ function helpGuide(){
       L(`메뉴와 단추는 6개 언어로 나와요. <b>수학 이야기 · 국내 여행지 · 수학 용어 사전</b>의 본문은 English · 日本語 · 繁體中文에서 그 말로 나오고, 🔊 읽어 주기도 그 말로 읽어요. 번역 본문은 앱을 가볍게 하려고 <b>처음 한 번 인터넷에서 받아</b> 탭에 저장해요(그 뒤로는 인터넷 없이도 보여요). 도움말은 한국어 밖에는 영어로 나와요.`, `Menus come in 6 languages. Stories, travel places and the math dictionary are translated into English, Japanese and Traditional Chinese, and read aloud in that language. Help is in English for non-Korean languages.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.63</b>: 그림자 형광펜을 그을 때 처음에 번쩍이던 것을 고쳤어요. 손바닥이 먼저 닿아 있어도 펜 글씨가 끊기지 않아요. 툴바 단추가 펜으로 더 잘 눌리고, 굵기를 한 번 눌렀는데 굵기 조절 창이 뜨던 것을 고쳤어요. 펜을 쓰는 중에는 손바닥이 닿아도 열린 설정 창이 닫히지 않아요. 편집 창에서 타일을 끌려다 말면 켜짐·꺼짐이 바뀌지 않아요.`, `<b>12.63</b>: Fixed the flash at the start of a shadow highlighter stroke. Pen writing no longer breaks when your palm touches first. Toolbar buttons respond better to the pen, and tapping a width once no longer opens the width window. Open settings windows stay open when your palm touches the paper while using the pen. In edit windows, a tile you started to drag no longer toggles on/off.`),
       L(`<b>12.62</b>: 위쪽 <b>수업 도구</b>가 펜으로 바로 열려요(전엔 1초쯤 멈췄다가 다시 닫히기도 했어요). 수업 도구 그림의 점선을 더 촘촘하게, 메뉴 미리 보기는 작은 글씨를 빼고 깔끔하게 했어요. 외심 미리 보기에 외접원이 다 보여요. 조합 공식 정리는 검정 글씨로, r 범위는 식 바로 옆에 두었어요.`, `<b>12.62</b>: <b>Class tools</b> at the top now opens right away with the pen (it used to freeze for about a second and sometimes close again). Dashed lines in class-tool figures are finer, and menu previews leave out tiny text. The circumcenter preview shows the whole circle. Combination formulas now use black text with the range of r next to each formula.`),
       L(`<b>12.61</b>: 100MB보다 큰 PDF는 교재·해설로 넣지 않게 했어요 (기기가 멈추지 않게). 스캔 해설에서 번호를 읽지 못하면 오래 붙잡지 않고 해설만 보여 줘요.`, `<b>12.61</b>: PDFs over 100 MB can no longer be added as books or solutions (to keep the device from freezing). If numbers can’t be read in scanned solutions, the solutions are simply shown instead of waiting.`),
       L(`<b>12.60</b>: 번호읽기로 만든 새 해설 PDF를 열면 '해설을 여는 중'에서 멈추던 문제를 고쳤어요.`, `<b>12.60</b>: Fixed solutions PDFs made with number reading getting stuck at 'Opening solutions…'.`),
@@ -16170,7 +16173,7 @@ $('wrap').addEventListener('pointerdown', e => {
   if(e.pointerType !== 'touch' || touches.size !== 1 || !touches.has(e.pointerId) || gesture || activeId !== null || drag || lasso || Z > 1) return;
   if(!IOS && (e.width || 0)*(e.height || 0) > 2600) return;
   gesture = {one: true, t0: Date.now(), ids: [e.pointerId]}; });
-window.addEventListener('pointerdown', e => { if(e.pointerType === 'pen' && gesture && gesture.one){ try{ gReset78(); }catch(_){} gesture = null; } }, true);
+window.addEventListener('pointerdown', e => { if(e.pointerType === 'pen' && gesture && (gesture.one || e.pressure > 0 || (e.buttons & 1))){ try{ gReset78(); }catch(_){} gesture = null; try{ if(!gesture) touches.clear(); }catch(_){} } }, true);   /* 12.63: 손바닥이 두 군데 먼저 닿아 있어도(두 손가락 동작으로 잡힘) 펜이 닿으면 바로 글씨가 이어지게 */
 function oneMove94(G){ const p = touches.get(G.ids[0]); if(!p) return; const W = $('wrap'), dx = p.x - p.x0, dy = p.y - p.y0;
   if(!G.mode){ if(Date.now() - G.t0 > 450){ G.done = true; gesture = null; return; }   // 가만히 대고 있는 손가락은 아무 일도 안 함
     const horiz = pageDir !== 'v', a = horiz ? dx : dy, o = horiz ? dy : dx;
@@ -16253,16 +16256,16 @@ async function selToMy94(){ const im = selImage94(); if(!im){ toast(T('먼저 �
   function editClose(){ const b = $('ls43Box'); if(b) b.classList.add('hidden'); render(); thPump(); }
   function tiles(){ const bx = $('ls43Tiles');
     bx.innerHTML = ord.map(k => { const e = by(k); return `<div class="oTile ${off.includes(k) ? 'off' : ''}" data-g="${k}"><small>${esc(nm(e))}</small>${e.exp ? `<span class="ls43X ${open.includes(k) ? 'on' : ''}">${T('펼침')}</span>` : ''}</div>`; }).join('');
-    bx.querySelectorAll('.oTile').forEach(t => { let hold = null, drag = false, sx = 0, sy = 0, chip = null;
+    bx.querySelectorAll('.oTile').forEach(t => { let hold = null, drag = false, sx = 0, sy = 0, chip = null, mv = false;
       const fin = () => { drag = false; t.classList.remove('lift'); t.style.transform = ''; bx.classList.remove('dragging'); ord = [...bx.children].map(x => x.dataset.g); save(); };
-      t.addEventListener('pointerdown', ev => { ev.preventDefault(); sx = ev.clientX; sy = ev.clientY; drag = false; chip = ev.target.closest && ev.target.closest('.ls43X'); try{ t.setPointerCapture(ev.pointerId); }catch(_){}
+      t.addEventListener('pointerdown', ev => { ev.preventDefault(); sx = ev.clientX; sy = ev.clientY; drag = false; mv = false; chip = ev.target.closest && ev.target.closest('.ls43X'); try{ t.setPointerCapture(ev.pointerId); }catch(_){}
         hold = setTimeout(() => { drag = true; t.classList.add('lift'); bx.classList.add('dragging'); if(navigator.vibrate) try{ navigator.vibrate(15); }catch(_){} }, 320); });
-      t.addEventListener('pointermove', ev => { if(!drag){ if(Math.hypot(ev.clientX - sx, ev.clientY - sy) > 10) clearTimeout(hold); return; }
+      t.addEventListener('pointermove', ev => { if(!drag){ if(Math.hypot(ev.clientX - sx, ev.clientY - sy) > 10){ clearTimeout(hold); mv = true; } return; }
         t.style.transform = `translate(${ev.clientX - sx}px, ${ev.clientY - sy}px) scale(1.08)`;
         t.style.visibility = 'hidden'; const under = document.elementFromPoint(ev.clientX, ev.clientY); t.style.visibility = '';
         const o = under && under.closest && under.closest('.oTile'); if(o && o !== t && o.parentNode === bx){ const r0 = t.getBoundingClientRect(), list = [...bx.children], a = list.indexOf(t), b = list.indexOf(o);
           bx.insertBefore(t, a < b ? o.nextSibling : o); try{ t.setPointerCapture(ev.pointerId); }catch(_){} const r1 = t.getBoundingClientRect(); sx += r1.left - r0.left; sy += r1.top - r0.top; t.style.transform = `translate(${ev.clientX - sx}px, ${ev.clientY - sy}px) scale(1.08)`; } });
-      t.addEventListener('pointerup', () => { clearTimeout(hold); if(drag){ fin(); return; } const k = t.dataset.g;
+      t.addEventListener('pointerup', () => { clearTimeout(hold); if(drag){ fin(); return; } if(mv) return; const k = t.dataset.g;
         if(chip && !off.includes(k)){ open = open.includes(k) ? open.filter(x => x !== k) : open.concat(k); save(); chip.classList.toggle('on', open.includes(k)); return; }
         off = off.includes(k) ? off.filter(x => x !== k) : off.concat(k); save(); t.classList.toggle('off', off.includes(k)); });
       t.addEventListener('pointercancel', () => { clearTimeout(hold); if(drag) fin(); }); t.addEventListener('contextmenu', ev => ev.preventDefault()); }); }
