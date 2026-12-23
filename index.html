@@ -1705,7 +1705,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.66';
+const APP_VER = '12.67';
 const EL_HIDE32 = true;   /* 12.32: 초등부는 숨겨 둠 — 지우지 않았으니 false로 바꾸면 다시 보여요 */
 try{ if(EL_HIDE32) document.documentElement.classList.add('noEl32'); }catch(_){}
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
@@ -6335,13 +6335,28 @@ TB.addEventListener('click', e => { if(tbSwallow){ e.stopPropagation(); e.preven
 TB.addEventListener('contextmenu', e => e.preventDefault());
 /* 11.49: 툴바 버튼 바로 눌림 — 툴바가 위아래로 밀리는(스크롤) 칸이라, 펜이 아주 조금만 움직여도 '클릭'이 취소되어 한 번에 안 눌리던 문제.
    누른 버튼에서 손을 떼면(또는 살짝 밀려 취소돼도) 움직임이 작고 짧게 누른 것이면 그 자리에서 바로 누른 것으로 처리 */
+/* 12.67: 펜으로 스크롤하다 단추(노트의 ⋯ 메뉴 등)가 눌리던 것.
+   ① 화면이 스크롤되는 중(0.2초 안)에 댄 펜은 '멈추려고 댄 것'이라 빠른 누름으로 치지 않음.
+   ② 브라우저가 스크롤로 넘겨받아 취소(pointercancel)된 누름은 바로 누르지 않고, 펜을 뗄 때(touchend)까지 기다려서
+      펜이 16px 넘게 움직였거나 화면이 12px 넘게 스크롤됐거나 0.6초가 넘었으면 버림. 가만히 톡 누른 것만 누름으로 침. */
+let penScrT67 = 0, penWait67 = null; document.addEventListener('scroll', () => { penScrT67 = Date.now(); }, {capture: true, passive: true});
+const scrSnap67 = el => { const a = []; for(let p = el, i = 0; p && p.nodeType === 1 && i < 14; p = p.parentElement, i++) a.push([p, p.scrollTop, p.scrollLeft]); return a; };
+const scrMoved67 = a => a.reduce((d, q) => Math.max(d, Math.abs(q[0].scrollTop - q[1]), Math.abs(q[0].scrollLeft - q[2])), 0);
+function penHold67(W){ if(penWait67) clearTimeout(penWait67.to); penWait67 = W; W.lx = W.x; W.ly = W.y; W.to = setTimeout(() => { if(penWait67 !== W) return; if(W.touch) W.to = setTimeout(() => { if(penWait67 === W) penWait67 = null; }, 700); else penDone67(W); }, 200); }   /* 터치 신호가 안 오는 기기는 0.2초 뒤 스크롤 거리만 보고 판단 */
+function penDone67(W){ if(penWait67 === W) penWait67 = null; clearTimeout(W.to); if(W.m > 16 || Date.now() - W.t > 650 || scrMoved67(W.scr) > 12 || !W.ok()) return; W.fire(); }
+const penTouch67 = (e, end) => { const W = penWait67; if(!W) return; let t = null, best = 80; for(const q of e.changedTouches || []){ const d = Math.hypot(q.clientX - W.lx, q.clientY - W.ly); if(d < best){ best = d; t = q; } } if(!t) return;   /* 펜 자리에서 먼 터치(손바닥)는 무시 */
+  W.touch = 1; W.lx = t.clientX; W.ly = t.clientY; W.m = Math.max(W.m, Math.hypot(t.clientX - W.x, t.clientY - W.y)); if(end) penDone67(W); };
+document.addEventListener('touchmove', e => penTouch67(e, false), {capture: true, passive: true});
+['touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, e => penTouch67(e, true), {capture: true, passive: true}));
 let tbTap = null, tbEat = null;
-TB.addEventListener('pointerdown', e => { tbEat = null; const b = e.target.closest('button'); tbTap = b && TB.contains(b) && !b.closest('#tbGrip') ? {b, id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), m: 0} : null; }, true);
+TB.addEventListener('pointerdown', e => { tbEat = null; if(penWait67){ clearTimeout(penWait67.to); penWait67 = null; } const b = e.target.closest('button'); tbTap = b && TB.contains(b) && !b.closest('#tbGrip') && !(e.pointerType === 'pen' && Date.now() - penScrT67 < 200) ? {b, id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), m: 0, scr: scrSnap67(b)} : null; }, true);
 TB.addEventListener('pointermove', e => { if(tbTap && e.pointerId === tbTap.id) tbTap.m = Math.max(tbTap.m, Math.hypot(e.clientX - tbTap.x, e.clientY - tbTap.y)); }, true);
 ['pointerup', 'pointercancel'].forEach(ev => TB.addEventListener(ev, e => { const T0 = tbTap; tbTap = null;
   if(!T0 || e.pointerId !== T0.id || tbDrag || tbSwallow) return;
   const m = ev === 'pointercancel' ? T0.m : Math.max(T0.m, Math.hypot(e.clientX - T0.x, e.clientY - T0.y)), dt = Date.now() - T0.t;   /* 12.64: 취소 신호는 자리가 0,0으로 올 수 있어 움직인 거리만 봄 */
   if(m > 16 || dt > 600 || T0.b.disabled) return;   /* 12.63: 0.42초 → 0.6초 (다른 단추와 같게) */
+  if(scrMoved67(T0.scr) > 12) return;   /* 12.67: 툴바가 스크롤됐으면 누름이 아님 */
+  if(ev === 'pointercancel'){ penHold67({x: T0.x, y: T0.y, t: T0.t, m, scr: T0.scr, ok: () => T0.b.isConnected && !T0.b.disabled && !tbDrag && !tbSwallow, fire: () => { tbEat = {t: Date.now(), x: T0.x, y: T0.y}; const E0 = tbEat; T0.b.click(); if(tbEat === E0) tbEat.t = Date.now(); }}); return; }   /* 12.67: 취소된 누름은 펜을 뗄 때 판단 */
   if(ev === 'pointerup'){ const u = document.elementFromPoint(e.clientX, e.clientY); if(u && !T0.b.contains(u) && m > 4) return; }
   tbEat = {t: Date.now(), x: ev === 'pointercancel' ? T0.x : e.clientX, y: ev === 'pointercancel' ? T0.y : e.clientY}; const E0 = tbEat; T0.b.click(); if(tbEat === E0) tbEat.t = Date.now(); }, true));   /* 12.62: 처리가 끝난 뒤부터 셈 · 12.63: 단추 표시(_fast) 대신 화면 자리로 기억 — 굵기 단추처럼 누르면 새로 그려지는 단추에서 늦은 클릭이 한 번 더 눌리던 것(굵기 조절 창이 뜸) */
 TB.addEventListener('click', e => { const E = tbEat; if(!E || !e.isTrusted) return; tbEat = null; if(Date.now() - E.t < 700 && Math.hypot((e.clientX || E.x) - E.x, (e.clientY || E.y) - E.y) < 40){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);
@@ -6352,15 +6367,16 @@ let penTap = null, penEat = null;
 function penTapTarget(t){ if(!t || !t.closest || t.closest('#tb, #wrap canvas, input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable=""], [contenteditable=true]') || t.tagName === 'CANVAS') return null;
   for(let el = t, i = 0; el && el !== document.body && i < 8; el = el.parentElement, i++){ if(el.matches('button, a[href], label, [role=button], [data-ch], [data-s], [data-grp], [data-fg]') || typeof el.onclick === 'function') return el.disabled ? null : el; }
   return null; }
-document.addEventListener('pointerdown', e => { penEat = null; penTap = null; if(e.pointerType !== 'pen' || e.button > 0) return; const el = penTapTarget(e.target); if(el) penTap = {el, t0: e.target, id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), m: 0}; }, true);
+document.addEventListener('pointerdown', e => { penEat = null; penTap = null; if(penWait67 && !(e.target.closest && e.target.closest('#tb'))){ clearTimeout(penWait67.to); penWait67 = null; } if(e.pointerType !== 'pen' || e.button > 0) return; if(Date.now() - penScrT67 < 200) return;   /* 12.67: 스크롤 중에 댄 펜은 멈추려는 것 */ const el = penTapTarget(e.target); if(el) penTap = {el, t0: e.target, id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), m: 0, scr: scrSnap67(e.target)}; }, true);
 document.addEventListener('pointermove', e => { if(penTap && e.pointerId === penTap.id) penTap.m = Math.max(penTap.m, Math.hypot(e.clientX - penTap.x, e.clientY - penTap.y)); }, true);
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, e => { const P = penTap; penTap = null;
   if(!P || e.pointerId !== P.id || !P.el.isConnected || P.el.disabled) return;
   const m = ev === 'pointercancel' ? P.m : Math.max(P.m, Math.hypot(e.clientX - P.x, e.clientY - P.y)), dt = Date.now() - P.t;
-  if(m > 16 || dt > 600) return;
+  if(m > 16 || dt > 600 || scrMoved67(P.scr) > 12) return;   /* 12.67: 화면이 스크롤됐으면 누름이 아님 */
   if(ev === 'pointerup' && m > 4){ const u = document.elementFromPoint(e.clientX, e.clientY); if(u && !P.el.contains(u)) return; }
-const cx = ev === 'pointercancel' ? P.x : e.clientX, cy = ev === 'pointercancel' ? P.y : e.clientY;
-  penEat = {t: Date.now(), x: cx, y: cy}; const E0 = penEat; try{ (P.t0.isConnected ? P.t0 : P.el).dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, composed: true, view: window, clientX: cx, clientY: cy, screenX: e.screenX, screenY: e.screenY, detail: 1})); }catch(_){} if(penEat === E0) penEat.t = Date.now(); }, true));   /* 12.62: 누른 일이 오래 걸려도(화면 멈춤) 늦은 진짜 클릭을 버리도록 — 시간은 처리가 끝난 뒤부터 셈 */
+  const cx = ev === 'pointercancel' ? P.x : e.clientX, cy = ev === 'pointercancel' ? P.y : e.clientY, sX = e.screenX, sY = e.screenY;
+  const fire = () => { penEat = {t: Date.now(), x: cx, y: cy}; const E0 = penEat; try{ (P.t0.isConnected ? P.t0 : P.el).dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, composed: true, view: window, clientX: cx, clientY: cy, screenX: sX, screenY: sY, detail: 1})); }catch(_){} if(penEat === E0) penEat.t = Date.now(); };
+  if(ev === 'pointercancel') penHold67({x: P.x, y: P.y, t: P.t, m, scr: P.scr, ok: () => P.el.isConnected && !P.el.disabled, fire}); else fire(); }, true));   /* 12.67: 취소된 누름은 펜을 뗄 때 판단 */   /* 12.62: 누른 일이 오래 걸려도(화면 멈춤) 늦은 진짜 클릭을 버리도록 — 시간은 처리가 끝난 뒤부터 셈 */
 document.addEventListener('click', e => { const E = penEat; if(!E || !e.isTrusted) return; penEat = null;
   if(Date.now() - E.t < 700 && Math.hypot((e.clientX || E.x) - E.x, (e.clientY || E.y) - E.y) < 40){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 const TIPS = {tbGrip:T('툴바 옮기기'), tPen:T('펜 · 한 번 더 누르면 펜 설정'), tHi:T('형광펜 · 색은 따로 골라요'), tEraser:T('지우개'), tSel:T('올가미 · 한 번 더 누르면 설정'), tPaint:T('색 바꾸기 · 한 번 더 누르면 색 고르기'), fShapes:T('그래프·도형'), tImport:T('사진·PDF 가져오기'), undo:T('되돌리기'), redo:T('다시 실행'), overview:T('전체 페이지'), fMore:T('편집 · 화면 · 배경 · 툴바 조정'), tDash:T('실선·점선 · 점선일 때 누르면 모양'), tPenType:T('펜 종류 · 누를 때마다 사인펜→볼펜→연필')};
@@ -12660,6 +12676,7 @@ function helpGuide(){
       L(`메뉴와 단추는 6개 언어로 나와요. <b>수학 이야기 · 국내 여행지 · 수학 용어 사전</b>의 본문은 English · 日本語 · 繁體中文에서 그 말로 나오고, 🔊 읽어 주기도 그 말로 읽어요. 번역 본문은 앱을 가볍게 하려고 <b>처음 한 번 인터넷에서 받아</b> 탭에 저장해요(그 뒤로는 인터넷 없이도 보여요). 도움말은 한국어가 아니면 영어로 나와요.`, `Menus come in 6 languages. Stories, travel places and the math dictionary are translated into English, Japanese and Traditional Chinese, and read aloud in that language. Help is in English for non-Korean languages.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.67</b>: 펜으로 책장이나 창을 <b>스크롤하다가</b> 노트의 ⋯ 메뉴나 단추가 눌리던 것을 고쳤어요. 스크롤 중에 댄 펜, 스크롤로 이어진 펜은 누름으로 치지 않아요.`, `<b>12.67</b>: Scrolling with the pen no longer opens a note’s ⋯ menu or presses buttons by accident.`),
       L(`<b>12.66</b>: 책장에서 노트를 여러 개 고를 때 오른쪽 위에 <b>취소</b> 단추가 생겼어요(전에는 왼쪽 위 작은 ✕).`, `<b>12.66</b>: Selecting notes on the bookshelf now shows a <b>Cancel</b> button at the top right (it used to be a small ✕ at the top left).`),
       L(`<b>12.65</b>: 영어 화면에서 한국어로 남던 단추·설정 글자를 고쳤어요. 고양이·강아지: 노트 여러 개를 고를 때 동물 뒤의 단추가 안 눌리던 것, 손가락으로 두 번 톡톡 해도 재주가 안 나오던 것, 강아지가 옆에 앉아 있으면 공을 못 꺼내던 것을 고쳤어요. ‘움직이기 끄기’를 켜면 동물은 그림으로만 있어요(눌러도 반응하지 않아요). 안내 글 몇 군데를 다듬었어요.`, `<b>12.65</b>: Buttons and settings that stayed in Korean on the English screen are now translated. Pets: buttons behind a pet now work while selecting notes, double-tap tricks work with a finger, and you can take the ball even when a dog sits by the basket. With ‘Turn off movement’ the pets are a still picture (they do not react to taps). A few guide texts were polished.`),
       L(`<b>12.64</b>: 교재 추가 창의 기본 교재 이름 단추를 없앴어요. 교재 이름을 직접 적으면 다음부터 단추로 나오고, 이미 넣어 둔 교재는 그대로예요. 쪽이 많은 노트에서 모아 보기·카톡 보내기·인쇄가 멈추지 않게 한 쪽씩 준비해요. 수업 도구의 고르기 창이 바로 열려요. 큰 교재를 열 때 메모리를 덜 써요. 오픈소스 라이선스에 글꼴 저작권 문구를 넣었어요.`, `<b>12.64</b>: Removed the default book-name buttons in Add book. Type a book name once and it becomes a button; books you already added stay. Page overview, sharing and printing now prepare pages one at a time so long notes don't freeze. Lesson-tool choice windows open right away. Large books use less memory when opened. Added font copyright notices to Open-source licenses.`),
