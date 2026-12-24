@@ -1704,7 +1704,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.68';
+const APP_VER = '12.69';
 const EL_HIDE32 = true;   /* 12.32: 초등부는 숨겨 둠 — 지우지 않았으니 false로 바꾸면 다시 보여요 */
 try{ if(EL_HIDE32) document.documentElement.classList.add('noEl32'); }catch(_){}
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
@@ -3545,7 +3545,7 @@ function drawBg(ctx, bg, w, h){
   } else if(bg === 'lined'){
     ctx.strokeStyle='#cfd9e6'; ctx.lineWidth=1; const lg = lineG || 40;
     for(let y=2*lg;y<=h;y+=lg){ ctx.beginPath(); ctx.moveTo(0,y+.5); ctx.lineTo(w,y+.5); ctx.stroke(); }
-    ctx.strokeStyle='#f3b4b4'; ctx.beginPath(); ctx.moveTo(90.5,0); ctx.lineTo(90.5,h); ctx.stroke();
+    ctx.strokeStyle='#f3b4b4'; ctx.beginPath(); ctx.moveTo(198.5,0); ctx.lineTo(198.5,h); ctx.stroke();   /* 12.69: 빨간 세로줄이 왼쪽에 너무 붙어 있어 왼쪽 여백을 2.2배로 (90 → 198) */
   } else if(bg === 'dots'){
     const m = 14, nx = Math.max(1, Math.floor((w - 2*m) / g)), ny = Math.max(1, Math.floor((h - 2*m) / g));
     const x0 = Math.round((w - nx*g) / 2), y0 = Math.round((h - ny*g) / 2);
@@ -11788,7 +11788,7 @@ function drawBgX(ctx, bg, w, h, raw, g){
 const BG_COLORS2 = [['#fff4d6', '연노랑'], ['#fde2cc', '살구'], ['#e6f4f1', '민트'], ['#d8ecff', '하늘'], ['#eef0f3', '연회색'], ['#dde3ea', '회색'], ['#fff0f6', '벚꽃'], ['#f3f0e6', '종이']];
 let bcCustom = ''; try{ bcCustom = localStorage.getItem('mn2-bccustom') || ''; }catch(_){}
 let bgIcon = k => { const S = (d, x) => `<svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><rect x="1" y="1" width="38" height="26" rx="3" fill="#fff" stroke="#cbd5e1"/>${d}</svg>`, l = 'stroke="#94a3b8" stroke-width="1"', b = 'stroke="#475569" stroke-width="1.4"';
-  return S({grid: `<path d="M8 1v26M16 1v26M24 1v26M32 1v26M1 8h38M1 15h38M1 22h38" ${l}/>`, lined: `<path d="M3 8h34M3 14h34M3 20h34" ${l}/><path d="M9 1v26" stroke="#f3b4b4"/>`, dots: `<g fill="#94a3b8"><circle cx="9" cy="8" r="1"/><circle cx="17" cy="8" r="1"/><circle cx="25" cy="8" r="1"/><circle cx="33" cy="8" r="1"/><circle cx="9" cy="16" r="1"/><circle cx="17" cy="16" r="1"/><circle cx="25" cy="16" r="1"/><circle cx="33" cy="16" r="1"/><circle cx="9" cy="23" r="1"/><circle cx="17" cy="23" r="1"/><circle cx="25" cy="23" r="1"/><circle cx="33" cy="23" r="1"/></g>`, blank: '',
+  return S({grid: `<path d="M8 1v26M16 1v26M24 1v26M32 1v26M1 8h38M1 15h38M1 22h38" ${l}/>`, lined: `<path d="M3 8h34M3 14h34M3 20h34" ${l}/><path d="M7.5 1v26" stroke="#f3b4b4"/>`, dots: `<g fill="#94a3b8"><circle cx="9" cy="8" r="1"/><circle cx="17" cy="8" r="1"/><circle cx="25" cy="8" r="1"/><circle cx="33" cy="8" r="1"/><circle cx="9" cy="16" r="1"/><circle cx="17" cy="16" r="1"/><circle cx="25" cy="16" r="1"/><circle cx="33" cy="16" r="1"/><circle cx="9" cy="23" r="1"/><circle cx="17" cy="23" r="1"/><circle cx="25" cy="23" r="1"/><circle cx="33" cy="23" r="1"/></g>`, blank: '',
     axgrid: `<path d="M8 1v26M16 1v26M24 1v26M32 1v26M1 8h38M1 21h38" ${l}/><path d="M3 15h34M20 26V3" ${b}/>`, staff: `<path d="M4 6h32M4 9h32M4 12h32M4 15h32M4 18h32" ${l}/>`, cornell: `<path d="M3 7h34M13 7v14M3 21h34" ${b}/><path d="M15 11h21M15 15h21" ${l}/>`,
     manu: `<path d="M4 5h32v8H4zM4 16h32v8H4z" stroke="#e59a9a" fill="none"/><path d="M12 5v8M20 5v8M28 5v8M12 16v8M20 16v8M28 16v8" stroke="#e59a9a"/>`, split: `<path d="M8 1v26M16 1v26M30 1v26M1 8h38M1 15h38M1 22h38" ${l}/><path d="M22 1v26" ${b}/>`,
     pday: `<path d="M3 6h34" ${b}/><path d="M3 10h20M3 14h20M3 18h20M3 22h20M23 6v20" ${l}/><path d="M26 11h4v4h-4zM26 18h4v4h-4z" ${l}/>`, pweek: `<path d="M3 6h34" ${b}/><path d="M3 9h16v5H3zM21 9h16v5H21zM3 16h16v5H3zM21 16h16v5H21z" ${l} fill="none"/>`,
@@ -12692,6 +12692,7 @@ function helpGuide(){
       L(`메뉴와 단추는 7개 언어로 나와요. <b>수학 이야기 · 국내 여행지 · 수학 용어 사전</b>의 본문은 English · 日本語 · 繁體中文에서 그 말로 나오고, 🔊 읽어 주기도 그 말로 읽어요. 번역 본문은 앱을 가볍게 하려고 <b>처음 한 번 인터넷에서 받아</b> 탭에 저장해요(그 뒤로는 인터넷 없이도 보여요). 도움말은 한국어가 아니면 영어로 나와요.`, `Menus and buttons come in 7 languages. <b>Math stories · Places in Korea · Math dictionary</b> are translated into English, Japanese and Traditional Chinese and are <b>downloaded once</b>. Help is shown in English for every language except Korean.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.69</b>: 줄노트 배경의 빨간 세로줄을 오른쪽으로 옮겼어요(왼쪽 여백이 2.2배로 넓어져요).`, `<b>12.69</b>: On the lined background, the red margin line moved to the right (the left margin is now 2.2 times wider).`),
       L(`<b>12.68</b>: 레이저 '남기기' 선이 종이에 붙어서 쪽을 밀거나 스크롤·확대할 때 같이 움직이고, 펜 같은 다른 도구로 바꿔도 남아요(지우는 법은 '레이저 포인터' 칸). 도움말을 지금 앱에 맞게 처음부터 다시 썼어요('처음 켜기' · '지우개' · '읽을거리' 칸 추가). 수학 용어 사전은 책장의 읽을거리로 옮겼어요. 올가미의 '모음에 저장' 단추가 안 나오던 것을 고쳤고, 툴바 그래프 단추 이름표를 '그래프'로 바꿨어요.`, `<b>12.68</b>: Kept laser lines now stick to the paper: they move with the page when you swipe, scroll or zoom, and stay when you switch tools (see “Laser pointer” for how to remove them). Help was rewritten to match the app (new “First steps”, “Eraser” and “Reading” sections). The math dictionary moved to Reading on the bookshelf. Fixed the missing “Save to collection” button in the lasso bar, and the graph button tip now says “Graphs”.`),
       L(`<b>12.67</b>: 펜으로 책장이나 창을 <b>스크롤하다가</b> 노트의 ⋯ 메뉴나 단추가 눌리던 것을 고쳤어요. 스크롤 중에 댄 펜, 스크롤로 이어진 펜은 누름으로 치지 않아요.`, `<b>12.67</b>: Scrolling with the pen no longer opens a note’s ⋯ menu or presses buttons by accident.`),
       L(`<b>12.66</b>: 책장에서 노트를 여러 개 고를 때 오른쪽 위에 <b>취소</b> 단추가 생겼어요(전에는 왼쪽 위 작은 ✕).`, `<b>12.66</b>: Selecting notes on the bookshelf now shows a <b>Cancel</b> button at the top right (it used to be a small ✕ at the top left).`),
