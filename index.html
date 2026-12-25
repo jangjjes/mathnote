@@ -1387,6 +1387,18 @@ html.noEl32 #flyLesson .lsTabs:not(.lsSj),html.noEl32 #lsEL,html.noEl32 .bkLvBar
 #folders.tight .fItem{padding-top:7px;padding-bottom:7px;margin-bottom:2px}
 #folders.tight #fpList.inl button,#folders.tight #fpList.inl button .grip{height:34px;min-height:0}
 #folders.tight #fpList.inl button{font-size:15px}
+/* ===== 12.70 ===== */
+/* 12.70: 노트 맨 위 시계 줄(시간·날짜·배터리)을 없앰 — 아이패드는 기기 상태줄과 겹쳐 흐릿하게 두 번 보였고, 원장님이 갤럭시도 숨기기로 함. 그 줄 자리 때문에 아래로 붙였던 윗줄 단추를 가운데로 되돌림 */
+#stL,#stR{display:none!important}
+#top{align-items:center!important;padding-bottom:0!important}
+#top>button,#top>span{max-height:44px!important}
+/* 12.70: '책장' 단추 가로를 줄여 제목 칸을 넓힘 (190 → 120). 글자·높이는 그대로 */
+#top #back{min-width:120px!important;min-height:40px!important;padding:5px 18px 5px 10px!important}
+#top.tf1 #back{min-width:96px!important;padding:5px 12px 5px 8px!important}
+#top.tf2 #back,#top.tf3 #back{min-width:0!important;min-height:38px!important;padding:5px 12px 5px 6px!important}
+/* 12.70: 아이패드에서 책장을 펜으로 끌면 노트 카드 글자가 파랗게 선택되던 것 — 책장과 모든 단추는 글자 선택을 막고, 글자 넣는 칸만 허용 */
+button,#lib,#lib *{-webkit-user-select:none;user-select:none}
+#lib input,#lib textarea,#lib [contenteditable],#lib [contenteditable] *{-webkit-user-select:text;user-select:text}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 </head>
@@ -1704,7 +1716,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.69';
+const APP_VER = '12.70';
 const EL_HIDE32 = true;   /* 12.32: 초등부는 숨겨 둠 — 지우지 않았으니 false로 바꾸면 다시 보여요 */
 try{ if(EL_HIDE32) document.documentElement.classList.add('noEl32'); }catch(_){}
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
@@ -6453,7 +6465,7 @@ function renderSwatches(){
   g.classList.toggle('hiCols', tool === 'hi');
   try{ $('tPen').style.setProperty('--pc', color); }catch(_){}
   let shp = 'dot'; try{ shp = palShape; }catch(_){}   /* 10.88: 설정의 '색 모양'을 툴바 색에도 */
-  g.innerHTML = ss.slice(0, colN).map((c,i) => shp !== 'dot' && PAL_SH[shp] ? TT`<button class="sw shp ${c===cur?'on':''}" data-c="${c}" data-slot="${i}" aria-label="색 ${i+1} (길게 누르면 바꾸기)"><svg viewBox="${shp === 'cat' ? '-12 -13 24 26' : '-11.5 -11.5 23 23'}" aria-hidden="true">${PAL_SH[shp](c)}</svg></button>` : TT`<button class="sw ${c===cur?'on':''}" data-c="${c}" data-slot="${i}" style="background:${c}" aria-label="색 ${i+1} (길게 누르면 바꾸기)"></button>`).join('');
+  g.innerHTML = ss.slice(0, colN).map((c,i) => shp !== 'dot' && PAL_SH[shp] ? TT`<button class="sw shp ${c===cur?'on':''}" data-c="${c}" data-slot="${i}" aria-label="색 ${i+1} (길게 누르면 바꾸기)"><svg viewBox="${'-11.5 -11.5 23 23'}" aria-hidden="true">${PAL_SH[shp](c)}</svg></button>` : TT`<button class="sw ${c===cur?'on':''}" data-c="${c}" data-slot="${i}" style="background:${c}" aria-label="색 ${i+1} (길게 누르면 바꾸기)"></button>`).join('');
   g.querySelectorAll('.sw').forEach(b => {   /* 11.76: 꾹 누르기 대신 — 이미 고른 색을 한 번 더 누르면 그 칸 바꾸기 */
     b.addEventListener('contextmenu', e => e.preventDefault());
     b.onclick = () => { if(b.classList.contains('on')){ openColorPick(+b.dataset.slot, b); return; } closeFlys(); pickColor(b.dataset.c); };
@@ -11927,7 +11939,7 @@ try{ palKind = localStorage.getItem('mn2-palk') === 'art' ? 'art' : 'wheel'; pal
 const PAL_SH = {
   dot: c => `<circle r="12" fill="${c}"/>`,
   paw: c => `<g transform="scale(.62)"><path d="M0 -2 C6 -2 14 8 13 14 C12 19 6 18 0 18 C-6 18 -12 19 -13 14 C-14 8 -6 -2 0 -2 Z" fill="${c}"/><ellipse cx="-14" cy="-4" rx="4.2" ry="5.4" transform="rotate(-20 -14 -4)" fill="${c}"/><ellipse cx="-5.5" cy="-13" rx="4.3" ry="5.8" transform="rotate(-6 -5.5 -13)" fill="${c}"/><ellipse cx="5.5" cy="-13" rx="4.3" ry="5.8" transform="rotate(6 5.5 -13)" fill="${c}"/><ellipse cx="14" cy="-4" rx="4.2" ry="5.4" transform="rotate(20 14 -4)" fill="${c}"/></g>`,
-  cat: c => `<g transform="scale(.62) translate(-4 0)"><path d="M-9 -16 L-8.5 -27 L-2.5 -21 Q0 -21.5 2.5 -21 L8.5 -27 L9 -16 Q10 -9 4 -7 C10 -2 12 8 11 16 Q11 20 7 21 L-6 21 Q-9 20.5 -9 17 C-9.5 8 -8.5 -1 -4 -7 Q-10 -9 -9 -16 Z" fill="${c}" stroke="${c === '#ffffff' ? '#cbd5e1' : 'none'}"/><path d="M9 19 Q17 20.5 18 14 Q18.5 10.5 21 11" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="-3.6" cy="-14" r="2.4" fill="#fff"/><circle cx="3.6" cy="-14" r="2.4" fill="#fff"/><circle cx="-3.3" cy="-13.7" r="1.2" fill="#111"/><circle cx="3.9" cy="-13.7" r="1.2" fill="#111"/><path d="M-0.8 -10.6 L0.8 -10.6 L0 -9.6 Z" fill="#f472b6"/></g>`
+  cat: c => `<g transform="scale(.62)"><path d="M-16.6 -1.5 L-15.4 -18.6 Q-15 -20.6 -13.3 -19.4 L-5 -12.4 Q0 -13.6 5 -12.4 L13.3 -19.4 Q15 -20.6 15.4 -18.6 L16.6 -1.5 Q18.4 3.4 17 8 C15 14.6 8 18.4 0 18.4 C-8 18.4 -15 14.6 -17 8 Q-18.4 3.4 -16.6 -1.5 Z" fill="${c}" stroke="${c === '#ffffff' ? '#cbd5e1' : 'none'}"/><circle cx="-6.6" cy="2.6" r="3.3" fill="#fff"/><circle cx="6.6" cy="2.6" r="3.3" fill="#fff"/><circle cx="-6.2" cy="3" r="1.7" fill="#111"/><circle cx="7" cy="3" r="1.7" fill="#111"/><path d="M-1.5 8.6 L1.5 8.6 L0 10.6 Z" fill="#f472b6"/></g>`   /* 12.70: 앉은 고양이(몸통·꼬리) → 얼굴만 — 세로로 길어 보여서 */
 };
 try{ renderSwatches(); }catch(_){}
 // 색 목록 cols, 지금 색 cur → 팔레트 SVG를 el 안에 그리고, 누르면 pick(c)
@@ -11940,13 +11952,15 @@ function palRender(el, cols, cur, pick, hi){
     if(one) cols.forEach((c, i) => { const a = -Math.PI/2 + i*2*Math.PI/n; P.push([cx + 74*Math.cos(a), cy + 74*Math.sin(a)]); });
     else { const no = Math.ceil(n*0.62), ni = n - no; cols.forEach((c, i) => { const outer = i < no, k = outer ? i : i - no, m = outer ? no : ni, r = outer ? 104 : 60, a = -Math.PI/2 + k*2*Math.PI/m + (outer ? 0 : Math.PI/m); P.push([cx + r*Math.cos(a), cy + r*Math.sin(a)]); }); }
     s += `<g transform="translate(${cx} ${cy}) scale(${one ? 1.9 : 1.4})" opacity="${hi ? .8 : 1}">${PAL_SH[palShape](cur)}</g>`;
-  } else {
-    H = n <= 10 ? 220 : 270; const k = H/220;
-    s = `<g transform="scale(1 ${k})"><path d="M48 50 C120 8 268 22 290 98 C308 160 236 208 166 198 C134 193 142 166 114 166 C82 166 80 198 42 185 C4 170 0 80 48 50 Z" fill="#f3e3c6" stroke="#c9a46a" stroke-width="2"/><ellipse cx="104" cy="140" rx="17" ry="14" fill="#fff" stroke="#c9a46a" stroke-width="2"/></g>`;
-    const path = t => { const a = Math.PI*(1.04 + 1.36*t); return [163 + 106*Math.cos(a)*(1 - 0.05*Math.sin(a)), (104 + 64*Math.sin(a))*k]; };   /* 10.89: 팔레트 안쪽으로 (색이 밖으로 튀어나오지 않게) */
-    if(n <= 10) cols.forEach((c, i) => P.push(path(n === 1 ? 0.5 : i/(n - 1))));
-    else { const no = Math.ceil(n*0.6), ni = n - no; cols.forEach((c, i) => { if(i < no) P.push(path(i/(no - 1))); else { const t = (i - no)/Math.max(1, ni - 1), a = Math.PI*(1.25 + 1.2*t); P.push([178 + 70*Math.cos(a), (108 + 40*Math.sin(a))*k]); } }); }
-    if(n <= 10) s += `<rect x="150" y="${92*k}" width="62" height="40" rx="10" fill="#fff" stroke="#d9c39a"/><g transform="translate(181 ${112*k}) scale(1.2)" opacity="${hi ? .8 : 1}">${PAL_SH[palShape](cur)}</g>`;
+  } else {   /* 12.70: 화가 팔레트를 작고 단순하게 — 연보라 한 덩이 + 엄지 구멍, 가운데 흰 칸은 뺌. 색은 둘레를 따라 같은 간격으로 */
+    const many = n > 10, A = many ? 132 : 116, B = many ? 88 : 70, cx = 150, cy = B + 8; H = 2*B + 16;
+    const X = u => (cx + A*u).toFixed(1), Y = v => (cy + B*v).toFixed(1), pt = (u, v) => X(u) + ' ' + Y(v);
+    s = `<path d="M${pt(-1, -.06)} C${pt(-1, -.66)} ${pt(-.52, -1)} ${pt(.04, -1)} C${pt(.62, -1)} ${pt(1, -.6)} ${pt(1, 0)} C${pt(1, .6)} ${pt(.6, 1)} ${pt(.06, 1)} C${pt(-.14, 1)} ${pt(-.2, .9)} ${pt(-.27, .76)} C${pt(-.35, .6)} ${pt(-.52, .62)} ${pt(-.62, .72)} C${pt(-.72, .82)} ${pt(-.86, .7)} ${pt(-.93, .5)} C${pt(-.98, .34)} ${pt(-1, .14)} ${pt(-1, -.06)} Z" fill="#f6f2ff" stroke="#d6cbf5" stroke-width="1.5"/><ellipse cx="${X(-.57)}" cy="${Y(.36)}" rx="${(A*.1).toFixed(1)}" ry="${(B*.13).toFixed(1)}" fill="#fff" stroke="#d6cbf5" stroke-width="1.5"/>`;
+    const ring = (m, rx, ry, a0, a1, ox, oy) => { const N = 240, q = []; let L = 0, px = 0, py = 0;   /* 타원 둘레를 같은 길이로 나눔 (각도로 나누면 양 끝에 몰림) */
+      for(let i = 0; i <= N; i++){ const a = (a0 + (a1 - a0)*i/N)*Math.PI/180, x = cx + ox + rx*Math.cos(a), y = cy + oy + ry*Math.sin(a); if(i) L += Math.hypot(x - px, y - py); q.push([x, y, L]); px = x; py = y; }
+      const o = []; for(let k = 0, j = 0; k < m; k++){ const d = m === 1 ? L/2 : L*k/(m - 1); while(j < N && q[j + 1][2] < d) j++; o.push([q[j][0], q[j][1]]); } return o; };
+    if(!many) ring(n, A*.72, B*.62, 202, 202 + 262, 6, -2).forEach(p => P.push(p));
+    else { const no = Math.min(n, Math.max(Math.ceil(n*.62), n - 9)), ni = n - no; ring(no, A*.8, B*.72, 196, 196 + 272, 4, -1).forEach(p => P.push(p)); ring(ni, A*.44, B*.3, 200, 200 + 250, 14, -2).forEach(p => P.push(p)); }
   }
   const sc = (n > 12 ? 0.82 : 1)*(palKind === 'art' && palShape !== 'dot' ? 0.9 : 1);
   cols.forEach((c, i) => { const [x, y] = P[i], on = c.toLowerCase() === String(cur).toLowerCase();
@@ -12658,9 +12672,6 @@ function helpGuide(){
       L(`${hpIc('fMore')} → ${hpT('툴바 조정')}에서 단추를 <b>톡 눌러</b> 넣고 빼고, <b>꾹 눌러 끌어</b> 순서를 바꿔요. 툴바 자리(왼쪽 · 오른쪽 · 아래)와 <b>처음 순서로</b>도 여기 있어요. 전체 지우기 · 캡처하기 · 가져오기 · 테이프 · 글상자는 처음엔 꺼져 있어요.`, `In ${hpIc('fMore')} → ${hpT('툴바 조정')}, <b>tap</b> buttons to add or remove them and <b>long-press and drag</b> to reorder. The toolbar position and <b>reset order</b> are here too. Clear page · Capture · Import · Tape · Text box start hidden.`),
       L(`${hpIc('fMore')}에서 툴바 색 개수(3~5개), 팔레트 모양, 색 모양, 펜 굵기 단계(3~5단)도 정해요.`, `${hpIc('fMore')} also sets the number of toolbar colors (3–5), palette and swatch style, and width steps (3–5).`)
     ]),
-    sec(svg('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'), L('화면 맨 위 시간 줄', 'Status bar'), [
-      L(`노트 맨 위 작은 줄 왼쪽에 시간 · 날짜 · 요일, 오른쪽에 소리 상태(갤럭시)와 배터리(20% 이하면 빨강)가 보여요. 아이패드는 시간 · 날짜만 나와요.`, `The thin bar at the top shows time, date and weekday on the left and sound state (Galaxy) and battery (red at 20% or less) on the right. iPad shows time and date only.`)
-    ]),
     sec(svg('<path d="M4 12l16-8-6 16-3-6z"/>'), L('보내기 · 인쇄', 'Sharing · Printing'), [
       L(`책장에서 노트의 ⋯ → <b>카톡으로 보내기</b>(또는 노트를 꾹 눌러 고르고 ${hpT('카톡 보내기')})를 눌러요. <b>카톡으로 보내기</b>(쪽 그림, 한 번에 30쪽까지)나 <b>PDF 저장하기</b>(모든 쪽을 PDF 한 파일로 기기에 저장 — 표지가 맨 앞에 들어가요)를 골라요.`, `On the bookshelf use a note’s ⋯ → <b>Share</b> (or long-press notes and tap ${hpT('카톡 보내기')}). Choose <b>share as images</b> (up to 30 pages at a time) or <b>save as PDF</b> (one file on the device, cover first).`),
       L(`<b>인쇄</b>는 책장에서 노트의 ⋯ → <b>인쇄하기</b>(미리 보기에서 쪽을 골라요), 또는 노트 안 ${hpIc('fMore')} → <b>인쇄하기</b>로 해요.`, `<b>Print</b> from a note’s ⋯ → <b>Print</b> on the bookshelf (choose pages in the preview) or from ${hpIc('fMore')} → <b>Print</b> inside a note.`),
@@ -12692,6 +12703,7 @@ function helpGuide(){
       L(`메뉴와 단추는 7개 언어로 나와요. <b>수학 이야기 · 국내 여행지 · 수학 용어 사전</b>의 본문은 English · 日本語 · 繁體中文에서 그 말로 나오고, 🔊 읽어 주기도 그 말로 읽어요. 번역 본문은 앱을 가볍게 하려고 <b>처음 한 번 인터넷에서 받아</b> 탭에 저장해요(그 뒤로는 인터넷 없이도 보여요). 도움말은 한국어가 아니면 영어로 나와요.`, `Menus and buttons come in 7 languages. <b>Math stories · Places in Korea · Math dictionary</b> are translated into English, Japanese and Traditional Chinese and are <b>downloaded once</b>. Help is shown in English for every language except Korean.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.70</b>: 노트 맨 위의 시간 · 배터리 줄을 없애고 <b>책장</b> 단추를 짧게 해서 제목 칸이 넓어졌어요. <b>화가 팔레트</b>가 작고 단순해졌고, 색 모양 <b>고양이</b>는 얼굴만 나와요. 아이패드 책장에서 펜으로 끌 때 노트 카드가 파랗게 선택되던 것을 고쳤어요.`, `<b>12.70</b>: The time/battery line at the top of a note is gone and the <b>Bookshelf</b> button is shorter, so the title has more room. The <b>painter's palette</b> is smaller and simpler, and the <b>Cat</b> swatch is now just a face. Fixed note cards getting text-selected (blue) when dragging the pen on the iPad bookshelf.`),
       L(`<b>12.69</b>: 줄노트 배경의 빨간 세로줄을 오른쪽으로 옮겼어요(왼쪽 여백이 2.2배로 넓어져요).`, `<b>12.69</b>: On the lined background, the red margin line moved to the right (the left margin is now 2.2 times wider).`),
       L(`<b>12.68</b>: 레이저 '남기기' 선이 종이에 붙어서 쪽을 밀거나 스크롤·확대할 때 같이 움직이고, 펜 같은 다른 도구로 바꿔도 남아요(지우는 법은 '레이저 포인터' 칸). 도움말을 지금 앱에 맞게 처음부터 다시 썼어요('처음 켜기' · '지우개' · '읽을거리' 칸 추가). 수학 용어 사전은 책장의 읽을거리로 옮겼어요. 올가미의 '모음에 저장' 단추가 안 나오던 것을 고쳤고, 툴바 그래프 단추 이름표를 '그래프'로 바꿨어요.`, `<b>12.68</b>: Kept laser lines now stick to the paper: they move with the page when you swipe, scroll or zoom, and stay when you switch tools (see “Laser pointer” for how to remove them). Help was rewritten to match the app (new “First steps”, “Eraser” and “Reading” sections). The math dictionary moved to Reading on the bookshelf. Fixed the missing “Save to collection” button in the lasso bar, and the graph button tip now says “Graphs”.`),
       L(`<b>12.67</b>: 펜으로 책장이나 창을 <b>스크롤하다가</b> 노트의 ⋯ 메뉴나 단추가 눌리던 것을 고쳤어요. 스크롤 중에 댄 펜, 스크롤로 이어진 펜은 누름으로 치지 않아요.`, `<b>12.67</b>: Scrolling with the pen no longer opens a note’s ⋯ menu or presses buttons by accident.`),
@@ -14946,16 +14958,7 @@ $('noteName').onclick = () => { if(!note) return; const n = lib.notes.find(z => 
 function ttlOut(e){ const b = $('ttlPop'); if(b && !b.contains(e.target) && !e.target.closest('#noteName')){ const i = $('ttIn'); if(i) i.blur(); ttlClose(); } }
 function ttlClose(){ const b = $('ttlPop'); if(b) b.classList.add('hidden'); document.removeEventListener('pointerdown', ttlOut, true); }
 
-/* ---------- 12) 위 한 줄: 왼쪽 시간·날짜·요일, 오른쪽 소리·배터리 ---------- */
-{ const top = $('top'); const L = document.createElement('span'), R = document.createElement('span'); L.id = 'stL'; R.id = 'stR'; top.appendChild(L); top.appendChild(R); }
-let batt76 = null;
-try{ if(navigator.getBattery) navigator.getBattery().then(b => { batt76 = b; ['levelchange', 'chargingchange'].forEach(ev => b.addEventListener(ev, stTick)); stTick(); }).catch(() => {}); }catch(_){}
-function stTick(){ const d = new Date(), wd = LANG === 'ko' ? '일월화수목금토'[d.getDay()] : d.toLocaleDateString(navigator.language || 'en', {weekday: 'short'}), hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
-  const L = $('stL'), R = $('stR'); if(!L) return; L.textContent = `${hh}:${mm} · ${d.getMonth() + 1}/${d.getDate()} (${wd})`;
-  let snd = ''; try{ if(window.MNSound && typeof window.MNSound.mode === 'function'){ const m = String(window.MNSound.mode()); snd = m === 'silent' ? '🔇' : m === 'vibrate' ? '📳' : '🔊'; } }catch(_){}
-  let bt = ''; if(batt76){ const p = Math.round(batt76.level*100); bt = `<b class="${p <= 20 && !batt76.charging ? 'low' : ''}">${batt76.charging ? '⚡' : '🔋'}${p}%</b>`; }
-  R.innerHTML = (snd ? `<span>${snd}</span>` : '') + bt; }
-stTick(); setInterval(stTick, 20000); document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') stTick(); });
+/* ---------- 12) 위 한 줄(시간·날짜·요일, 소리·배터리): 12.70에 없앰 — 20초마다 돌던 시계와 배터리 듣기도 같이 뺌 ---------- */
 
 /* ---------- 13) 과목: 국어 · 영어 · 수학 · 과학 · 기타 — 책장 설정에서 띄울 과목을 여러 개 ---------- */
 SJ_LIST.splice(0, SJ_LIST.length, ['ko', '국어'], ['en', '영어'], ['ma', '수학'], ['sc', '과학'], ['et', '기타']);
