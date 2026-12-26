@@ -1740,7 +1740,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.72';
+const APP_VER = '12.73';
 const EL_HIDE32 = true;   /* 12.32: 초등부는 숨겨 둠 — 지우지 않았으니 false로 바꾸면 다시 보여요 */
 try{ if(EL_HIDE32) document.documentElement.classList.add('noEl32'); }catch(_){}
 // 답 보기(빠른정답 파란 답)는 10.10부터 메뉴에서 뺌 → 해설 보기만 (다시 쓰려면 true로)
@@ -4471,7 +4471,7 @@ function turnShow(d, horiz){
 }
 function turnHide(){ if(turnSt){ try{ turnSt.c.remove(); }catch(_){} turnSt = null; } }
 function turnEnd(d, horiz){
-  const T0 = turnSt, W = $('wrap'), L = horiz ? T0.r.width : T0.r.height, go1 = Math.abs(T0.v || 0) > Math.max(70, Math.min(L*0.25, 160)) && Math.sign(T0.v) === -T0.dir;   /* 11.94: 넓은 가로 화면에서도 너무 멀리 밀지 않아도 넘어감 */
+  const T0 = turnSt, W = $('wrap'), L = horiz ? T0.r.width : T0.r.height, go1 = !turnNoGo73 && Math.abs(T0.v || 0) > Math.max(70, Math.min(L*0.25, 160)) && Math.sign(T0.v) === -T0.dir;   /* 11.94: 넓은 가로 화면에서도 너무 멀리 밀지 않아도 넘어감 */
   const to = go1 ? -T0.dir*L : 0, tr = v => horiz ? `translateX(${v}px)` : `translateY(${v}px)`, ms = 170;
   const done = () => { W.style.transition = ''; T0.c.style.transition = ''; W.style.transform = ''; turnHide();
     if(go1){ turnNoAnim = true; try{ if(T0.dir > 0) nextPage(true); else prevPage(); }finally{ turnNoAnim = false; } } };
@@ -4500,8 +4500,9 @@ $('wrap').addEventListener('pointerdown', e => {
   if(e.pointerType === 'touch' && Date.now() - lastPenT < 700) return;   // S펜을 쓰는 중(떠 있을 때 포함)에 닿는 손바닥은 무시
   if(e.pointerType === 'touch'){
     if(palmTouch(e)) return;   /* 11.76: 손바닥(넓게 닿은 것)은 언제나 무시 */
-    touches.set(e.pointerId, {x0:e.clientX, y0:e.clientY, x:e.clientX, y:e.clientY});
-    if(touches.size === 2){ try{ gReset78(); }catch(_){} cancelTouchStroke(); drag = null; gesture = {}; return; }   /* 11.78: 손가락 수가 바뀌면 넘기던 화면부터 치움 */
+    touches.set(e.pointerId, {x0:e.clientX, y0:e.clientY, x:e.clientX, y:e.clientY, s0: Math.max(e.width || 0, e.height || 0)});
+    if(gesture && gesture.dead) return;   /* 12.73: 손바닥으로 본 뒤에는 손을 다 뗄 때까지 손가락 동작을 받지 않음 */
+    if(touches.size === 2){ try{ gReset78(); }catch(_){} cancelTouchStroke(); drag = null; if(gSecond73(e)) return; gesture = {}; return; }   /* 11.78: 손가락 수가 바뀌면 넘기던 화면부터 치움 */
     if(gesture) return;   /* 11.78: 한 손가락은 반응 없음 (쓰다가 손가락이 먼저 닿아 흔들리던 것 막기) */
   }
   if(RO13) return;   /* 12.13: 폰의 보기 전용 노트 */
@@ -4642,7 +4643,7 @@ $('wrap').addEventListener('pointerdown', e => {
 });
 $('wrap').addEventListener('pointermove', e => {
   lastInput = Date.now();
-  const t = touches.get(e.pointerId); if(t){ t.x = e.clientX; t.y = e.clientY; }
+  const t = touches.get(e.pointerId); if(t){ t.x = e.clientX; t.y = e.clientY; if(gesture && !gesture.dead && palmGrow73(e, t)){ gKill73(); return; } }   /* 12.73 */
   if(gesture){ if(!gesture.done) gestureMove(); return; }
   if(e.pointerId !== activeId) return;
   if(e.pointerType === 'pen' && stroke && !stroke.done && !(e.buttons & 1) && !isBarrel(e)){ endInput(e); return; }   /* 11.55: 펜을 뗐다는 신호를 놓쳐도, 떠서 움직이면 바로 선을 끝냄 (직선이 끌려가던 문제) */
@@ -12731,6 +12732,7 @@ function helpGuide(){
       L(`메뉴와 단추는 7개 언어로 나와요. <b>수학 이야기 · 국내 여행지 · 수학 용어 사전</b>의 본문은 English · 日本語 · 繁體中文에서 그 말로 나오고, 🔊 읽어 주기도 그 말로 읽어요. 번역 본문은 앱을 가볍게 하려고 <b>처음 한 번 인터넷에서 받아</b> 탭에 저장해요(그 뒤로는 인터넷 없이도 보여요). 도움말은 한국어가 아니면 영어로 나와요.`, `Menus and buttons come in 7 languages. <b>Math stories · Places in Korea · Math dictionary</b> are translated into English, Japanese and Traditional Chinese and are <b>downloaded once</b>. Help is shown in English for every language except Korean.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.73</b>: 펜을 쥔 손을 화면에 얹을 때 손가락이 먼저 닿아 쪽이 밀렸다 돌아오던 것을 고쳤어요. 한 손가락으로는 <b>빠르고 똑바르게</b> 쓸 때만 쪽이 넘어가요(두 손가락으로 미는 것은 그대로).`, `<b>12.73</b>: Fixed the page sliding and snapping back when a finger touched first as you rested your pen hand. With one finger, pages turn only on a <b>quick, straight</b> swipe (two-finger dragging works as before).`),
       L(`<b>12.72</b>: <b>문제은행</b> 창이 화면에 꽉 차게 열려요(옆을 건드려도 책장으로 나가지 않아요). 공부 모드 · 시험 모드에서 과목을 <b>고등부 · 중등부 · 초등부</b>로 나눠 골라요.`, `<b>12.72</b>: The <b>Problem bank</b> now opens full screen (touching the side no longer sends you back to the bookshelf). In Study mode and Exam mode, courses are grouped into <b>High school · Middle school · Elementary</b>.`),
       L(`<b>12.71</b>: 보라색 단추의 바탕과 테두리를 조금 더 연하게 했어요(글자는 그대로예요). 색 모양 <b>고양이</b>가 웃는 얼굴로 바뀌었어요.`, `<b>12.71</b>: Purple buttons now have a slightly lighter fill and border (the text is unchanged). The <b>cat</b> color shape is now a smiling face.`),
       L(`<b>12.70</b>: 노트 맨 위의 시간 · 배터리 줄을 없애고 <b>책장</b> 단추를 짧게 해서 제목 칸이 넓어졌어요. <b>화가 팔레트</b>가 작고 단순해졌고, 색 모양 <b>고양이</b>는 얼굴만 나와요. 아이패드 책장에서 펜으로 끌 때 노트 카드가 파랗게 선택되던 것을 고쳤어요.`, `<b>12.70</b>: The time/battery line at the top of a note is gone and the <b>Bookshelf</b> button is shorter, so the title has more room. The <b>painter's palette</b> is smaller and simpler, and the <b>Cat</b> swatch is now just a face. Fixed note cards getting text-selected (blue) when dragging the pen on the iPad bookshelf.`),
@@ -14455,10 +14457,10 @@ gestureEnd = function(){
   const d = G.horiz ? (G.dx || 0) : (G.dy || 0), other = G.horiz ? (G.dy || 0) : (G.dx || 0);
   if(turnSt){ turnEnd(d, G.horiz); return; }
   W.style.transform = '';
-  if(Math.abs(d) > 70 && Math.abs(d) > Math.abs(other)){ if(d < 0) nextPage(true); else if(cur > 0) prevPage(); }
+  if(!turnNoGo73 && Math.abs(d) > 70 && Math.abs(d) > Math.abs(other)){ if(d < 0) nextPage(true); else if(cur > 0) prevPage(); }
 };
 /* 펜이 화면 가까이 떠 있으면(호버) 손 터치는 무시 */
-window.addEventListener('pointermove', e => { if(e.pointerType === 'pen') lastPenT = Date.now(); }, true);
+window.addEventListener('pointermove', e => { if(e.pointerType === 'pen'){ lastPenT = Date.now(); if(gesture && !gesture.done && (!gesture.mode || gesture.mode === 'turn' && Math.abs(turnSt ? turnSt.v || 0 : 0) < 70) && strict73()) gKill73(); } }, true);   /* 12.73 */
 
 /* ---------- 2) 새 툴바 버튼: 테이프 · 레이저 포인터 · 도형 자동 변환 · 손가락 잠금 ---------- */
 let shapeAuto = true,   /* 11.96: 원래 펜 기능 — 늘 켜짐 */ laserC = LS76('mn2-laserc', '#ef4444');
@@ -15472,14 +15474,14 @@ gestureMove = function(){
       const horizDir = pageDir !== 'v', along = horizDir ? Math.abs(dx) >= Math.abs(dy) : Math.abs(dy) >= Math.abs(dx);
       if(Z > 1) G.mode = 'zpan';
       else if(W.classList.contains('scr') && Math.abs(dy) > Math.abs(dx)) G.mode = 'scroll';   // 쪽이 화면보다 길 때 위아래로 밀면 쪽 안에서만 움직임
-      else if(along) G.mode = 'turn';
+      else if(along){ if(strict73()){ const r73 = gTwo73(pts, horizDir); if(r73 < 0){ gKill73(); return; } if(!r73) return; G.off73 = horizDir ? dx : dy; } G.mode = 'turn'; }   /* 12.73 */
       else return;
       G.horiz = horizDir; } }
   if(G.mode === 'zoom'){ const zt = Math.max(1, Math.min(3, G.Z0*spread78(pts)/G.s0)); G.zt = zt; G.zdx = dx; G.zdy = dy; W.style.transformOrigin = `${G.fx}px ${G.fy}px`; W.style.transform = `translate(${dx}px, ${dy}px) scale(${zt/G.Z0})`; return; }
   if(G.mode === 'zpan'){ if(G.sl0 == null){ G.sl0 = W.scrollLeft; G.st0 = W.scrollTop; } W.scrollLeft = G.sl0 - dx; W.scrollTop = G.st0 - dy; vsbUpdate(); return; }
   if(G.mode === 'scroll'){ if(G.st0 == null) G.st0 = W.scrollTop; const now = performance.now(); if(G.ty != null && now > G.tt) G.vy = 0.7*(G.vy || 0) + 0.3*(dy - G.ty)/(now - G.tt); G.ty = dy; G.tt = now;
     const want = G.st0 - dy, max = W.scrollHeight - W.clientHeight; W.scrollTop = Math.max(0, Math.min(max, want)); vsbUpdate(); G.over = pageDir === 'v' ? (want < -40 ? -1 : want > max + 40 ? 1 : 0) : 0; return; }   // 위아래 넘기기를 고른 때만 끝에서 다음 쪽으로
-  G.dx = dx; G.dy = dy; const d0 = G.horiz ? dx : dy, d = Math.abs(d0) < 12 ? 0 : d0;
+  const off73 = G.off73 || 0; G.dx = dx - (G.horiz ? off73 : 0); G.dy = dy - (G.horiz ? 0 : off73); const d0 = G.horiz ? G.dx : G.dy, d = !off73 && Math.abs(d0) < 12 ? 0 : d0;   /* 12.73: 시작한 자리부터 종이가 따라옴(튀지 않게) */
   if(d && turnShow(d, G.horiz)){ $('swipeHint').style.display = 'none'; return; }
   turnHide(); W.style.transform = d ? (G.horiz ? `translateX(${d*0.4}px)` : `translateY(${d*0.4}px)`) : '';
 };
@@ -16312,6 +16314,32 @@ function hiIcon33(){ try{ const svg = $('tHi') && $('tHi').querySelector('svg');
 function laserUndo94(){ const L = laserLast; if(!L || !L.keep || laserPts.length || laserKeep.length || L.pg !== lzCur68() || L.t < snapT94) return false;
   laserLast = null; laserKeep = L.keep; laserPg = lzCur68(); laserFade = 0; lzPgDraw68(); return true; }
 
+/* =====================  12.73  손을 얹을 때 쪽이 밀렸다 돌아오던 것  =====================
+   갤럭시 탭에서 재 보니: 손가락 옆면·마디는 손끝처럼 좁게 잡히고(넓이로는 못 가림), 손이 닿을 때 펜은 멀리 있고,
+   탭이 스스로 취소한 터치(pointercancel)를 앱이 손 뗀 것으로 봐서 쪽이 넘어가기도 했음.
+   → 펜을 쓰는 기기에서는 ① 한 손가락은 빠르고 똑바른 쓸기만 ② 취소된 터치는 넘기지 않음 ③ 밀다가 멈춘 손은 돌아감
+     ④ 두 손가락은 둘 다 같은 방향으로 비슷하게 움직였을 때만 ⑤ 넓어지는 터치·가까이 온 펜은 취소. 한번 손바닥으로 보면 손을 다 뗄 때까지 무시. */
+let turnNoGo73 = false;
+function strict73(){ return penSeenSaved08 && !penOff09; }   // 펜을 쓰는 기기만 (손가락으로 쓰는 폰·보기 전용은 예전 그대로)
+function gKill73(){ try{ gReset78(); }catch(_){} gesture = touches.size ? {done: true, dead: true} : null; }
+function gSecond73(e){ let late = false;   // 두 번째 손가락이 닿는 순간: 먼저 닿은 손가락이 이미 밀려 있었으면 손바닥, 아니면 기준 자리를 새로 잡음(종이가 튀지 않게)
+  touches.forEach((t, id) => { if(id === e.pointerId) return; if(strict73() && Math.hypot(t.x - t.x0, t.y - t.y0) > 30) late = true; t.x0 = t.x; t.y0 = t.y; });
+  if(late){ gKill73(); return true; } return false; }
+function gTwo73(pts, horiz){   // 1: 넘기기 시작 · 0: 더 기다림 · -1: 손바닥으로 봄
+  const a = pts.map(q => horiz ? q.x - q.x0 : q.y - q.y0), o = pts.map(q => horiz ? q.y - q.y0 : q.x - q.x0), ab = a.map(Math.abs);
+  const mn = Math.min(...ab), mx = Math.max(...ab), same = a.every(v => Math.sign(v) === Math.sign(a[0])), A = ab.reduce((x, v) => x + v, 0)/ab.length, O = o.reduce((x, v) => x + Math.abs(v), 0)/o.length;
+  if(mn >= 30 && same && mn >= 0.6*mx && A >= 2.2*O) return 1;
+  return mx > 90 ? -1 : 0; }
+function palmGrow73(e, t){ if(IOS || !strict73()) return false;   // 닿은 넓이를 작은 숫자로 알려 주는 기기(갤럭시 탭: 손끝 1~2, 손바닥 5~13)에서만
+  return t.s0 > 0 && t.s0 <= 3 && Math.max(e.width || 0, e.height || 0) >= 6; }
+window.addEventListener('pointercancel', e => { if(e.pointerType === 'touch' && gesture && !gesture.dead && touches.has(e.pointerId)) gKill73(); }, true);   // 기기가 취소한 터치로는 쪽을 넘기지 않음
+{ const ge73 = gestureEnd; gestureEnd = function(){ const G = gesture; turnNoGo73 = false;
+    if(G && G.one && G.mode === 'turn' && strict73()){ const sm = G.sm || [], n = sm.length; let fast = false;
+      if(n >= 2 && performance.now() - sm[n-1][0] < 120){ let i = n - 2; while(i > 0 && sm[n-1][0] - sm[i][0] < 60) i--; const dt = sm[n-1][0] - sm[i][0], v = dt > 0 ? (sm[n-1][1] - sm[i][1])/dt : 0; fast = Math.abs(v) >= 0.6 && Math.sign(v) === Math.sign(sm[n-1][1]); }
+      const r = $('wrap').getBoundingClientRect(), far = Math.abs(G.horiz ? G.dx || 0 : G.dy || 0) >= 0.4*(G.horiz ? r.width : r.height);
+      if(!fast && !far) turnNoGo73 = true; }   // 밀다가 멈춘 손은 넘기지 않고 제자리로
+    try{ return ge73.apply(this, arguments); }finally{ turnNoGo73 = false; } }; }
+
 /* 한 손가락 쪽 넘기기 — 손가락이 닿아도 화면은 가만히, 옆으로 빠르고 확실히 쓸었을 때만 넘어감 (펜·손바닥이 닿으면 바로 취소) */
 $('wrap').addEventListener('pointerdown', e => {
   if(e.pointerType !== 'touch' || touches.size !== 1 || !touches.has(e.pointerId) || gesture || activeId !== null || drag || lasso || Z > 1) return;
@@ -16319,14 +16347,19 @@ $('wrap').addEventListener('pointerdown', e => {
   gesture = {one: true, t0: Date.now(), ids: [e.pointerId]}; });
 window.addEventListener('pointerdown', e => { if(e.pointerType === 'pen' && gesture && (gesture.one || e.pressure > 0 || (e.buttons & 1))){ try{ gReset78(); }catch(_){} gesture = null; try{ if(!gesture) touches.clear(); }catch(_){} } }, true);   /* 12.63: 손바닥이 두 군데 먼저 닿아 있어도(두 손가락 동작으로 잡힘) 펜이 닿으면 바로 글씨가 이어지게 */
 function oneMove94(G){ const p = touches.get(G.ids[0]); if(!p) return; const W = $('wrap'), dx = p.x - p.x0, dy = p.y - p.y0;
-  if(!G.mode){ if(Date.now() - G.t0 > 450){ G.done = true; gesture = null; return; }   // 가만히 대고 있는 손가락은 아무 일도 안 함
-    const horiz = pageDir !== 'v', a = horiz ? dx : dy, o = horiz ? dy : dx;
-    if(W.classList.contains('scr') && Math.abs(dy) >= 22 && Math.abs(dy) > 2*Math.abs(dx)){ G.mode = 'scroll'; G.off = Math.sign(dy)*22; G.horiz = horiz; }
-    else if(Math.abs(a) >= 28 && Math.abs(a) > 2.2*Math.abs(o)){ G.mode = 'turn'; G.off = Math.sign(a)*28; G.horiz = horiz; }
+  if(!G.mode){ const S73 = strict73(), el = Date.now() - G.t0, dead = () => { if(S73) gKill73(); else { G.done = true; gesture = null; } };
+    if(el > 450){ dead(); return; }   // 가만히 대고 있는 손가락은 아무 일도 안 함
+    const horiz = pageDir !== 'v', a = horiz ? dx : dy, o = horiz ? dy : dx, A = Math.abs(a), O = Math.abs(o), scr = W.classList.contains('scr');
+    if(scr && Math.abs(dy) >= 22 && Math.abs(dy) > 2*Math.abs(dx)){ G.mode = 'scroll'; G.off = Math.sign(dy)*22; G.horiz = horiz; }
+    else if(S73){   /* 12.73: 펜을 쓰는 기기 — 닿은 뒤 0.15초 안에 80px 넘게, 똑바로 쓸었을 때만 (탭에서 잰 값: 일부러 넘길 때 40~75ms, 손이 얹힐 때는 느리고 비스듬함) */
+      if(A >= 80){ if(el <= 150 && O <= 0.3*A){ G.mode = 'turn'; G.off = Math.sign(a)*80; G.horiz = horiz; } else { dead(); return; } }
+      else { if(O > 40 || (el > 150 && !scr)) dead(); return; } }
+    else if(A >= 28 && A > 2.2*O){ G.mode = 'turn'; G.off = Math.sign(a)*28; G.horiz = horiz; }
     else { if(Math.hypot(dx, dy) > 40){ G.done = true; gesture = null; } return; } }
   if(G.mode === 'scroll'){ const yy = dy - G.off; if(G.st0 == null) G.st0 = W.scrollTop; const now = performance.now(); if(G.ty != null && now > G.tt) G.vy = 0.7*(G.vy || 0) + 0.3*(yy - G.ty)/(now - G.tt); G.ty = yy; G.tt = now;
     const want = G.st0 - yy, max = W.scrollHeight - W.clientHeight; W.scrollTop = Math.max(0, Math.min(max, want)); vsbUpdate(); G.over = pageDir === 'v' ? (want < -40 ? -1 : want > max + 40 ? 1 : 0) : 0; return; }
   const d = (G.horiz ? dx : dy) - G.off; G.dx = G.horiz ? d : 0; G.dy = G.horiz ? 0 : d;
+  (G.sm || (G.sm = [])).push([performance.now(), d]); if(G.sm.length > 12) G.sm.shift();   /* 12.73: 뗄 때 아직 움직이는 중인지 보려고 */
   if(d && turnShow(d, G.horiz)){ $('swipeHint').style.display = 'none'; return; }
   turnHide(); W.style.transform = d ? (G.horiz ? `translateX(${d*0.4}px)` : `translateY(${d*0.4}px)`) : ''; }
 { const gm = gestureMove; gestureMove = function(){ const G = gesture; if(G && G.one){ if(!G.done) oneMove94(G); return; } return gm.apply(this, arguments); }; }
