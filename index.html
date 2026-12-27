@@ -1890,7 +1890,7 @@ function sub78Open(){ try{ closeFlys(); }catch(_){}
     const fine = isL ? T('평생권은 한 번만 결제하면 계속 쓸 수 있어요. 자동 결제가 없어요.')
       : (cur.days ? T('무료 체험이 끝나면 고른 요금이 자동으로 결제되고, 해지하기 전까지 같은 기간마다 자동으로 갱신돼요. 체험이 끝나기 24시간 전까지 해지하면 요금이 청구되지 않아요.') : T('구독은 해지하기 전까지 같은 기간마다 자동으로 갱신돼요.')) + ' ' + T('해지는 {}의 구독 관리에서 해요.').replace('{}', store);
     const go = isL ? T('평생권 사기') : cur.days > 0 ? TT`${cur.days}일 무료로 시작` : cur.days < 0 ? T('무료 체험 시작') : T('구독하기');
-    xOpen(`<h3>${T('수학노트 구독')}</h3>${lead}<div class="sb78Plans">${plan('y', '1년', ' / 년')}${plan('m', '1개월', ' / 월')}${plan('l', '평생권', '')}</div><p class="sb78Fine">${fine}</p><div class="sb78Foot">${links}<button id="sb78Go" class="sb78Go">${go}</button></div>`);
+    xOpen(`<h3>${T('수학노트 구독')}</h3>${lead}<div class="sb78Plans">${plan('m', '1개월', ' / 월')}${plan('y', '1년', ' / 년')}${plan('l', '평생권', '')}</div><p class="sb78Fine">${fine}</p><div class="sb78Foot">${links}<button id="sb78Go" class="sb78Go">${go}</button></div>`);
     res(); document.querySelectorAll('.sb78Plans button').forEach(b => b.onclick = () => { SUB78.pick = b.dataset.p; draw(); });
     $('sb78Go').onclick = async () => { if(SUB78.busy) return; SUB78.busy = true; $('sb78Go').disabled = true;
       try{ const tx = await P.purchaseProduct(isL ? (ios ? {productIdentifier: SUB78.L} : {productIdentifier: SUB78.L, productType: 'inapp', isConsumable: false})
