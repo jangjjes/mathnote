@@ -1244,6 +1244,7 @@ button.stBk47{background:var(--accFill)!important;color:var(--accOn)!important;b
 #gvMenu .g42Top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 2px}#gvMenu .g42Top b{font-size:14px;color:#334155}
 #flyShapes #g42Edit{min-height:30px;padding:0 14px;border-radius:999px;border:1px solid #d6ccfe;background:var(--accSoft);color:var(--accInk);font-size:13px;font-weight:700}
 #gvMenu h5{margin:9px 2px 4px;font-size:12.5px;font-weight:800;color:#475569;padding-bottom:3px;border-bottom:1.5px solid #e2e8f0}
+.fr81{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 1px}.fr81>span{padding:0 3px}.fr81>span:first-child{border-bottom:1px solid currentColor}   /* 12.83: 분수 모양 */
 #gvMenu .g42G{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 #flyShapes .g42G button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 3px 4px;min-height:0;border-radius:11px;background:#f7f7f9;white-space:normal;font-size:11px;line-height:1.2;letter-spacing:-.03em;color:#334155;word-break:keep-all;text-align:center}
 #gvMenu .g42G button svg{width:100%;height:44px;background:#fff;border-radius:7px}#gvMenu .g42G button canvas.fpC{width:100%;height:44px;border-radius:7px;display:block}
@@ -1857,7 +1858,7 @@ function setLang(l){ try{ localStorage.setItem('mn2-lang', l); }catch(_){} try{ 
 
 {
 const $ = id => document.getElementById(id);
-const APP_VER = '12.81';
+const APP_VER = '12.83';
 const STORE77 = false;   /* 12.77: 원장님용 = false. 출시용 파일은 출시_도구/make_release.py가 true로 바꾸고 표시해 둔 구간을 잘라 냄 */
 /* 12.75: 아이폰은 펜이 없어 보기만 — 노트는 모두 보기 전용, '새 노트' 단추 없음 (아이패드 · 갤럭시는 그대로) */
 const IPH75 = (() => { try{ return /iPhone|iPod/.test(navigator.userAgent || ''); }catch(_){ return false; } })();
@@ -5377,7 +5378,8 @@ function shapeNear(sh, x, y, er){
   { const ex = (sh.t === 'circle' && sh.v === 1) ? 1.45 : 1.08, m = 20/scale + 6;   // 빠른 거르기: 상자 근처가 아니면 바로 끝
     if(sh.r){ if(Math.hypot(x-sh.x, y-sh.y) > Math.hypot(sh.w, sh.h)*ex + m) return false; }
     else if(!(Math.abs(x-sh.x) < sh.w*ex + m && Math.abs(y-sh.y) < sh.h*ex + m)) return false; }
-  if(ASYM[sh.t] || CURVE_AX[sh.t] || TRIG[sh.t] || sh.t === 'fx' || (sh.t === 'circle' && sh.v === 1)) return geomDist(geomOfC(sh).lines, x, y) < (er ? 8/scale : Math.max(14/scale, 8));   // 그래프: 실제로 그려진 곡선·축 가까이
+  if(er) return geomDist(geomOfC(sh).lines, x, y) < ERASE_R() + (sh.lw || 2.5)/2 + 0.5/scale;   /* 12.83: 지우개는 동그라미(화면 4.5px)가 그려진 선에 실제로 닿을 때만 도형을 지움 — 전에는 도형 크기의 8~12%(큰 도형은 화면 15px 넘게) 떨어져도 지워져서 "닿지 않아도 없어짐" */
+  if(ASYM[sh.t] || CURVE_AX[sh.t] || TRIG[sh.t] || sh.t === 'fx' || (sh.t === 'circle' && sh.v === 1)) return geomDist(geomOfC(sh).lines, x, y) < Math.max(14/scale, 8);   // 그래프: 실제로 그려진 곡선·축 가까이
   const c2 = Math.cos(-(sh.r||0)), s2 = Math.sin(-(sh.r||0)), lx = ((x-sh.x)*c2 - (y-sh.y)*s2) / (sh.w*(sh.fx?-1:1)), ly = ((x-sh.x)*s2 + (y-sh.y)*c2) / (sh.h*(sh.fy?-1:1));
   if(sh.t === 'axes'){ const A = axesVar(sh); return (Math.abs(ly - A.oy) < 14/sh.h && lx >= A.x0 - 0.05 && lx <= A.x1 + 0.05) || (Math.abs(lx - A.ox) < 14/sh.w && ly <= A.y1 + 0.05 && ly >= -1.05); }
   if(sh.t === 'circle') return Math.abs(Math.hypot(lx, ly) - 1) < 0.12;
@@ -5474,6 +5476,7 @@ function inkGap(st, x, y){
       d = Math.hypot(a[0]+t*dx-x, a[1]+t*dy-y) - inkHalf(st, t < 0.5 ? a : q); if(d < best) best = d; } }
   return best;
 }
+let er82 = null;   /* 12.82: 방금 지운 자리 — {sk: 획을 지운 자리, dk: 점을 지운 자리, t: 마지막으로 그 근처를 건드린 때, t0: 지운 때} */
 function strokeEraseAt(x, y){
   const d = drag;
   // 빠르게 움직여도 사이를 건너뛰지 않게 촘촘히 (지우개 반지름 간격)
@@ -5484,15 +5487,21 @@ function strokeEraseAt(x, y){
   // 펜 끝이 잉크에 직접 닿은 선은 모두, 아니면 동그라미 안에서 가장 가까운 선 하나만 (옆에 붙은 선까지 지워지지 않게)
   const hits = []; P().strokes.forEach(st => { if(st.k !== 'e' && strokeHit(st, x, y, R)) hits.push([st, inkGap(st, x, y)]); });
   /* 12.81: 점을 지우려다 옆의 선 · 도형까지 지워지던 것 (펜이 닿아 있는 동안 '가장 가까운 것 하나'를 되풀이해서, 점 다음에 옆의 것이 지워졌음)
-     ① 점처럼 작은 획과 큰 선이 같이 닿으면 점만 ② 점을 지운 자리(화면 12px 안)에서는 펜을 떼기 전까지 큰 선을 지우지 않음 ③ 글씨를 지운 자리(화면 40px 안)에서는 도형을 지우지 않음 */
+     ① 점처럼 작은 획과 큰 선이 같이 닿으면 점만 ② 점을 지운 자리(화면 12px 안)에서는 펜을 떼기 전까지 큰 선을 지우지 않음 ③ 글씨를 지운 자리(화면 40px 안)에서는 도형을 지우지 않음
+     12.82: 펜이 떴다 다시 닿아도(S펜은 버튼을 누른 채 살짝 떠도 새 누름이 됨) 그 자리에서 계속 건드리는 동안은 ② · ③을 이어 감 — 1.2초 쉬면 풀림, 길어도 6초. 다른 자리를 대면 바로 지워짐 */
+  const now82 = performance.now(); if(er82 && (now82 - er82.t > 1200 || now82 - er82.t0 > 6000)) er82 = null;
+  const dk82 = er82 && er82.dk && Math.hypot(x - er82.dk[0], y - er82.dk[1]) < 14/scale, sk82 = er82 && Math.hypot(x - er82.sk[0], y - er82.sk[1]) < 40/scale;
+  if(sk82) er82.t = now82;
   const sz81 = st => { const b = SBOX.get(st); return b ? Math.max(b.d - b.a, b.f - b.c) : 0; }, dot81 = h => sz81(h[0]) <= 12/scale, big81 = h => sz81(h[0]) >= 48/scale;
   let cand = hits;
-  if(d && d.dk81 && Math.hypot(x - d.dk81[0], y - d.dk81[1]) < 12/scale) cand = cand.filter(h => !big81(h));
+  if(dk82 || (d && d.dk81 && Math.hypot(x - d.dk81[0], y - d.dk81[1]) < 12/scale)) cand = cand.filter(h => !big81(h));
   if(cand.some(dot81) && cand.some(big81)) cand = cand.filter(h => !big81(h));
   let kill = cand.filter(h => h[1] <= 1.2/scale).map(h => h[0]);
   if(!kill.length && cand.length){ cand.sort((a, b) => a[1] - b[1]); kill = [cand[0][0]]; }
-  if(kill.length){ const K = new Set(kill); if(d){ d.sk81 = [x, y]; if(kill.some(st => sz81(st) <= 12/scale)) d.dk81 = [x, y]; } P().strokes = P().strokes.filter(st => !K.has(st)); }
-  else if(!hits.length && !(d && d.sk81 && Math.hypot(x - d.sk81[0], y - d.sk81[1]) < 40/scale)){ const RW = Math.max(R, 14/scale);   /* 11.63: 근처(화면 14px)에 필기·점이 있으면 그래프는 지우지 않음 — 점을 지우려다 그래프가 통째로 지워지던 것 */
+  if(kill.length){ const K = new Set(kill), dotK = kill.some(st => sz81(st) <= 12/scale); if(d){ d.sk81 = [x, y]; if(dotK) d.dk81 = [x, y]; }
+    er82 = {sk: [x, y], dk: dotK ? [x, y] : (dk82 ? er82.dk : null), t: now82, t0: now82};
+    P().strokes = P().strokes.filter(st => !K.has(st)); }
+  else if(!hits.length && !sk82 && !(d && d.sk81 && Math.hypot(x - d.sk81[0], y - d.sk81[1]) < 40/scale)){ const RW = Math.max(R, 14/scale);   /* 11.63: 근처(화면 14px)에 필기·점이 있으면 그래프는 지우지 않음 — 점을 지우려다 그래프가 통째로 지워지던 것 */
     if(!P().strokes.some(st => st.k !== 'e' && strokeHit(st, x, y, RW))) P().shapes = P().shapes.filter(sh => !shapeNear(sh, x, y, true)); }   // 선이 없을 때만 도형 (그래프·좌표축)
   const n = (before - P().strokes.length) + (sb - P().shapes.length);
   if(n){ const shp = P().shapes.length !== sb; if(shp) sel = null; requestRender(shp, true); if(drag) drag.n += n; }
@@ -12733,13 +12742,13 @@ async function fxEdit(sh){
 }
 /* =====================  12.81  미적분Ⅱ 개형 (그래프 메뉴)  =====================
    식으로 계산해 그리는 그래프('fx')에 개형용 틀을 얹음 — 곡선은 식 그대로라 극값 · 변곡점 자리가 정확함. 눈금 없이, 가로세로는 보기 좋게(실제 비율 아님), 점근선과 길잡이 선은 점선.
-   sh.cv = 아래 표의 이름. n: 화면 글자(^{ } 안은 위 첨자), ex: 식, xr · yr: 보이는 범위, hw: 세로/가로, kp: 극점 · 변곡점, ho: 빈 점, as: 점선 — ['x', c] 세로선 · ['l', 기울기, 절편, 시작, 끝] 직선 · ['f', 식] 곡선 */
+   sh.cv = 아래 표의 이름. n: 화면 글자(^{ } 안은 위 첨자, [위|아래]는 분수 — 12.83), ex: 식, xr · yr: 보이는 범위, hw: 세로/가로, kp: 극점 · 변곡점, ho: 빈 점, as: 점선 — ['x', c] 세로선 · ['l', 기울기, 절편, 시작, 끝] 직선 · ['f', 식] 곡선 */
 const C81 = (() => { const E = Math.E, PI = Math.PI, r2 = Math.SQRT1_2;
   return {
-    lnx_x:   {g: 'c2ln', n: 'ln x / x',      ex: 'ln(x)/x',       xr: [-1, 10],      yr: [-0.9, 0.7],    hw: 0.55, kp: [[E, 1/E]]},
+    lnx_x:   {g: 'c2ln', n: '[ln x|x]',      ex: 'ln(x)/x',       xr: [-1, 10],      yr: [-0.9, 0.7],    hw: 0.55, kp: [[E, 1/E]]},
     xlnx:    {g: 'c2ln', n: 'x ln x',        ex: 'x*ln(x)',       xr: [-0.5, 2.6],   yr: [-0.8, 2.4],    hw: 0.9,  kp: [[1/E, -1/E]], ho: [[0, 0]]},
     x2lnx:   {g: 'c2ln', n: 'x² ln x',       ex: 'x^2*ln(x)',     xr: [-0.4, 1.9],   yr: [-0.5, 1.8],    hw: 0.9,  kp: [[1/Math.sqrt(E), -1/(2*E)]], ho: [[0, 0]]},
-    x_lnx:   {g: 'c2ln', n: 'x / ln x',      ex: 'x/ln(x)',       xr: [-1, 9],       yr: [-6, 8],        hw: 0.9,  kp: [[E, E]], ho: [[0, 0]], as: [['x', 1]]},
+    x_lnx:   {g: 'c2ln', n: '[x|ln x]',      ex: 'x/ln(x)',       xr: [-1, 9],       yr: [-6, 8],        hw: 0.9,  kp: [[E, E]], ho: [[0, 0]], as: [['x', 1]]},
     lnx2:    {g: 'c2ln', n: '(ln x)²',       ex: '(ln(x))^2',     xr: [-0.7, 6.5],   yr: [-0.6, 4],      hw: 0.7,  kp: [[1, 0], [E, 1]]},
     x_m_lnx: {g: 'c2ln', n: 'x − ln x',      ex: 'x-ln(x)',       xr: [-0.6, 5],     yr: [-0.6, 4.4],    hw: 0.9,  kp: [[1, 1]]},
     lnx21:   {g: 'c2ln', n: 'ln(x² + 1)',    ex: 'ln(x^2+1)',     xr: [-4, 4],       yr: [-0.6, 3.2],    hw: 0.55, kp: [[0, 0], [1, Math.LN2], [-1, Math.LN2]]},
@@ -12747,19 +12756,19 @@ const C81 = (() => { const E = Math.E, PI = Math.PI, r2 = Math.SQRT1_2;
     xemx:    {g: 'c2ex', n: 'xe^{−x}',       ex: 'x*e^(-x)',      xr: [-1, 6],       yr: [-1.4, 0.8],    hw: 0.55, kp: [[1, 1/E]]},
     x2ex:    {g: 'c2ex', n: 'x²e^{x}',       ex: 'x^2*e^x',       xr: [-7, 1.4],     yr: [-0.5, 2.2],    hw: 0.5,  kp: [[-2, 4/(E*E)], [0, 0]]},
     x2emx:   {g: 'c2ex', n: 'x²e^{−x}',      ex: 'x^2*e^(-x)',    xr: [-1.4, 7],     yr: [-0.5, 2.2],    hw: 0.5,  kp: [[0, 0], [2, 4/(E*E)]]},
-    ex_x:    {g: 'c2ex', n: 'e^{x} / x',     ex: 'e^x/x',         xr: [-4, 3.6],     yr: [-5, 9],        hw: 0.9,  kp: [[1, E]]},
+    ex_x:    {g: 'c2ex', n: '[e^{x}|x]',     ex: 'e^x/x',         xr: [-4, 3.6],     yr: [-5, 9],        hw: 0.9,  kp: [[1, E]]},
     ex_m_x:  {g: 'c2ex', n: 'e^{x} − x',     ex: 'e^x-x',         xr: [-4, 2.6],     yr: [-0.8, 5.6],    hw: 0.8,  kp: [[0, 1]], as: [['l', -1, 0, -4, 0.5]]},
     emx2:    {g: 'c2ex', n: 'e^{−x²}',       ex: 'e^(-x^2)',      xr: [-3, 3],       yr: [-0.4, 1.5],    hw: 0.45, kp: [[0, 1], [r2, Math.exp(-0.5)], [-r2, Math.exp(-0.5)]]},
     xemx2:   {g: 'c2ex', n: 'xe^{−x²}',      ex: 'x*e^(-x^2)',    xr: [-3.2, 3.2],   yr: [-0.8, 0.8],    hw: 0.5,  kp: [[r2, 1/Math.sqrt(2*E)], [-r2, -1/Math.sqrt(2*E)]]},
-    x_x21:   {g: 'c2fr', n: 'x / (x² + 1)',  ex: 'x/(x^2+1)',     xr: [-6, 6],       yr: [-1, 1],        hw: 0.45, kp: [[1, 0.5], [-1, -0.5]]},
-    i_x21:   {g: 'c2fr', n: '1 / (x² + 1)',  ex: '1/(x^2+1)',     xr: [-4.5, 4.5],   yr: [-0.4, 1.5],    hw: 0.45, kp: [[0, 1]]},
-    x_p_ix:  {g: 'c2fr', n: 'x + 1/x',       ex: 'x+1/x',         xr: [-5, 5],       yr: [-6, 6],        hw: 1,    kp: [[1, 2], [-1, -2]], as: [['l', 1, 0]]},
+    x_x21:   {g: 'c2fr', n: '[x|x² + 1]',    ex: 'x/(x^2+1)',     xr: [-6, 6],       yr: [-1, 1],        hw: 0.45, kp: [[1, 0.5], [-1, -0.5]]},
+    i_x21:   {g: 'c2fr', n: '[1|x² + 1]',    ex: '1/(x^2+1)',     xr: [-4.5, 4.5],   yr: [-0.4, 1.5],    hw: 0.45, kp: [[0, 1]]},
+    x_p_ix:  {g: 'c2fr', n: 'x + [1|x]',     ex: 'x+1/x',         xr: [-5, 5],       yr: [-6, 6],        hw: 1,    kp: [[1, 2], [-1, -2]], as: [['l', 1, 0]]},
     emxsin:  {g: 'c2tr', n: 'e^{−x} sin x',  ex: 'e^(-x)*sin(x)', xr: [-0.4, 7],     yr: [-0.12, 0.42],  hw: 0.55, kp: [[PI/4, Math.exp(-PI/4)*r2]], as: [['f', 'e^(-x)'], ['f', '-e^(-x)']]},
     xsinx:   {g: 'c2tr', n: 'x sin x',       ex: 'x*sin(x)',      xr: [-11.5, 11.5], yr: [-11.5, 11.5],  hw: 1,    as: [['l', 1, 0], ['l', -1, 0]]},
     x_p_sin: {g: 'c2tr', n: 'x + sin x',     ex: 'x+sin(x)',      xr: [-7, 10.5],    yr: [-7, 10.5],     hw: 1,    kp: [[PI, PI]], as: [['l', 1, 0]]}
   }; })();
 const C81G = {}; Object.keys(C81).forEach(id => { (C81G[C81[id].g] = C81G[C81[id].g] || []).push(id); });
-const c81Html = n => esc(n).replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>');
+const c81Html = n => esc(n).replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/\[([^|\]]*)\|([^\]]*)\]/g, '<span class="fr81"><span>$1</span><span>$2</span></span>');
 const c81Dots = () => { try{ return localStorage.getItem('mn2-kp81') !== '0'; }catch(_){ return true; } };
 function c81Make(id){ const C = C81[id]; if(!C) return null; const w = 190, h = Math.round(w*C.hw);
   const s = {t: 'fx', cv: id, ex: C.ex, xr: C.xr.slice(), yr: C.yr.slice(), x: 120 + w, y: 140 + h, w, h, c: color === '#111111' ? '#2563eb' : color, f: false, lw: 2.5}; if(!c81Dots()) s.kpOff = 1; return s; }
@@ -12775,10 +12784,15 @@ function c81Svg(id){ if(C81SVG[id]) return C81SVG[id]; const C = C81[id], f = fx
     else if(q[0] === 'l'){ const xa = q[3] == null ? x0 : q[3], xb = q[4] == null ? x1 : q[4]; a += `M${PX(xa).toFixed(1)} ${PY(q[1]*xa + q[2]).toFixed(1)}L${PX(xb).toFixed(1)} ${PY(q[1]*xb + q[2]).toFixed(1)}`; } });
   return C81SVG[id] = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="c81c_${id}"><rect x="2" y="2" width="${W - 4}" height="${H - 4}"/></clipPath></defs><path d="M${m} ${PY(0).toFixed(1)}H${W - m}M${PX(0).toFixed(1)} ${H - m}V${m}" stroke="#9ca3af" stroke-width="1.2" fill="none"/><g clip-path="url(#c81c_${id})" fill="none" stroke-linecap="round" stroke-linejoin="round">${a ? `<path d="${a}" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2.5" opacity=".7"/>` : ''}<path d="${d}" stroke="currentColor" stroke-width="2.2"/></g></svg>`; }
 /* 식 글자: 곡선 · 좌표축과 덜 겹치는 귀퉁이에 (오른쪽 위 → 왼쪽 위 → 오른쪽 아래 → 왼쪽 아래), ^{ } 안은 작게 올려 씀 */
-function c81Label(ctx, s, G, w, h, str){ const parts = []; String(str).split(/\^\{([^}]*)\}/).forEach((t, i) => { if(t) parts.push([t, i % 2]); });
-  const F = 'italic 600 20px "Cambria Math", "Times New Roman", serif', FS = 'italic 600 14px "Cambria Math", "Times New Roman", serif';
-  ctx.save(); ctx.fillStyle = s.c; let W = 0; parts.forEach(p => { ctx.font = p[1] ? FS : F; p[2] = ctx.measureText(p[0]).width + (p[1] ? 2 : 0); W += p[2]; });
-  const wu = (W + 10)/w, hu = 30/h, ar = G.ox + 20/w, al = G.ox - 8/w - wu, tp = [-1, -1 + hu], bt = [1 - hu, 1];
+function c81Label(ctx, s, G, w, h, str){   /* 12.83: 1/x 같은 식은 분수 모양(가로줄 위아래)으로 */
+  const runs = t => { const r = []; t.split(/\^\{([^}]*)\}/).forEach((q, j) => { if(q) r.push([q, j % 2]); }); return r; }, items = [];
+  String(str).split(/\[([^|\]]*)\|([^\]]*)\]/).forEach((t, i) => { if(i % 3 === 0){ if(t) items.push({r: runs(t)}); } else if(i % 3 === 1) items.push({n: runs(t)}); else items[items.length - 1].d = runs(t); });
+  const FN = (px, sup) => `italic 600 ${sup ? Math.round(px*0.7) : px}px "Cambria Math", "Times New Roman", serif`;
+  const mw = (rs, px) => { let a = 0; rs.forEach(p => { ctx.font = FN(px, p[1]); p[2] = ctx.measureText(p[0]).width + (p[1] ? 2 : 0); a += p[2]; }); return a; };
+  ctx.save(); ctx.fillStyle = ctx.strokeStyle = s.c; let W = 0;
+  items.forEach(it => { if(it.n){ it.nw = mw(it.n, 17); it.dw = mw(it.d, 17); it.w = Math.max(it.nw, it.dw) + 10; } else it.w = mw(it.r, 20); W += it.w; });
+  const Hh = items.some(it => it.n) ? 50 : 30;
+  const wu = (W + 10)/w, hu = Hh/h, ar = G.ox + 20/w, al = G.ox - 8/w - wu, tp = [-1, -1 + hu], bt = [1 - hu, 1];
   /* 자리 후보: 네 귀퉁이 + y축 바로 옆(위 · 아래). 곡선 · 점선 · 좌표축과 가장 덜 겹치는 곳 */
   const cs = [[1 - wu, 1, tp], [-1, -1 + wu, tp], [1 - wu, 1, bt], [-1, -1 + wu, bt], [ar, ar + wu, tp], [al, al + wu, tp], [ar, ar + wu, bt], [al, al + wu, bt]].filter(r => r[0] >= -1.001 && r[1] <= 1.001).map(r => [r[0], r[1], r[2][0], r[2][1]]);
   const ob = []; G.curve.forEach(l => l.forEach(q => ob.push(q)));
@@ -12787,9 +12801,11 @@ function c81Label(ctx, s, G, w, h, str){ const parts = []; String(str).split(/\^
   let best = 0, bs = 1e9;
   cs.forEach((r, k) => { let sc = k*0.01; ob.forEach(q => { if(q[0] >= r[0] - 6/w && q[0] <= r[1] + 6/w && q[1] >= r[2] - 6/h && q[1] <= r[3] + 6/h) sc++; });
     if(G.ox >= r[0] - 4/w && G.ox <= r[1] + 4/w) sc += 400; if(G.oy >= r[2] - 14/h && G.oy <= r[3] + 14/h) sc += 400; if(sc < bs){ bs = sc; best = k; } });
-  const r = cs[best], px = r[1]*w - 5, py = r[2] < 0 ? r[2]*h + 6 : r[3]*h - 26;
-  ctx.translate(px, py); if(s.fx || s.fy) ctx.scale(s.fx ? -1 : 1, s.fy ? -1 : 1); ctx.textBaseline = 'top'; ctx.textAlign = 'left';
-  let x = -W; parts.forEach(p => { ctx.font = p[1] ? FS : F; ctx.fillText(p[0], x + (p[1] ? 1.5 : 0), p[1] ? -4 : 0); x += p[2]; }); ctx.restore(); }
+  const r = cs[best], cx = r[1]*w - 5 - W/2, cy = r[2] < 0 ? r[2]*h + 4 + Hh/2 : r[3]*h - 4 - Hh/2;
+  ctx.translate(cx, cy); if(s.fx || s.fy) ctx.scale(s.fx ? -1 : 1, s.fy ? -1 : 1); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  const dr = (rs, x, y, px) => rs.forEach(p => { ctx.font = FN(px, p[1]); ctx.fillText(p[0], x + (p[1] ? 1.5 : 0), y - (p[1] ? px*0.45 : 0)); x += p[2]; });
+  let x = -W/2; items.forEach(it => { if(it.n){ dr(it.n, x + (it.w - it.nw)/2, -5, 17); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x + 2, 0); ctx.lineTo(x + it.w - 2, 0); ctx.stroke(); dr(it.d, x + (it.w - it.dw)/2, 17, 17); } else dr(it.r, x, 7, 20); x += it.w; });
+  ctx.restore(); }
 $('selKp81').onclick = () => { const sh = selSet && selSet.shapes[0]; if(!sh || !C81[sh.cv]) return; snap(); if(sh.kpOff) delete sh.kpOff; else sh.kpOff = 1;
   try{ localStorage.setItem('mn2-kp81', sh.kpOff ? '0' : '1'); }catch(_){} $('selKp81').textContent = T(sh.kpOff ? '점 표시' : '점 숨기기'); renderBg(); renderInk(); touch(); };
 // 메뉴: 보기 좋게 / 실제 비율
@@ -13173,6 +13189,8 @@ function helpGuide(){
       L(`메뉴와 단추는 7개 언어로 나와요. <b>수학 이야기 · 국내 여행지 · 수학 용어 사전</b>의 본문은 English · 日本語 · 繁體中文에서 그 말로 나오고, 🔊 읽어 주기도 그 말로 읽어요. 번역 본문은 앱을 가볍게 하려고 <b>처음 한 번 인터넷에서 받아</b> 탭에 저장해요(그 뒤로는 인터넷 없이도 보여요). 도움말은 한국어가 아니면 영어로 나와요.`, `Menus and buttons come in 7 languages. <b>Math stories · Places in Korea · Math dictionary</b> are translated into English, Japanese and Traditional Chinese and are <b>downloaded once</b>. Help is shown in English for every language except Korean.`)
     ]),
     sec(svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'), L('최근 바뀐 것', 'Recent changes'), [
+      L(`<b>12.83</b>: 지우개(선 전체)가 <b>도형의 선에 실제로 닿을 때만</b> 도형을 지워요. 전에는 가까이만 가도 지워졌어요. 미적분Ⅱ 개형의 식은 1/x 대신 <b>분수 모양</b>으로 보여 줘요.`, `<b>12.83</b>: The whole-line eraser now removes a shape <b>only when it actually touches the shape's line</b> — before, just getting close erased it. Calculus II curve formulas are shown as <b>stacked fractions</b> instead of 1/x.`),
+      L(`<b>12.82</b>: 점을 지운 뒤 펜이 그 자리에 다시 닿아도, 계속 건드리는 동안은 옆의 긴 선 · 도형이 지워지지 않게 했어요. 그 선을 지우려면 1초쯤 쉬었다 대거나 선의 다른 곳을 대면 돼요.`, `<b>12.82</b>: After erasing a dot, the long line or shape next to it now stays even if the pen touches the same spot again while you keep poking there. To erase that line, pause about a second or touch another part of it.`),
       L(`<b>12.81</b>: 그래프 메뉴에 <b>미적분Ⅱ 개형 21가지</b>(ln x / x, x ln x, xe<sup>x</sup>, e<sup>−x²</sup>, x / (x² + 1), x + 1/x, e<sup>−x</sup> sin x 등)가 늘었어요. 안 보이면 그래프 메뉴의 <b>편집</b>에서 꺼내요. 점근선은 점선으로, 극점 · 변곡점은 점으로 보여 줘요(고른 뒤 아래 <b>점 숨기기 · 점 표시</b>로 끄고 켜요). 수업 도구는 고르기 창 안의 <b>그림 하나하나</b>도 꾹 눌러 즐겨찾기 할 수 있어요. <b>점을 지울 때 옆의 선 · 도형이 같이 지워지던 것</b>을 고쳤어요.`, `<b>12.81</b>: The graph menu has <b>21 new Calculus II curve shapes</b> (ln x / x, x ln x, xe<sup>x</sup>, e<sup>−x²</sup>, x / (x² + 1), x + 1/x, e<sup>−x</sup> sin x and more) — if you don't see them, bring them out with <b>Edit</b> in the graph menu. Asymptotes are dashed, and extrema and inflection points are shown as dots (toggle with <b>Hide points · Show points</b> after selecting). In Lesson tools you can now long-press <b>each figure</b> inside a chooser to favorite it. Fixed <b>erasing a dot also erasing the line or shape next to it</b>.`),
       L(`<b>12.80</b>: <b>플래너 · 기록장 14가지</b>(연간, 주간 세로형 · 가로형, 10분 시간표, 시험 계획, 습관 체크표, 일기, 독서 기록, 가계부, 만다라트, 여행 계획 등)와 플래너 <b>색 테마 · 모양</b> 고르기, <b>표지 무늬 13가지</b> · 표지 색 10가지가 늘었어요. 스토어에서 받는 앱은 처음 <b>14일 동안 결제 정보 없이</b> 모든 기능을 쓸 수 있어요.`, `<b>12.80</b>: <b>14 new planners and journals</b> (yearly, weekly vertical/horizontal, 10-minute daily, exam plan, habit tracker, diary, reading log, budget, mandala chart, trip plan and more) with planner <b>color themes and styles</b>; <b>13 new cover patterns</b> and 10 cover colors. The store app is fully open for the first <b>14 days with no payment details</b>.`),
       L(`<b>12.79</b>: 스토어에서 받는 앱의 구독 창에 <b>평생권</b>(한 번 결제)이 생겼어요. 구독 중이거나 평생권이 있으면 모든 기능을 쓸 수 있어요.`, `<b>12.79</b>: The store app's subscription window now offers a <b>lifetime pass</b> (one-time payment). A subscription or the lifetime pass unlocks everything.`),
